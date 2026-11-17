@@ -1,15 +1,16 @@
 # 文件索引
 
 扫描日期：2026-11-17（Asia/Hong_Kong）
-根目录：D:/Agent/Chatgpt/SRTP；无 Git revision（未初始化仓库）。
+根目录：D:/Agent/Chatgpt/SRTP；Git 分支 `main`；版本以 `git rev-parse HEAD` 为准。
 
 使用 rg --files --hidden 枚举，遵守 .gitignore，不跟随符号链接；排除可再生的 __pycache__、pyc、egg-info 和 .venv，不扫描 WSL 外部源码、运行数据和模型目录。
-本项目范围共 85 个文件，以下为完整路径清单。
+本项目范围共 86 个文件，以下为完整路径清单。
 
 入口：01_PROJECT.md 管目标；02_STATUS.md 为唯一当前状态；03_HISTORY.md 管历史；docs/ 管环境、开发与程序接口说明；scripts/ 为运行入口；extension/ 为扩展维护源；evidence/ 为验收与必要失败证据；work/ 为已保留探针及小型过程产物。
 
 | 相对路径 | 类型 |
 | --- | --- |
+| .gitattributes | .gitattributes |
 | .gitignore | .gitignore |
 | 01_PROJECT.md | .md |
 | 02_STATUS.md | .md |

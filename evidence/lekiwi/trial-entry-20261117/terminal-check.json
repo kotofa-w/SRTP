@@ -1,0 +1,30 @@
+{
+  "source": "automated-terminal-check",
+  "human_demonstration": false,
+  "cases": [
+    {
+      "case": "q",
+      "passed": true,
+      "frames": 12,
+      "termination": "q",
+      "operator_verified": false,
+      "planar_target_met": false,
+      "trajectory": "/home/kotofa/projects/srtp-lekiwi/runs/trial-terminal-check-20261117/q/probe.npz",
+      "nonzero_keyboard_action": true,
+      "strictly_increasing_timestamps": true,
+      "final_base_command_zero": true
+    },
+    {
+      "case": "interrupt",
+      "passed": true,
+      "frames": 12,
+      "termination": "keyboard_interrupt",
+      "operator_verified": false,
+      "planar_target_met": false,
+      "trajectory": "/home/kotofa/projects/srtp-lekiwi/runs/trial-terminal-check-20261117/interrupt/probe.npz",
+      "nonzero_keyboard_action": true,
+      "strictly_increasing_timestamps": true,
+      "final_base_command_zero": true
+    }
+  ]
+}

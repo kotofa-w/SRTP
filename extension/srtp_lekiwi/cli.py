@@ -20,9 +20,18 @@ def main():
     parser.add_argument('--seed', type=int, default=0)
     parser.add_argument('--show', action='store_true', help='Show physical pushing in the WSLg viewer')
     parser.add_argument('--input', choices=['terminal','window'], default='terminal')
+    parser.add_argument('--scene', choices=['default', 'push'], default='default',
+                        help='Shared scripted push starting state for teleoperation')
     parser.add_argument('--target-distance', type=float, default=.05, help='World +X progress target in meters')
     parser.add_argument('--lateral-tolerance', type=float, default=.02, help='Maximum world-Y deviation in meters')
     args = parser.parse_args()
+    if args.scene == 'push' and args.mode != 'teleop':
+        parser.error('--scene push is only supported for teleop')
+    if args.record:
+        if args.mode not in ('teleop', 'viewer'):
+            parser.error('--record is only supported for teleop/viewer')
+        from .data import check_trajectory_path
+        check_trajectory_path(args.record)
     args.output.mkdir(parents=True, exist_ok=True)
     if args.mode == 'evaluate':
         from .evaluation import evaluate
@@ -75,37 +84,61 @@ def main():
         print(json.dumps(results, indent=2))
         return
     sim = Simulation(args.output/'viewer')
+    if args.scene == 'push':
+        from .pushing import prepare_push_scene
+        prepare_push_scene(sim)
     controller = None
     if args.mode == 'teleop':
         from .teleoperation import KeyboardController
-        controller = KeyboardController()
+        controller = KeyboardController(initial_arm=sim.action[:6])
+        if args.scene == 'push':
+            controller.speed = .04
         print('CLI TELEOP: WASD move, ZX turn, GT/YH/UJ/IK/OL/P; arm, RF speed, Q exit. Keep focus in the terminal.', flush=True)
     rows = []
     terminal_context = nullcontext(None)
     if controller and args.input == 'terminal':
         from .teleoperation import TerminalKeyboard
         terminal_context = TerminalKeyboard()
-    with terminal_context as terminal, mujoco.viewer.launch_passive(sim.model, sim.data,
-             key_callback=controller.on_key if controller and args.input == 'window' else None) as viewer:
-        viewer.cam.lookat[:] = [.15, 0., .1]
-        viewer.cam.distance = 1.3
-        viewer.cam.azimuth = 135
-        viewer.cam.elevation = -25
-        started = time.monotonic()
-        while viewer.is_running() and (not args.seconds or time.monotonic()-started < args.seconds):
-            if terminal:
-                terminal.poll(controller)
-            if controller and controller.stopped:
-                break
-            tick = time.monotonic()
-            action = sim.send_action(controller.get_action()) if controller else sim.action.copy()
-            rows.append((sim.get_observation(), action))
-            sim.step()
+    termination = 'error'
+    try:
+        with terminal_context as terminal, mujoco.viewer.launch_passive(sim.model, sim.data,
+                 key_callback=controller.on_key if controller and args.input == 'window' else None) as viewer:
+            viewer.cam.lookat[:] = [.3, 0., 0.] if args.scene == 'push' else [.15, 0., .1]
+            viewer.cam.distance = 1.2 if args.scene == 'push' else 1.3
+            viewer.cam.azimuth = 135
+            viewer.cam.elevation = -25
             viewer.sync()
-            time.sleep(max(0, 1/30-(time.monotonic()-tick)))
-    if args.record:
-        from .data import save_trajectory
-        save_trajectory(args.record, rows, source='keyboard' if controller else 'passive-viewer')
+            if controller:
+                print('TELEOP_READY: keep keyboard focus in the terminal; Q saves and exits.', flush=True)
+            started = time.monotonic()
+            while viewer.is_running() and (not args.seconds or time.monotonic()-started < args.seconds):
+                if terminal:
+                    terminal.poll(controller)
+                if controller and controller.stopped:
+                    break
+                tick = time.monotonic()
+                action = sim.send_action(controller.get_action()) if controller else sim.action.copy()
+                rows.append((sim.get_observation(), action))
+                sim.step()
+                viewer.sync()
+                time.sleep(max(0, 1/30-(time.monotonic()-tick)))
+            termination = ('q' if controller and controller.stopped else
+                           'window_closed' if not viewer.is_running() else 'time_limit')
+    except KeyboardInterrupt:
+        termination = 'keyboard_interrupt'
+    finally:
+        stopped = sim.send_action(list(sim.action[:6]) + [0., 0., 0.])
+        if rows:
+            from .data import append_final_frame
+            append_final_frame(rows, sim.get_observation(), stopped)
+        if args.record and rows:
+            from .data import save_trajectory
+            save_trajectory(args.record, rows, source='keyboard' if controller else 'passive-viewer',
+                metadata={'scene': args.scene, 'input': args.input if controller else None,
+                          'termination': termination, 'operator_verified': False,
+                          'key_event_count': len(controller.events) if controller else 0,
+                          'scope': 'Input source only; human operation and demonstration quality require review.'})
+            print(f'TRAJECTORY_SAVED: {args.record}', flush=True)
     if controller:
         (args.output/'keyboard-events.json').write_text(json.dumps(controller.events, indent=2)+'\n')
     print('VIEWER_CLOSED_CLEANLY')

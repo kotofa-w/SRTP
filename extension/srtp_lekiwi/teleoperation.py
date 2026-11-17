@@ -31,8 +31,12 @@ class TerminalKeyboard:
 
 
 class KeyboardController:
-    def __init__(self):
+    def __init__(self, initial_arm=None):
         self.arm = ArmTeleop()
+        if initial_arm is not None:
+            for name, value in zip(('shoulder_pan', 'shoulder_lift', 'elbow_flex',
+                                    'wrist_flex', 'wrist_roll', 'gripper'), initial_arm, strict=True):
+                setattr(self.arm, name + '_cmd', float(value))
         self.recent = {}
         self.stopped = False
         self.events = []

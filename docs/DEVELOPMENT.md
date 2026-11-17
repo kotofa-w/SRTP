@@ -37,6 +37,40 @@ NPZ 必需数组如下；关节顺序均为肩部水平、肩部升降、肘、�
 
 默认终端输入需TTY，使用 `--input terminal`；窗口回调通过 `--input window` 显式选择，避免WASD与viewer内置快捷键冲突。实际接口输入测试捕获8键、2345帧，其中6帧有非零底盘动作，肩部变化6°、base约1.02cm。该测试验证输入传递，不是人类专家采集。
 
+## 人工推物试采入口
+
+2026-11-17：入口与自动检查完成。用户选择稍后亲自采集，当前没有新增人工示范。
+
+在项目目录的 Windows PowerShell 7 交互终端运行：
+
+```powershell
+pwsh -NoProfile -File .\scripts\start-lekiwi-trial.ps1
+```
+
+默认运行最多 30 秒，可用 `-Seconds 60` 调整。启动前按 Enter，图形窗口打开后等待终端的 `TELEOP_READY`，保持键盘焦点在终端。W/S 前后、A/D 横移、Z/X 转向；空格清除当前按键指令，Q 保存退出。默认速度 0.04 m/s，R/F 调整速度；GT、YH、UJ、IK、OL、P/分号分别控制六个关节。初次尝试可先保持臂姿态，按住 W 接近并推动方块，再按空格、Q 结束。
+
+启动器每次创建带时间与随机后缀的 `~/projects/srtp-lekiwi/runs/human-trials/trial-*` 目录，终端打印完整路径。`trajectory.npz` 与同名 JSON 保存动作、状态及来源，`keyboard-events.json` 保存输入事件。Q、窗口关闭、正常限时退出和 Ctrl-C 均尝试保存已有帧；强制结束进程或断电不保证保存。记录前拒绝已有 NPZ 或 JSON；不带 `.npz` 后缀的记录路径报错。
+
+`teleop --scene push` 和脚本 `push_demo` 共用 `prepare_push_scene`：底盘静置、低位臂姿态、相同方块相对位置、初始无机器人接触。控制器关节目标同步至该姿态，首帧不会回零；默认 `teleop` 保留原始场景。记录末帧补入停止底盘指令；中断发生在观测后、步进前时替换同时间帧，避免重复时间戳。它不等于证明物理速度已经归零。
+
+JSON 的 `source=keyboard` 表示输入接口，`metadata.operator_verified=false` 不自动认定为人工示范。实际操作后，需复核是否由人操作、场景、退出原因、轨迹和目标完成情况；失败尝试也保留。人工任务质量和专家资格不由按键次数推断。该记录未逐物理步累计接触，离线评价仍不能证明持续接触。
+
+取得启动器打印的目录后，将以下 `TRIAL_DIR` 替换为完整 Linux 路径，在 Windows 终端评价本段轨迹：
+
+```bat
+wsl.exe -d Ubuntu-24.04 --exec bash /mnt/d/Agent/Chatgpt/SRTP/scripts/run-lekiwi.sh evaluate --dataset TRIAL_DIR/trajectory.npz --output TRIAL_DIR/evaluation
+```
+
+评价目录需未包含旧报告。当前门槛仍是前进至少 5 cm、采样横向偏移不超过 2 cm，属于暂定工程基线。
+
+可重复的自动检查（不生成或宣称人工示范）：
+
+```bat
+wsl.exe -d Ubuntu-24.04 --exec env PYTHONPATH=/home/kotofa/projects/lekiwi/packages/lekiwi_teleoperate /home/kotofa/projects/lekiwi/.venv/bin/python /mnt/d/Agent/Chatgpt/SRTP/scripts/check-lekiwi-trial.py
+```
+
+证据 `evidence/lekiwi/trial-entry-20261117/final-check.json` 覆盖初态一致、首帧目标、按键过期/空格停止、防覆盖、中断时间戳和脚本推物回归。`terminal-check.json` 为 PTY 自动输入的 Q/Ctrl-C 图形入口检查（各 12 帧，均不是人工示范）；`cli-smoke.log` 为两秒限时窗口检查。检查用轨迹位于 WSL 的 `runs/trial-terminal-check-20261117` 和 `runs/trial-entry-check-20261117`，与 `human-trials` 分开；纯回归临时目录已自动删除。
+
 ## 推物验收
 
 脚本只在 episode 初始化选择臂姿态与方块位置，随后通过关节和轮子 actuator 推动。验收要求手部实际 contact 累计大于0、方块水平位移大于0.02m，且底盘等非手部不能接触方块。指标按每个物理步累计，接触条目数与接触步数分别记录。

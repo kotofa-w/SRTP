@@ -7,22 +7,41 @@ import numpy as np
 from .simulation import STATE_NAMES, ACTION_NAMES
 
 
-def save_trajectory(path, rows, *, source):
+def append_final_frame(rows, observation, action):
+    """Keep interruption at a control boundary from duplicating its timestamp."""
+    if rows and observation['timestamp'] == rows[-1][0]['timestamp']:
+        rows[-1] = (observation, action)
+    else:
+        rows.append((observation, action))
+
+
+def check_trajectory_path(path):
     path = Path(path)
-    if path.exists():
-        raise FileExistsError(path)
+    if path.suffix != '.npz':
+        raise ValueError('Trajectory filename must end in .npz')
+    for candidate in (path, path.with_suffix('.json')):
+        if candidate.exists():
+            raise FileExistsError(candidate)
+    return path
+
+
+def save_trajectory(path, rows, *, source, metadata=None):
+    path = check_trajectory_path(path)
     if not rows:
         raise ValueError('No frames recorded')
     path.parent.mkdir(parents=True, exist_ok=True)
-    np.savez_compressed(path,
-        states=np.asarray([r[0]['state'] for r in rows], dtype=np.float32),
-        actions=np.asarray([r[1] for r in rows], dtype=np.float32),
-        timestamps=np.asarray([r[0]['timestamp'] for r in rows]),
-        episode_index=np.zeros(len(rows), dtype=np.int64),
-        object_quat=np.asarray([r[0]['object_quat'] for r in rows], dtype=np.float32))
-    path.with_suffix('.json').write_text(json.dumps({
-        'source': source, 'frames':len(rows), 'state_names':STATE_NAMES,
-        'action_names':ACTION_NAMES, 'robot':'upstream LeKiwi MuJoCo'}, indent=2)+'\n')
+    with path.open('xb') as output:
+        np.savez_compressed(output,
+            states=np.asarray([r[0]['state'] for r in rows], dtype=np.float32),
+            actions=np.asarray([r[1] for r in rows], dtype=np.float32),
+            timestamps=np.asarray([r[0]['timestamp'] for r in rows]),
+            episode_index=np.zeros(len(rows), dtype=np.int64),
+            object_quat=np.asarray([r[0]['object_quat'] for r in rows], dtype=np.float32))
+    with path.with_suffix('.json').open('x') as output:
+        output.write(json.dumps({
+            'source': source, 'frames':len(rows), 'state_names':STATE_NAMES,
+            'action_names':ACTION_NAMES, 'robot':'upstream LeKiwi MuJoCo',
+            'metadata': metadata or {}}, indent=2)+'\n')
 
 
 def collect_scripted(root):

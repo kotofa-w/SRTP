@@ -4,7 +4,7 @@
 根目录：D:/Agent/Chatgpt/SRTP；Git 分支 `main`；版本以 `git rev-parse HEAD` 为准。
 
 使用 rg --files --hidden 枚举，遵守 .gitignore，不跟随符号链接；排除可再生的 __pycache__、pyc、egg-info 和 .venv，不扫描 WSL 外部源码、运行数据和模型目录。
-本项目范围共 86 个文件，以下为完整路径清单。
+本项目范围共 93 个文件，以下为完整路径清单。
 
 入口：01_PROJECT.md 管目标；02_STATUS.md 为唯一当前状态；03_HISTORY.md 管历史；docs/ 管环境、开发与程序接口说明；scripts/ 为运行入口；extension/ 为扩展维护源；evidence/ 为验收与必要失败证据；work/ 为已保留探针及小型过程产物。
 
@@ -17,6 +17,8 @@
 | 03_HISTORY.md | .md |
 | 04_FILE_INDEX.md | .md |
 | AGENTS.md | .md |
+| MUJOCO_LOG.TXT | .TXT |
+| ROS2使用说明.md | .md |
 | docs/AUTOMATION_INTERFACES.md | .md |
 | docs/DEVELOPMENT.md | .md |
 | docs/ENVIRONMENT.md | .md |
@@ -47,8 +49,13 @@
 | evidence/lekiwi/ros-listener.log | .log |
 | evidence/lekiwi/ros-talker.log | .log |
 | evidence/lekiwi/setup.log | .log |
-| evidence/lekiwi/training_metrics.json | .json |
 | evidence/lekiwi/training.log | .log |
+| evidence/lekiwi/training_metrics.json | .json |
+| evidence/lekiwi/trial-entry-20261117/cli-smoke.log | .log |
+| evidence/lekiwi/trial-entry-20261117/final-check.json | .json |
+| evidence/lekiwi/trial-entry-20261117/terminal-check.json | .json |
+| evidence/lekiwi/trial-entry-20261117/terminal-interrupt.log | .log |
+| evidence/lekiwi/trial-entry-20261117/terminal-q.log | .log |
 | evidence/lekiwi/upstream-client-host-02.log | .log |
 | evidence/lekiwi/upstream-client-host-03.log | .log |
 | evidence/lekiwi/upstream-client-host.log | .log |
@@ -75,9 +82,8 @@
 | extension/srtp_lekiwi/pushing.py | .py |
 | extension/srtp_lekiwi/simulation.py | .py |
 | extension/srtp_lekiwi/teleoperation.py | .py |
-| MUJOCO_LOG.TXT | .TXT |
-| ROS2使用说明.md | .md |
 | scripts/check-lekiwi-evaluation.py | .py |
+| scripts/check-lekiwi-trial.py | .py |
 | scripts/check-ros2-communication.sh | .sh |
 | scripts/collect-lekiwi-evidence.py | .py |
 | scripts/install-lekiwi-learning.sh | .sh |
@@ -86,6 +92,7 @@
 | scripts/repair-wsl1.sh | .sh |
 | scripts/run-lekiwi.sh | .sh |
 | scripts/setup-lekiwi.sh | .sh |
+| scripts/start-lekiwi-trial.ps1 | .ps1 |
 | scripts/verify-ros2.sh | .sh |
 | scripts/wsl1-lock.c | .c |
 | work/bridge-smoke.py | .py |

@@ -13,6 +13,30 @@ PUSH_POSE = np.array([0., 29.46182339, 10.32118446, 34.45842732, 0., 0.])
 HAND_BODIES = {"Fixed_Jaw", "Moving_Jaw", "Wrist_Pitch_Roll"}
 
 
+def prepare_push_scene(sim):
+    """Initialize the shared scripted/manual straight-push starting state."""
+    model, data = sim.model, sim.data
+    sim.step(.5)
+    data.qpos[sim.arm_qpos] = np.radians(PUSH_POSE)
+    data.qvel[:] = 0
+    mujoco.mj_forward(model, data)
+    tip = data.geom_xpos[model.geom("fixed_jaw_pad_1").id].copy()
+    object_qpos = model.jnt_qposadr[model.body_jntadr[sim.object]]
+    data.qpos[object_qpos:object_qpos + 7] = [tip[0] + .13, tip[1], -.059, 1., 0., 0., 0.]
+    mujoco.mj_forward(model, data)
+    initial_robot_contacts = []
+    for contact in data.contact:
+        if sim.object_geom in (contact.geom1, contact.geom2):
+            other = contact.geom2 if contact.geom1 == sim.object_geom else contact.geom1
+            body = model.geom_bodyid[other]
+            if body != 0:
+                initial_robot_contacts.append(model.body(body).name)
+    if initial_robot_contacts:
+        raise RuntimeError(f"Initial object overlaps robot: {initial_robot_contacts}")
+    sim.send_action(np.r_[PUSH_POSE, 0., 0., 0.])
+    return initial_robot_contacts
+
+
 def push_demo(run_dir, *, seed=0, duration=7., speed=.04, fps=30, on_frame=None):
     """Generate one scripted episode; require real hand contact and >2cm travel.
 
@@ -26,14 +50,7 @@ def push_demo(run_dir, *, seed=0, duration=7., speed=.04, fps=30, on_frame=None)
         raise FileExistsError("Choose a fresh run directory to preserve existing results")
     sim = Simulation(run_dir)
     model, data = sim.model, sim.data
-    sim.step(.5)  # Let the mobile base settle before episode initialization.
-    data.qpos[sim.arm_qpos] = np.radians(PUSH_POSE)
-    data.qvel[:] = 0
-    mujoco.mj_forward(model, data)
-    tip = data.geom_xpos[model.geom("fixed_jaw_pad_1").id].copy()
-    object_qpos = model.jnt_qposadr[model.body_jntadr[sim.object]]
-    data.qpos[object_qpos:object_qpos + 7] = [tip[0] + .13, tip[1], -.059, 1., 0., 0., 0.]
-    mujoco.mj_forward(model, data)
+    initial_robot_contacts = prepare_push_scene(sim)
 
     def object_contacts():
         others = []
@@ -43,9 +60,6 @@ def push_demo(run_dir, *, seed=0, duration=7., speed=.04, fps=30, on_frame=None)
                 others.append((other, model.body(model.geom_bodyid[other]).name))
         return others
 
-    initial_robot_contacts = [name for _, name in object_contacts() if name != "world"]
-    if initial_robot_contacts:
-        raise RuntimeError(f"Initial object overlaps robot: {initial_robot_contacts}")
     initial = data.xpos[sim.object].copy()
     initial_time = data.time
     states, actions, timestamps, quaternions = [], [], [], []

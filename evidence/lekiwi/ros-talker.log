@@ -1,0 +1,10 @@
+[INFO] [1794835845.188748347] [talker]: Publishing: 'Hello World: 1'
+[INFO] [1794835846.182393586] [talker]: Publishing: 'Hello World: 2'
+[INFO] [1794835847.184785379] [talker]: Publishing: 'Hello World: 3'
+[INFO] [1794835848.188597070] [talker]: Publishing: 'Hello World: 4'
+[INFO] [1794835849.175991941] [talker]: Publishing: 'Hello World: 5'
+[INFO] [1794835850.175811192] [talker]: Publishing: 'Hello World: 6'
+[INFO] [1794835851.181903610] [talker]: Publishing: 'Hello World: 7'
+[INFO] [1794835852.185438963] [talker]: Publishing: 'Hello World: 8'
+[INFO] [1794835853.178102237] [talker]: Publishing: 'Hello World: 9'
+[INFO] [1794835853.782764693] [rclcpp]: signal_handler(SIGINT/SIGTERM)

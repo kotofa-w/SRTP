@@ -1,0 +1,22 @@
+{
+  "forward": {
+    "delta": 0.09610270468397965,
+    "minimum_magnitude": 0.015,
+    "passed": true
+  },
+  "lateral": {
+    "delta": 0.09534196408037875,
+    "minimum_magnitude": 0.015,
+    "passed": true
+  },
+  "turn": {
+    "delta": 0.6810979653235707,
+    "minimum_magnitude": 0.1,
+    "passed": true
+  },
+  "arm": {
+    "delta": 24.93599678908801,
+    "minimum_magnitude": 5.0,
+    "passed": true
+  }
+}

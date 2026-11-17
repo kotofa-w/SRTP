@@ -1,0 +1,100 @@
+"""Local-only trajectories and LeRobot v3 dataset conversion."""
+import json
+from pathlib import Path
+
+import numpy as np
+
+from .simulation import STATE_NAMES, ACTION_NAMES
+
+
+def save_trajectory(path, rows, *, source):
+    path = Path(path)
+    if path.exists():
+        raise FileExistsError(path)
+    if not rows:
+        raise ValueError('No frames recorded')
+    path.parent.mkdir(parents=True, exist_ok=True)
+    np.savez_compressed(path,
+        states=np.asarray([r[0]['state'] for r in rows], dtype=np.float32),
+        actions=np.asarray([r[1] for r in rows], dtype=np.float32),
+        timestamps=np.asarray([r[0]['timestamp'] for r in rows]),
+        episode_index=np.zeros(len(rows), dtype=np.int64),
+        object_quat=np.asarray([r[0]['object_quat'] for r in rows], dtype=np.float32))
+    path.with_suffix('.json').write_text(json.dumps({
+        'source': source, 'frames':len(rows), 'state_names':STATE_NAMES,
+        'action_names':ACTION_NAMES, 'robot':'upstream LeKiwi MuJoCo'}, indent=2)+'\n')
+
+
+def collect_scripted(root):
+    from .pushing import push_demo
+    root = Path(root)
+    root.mkdir(parents=True, exist_ok=True)
+    destination = root/'demonstrations.npz'
+    if destination.exists():
+        raise FileExistsError(destination)
+    combined = {k:[] for k in ('states','actions','timestamps','episode_index','object_quat')}
+    metrics = []
+    for episode, speed in enumerate((.04, .045, .05)):
+        result = push_demo(root/f'episode-{episode}', seed=episode, speed=speed)
+        metrics.append(result)
+        with np.load(result['trajectory'], allow_pickle=False) as archive:
+            for key in combined:
+                values = archive[key]
+                combined[key].append(np.full(len(values),episode,dtype=np.int64) if key=='episode_index' else values)
+    np.savez_compressed(destination, **{k:np.concatenate(v) for k,v in combined.items()})
+    with np.load(destination, allow_pickle=False) as archive:
+        assert archive['states'].shape[1] == 15 and archive['actions'].shape[1] == 9
+        assert len(np.unique(archive['episode_index'])) == 3
+    result = {'source':'scripted','episodes':3,'frames':sum(m['frames'] for m in metrics),
+              'speeds_m_s':[.04,.045,.05], 'npz':str(destination),
+              'minimum_push_m':min(m['horizontal_displacement_m'] for m in metrics),
+              'scope':'fixed-pose scripted pipeline demonstration; not human demonstrations or generalization evidence'}
+    destination.with_suffix('.json').write_text(json.dumps(result,indent=2)+'\n')
+    return result
+
+
+def export_lerobot(npz_path, root, *, source=None):
+    from lerobot.datasets.lerobot_dataset import LeRobotDataset
+    root = Path(root)
+    if source is None:
+        sidecar = Path(npz_path).with_suffix('.json')
+        source = json.loads(sidecar.read_text()).get('source','unspecified') if sidecar.exists() else 'unspecified'
+    if root.exists():
+        raise FileExistsError(root)
+    with np.load(npz_path, allow_pickle=False) as archive:
+        arrays = {k: archive[k] for k in ('states','actions','timestamps','episode_index','object_quat')}
+    features = {
+        'observation.state': {'dtype':'float32','shape':(15,), 'names':list(STATE_NAMES)},
+        'action': {'dtype':'float32','shape':(9,), 'names':list(ACTION_NAMES)},
+        'observation.object_quat': {'dtype':'float32','shape':(4,), 'names':['w','x','y','z']},
+        'observation.sim_time': {'dtype':'float32','shape':(1,), 'names':['seconds']},
+    }
+    repo_id = 'local/srtp-lekiwi'
+    dataset = LeRobotDataset.create(repo_id=repo_id, root=root, fps=30,
+        robot_type='lekiwi_sim', features=features, use_videos=False)
+    try:
+        for episode in np.unique(arrays['episode_index']):
+            for index in np.flatnonzero(arrays['episode_index'] == episode):
+                dataset.add_frame({
+                    'observation.state':arrays['states'][index].astype(np.float32),
+                    'action':arrays['actions'][index].astype(np.float32),
+                    'observation.object_quat':arrays['object_quat'][index].astype(np.float32),
+                    'observation.sim_time':np.array([arrays['timestamps'][index]], dtype=np.float32),
+                    'task':f'{source}: simple simulated pushing; pipeline demonstration',
+                })
+            dataset.save_episode()
+    finally:
+        dataset.finalize()
+    restored = LeRobotDataset(repo_id=repo_id, root=root, download_videos=False)
+    states = np.stack([restored[i]['observation.state'].numpy() for i in range(len(restored))])
+    actions = np.stack([restored[i]['action'].numpy() for i in range(len(restored))])
+    np.testing.assert_allclose(states, arrays['states'], rtol=1e-6, atol=1e-6)
+    np.testing.assert_allclose(actions, arrays['actions'], rtol=1e-6, atol=1e-6)
+    roundtrip = root.parent / (root.name+'-roundtrip.npz')
+    if roundtrip.exists():
+        raise FileExistsError(roundtrip)
+    np.savez_compressed(roundtrip, **{**arrays, 'states':states, 'actions':actions})
+    result = {'root':str(root), 'frames':len(restored), 'episodes':len(np.unique(arrays['episode_index'])),
+              'source':source, 'readback_matches':True, 'uploaded':False, 'roundtrip_npz':str(roundtrip)}
+    root.with_suffix('.json').write_text(json.dumps(result, indent=2)+'\n')
+    return result

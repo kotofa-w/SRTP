@@ -1,0 +1,84 @@
+# SRTP LeKiwi 扩展开发说明
+
+扩展位于 `extension/srtp_lekiwi`，使用上游 MuJoCo 模型和移动底盘运动学，保留上游源码。已真实完成仿真控制、脚本推物、本地LeRobot数据逐项重载和GPU小型行为克隆。当前状态以 `02_STATUS.md` 为准；完整上游遥操链路仍有短时响应与稳定性边界。
+
+## 模块与契约
+
+| 文件 | 职责 |
+| --- | --- |
+| `simulation.py` | 构建单方块场景，封装关节/轮速控制、物理步进和状态读取 |
+| `bridge.py` | 127.0.0.1 state-only ZMQ桥接，保留官方LeKiwiClient协议、实际watchdog停轮 |
+| `teleoperation.py` | 默认TTY终端输入，可选WSLg窗口回调；复用上游 `ArmTeleop`，方向命令超时归零 |
+| `pushing.py` | 确定性低位手部推物，检查接触和水平位移，保存脚本轨迹 |
+| `data.py` | 保存 NPZ、转换本地 LeRobot v3 数据并重载核对 |
+| `learning.py` | 小型 PyTorch MLP 行为克隆，按 episode 划分、保存与重载检查 |
+| `evaluation.py` | 已有轨迹的直线推物离线指标，不推断接触或策略成功 |
+| `cli.py` | `check/viewer/teleop/push/collect/dataset/train/evaluate` 命令路由，`push --show`可显示真实推进 |
+
+`Simulation(Path(run_dir))` 生成场景；`send_action(array9)` 返回实际裁剪后的命令；`step(seconds)` 推进物理；`get_observation()` 返回状态、物体四元数和仿真时间。模型与数据保留为 `sim.model`、`sim.data`，方便必要的物理检查。
+
+动作顺序固定为 6 个臂关节目标角度，再加机体坐标系 `vx/vy` 和 yaw 角速度。臂关节及 yaw 角速度用度、度/秒；平移用米/秒。底盘平移限幅 ±0.1m/s，旋转限幅 ±30°/s，关节目标按模型 actuator 范围裁剪。
+
+## 本地轨迹
+
+NPZ 必需数组如下；关节顺序均为肩部水平、肩部升降、肘、腕部屈伸、腕部旋转、夹爪。
+
+| 数组 | 形状与内容 |
+| --- | --- |
+| `states` | `[N,15]`：臂关节实测角度6项、base x/y/yaw、object x/y/z、base vx/vy/yaw速度 |
+| `actions` | `[N,9]`：臂关节目标角度6项、base vx/vy/yaw速度 |
+| `timestamps` | `[N]`，仿真秒数 |
+| `episode_index` | `[N]`，整数 episode 编号 |
+| `object_quat` | `[N,4]`，物体姿态 `w,x,y,z` |
+
+位置用米，base yaw 用弧度，关节角度用度，yaw速度用度/秒。状态包含仿真器直接提供的物体位置，属于已知状态输入；目前不包含相机图像，不能声称完成视觉策略。
+
+键盘采集调用 `save_trajectory(path, rows, source='keyboard')`；被动窗口来源为 `passive-viewer`。`push_demo(run_dir, seed=0)` 直接保存 `trajectory.npz` 与 `pushing_metrics.json`，来源为 `scripted`。目前推物姿态和起点确定，seed只记录；`collect`用0.04/0.045/0.05m/s三个速度生成三集702帧，但仅有速度差异，不能视为充分多样的专家示范。
+
+默认终端输入需TTY，使用 `--input terminal`；窗口回调通过 `--input window` 显式选择，避免WASD与viewer内置快捷键冲突。实际接口输入测试捕获8键、2345帧，其中6帧有非零底盘动作，肩部变化6°、base约1.02cm。该测试验证输入传递，不是人类专家采集。
+
+## 推物验收
+
+脚本只在 episode 初始化选择臂姿态与方块位置，随后通过关节和轮子 actuator 推动。验收要求手部实际 contact 累计大于0、方块水平位移大于0.02m，且底盘等非手部不能接触方块。指标按每个物理步累计，接触条目数与接触步数分别记录。
+
+`work/push_verified_01` 的实际结果为 234 帧、7722 个物理步、手部接触3931步、位移0.06553655m。没有初始化重叠、非手部接触、外力或初始化后的object qpos改写。最初姿态搜索探针位于 `work/push_search.py`；正式版额外前移方块留间隙，消除了搜索阶段原始方块可能重叠的疑点。
+
+该轨迹是脚本控制的流程样本，不是人工示范、成功率实验或研究性能指标。
+
+## 数据转换与训练入口
+
+以下以 Windows CMD 为例，全部保存在本地，不登录或上传 Hugging Face Hub。执行前先完成学习依赖安装。
+
+```bat
+wsl.exe -d Ubuntu-24.04 --exec bash /mnt/d/Agent/Chatgpt/SRTP/scripts/run-lekiwi.sh collect --output /home/kotofa/projects/srtp-lekiwi/runs/collect-01
+wsl.exe -d Ubuntu-24.04 --exec bash /mnt/d/Agent/Chatgpt/SRTP/scripts/run-lekiwi.sh dataset --dataset /home/kotofa/projects/srtp-lekiwi/runs/collect-01/demonstrations.npz --output /home/kotofa/projects/srtp-lekiwi/runs/export-01
+wsl.exe -d Ubuntu-24.04 --exec bash /mnt/d/Agent/Chatgpt/SRTP/scripts/run-lekiwi.sh train --dataset /home/kotofa/projects/srtp-lekiwi/runs/export-01/lerobot-roundtrip.npz --output /home/kotofa/projects/srtp-lekiwi/runs/train-01
+```
+
+`dataset` 写 `--output/lerobot`，创建 LeRobot v3 state-only 数据，`use_videos=False`。来源默认从NPZ同名JSON sidecar的`source`读取，缺失时为`unspecified`。转换后重载并比对状态/动作，再输出 `lerobot-roundtrip.npz` 和本地指标。`local/srtp-lekiwi` 是数据元标识；代码不调用 `push_to_hub`。已验收产物为 `~/projects/srtp-lekiwi/runs/dataset-verified/lerobot`；对应roundtrip实际用于训练。
+
+`train` 默认在 CUDA 上训练200步、batch128、两层隐藏层宽度64的 MLP，输出 `--output/bc/bc_model.pt` 与 `training_metrics.json`。这是状态行为克隆，不是上游 ACT。CUDA不可用会明确报错；CLI主入口不提供CPU回退参数。
+
+直接使用学习模块时可显式指定CPU、步数等参数。以下在 Ubuntu 终端执行：
+
+```bash
+PYTHONPATH=/mnt/d/Agent/Chatgpt/SRTP/extension ~/projects/lekiwi/.venv/bin/python -m srtp_lekiwi.learning demo.npz outputs/bc-test --device cpu --steps 200
+```
+
+至少两个episode时才按episode留出验证集，标准化仅使用训练集；单episode指标标为 `training-only`。保存后重新加载权重与归一化参数，并核对同批输入输出。指标记录训练/验证误差、用时、设备、PyTorch/CUDA版本及重载误差；CPU运行不能标记GPU通过。没有人为设置“loss必须下降”或模型效果门槛。
+
+已验收训练在RTX5060、torch2.7.1+cu128/CUDA12.8上完成200步，用时15.46秒；episode[0,1]训练468帧、[2]验证234帧，normalized MSE分别0.03494/0.15520，重载误差0。模型位于 `~/projects/srtp-lekiwi/runs/training-verified/bc`。这不证明模型闭环推物成功。首次TorchCodec导入缺少`libavdevice.so.60`，安装系统FFmpeg6.1.1后完成数据与训练验收。
+
+## 修改与检查
+
+直线推物任务、指标定义与 `evaluate` 复现命令见 [EVALUATION.md](EVALUATION.md)。该入口只读取已有轨迹，输出含输入 SHA-256 的逐 episode 报告；不需要重跑仿真或训练。
+
+修改 Windows 的扩展源后通过 `run-lekiwi.sh` 同步运行，避免直接编辑 Linux 副本。控制改动检查对应物理响应；推物改动检查接触来源与位移；数据改动做一次导出重载；学习改动检查实际计算、保存重载及episode隔离。使用新输出目录保留已有证据，不反复跑无关下载或完整链路。
+
+上游录制脚本 `lekiwi_lerobot_record` 结尾无条件 `push_to_hub()`，其默认可创建公开数据集，不能替代当前本地采集入口。上游相机数据质量、ACT训练、策略闭环执行、泛化评测与ROS 2桥接尚未由这些扩展入口证明。
+
+上游host原样启动与官方client已真实读写，底盘响应约0.02996m/s；默认1ms物理步和双相机渲染使仿真时间明显慢于墙钟，6秒肩部变化0.32688°未达预设2°门槛。配置10ms虽产生更大数值变化，但host报告QACC数值发散，整次结果拒绝。原探针仅设响应下界，一度把发散当成响应；读日志后纠正为`passed=false`，保留原样本并加幅值保护。证据为 `evidence/lekiwi/upstream-client-smoke-02.json`、`-03.json`及host日志；未改上游代码。另发现上游`stop_base()`仍为TODO，不能把watchdog日志当作停轮证明。测试已显式发零命令并终止host，5555/5556无监听；不继续重试该路线。
+
+新增本地适配`bridge.py`复用已验证`Simulation`：30Hz每帧推进约1/30秒、内部物理步保持1ms，避免上游每渲染帧仅推进1ms的问题。默认只绑定127.0.0.1，命令15555、观测15556；flat observation为6个关节角度和3个底盘速度，不伪造图像。1秒无命令实际将底盘速度目标清零，保留机械臂目标。官方`LeKiwiClient`配置`cameras={}`及`port_zmq_cmd=15555, port_zmq_observations=15556`即可连接。
+
+该适配已一次真实通过：肩变化10.01509°、底盘峰值0.026763m/s；停发1.8秒后速度约6.91e-9m/s，肩仍10.01255°。验收同时检查响应下界和合理幅度；host退出0，端口已释放。证据为`evidence/lekiwi/bridge-smoke.json`与`bridge-host.log`，复现入口`work/bridge-smoke.py`。这是适配bridge通过，不能改写为上游原版host完整通过。

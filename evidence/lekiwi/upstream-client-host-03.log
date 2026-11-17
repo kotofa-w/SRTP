@@ -1,0 +1,10 @@
+2026-11-16 21:31:11 | INFO     | Configuring LeKiwi
+2026-11-16 21:31:11 | INFO     | Connecting LeKiwi
+2026-11-16 21:31:11 | INFO     | Starting HostAgent
+2026-11-16 21:31:11 | INFO     | Waiting for commands...
+2026-11-16 21:31:12 | WARNING  | Command not received for more than 500 milliseconds. Stopping the base.
+2026-11-16 21:31:21 | INFO     | Finished LeKiwi cleanly
+Keyboard interrupt received. Exiting...
+Shutting down Lekiwi Host.
+WARNING: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.1500.
+

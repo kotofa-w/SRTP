@@ -1,0 +1,15 @@
+[WARN] [1794456878.820926700] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[WARN] [1794456878.821078200] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+[INFO] [1794456879.885011100] [talker]: Publishing: 'Hello World: 1'
+[INFO] [1794456880.881835900] [talker]: Publishing: 'Hello World: 2'
+[INFO] [1794456881.878313000] [talker]: Publishing: 'Hello World: 3'
+[INFO] [1794456882.876450400] [talker]: Publishing: 'Hello World: 4'
+[INFO] [1794456883.886829500] [talker]: Publishing: 'Hello World: 5'
+[INFO] [1794456884.884527700] [talker]: Publishing: 'Hello World: 6'
+[INFO] [1794456885.880447200] [talker]: Publishing: 'Hello World: 7'
+[INFO] [1794456886.874179700] [talker]: Publishing: 'Hello World: 8'
+[INFO] [1794456887.877394900] [talker]: Publishing: 'Hello World: 9'
+[INFO] [1794456888.876075600] [talker]: Publishing: 'Hello World: 10'
+[INFO] [1794456889.873971300] [talker]: Publishing: 'Hello World: 11'
+[INFO] [1794456890.886008500] [talker]: Publishing: 'Hello World: 12'
+[INFO] [1794456891.397143200] [rclcpp]: signal_handler(SIGINT/SIGTERM)

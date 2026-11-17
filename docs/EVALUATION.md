@@ -1,0 +1,60 @@
+# 直线推物基线协议
+
+日期：2026-11-17。协议标识：`straight-push-world-x-v1`。
+
+本协议用于已有单方块场景的离线运动学评估，给后续人工示范和闭环控制提供统一入口。当前默认数值为工程基线，尚未确认成正式研究验收标准；转弯、连续接触控制和泛化实验另行定义。
+
+## 任务与判定
+
+场景沿用 `simulation.py`：平面、LeKiwi、边长 8 cm、质量 0.08 kg 的方块，摩擦参数为 `0.5 0.005 0.0001`。脚本初始臂姿态和物体位置由 `pushing.py` 定义，三段数据只有指令速度不同，不能视作随机初始条件的独立成功率实验。
+
+期望物体沿**世界坐标 +X** 前进。每个 episode 以第一帧物体 XY 为相对起点，默认要求末帧 X 进度至少 0.05 m，且所有采样帧的绝对 Y 偏移均不超过 0.02 m。`planar_target_met` 只表示满足这两项条件，允许超出最小前进距离，不判断精确到点、物体朝向、接触、安全性或物理有效性。参数应在实验前固定，不能为了已有结果通过而调整。
+
+物理推物仍需另行满足 `pushing.py` 的真实手部接触、无初始重叠、无非手部碰撞及无外力/运行中物体位置改写条件。仅凭 NPZ 位置无法复核这些条件，因此报告的 `physical_contact_verified` 固定为 `null`，不推断为通过。
+
+## 输入与指标
+
+使用现有 NPZ 契约：`states[N,15]`、`actions[N,9]`、`timestamps[N]`、`episode_index[N]`；物体 XY 位于状态第 9、10 列（从 0 计数）。所有数组须有限且长度一致，episode 为非负整数、帧连续，每段至少两帧、时间严格递增。时间可在不同 episode 重置。
+
+| 指标 | 定义 |
+| --- | --- |
+| forward_progress_m | 末帧 X − 首帧 X |
+| final_lateral_offset_m | 末帧 Y − 首帧 Y，保留符号 |
+| max_abs_lateral_offset_m | 全段相对首帧 Y 偏移绝对值的最大值 |
+| horizontal_displacement_m | 首末 XY 的欧氏距离 |
+| sampled_path_length_m | 相邻采样 XY 距离之和 |
+| sampled_backward_travel_m | 相邻采样 X 负向位移绝对值之和 |
+| mean_sampled_speed_m_s | 采样路径长度 / 首末仿真时间差 |
+| straightness_ratio | 首末距离 / 采样路径长度；完全静止时为 null |
+
+以上路径和回退量仅基于采样点，不代表逐物理步的运动连续性、接触连续性或抖动。轨迹在每个控制周期步进前记录，末帧没有覆盖最后一个周期；因此指标与 `pushing_metrics.json` 的逐物理步终态值可能略有差异，不改写旧证据。
+
+## 运行与复现
+
+Windows 终端运行；每次选择尚未包含 `evaluation.json` 的输出目录：
+
+```bat
+wsl.exe -d Ubuntu-24.04 --exec bash /mnt/d/Agent/Chatgpt/SRTP/scripts/run-lekiwi.sh evaluate --dataset /home/kotofa/projects/srtp-lekiwi/runs/scripted-collection/demonstrations.npz --output /home/kotofa/projects/srtp-lekiwi/runs/evaluation-new --target-distance 0.05 --lateral-tolerance 0.02
+```
+
+报告写入 `--output/evaluation.json`，保留输入绝对路径、SHA-256、参数、数据来源和逐 episode 指标；输出存在时报错。不会启动仿真、训练或网络上传。
+
+最小回归检查使用现有 WSL 环境，覆盖直线、偏离后回归、回退、时间异常、非有限值、维度错误、episode 交错及防覆盖：
+
+```bat
+wsl.exe -d Ubuntu-24.04 --exec /home/kotofa/projects/lekiwi/.venv/bin/python /mnt/d/Agent/Chatgpt/SRTP/scripts/check-lekiwi-evaluation.py
+```
+
+## 已有数据的基线结果
+
+证据：`evidence/lekiwi/evaluation-20261117/evaluation.json`。读取已有 702 帧，不重新采集或训练。输入 SHA-256：`2f459899b96f24ad7e5fdf95d58d6c5be29b4eccb7bd6330ba3dde28ec4de546`。
+
+| Episode | 前进距离 cm | 最大横向偏移 mm | 采样回退 mm | 满足平面条件 |
+| --- | --- | --- | --- | --- |
+| 0 | 6.5516 | 0.1618 | 0 | 是 |
+| 1 | 8.5934 | 0.2317 | 0 | 是 |
+| 2 | 10.7031 | 0.1513 | 0.0850 | 是 |
+
+每段 234 帧，首末采样时间差 7.689 秒。这是确定初态下脚本轨迹的描述统计，不能用作人工专家质量、学习策略成功率或泛化证据。
+
+下一小阶段建议由人实际遥操采集相同任务、单独标注来源；之后固定训练/评测任务及随机初态，再评估策略闭环。当前没有自动开始这些工作。

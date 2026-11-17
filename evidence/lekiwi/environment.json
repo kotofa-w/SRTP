@@ -1,0 +1,21 @@
+{
+  "kernel": "6.18.54.1-microsoft-standard-WSL2",
+  "python": "3.12.3",
+  "versions": {
+    "mujoco": "3.3.6",
+    "numpy": "2.3.3",
+    "lerobot": "0.4.0",
+    "torch": "2.7.1+cu128",
+    "torchvision": "0.22.1+cu128",
+    "torchcodec": "0.5",
+    "pyarrow": "21.0.0",
+    "srtp-lekiwi": "0.1.0"
+  },
+  "upstream_commit": "32cf6a69eb320cc22620cdaa529e35f20fc12b1f",
+  "upstream_changes": "",
+  "cuda_runtime": "12.8",
+  "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "torchcodec_import": "passed",
+  "display": ":0",
+  "wayland": "wayland-0"
+}

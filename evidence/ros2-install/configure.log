@@ -1,0 +1,53 @@
+正在设置 systemd (255.4-1ubuntu8.18) ...
+Failed to take /etc/passwd lock: Invalid argument
+dpkg: 处理软件包 systemd (--configure)时出错：
+ 已安装 systemd 软件包 post-installation 脚本 子进程返回错误状态 1
+dpkg: 依赖关系问题使得 systemd-timesyncd 的配置工作不能继续：
+ systemd-timesyncd 依赖于 systemd；然而：
+  软件包 systemd 尚未配置。
+
+dpkg: 处理软件包 systemd-timesyncd (--configure)时出错：
+ 依赖关系问题 - 仍未被配置
+dpkg: 依赖关系问题使得 udev 的配置工作不能继续：
+ udev 依赖于 systemd | systemd-standalone-sysusers | systemd-sysusers；然而：
+  软件包 systemd 尚未配置。
+  未安装软件包 systemd-standalone-sysusers。
+  未安装软件包 systemd-sysusers。
+  软件包 systemd 提供了 systemd-sysusers，但它尚未被配置。
+
+dpkg: 处理软件包 udev (--configure)时出错：
+ 依赖关系问题 - 仍未被配置
+dpkg: 依赖关系问题使得 libpam-systemd:amd64 的配置工作不能继续：
+ libpam-systemd:amd64 依赖于 systemd (= 255.4-1ubuntu8.18)；然而：
+  软件包 systemd 尚未配置。
+
+dpkg: 处理软件包 libpam-systemd:amd64 (--configure)时出错：
+ 依赖关系问题 - 仍未被配置
+dpkg: 依赖关系问题使得 systemd-resolved 的配置工作不能继续：
+ systemd-resolved 依赖于 systemd (= 255.4-1ubuntu8.18)；然而：
+  软件包 systemd 尚未配置。
+
+dpkg: 处理软件包 systemd-resolved (--configure)时出错：
+ 依赖关系问题 - 仍未被配置
+dpkg: 依赖关系问题使得 systemd-sysv 的配置工作不能继续：
+ systemd-sysv 依赖于 systemd (= 255.4-1ubuntu8.18)；然而：
+  软件包 systemd 尚未配置。
+ systemd-sysv 依赖于 systemd；然而：
+  软件包 systemd 尚未配置。
+
+dpkg: 处理软件包 systemd-sysv (--configure)时出错：
+ 依赖关系问题 - 仍未被配置
+dpkg: 依赖关系问题使得 libnss-systemd:amd64 的配置工作不能继续：
+ libnss-systemd:amd64 依赖于 systemd (= 255.4-1ubuntu8.18)；然而：
+  软件包 systemd 尚未配置。
+
+dpkg: 处理软件包 libnss-systemd:amd64 (--configure)时出错：
+ 依赖关系问题 - 仍未被配置
+在处理时有错误发生：
+ systemd
+ systemd-timesyncd
+ udev
+ libpam-systemd:amd64
+ systemd-resolved
+ systemd-sysv
+ libnss-systemd:amd64

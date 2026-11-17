@@ -1,0 +1,22 @@
+ROS_DISTRO=jazzy
+fonts-noto-cjk	1:20230817+repack1-3
+language-pack-zh-hans	1:24.04+20260905
+ros-dev-tools	1.0.3
+ros-jazzy-desktop	0.11.0-1noble.20261006.040109
+LANG=zh_CN.UTF-8
+LANGUAGE=
+LC_CTYPE="zh_CN.UTF-8"
+LC_NUMERIC="zh_CN.UTF-8"
+LC_TIME="zh_CN.UTF-8"
+LC_COLLATE="zh_CN.UTF-8"
+LC_MONETARY="zh_CN.UTF-8"
+LC_MESSAGES="zh_CN.UTF-8"
+LC_PAPER="zh_CN.UTF-8"
+LC_NAME="zh_CN.UTF-8"
+LC_ADDRESS="zh_CN.UTF-8"
+LC_TELEPHONE="zh_CN.UTF-8"
+LC_MEASUREMENT="zh_CN.UTF-8"
+LC_IDENTIFICATION="zh_CN.UTF-8"
+LC_ALL=
+NotoSansCJK-Regular.ttc: "Noto Sans CJK SC" "Regular"
+TALKER_LISTENER_PASS

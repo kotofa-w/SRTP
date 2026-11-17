@@ -1,0 +1,29 @@
+{
+  "dataset": "/home/kotofa/projects/srtp-lekiwi/runs/dataset-verified/lerobot-roundtrip.npz",
+  "model": "/home/kotofa/projects/srtp-lekiwi/runs/training-verified/bc/bc_model.pt",
+  "status": "holdout",
+  "device": "cuda",
+  "gpu_verified": true,
+  "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "torch_version": "2.7.1+cu128",
+  "cuda_version": "12.8",
+  "steps": 200,
+  "batch_size": 128,
+  "width": 64,
+  "seed": 0,
+  "train_frames": 468,
+  "validation_frames": 234,
+  "train_episodes": [
+    0,
+    1
+  ],
+  "validation_episodes": [
+    2
+  ],
+  "initial_train_normalized_mse": 6.81848272050095,
+  "train_normalized_mse": 0.03494312507361315,
+  "validation_normalized_mse": 0.1551989838834728,
+  "reload_max_abs_error": 0.0,
+  "reload_verified": true,
+  "elapsed_seconds": 15.456958742000097
+}

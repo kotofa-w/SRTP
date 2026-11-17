@@ -1,0 +1,64 @@
+{
+  "policy": "scripted",
+  "seed": 0,
+  "passed": true,
+  "frames": 234,
+  "physics_steps": 7722,
+  "hand_contact_steps": 3931,
+  "object_contact_counts_by_body": {
+    "world": 23020,
+    "Moving_Jaw": 7854
+  },
+  "object_contact_counts_by_geom": {
+    "floor": 23020,
+    "geom_56:Moving_Jaw": 3931,
+    "geom_55:Moving_Jaw": 3923
+  },
+  "nonhand_robot_contacts": {},
+  "initial_robot_contacts": [],
+  "object_initial_xyz": [
+    0.4498344407906595,
+    9.696921062151504e-07,
+    -0.059
+  ],
+  "object_final_xyz": [
+    0.5153707895758953,
+    -0.00016018631290321797,
+    -0.05317178606168272
+  ],
+  "horizontal_displacement_m": 0.06553654692885516,
+  "minimum_displacement_m": 0.02,
+  "duration_s": 7.722000000000882,
+  "command_speed_m_s": 0.04,
+  "state_names": [
+    "arm_shoulder_pan.pos",
+    "arm_shoulder_lift.pos",
+    "arm_elbow_flex.pos",
+    "arm_wrist_flex.pos",
+    "arm_wrist_roll.pos",
+    "arm_gripper.pos",
+    "base.x",
+    "base.y",
+    "base.yaw",
+    "object.x",
+    "object.y",
+    "object.z",
+    "x.vel",
+    "y.vel",
+    "theta.vel"
+  ],
+  "action_names": [
+    "arm_shoulder_pan.pos",
+    "arm_shoulder_lift.pos",
+    "arm_elbow_flex.pos",
+    "arm_wrist_flex.pos",
+    "arm_wrist_roll.pos",
+    "arm_gripper.pos",
+    "x.vel",
+    "y.vel",
+    "theta.vel"
+  ],
+  "trajectory": "/home/kotofa/projects/srtp-lekiwi/runs/push-visual/trajectory.npz",
+  "object_qpos_changes_after_initialization": 0,
+  "external_forces_applied": false
+}

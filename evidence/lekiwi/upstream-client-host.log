@@ -1,0 +1,8 @@
+2026-11-16 21:28:06 | INFO     | Configuring LeKiwi
+2026-11-16 21:28:07 | INFO     | Connecting LeKiwi
+2026-11-16 21:28:07 | INFO     | Starting HostAgent
+2026-11-16 21:28:07 | INFO     | Waiting for commands...
+2026-11-16 21:28:07 | WARNING  | Command not received for more than 500 milliseconds. Stopping the base.
+2026-11-16 21:28:10 | INFO     | Finished LeKiwi cleanly
+Keyboard interrupt received. Exiting...
+Shutting down Lekiwi Host.

@@ -1,0 +1,81 @@
+{
+  "protocol": "straight-push-world-x-v1",
+  "dataset": "/home/kotofa/projects/srtp-lekiwi/runs/scripted-collection/demonstrations.npz",
+  "dataset_sha256": "2f459899b96f24ad7e5fdf95d58d6c5be29b4eccb7bd6330ba3dde28ec4de546",
+  "source": "scripted",
+  "target_distance_m": 0.05,
+  "lateral_tolerance_m": 0.02,
+  "episodes": [
+    {
+      "episode_index": 0,
+      "frames": 234,
+      "sampled_duration_s": 7.689000000000901,
+      "object_initial_xy_m": [
+        0.4498344407906595,
+        9.696921062151504e-07
+      ],
+      "object_final_xy_m": [
+        0.5153503857930275,
+        -0.00016010689516163948
+      ],
+      "forward_progress_m": 0.06551594500236801,
+      "final_lateral_offset_m": -0.00016107658726785464,
+      "max_abs_lateral_offset_m": 0.00016176893189294168,
+      "horizontal_displacement_m": 0.06551614301239257,
+      "sampled_path_length_m": 0.06551814843906162,
+      "sampled_backward_travel_m": 0.0,
+      "mean_sampled_speed_m_s": 0.008521023337111971,
+      "straightness_ratio": 0.9999693912798694,
+      "planar_target_met": true
+    },
+    {
+      "episode_index": 1,
+      "frames": 234,
+      "sampled_duration_s": 7.689000000000901,
+      "object_initial_xy_m": [
+        0.4498344407906595,
+        9.696921062151504e-07
+      ],
+      "object_final_xy_m": [
+        0.5357681654612713,
+        -0.0002305308614540426
+      ],
+      "forward_progress_m": 0.08593372467061178,
+      "final_lateral_offset_m": -0.00023150055356025776,
+      "max_abs_lateral_offset_m": 0.00023169121464338836,
+      "horizontal_displacement_m": 0.08593403649469057,
+      "sampled_path_length_m": 0.08593532767621404,
+      "sampled_backward_travel_m": 0.0,
+      "mean_sampled_speed_m_s": 0.01117639844923969,
+      "straightness_ratio": 0.9999849749624703,
+      "planar_target_met": true
+    },
+    {
+      "episode_index": 2,
+      "frames": 234,
+      "sampled_duration_s": 7.689000000000901,
+      "object_initial_xy_m": [
+        0.4498344407906595,
+        9.696921062151504e-07
+      ],
+      "object_final_xy_m": [
+        0.556865642578984,
+        -0.0001487857173062345
+      ],
+      "forward_progress_m": 0.10703120178832448,
+      "final_lateral_offset_m": -0.00014975540941244967,
+      "max_abs_lateral_offset_m": 0.00015134850340098609,
+      "horizontal_displacement_m": 0.10703130655530503,
+      "sampled_path_length_m": 0.10720354017264644,
+      "sampled_backward_travel_m": 8.504977599776975e-05,
+      "mean_sampled_speed_m_s": 0.013942455478298072,
+      "straightness_ratio": 0.9983933961782975,
+      "planar_target_met": true
+    }
+  ],
+  "episode_count": 3,
+  "frames": 702,
+  "planar_target_count": 3,
+  "physical_contact_verified": null,
+  "scope": "Sampled planar kinematics only; no contact, force, policy success or generalization claim."
+}

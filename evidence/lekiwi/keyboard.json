@@ -1,0 +1,17 @@
+{
+  "source": "CLI stdin test, not human expert demonstrations",
+  "frames": 2345,
+  "keys": [
+    "w",
+    "w",
+    "w",
+    "a",
+    "z",
+    "g",
+    "g",
+    "g"
+  ],
+  "nonzero_base_action_frames": 6,
+  "shoulder_range_deg": 6.000005722045898,
+  "base_xy_travel_m": 0.010205933824181557
+}

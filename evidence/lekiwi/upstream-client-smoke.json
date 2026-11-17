@@ -1,0 +1,10 @@
+{
+  "host": "unmodified lekiwi_sim_host",
+  "address": "127.0.0.1",
+  "passed": false,
+  "host_pid": 514,
+  "error": "TypeError('only length-1 arrays can be converted to Python scalars')",
+  "traceback": "Traceback (most recent call last):\n  File \"/mnt/d/Agent/Chatgpt/SRTP/work/upstream-client-smoke.py\", line 35, in <module>\n    result['before'] = {k: float(v) for k, v in before.items()}\n                           ^^^^^^^^\nTypeError: only length-1 arrays can be converted to Python scalars\n",
+  "host_returncode": 0,
+  "host_reaped": true
+}

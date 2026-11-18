@@ -28,7 +28,8 @@
 
 ## 文档入口
 
-- [当前状态与交接](02_STATUS.md)
+- [当前状态](02_STATUS.md)
+- [接手文件](HANDOVER.md)
 - [历史记录](03_HISTORY.md)
 - [文件索引](04_FILE_INDEX.md)
 - [项目规则](AGENTS.md)

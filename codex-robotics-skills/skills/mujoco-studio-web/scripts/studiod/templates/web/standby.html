@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<!--
+Copyright 2026 DeepMind Technologies Limited
+Licensed under the Apache License, Version 2.0
+MuJoCo Studio Web — Standby & Guide Page (Chinese Localized)
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MuJoCo Studio Web 仿真控制台</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --fg: #e6edf3;
+      --card-bg: #161b22;
+      --border-col: #30363d;
+      --accent: #58a6ff;
+      --success: #3fb950;
+      --muted: #8b949e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-col);
+      border-radius: 12px;
+      max-width: 580px;
+      width: 100%;
+      padding: 30px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4);
+    }
+    .badge-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .pulse-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 0 0 rgba(63, 185, 80, 0.6);
+      animation: pulse 1.8s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(63, 185, 80, 0.6); }
+      70% { box-shadow: 0 0 0 8px rgba(63, 185, 80, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(63, 185, 80, 0); }
+    }
+    .status-label {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      color: var(--success);
+    }
+    h1 {
+      font-size: 22px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: var(--fg);
+    }
+    p {
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+    .info-box {
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--border-col);
+      border-radius: 8px;
+      padding: 14px 16px;
+      font-size: 13px;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+    .info-item {
+      display: flex;
+      margin-bottom: 6px;
+    }
+    .info-item:last-child { margin-bottom: 0; }
+    .info-title {
+      color: var(--muted);
+      min-width: 130px;
+      font-weight: 500;
+    }
+    .info-value {
+      color: var(--accent);
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    }
+    .tips-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--fg);
+      margin-bottom: 8px;
+    }
+    ul {
+      list-style-type: none;
+      padding-left: 0;
+      margin-bottom: 16px;
+    }
+    li {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+      position: relative;
+      padding-left: 18px;
+    }
+    li::before {
+      content: "•";
+      color: var(--accent);
+      position: absolute;
+      left: 6px;
+    }
+    .term {
+      color: var(--fg);
+      font-weight: 500;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 1px 4px;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="badge-row">
+      <div class="pulse-dot"></div>
+      <span class="status-label">MUJOCO STUDIO WEB 仿真就绪</span>
+    </div>
+    <h1>实时 3D 物理仿真控制台</h1>
+    <p>MuJoCo Studio Web 守护进程已启动。您可以在浏览器中实时观察三维场景物理模拟，并通过 Dear ImGui 交互面板动态调整模型与控制参数。</p>
+    
+    <div class="info-box">
+      <div class="info-item">
+        <span class="info-title">WebViewer 端口:</span>
+        <span class="info-value" id="webviewer-port">8080 (动态分配)</span>
+      </div>
+      <div class="info-item">
+        <span class="info-title">Control API:</span>
+        <span class="info-value" id="control-port">8081 (动态分配)</span>
+      </div>
+      <div class="info-item">
+        <span class="info-title">热重载 (Hot-Reload):</span>
+        <span class="info-value" style="color: var(--success);">已就绪 (Active)</span>
+      </div>
+    </div>
+
+    <div class="tips-title">💡 常用操作与术语说明:</div>
+    <ul>
+      <li><span class="term">实时热重载 (Hot-Reload)</span>: 编辑并保存工作空间中的 <code>sim_plugin.py</code>、<code>viewer_plugin.py</code> 或 <code>scene.xml</code>，仿真内核会自动无缝重构场景，无需重启服务。</li>
+      <li><span class="term">步进控制 (Step Control)</span>: 支持空格键暂停/继续，单步推进 <code>dt</code> 物理步，以及实时状态测量。</li>
+      <li><span class="term">固化 (Bake)</span>: 在 UI 面板中点击 <code>Bake to scene.xml</code> 可将 Python 过程化生成的模型导出为持久化 XML 文件。</li>
+      <li><span class="term">视口导航</span>: 鼠标左键旋转视角，滚轮缩放距离，右键/滚轮中键平移视口。</li>
+    </ul>
+  </div>
+</body>
+</html>

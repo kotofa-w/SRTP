@@ -1,15 +1,63 @@
 # 当前状态
 
-更新日期：2026-11-17（Asia/Hong_Kong）
+更新日期：2026-11-18（Asia/Hong_Kong）
 
 ## 接手摘要
 
-- **当前停点**：统一推物初态与人工试采入口已完成并验证。用户明确“先完成入口，稍后我再采集”，因此没有启动人工试采、训练或策略闭环。
-- **首先读取**：`01_PROJECT.md`、本文件、`docs/EVALUATION.md`；实际操作按 `docs/DEVELOPMENT.md` 和 `docs/ENVIRONMENT.md`，历史与失败过程见 `03_HISTORY.md`。本文件同时承担交接，不另设第二份状态真源。
+- **当前停点**：MuJoCo 3.3.6 汉化计划的五个阶段已完成，八章均已交付。入口为 [中文概述](docs/mujoco_zh/00_OVERVIEW.md)。MJCF 中文属性参考覆盖实际接受的 1,446 个路径–属性组合，另注明两个被同版读取器拒绝的文档条目。
+- **首先读取**：`HANDOVER.md`、`01_PROJECT.md`、本文件、`docs/MUJOCO_3_COMPLEMENTARY_ZH.md`；实际操作按 `docs/DEVELOPMENT.md`，历史见 `03_HISTORY.md`。
+- **交付技能包**：目录位于 `D:/Agent/Chatgpt/SRTP/codex-robotics-skills/`，归档为 `codex-robotics-skills.zip`。`mujoco-studio-web` 1.0.1 修复 Windows 启动和示例中文显示。MuJoCo 4.0.1 下实测 PowerShell 启动、Chrome 3D 渲染、中文标签、Seed 调节、Control API 和 Hot-Reload。现有 LeKiwi 试采继续使用 WSLg，WebViewer 尚未接入 LeKiwi 场景。
+- **项目级技能**：`mujoco-studio-web` 已升级为 1.0.3，部署目录 `.agents/skills/mujoco-studio-web` 的 17 个文件与压缩包一致。示例面板的 **English only** 和 **Show Chinese** 可即时开关中文，MuJoCo 4.0.1 浏览器实测双向切换且保留 Seed 和仿真进度。默认 Chrome 自动打开和 Codex 自动发现未确认。测试环境与服务已清理。
 - **代码与数据**：Windows 维护源 `D:/Agent/Chatgpt/SRTP/extension/srtp_lekiwi`；运行脚本 `scripts/run-lekiwi.sh` 同步到 WSL `~/projects/srtp-lekiwi`；上游源码和虚拟环境在 `~/projects/lekiwi`。既有 3 段脚本轨迹为 `~/projects/srtp-lekiwi/runs/scripted-collection/demonstrations.npz`，评价结果为 `evidence/lekiwi/evaluation-20261117/evaluation.json`。
 - **已完成与边界**：WSLg 显示、控制、终端键盘输入、物理接触推物、RTX 5060 CUDA、本地 LeRobot 数据及最小行为克隆均有实际证据；3 段脚本轨迹满足暂定平面评价条件，但不是人工专家示范或策略成功率。原版上游 host 未完整通过，已验证的是本项目兼容桥接。
-- **恢复建议**：用户准备好后，在 Windows PowerShell 7 交互终端运行 `pwsh -NoProfile -File .\scripts\start-lekiwi-trial.ps1`。入口已复用脚本初态，无需重跑部署和自动回归。实际采集后复核来源并评价本段轨迹；自动 PTY 检查不能标成人工示范。详细操作见 `docs/DEVELOPMENT.md`。
-- **操作边界**：优先 CLI/Python，数据与模型只保存在本地；不自动上传或改上游锁文件。主项目已建立 Git，`main` 跟踪私有远端 `kotofa-w/SRTP`；项目目录外的 WSL 数据和模型未包含在备份中。前次有界检查和评价命令均已退出，未安排常驻服务；本次新增的图形入口与 PTY 检查进程均已退出，未检查其他无关进程。
+- **恢复建议**：用户准备好后，在 Windows PowerShell 7 交互终端运行 `pwsh -NoProfile -File .\scripts\start-lekiwi-trial.ps1` 进行 LeKiwi 试采；Codex 技能包按 `codex-robotics-skills/README.md` 说明直接复制到 `~/.codex/skills/` 即可。详细操作见 `docs/DEVELOPMENT.md`。
+- **操作边界**：优先 CLI/Python，数据与模型只保存在本地；不自动上传或改上游锁文件。主项目已建立 Git，`main` 跟踪私有远端 `kotofa-w/SRTP`；项目目录外的 WSL 数据和模型未包含在备份中。前次有界检查和评价命令均已退出，未安排常驻服务；本次新增的技能包与压缩包均已生成并索引。
+
+## 汉化交付验收
+
+- 阶段 1：概述和建模已完成，五个独立示例按既有记录通过。
+- 阶段 2：XML 字典完成 169 条 schema 路径的导航及其属性中文释义，复用字段通过通用表和交叉引用查阅。另补 schema 表外的 include、frame 和 replicate。用 3.3.6 最小模型验证肌腱长度、执行器范围继承、传感器数据布局和可变形体。已通过的资产与接触检查见历史。
+- 阶段 3：Python 原生绑定与 MjSpec 两章的 11 个无界面代码块在 WSL MuJoCo 3.3.6 实跑通过。原样运行 10 秒 Passive Viewer 示例，窗口启动、步进、同步及自动退出通过，推进约 7.268 仿真秒。键鼠、离屏渲染和 USD 未单独验证。
+- 阶段 4：计算章节覆盖动力学、执行器与被动力、积分、约束推导、两类摩擦锥、碰撞管线与导数。两种摩擦锥分别生成 3、4 行约束，运动方程残差均为 0。流体小节保留惯性盒公式与椭球模型参数。
+- 阶段 5：C API 最小程序与动态传感器插件、内存资源提供器示例通过 GCC 编译与运行，传感器返回 42。线缆和启用拉伸弹性的二维布料各推进 100 步且无警告。布料相同位移下启用/禁用拉伸的被动力向量差范数约 0.05804。
+- 交付为交接中列出的八章同版本中文译编，长案例、配图和部分推导通过官方链接查阅。局部运行检查的边界见各章。八章文档、交接和配套技能包纳入本次私有仓库备份提交。检查进程已退出。
+
+## 汉化阶段 1 验收
+
+- 固定官方 3.3.6 源文与链接，保留 API、数组名与 MJCF 标识符，公式采用 LaTeX。本地附上游 Apache 2.0 许可。Read the Docs 直接下载返回 HTTP 403，改用官方仓库 3.3.6 标签源码对照。
+- WSL 现有 MuJoCo 3.3.6 实跑两章全部 5 个独立示例。检查方块 10 秒终态、平面平台自由度与默认颜色、回差关节和球的回弹，并复测先行增补的线缆 XML 和 `MjSpec` 挂载。同步勘误分步积分行为、关节状态地址、Python 内存资源入口和约束属性。普通沙箱调用 WSL 被拒后，经提升边界用已有环境通过，所有检查均已退出。
+- WebViewer 1.0.2 的维护源、项目安装目录和压缩包中 17 个文件逐一一致。项目范围内只找到两份包内 `viewer_plugin.py`，没有另一个已生成的工作区插件可合并。
+
+## 本轮增量：接手文件与 Codex 提示词聚焦汉化专项
+
+- **剔除无关任务，专项聚焦汉化**：按用户明确指示“只做汉化任务”，完全重构 [HANDOVER.md](HANDOVER.md)。剔除移动底盘推物、数据集采集和行为克隆策略等复杂科研任务，将目标收拢为纯粹的 **MuJoCo 3.3.6 官方文档系统性汉化工程**。
+- **汉化架构与目录规范落地**：明确输出目录为 `docs/mujoco_zh/`，规划了 8 大分模块结构（00_OVERVIEW、01_MODELING、02_XML_REFERENCE、03_PYTHON_API、04_MJSPEC_GUIDE、05_COMPUTATION、06_PROGRAMMING_C、07_PLUGINS）。
+- **术语保留准则**：严格确立严禁机械直译的核心原则（`MuJoCo`, `MjModel`, `MjData`, `MjSpec`, `qpos`, `qvel`, `ctrl`, `implicitfast`, `solref` 等核心标识符必须保留英文）。
+- **纯粹的 Codex 汉化开箱提示词**：重构并输出仅包含文档汉化执行链路的完整提示词，涵盖 5 个递进阶段，引导 Codex 从 `docs/mujoco_zh/00_OVERVIEW.md` 和 `01_MODELING.md` 开始推进。
+
+## 本轮增量：MuJoCo 3.3.6 缺失核心文档自主翻译与补全
+
+- **版本与缺口核对**：实测 WSL 环境基线为 `MuJoCo 3.3.6`。国内社区既有翻译（`docs.mujoco.cn` 等）主要覆盖基础 Overview 与早期 XML 概念，但对 3.x 关键革新（官方 Python 原生绑定设计、3.2+ 核心特性 `MjSpec` 程序化动态建模、`implicitfast` 快速隐式积分器与 `<plugin>` 扩展机制）存在全面断档。
+- **自主翻译与补齐交付**：编写并落地本地中文技术参考文档 [MUJOCO_3_COMPLEMENTARY_ZH.md](docs/MUJOCO_3_COMPLEMENTARY_ZH.md)，系统补充：
+  1. **原生 Python 绑定完全指南**：`MjModel`（只读静态物理描述）与 `MjData`（动态状态/缓存）生命周期契约、命名空间（Named Access）与直接切片、`mj_step1`/`mj_step2`/`mj_forward` 分步推进范式、`mujoco.viewer.launch_passive` 非阻塞多线程查看器。
+  2. **`MjSpec` 程序化动态建模手册**：解耦 XML 解析与编译的 3.x 机制、对象树动态增删（`worldbody.add_body`、`add_geom`、`add_joint`）、`attach_body` 组合装配与命名空间隔离、重新编译安全生命周期。
+  3. **3.x 求解器与 XML 新特性**：`implicitfast` 数值积分与刚性接触稳定性调优、`<plugin>` 动态链接机制、`solref`/`solimp` 接触穿透与平滑过渡参数调优原则。
+- **索引同步**：已同步记录至 `04_FILE_INDEX.md`，当前总文件数更新为 119。
+
+## 本轮增量：Codex 机器人技能包与替代方案落地
+
+- 替代方案落地：将原版依赖 Antigravity 专有 `sidecar://` 边栏的 3D 仿真机制重构为通用的 `mujoco-studio-web` 技能。底层启动 `studiod` 守护进程，支持自动唤起系统浏览器访问 `http://127.0.0.1:<port>` 进行实时 3D 物理渲染、Dear ImGui 交互调参及毫秒级热重载 (Hot-Reload)。
+- 界面中文语言包与术语保留：
+  - 编写 `studiod/i18n.py` 语言包与术语对照模块；
+  - 交互面板模板 `viewer_plugin.py` 采用中英双语与中文 Tooltip 提示，兼顾字体兼容性与操作直观性；
+  - 控制台与启动脚本输出优雅的中文状态横幅，提供 WebViewer 与 Control API 直达链接；
+  - 完整保留 `MuJoCo`, `Simulation`, `qpos`, `qvel`, `Actuator`, `Hot-Reload`, `MjModel`, `MjData`, `Bake` 等专业学术与开源核心术语。
+- 完整打包核心机器人技能：包含 `mujoco-studio-web`、`mujoco-studio`、`mujoco-python`、`iteration` (Done means measured 阶段度量)、`mujoco-rendering` (离屏渲染) 及 `motion-planning` (碰撞规避规划)。
+- 配套交付物：
+  - `README.md`：提供 Windows PowerShell 与 Linux/WSL/macOS 的一键复制命令及完整使用说明；
+  - `AGENTS_SNIPPET.md`：提供可直接追加到 Codex `AGENTS.md` 的规范规则；
+  - 提供完整解压目录 `codex-robotics-skills/` 及单文件归档 `codex-robotics-skills.zip`。
+
 
 ## Git 备份
 
@@ -17,7 +65,7 @@
 - 项目内源代码、说明、小型轨迹和证据纳入 Git；上游源码、虚拟环境、WSL 运行数据集和模型不在仓库内。`.gitattributes` 保证 shell 脚本以 LF 检出。
 - 旧文件清理核对：本次没有发现可确认已被替代且符合清理条件的文件，原有成果及失败证据保留。
 
-## 当前阶段
+## LeKiwi 既有阶段
 
 基础环境与最小仿真—控制—数据—GPU 训练闭环已打通；本次完成共享推物初态和可复用人工试采入口。按照用户最新选择，在人工采集前停止；没有新训练或科研算法结果。原版上游 host 的限制仍独立保留。
 
@@ -77,7 +125,7 @@
 
 ## 下一步
 
-用户已选择稍后自行试采。入口完成后在此停止，下一步对实际人工轨迹核对来源与离线指标，再确认闭环评测初态与任务，后续开展连续推物控制与学习。转弯任务、接触连续性与策略泛化尚未实现；不是自动执行队列。
+汉化计划内无剩余阶段。维护时以 MuJoCo 3.3.6 标签为真源，从 [中文概述](docs/mujoco_zh/00_OVERVIEW.md) 进入各章，按具体问题补译、勘误或增加验证。LeKiwi 人工试采等待用户另行安排。
 
 ## 清理核对
 

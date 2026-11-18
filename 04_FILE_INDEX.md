@@ -1,15 +1,32 @@
 # 文件索引
 
-扫描日期：2026-11-17（Asia/Hong_Kong）
+扫描日期：2026-11-18（Asia/Hong_Kong）
 根目录：D:/Agent/Chatgpt/SRTP；Git 分支 `main`；版本以 `git rev-parse HEAD` 为准。
 
-使用 rg --files --hidden 枚举，遵守 .gitignore，不跟随符号链接；排除可再生的 __pycache__、pyc、egg-info 和 .venv，不扫描 WSL 外部源码、运行数据和模型目录。
-本项目范围共 93 个文件，以下为完整路径清单。
+排除可再生的 __pycache__、pyc、egg-info 和 .venv，不扫描 WSL 外部源码、运行数据和模型目录。
+本项目范围共 147 个文件，以下为完整路径清单。
 
-入口：01_PROJECT.md 管目标；02_STATUS.md 为唯一当前状态；03_HISTORY.md 管历史；docs/ 管环境、开发与程序接口说明；scripts/ 为运行入口；extension/ 为扩展维护源；evidence/ 为验收与必要失败证据；work/ 为已保留探针及小型过程产物。
+入口：01_PROJECT.md 管目标；02_STATUS.md 为唯一当前状态；HANDOVER.md 为独立接手文件；03_HISTORY.md 管历史；docs/ 管环境、开发与程序接口说明；scripts/ 为运行入口；extension/ 为扩展维护源；evidence/ 为验收与必要失败证据；work/ 为已保留探针及小型过程产物；codex-robotics-skills/ 为导出的 Codex 技能包。
 
 | 相对路径 | 类型 |
 | --- | --- |
+| .agents/skills/mujoco-studio-web/NotoSansCJK-OFL.txt | .txt |
+| .agents/skills/mujoco-studio-web/SKILL.md | .md |
+| .agents/skills/mujoco-studio-web/scripts/start-studiod.ps1 | .ps1 |
+| .agents/skills/mujoco-studio-web/scripts/start-studiod.sh | .sh |
+| .agents/skills/mujoco-studio-web/scripts/studiod.py | .py |
+| .agents/skills/mujoco-studio-web/scripts/studiod/control.py | .py |
+| .agents/skills/mujoco-studio-web/scripts/studiod/discovery.py | .py |
+| .agents/skills/mujoco-studio-web/scripts/studiod/i18n.py | .py |
+| .agents/skills/mujoco-studio-web/scripts/studiod/options.py | .py |
+| .agents/skills/mujoco-studio-web/scripts/studiod/plugins.py | .py |
+| .agents/skills/mujoco-studio-web/scripts/studiod/scaffold.py | .py |
+| .agents/skills/mujoco-studio-web/scripts/studiod/sim_state.py | .py |
+| .agents/skills/mujoco-studio-web/scripts/studiod/state.py | .py |
+| .agents/skills/mujoco-studio-web/scripts/studiod/templates/messages.py | .py |
+| .agents/skills/mujoco-studio-web/scripts/studiod/templates/sim_plugin.py | .py |
+| .agents/skills/mujoco-studio-web/scripts/studiod/templates/viewer_plugin.py | .py |
+| .agents/skills/mujoco-studio-web/scripts/studiod/templates/web/standby.html | .html |
 | .gitattributes | .gitattributes |
 | .gitignore | .gitignore |
 | 01_PROJECT.md | .md |
@@ -17,12 +34,47 @@
 | 03_HISTORY.md | .md |
 | 04_FILE_INDEX.md | .md |
 | AGENTS.md | .md |
-| MUJOCO_LOG.TXT | .TXT |
-| ROS2使用说明.md | .md |
+| codex-robotics-skills.zip | .zip |
+| codex-robotics-skills/AGENTS_SNIPPET.md | .md |
+| codex-robotics-skills/README.md | .md |
+| codex-robotics-skills/skills/iteration/SKILL.md | .md |
+| codex-robotics-skills/skills/motion-planning/scripts/motion_planner.py | .py |
+| codex-robotics-skills/skills/motion-planning/SKILL.md | .md |
+| codex-robotics-skills/skills/mujoco-python/SKILL.md | .md |
+| codex-robotics-skills/skills/mujoco-rendering/SKILL.md | .md |
+| codex-robotics-skills/skills/mujoco-studio-web/NotoSansCJK-OFL.txt | .txt |
+| codex-robotics-skills/skills/mujoco-studio-web/scripts/start-studiod.ps1 | .ps1 |
+| codex-robotics-skills/skills/mujoco-studio-web/scripts/start-studiod.sh | .sh |
+| codex-robotics-skills/skills/mujoco-studio-web/scripts/studiod.py | .py |
+| codex-robotics-skills/skills/mujoco-studio-web/scripts/studiod/control.py | .py |
+| codex-robotics-skills/skills/mujoco-studio-web/scripts/studiod/discovery.py | .py |
+| codex-robotics-skills/skills/mujoco-studio-web/scripts/studiod/i18n.py | .py |
+| codex-robotics-skills/skills/mujoco-studio-web/scripts/studiod/options.py | .py |
+| codex-robotics-skills/skills/mujoco-studio-web/scripts/studiod/plugins.py | .py |
+| codex-robotics-skills/skills/mujoco-studio-web/scripts/studiod/scaffold.py | .py |
+| codex-robotics-skills/skills/mujoco-studio-web/scripts/studiod/sim_state.py | .py |
+| codex-robotics-skills/skills/mujoco-studio-web/scripts/studiod/state.py | .py |
+| codex-robotics-skills/skills/mujoco-studio-web/scripts/studiod/templates/messages.py | .py |
+| codex-robotics-skills/skills/mujoco-studio-web/scripts/studiod/templates/sim_plugin.py | .py |
+| codex-robotics-skills/skills/mujoco-studio-web/scripts/studiod/templates/viewer_plugin.py | .py |
+| codex-robotics-skills/skills/mujoco-studio-web/scripts/studiod/templates/web/standby.html | .html |
+| codex-robotics-skills/skills/mujoco-studio-web/SKILL.md | .md |
+| codex-robotics-skills/skills/mujoco-studio/SKILL.md | .md |
+| HANDOVER.md | .md |
 | docs/AUTOMATION_INTERFACES.md | .md |
 | docs/DEVELOPMENT.md | .md |
 | docs/ENVIRONMENT.md | .md |
 | docs/EVALUATION.md | .md |
+| docs/MUJOCO_3_COMPLEMENTARY_ZH.md | .md |
+| docs/mujoco_zh/00_OVERVIEW.md | .md |
+| docs/mujoco_zh/01_MODELING.md | .md |
+| docs/mujoco_zh/02_XML_REFERENCE.md | .md |
+| docs/mujoco_zh/03_PYTHON_API.md | .md |
+| docs/mujoco_zh/04_MJSPEC_GUIDE.md | .md |
+| docs/mujoco_zh/05_COMPUTATION.md | .md |
+| docs/mujoco_zh/06_PROGRAMMING_C.md | .md |
+| docs/mujoco_zh/07_PLUGINS.md | .md |
+| docs/mujoco_zh/LICENSE | 无扩展名 |
 | evidence/lekiwi/bridge-host.log | .log |
 | evidence/lekiwi/bridge-run/bridge-host.json | .json |
 | evidence/lekiwi/bridge-run/scene.xml | .xml |
@@ -49,8 +101,8 @@
 | evidence/lekiwi/ros-listener.log | .log |
 | evidence/lekiwi/ros-talker.log | .log |
 | evidence/lekiwi/setup.log | .log |
-| evidence/lekiwi/training.log | .log |
 | evidence/lekiwi/training_metrics.json | .json |
+| evidence/lekiwi/training.log | .log |
 | evidence/lekiwi/trial-entry-20261117/cli-smoke.log | .log |
 | evidence/lekiwi/trial-entry-20261117/final-check.json | .json |
 | evidence/lekiwi/trial-entry-20261117/terminal-check.json | .json |
@@ -82,6 +134,8 @@
 | extension/srtp_lekiwi/pushing.py | .py |
 | extension/srtp_lekiwi/simulation.py | .py |
 | extension/srtp_lekiwi/teleoperation.py | .py |
+| MUJOCO_LOG.TXT | .TXT |
+| ROS2使用说明.md | .md |
 | scripts/check-lekiwi-evaluation.py | .py |
 | scripts/check-lekiwi-trial.py | .py |
 | scripts/check-ros2-communication.sh | .sh |

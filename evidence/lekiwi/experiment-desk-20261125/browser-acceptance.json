@@ -1,0 +1,92 @@
+{
+  "launch": "Windows .cmd via native file association",
+  "browser": "Microsoft Edge / Playwright",
+  "record": "20261125-141504-ba834095",
+  "trajectory": {
+    "path": "scripted-collection/demonstrations.npz",
+    "scene": "push",
+    "source": "scripted",
+    "sha256": "2f459899b96f24ad7e5fdf95d58d6c5be29b4eccb7bd6330ba3dde28ec4de546"
+  },
+  "evaluation": {
+    "episodes": 3,
+    "planar_target_met": 3,
+    "physical_contact_verified": null
+  },
+  "export": {
+    "root": "/home/kotofa/projects/srtp-lekiwi/runs/experiment-desk/20261125-141504-ba834095/export-46dc8764/lerobot",
+    "frames": 702,
+    "episodes": 3,
+    "source": "scripted",
+    "readback_matches": true,
+    "uploaded": false,
+    "roundtrip_npz": "/home/kotofa/projects/srtp-lekiwi/runs/experiment-desk/20261125-141504-ba834095/export-46dc8764/lerobot-roundtrip.npz"
+  },
+  "training": {
+    "dataset": "/home/kotofa/projects/srtp-lekiwi/runs/experiment-desk/20261125-141504-ba834095/export-46dc8764/lerobot-roundtrip.npz",
+    "model": "/home/kotofa/projects/srtp-lekiwi/runs/experiment-desk/20261125-141504-ba834095/train-1518c5c0/bc/bc_model.pt",
+    "status": "holdout",
+    "device": "cuda",
+    "gpu_verified": true,
+    "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+    "torch_version": "2.7.1+cu128",
+    "cuda_version": "12.8",
+    "steps": 200,
+    "batch_size": 128,
+    "width": 64,
+    "seed": 0,
+    "train_frames": 468,
+    "validation_frames": 234,
+    "train_episodes": [
+      0,
+      1
+    ],
+    "validation_episodes": [
+      2
+    ],
+    "initial_train_normalized_mse": 6.81848272050095,
+    "train_normalized_mse": 0.03494312507361315,
+    "validation_normalized_mse": 0.1551989838834728,
+    "reload_max_abs_error": 0,
+    "reload_verified": true,
+    "elapsed_seconds": 2.848470285000001
+  },
+  "attachments": {
+    "report_opened": true,
+    "model_downloaded": true,
+    "files": {
+      "evaluate_log": "evaluate-14c457be/run.log",
+      "evaluation": "evaluate-14c457be/evaluation.json",
+      "export_log": "export-46dc8764/run.log",
+      "dataset": "export-46dc8764/lerobot.json",
+      "dataset_info": "export-46dc8764/lerobot/meta/info.json",
+      "roundtrip": "export-46dc8764/lerobot-roundtrip.npz",
+      "dataset_dir": "export-46dc8764/lerobot",
+      "train_log": "train-1518c5c0/run.log",
+      "training": "train-1518c5c0/bc/training_metrics.json",
+      "model": "train-1518c5c0/bc/bc_model.pt"
+    }
+  },
+  "reopen_record": true,
+  "resume_reused_completed_steps": true,
+  "mobile_no_horizontal_overflow": true,
+  "bounded_trial": {
+    "id": "20261125-141521-6045b90e",
+    "scene": "push",
+    "input": "terminal",
+    "termination": "time_limit",
+    "operator_verified": false,
+    "key_event_count": 0,
+    "scope": "Input source only; human operation and demonstration quality require review.",
+    "same_record_evaluate": true
+  },
+  "shutdown_via_page": true,
+  "reopen_after_restart": {
+    "record": "20261125-141504-ba834095",
+    "report_opened_in_new_tab": true,
+    "duplicate_launcher_reused_server": true,
+    "foreign_origin_shutdown_rejected": true,
+    "port_released_on_shutdown": true
+  },
+  "browser_errors": []
+}

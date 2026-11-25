@@ -1,0 +1,30 @@
+{
+  "existing_record": "20261125-141504-ba834095",
+  "capture_minute": "20261125-1446",
+  "captures": [
+    {
+      "id": "20261125-144609-9d40bf87",
+      "label": "键盘采集 2026-11-25 14:46",
+      "saved_at": "2026-11-25T14:46:15+08:00",
+      "trajectory": "experiment-desk/20261125-144609-9d40bf87/trial-20261125-1446-01/trajectory.npz",
+      "capture_sequence": 1
+    },
+    {
+      "id": "20261125-144616-7c5a2573",
+      "label": "键盘采集 2026-11-25 14:46 · 02",
+      "saved_at": "2026-11-25T14:46:21+08:00",
+      "trajectory": "experiment-desk/20261125-144616-7c5a2573/trial-20261125-1446-02/trajectory.npz",
+      "capture_sequence": 2
+    }
+  ],
+  "distinct_physical_paths": true,
+  "restored_selection": true,
+  "downloaded_filename": "trajectory-20261125-1446-02.npz",
+  "same_record_evaluation": "20261125-144616-7c5a2573",
+  "folder_open_request": true,
+  "new_parameters_reset": true,
+  "explicit_copy_parameters_and_trajectory": true,
+  "per_episode_results": true,
+  "shutdown_via_page": true,
+  "browser_errors": []
+}

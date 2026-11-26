@@ -1,0 +1,7 @@
+你已读取原生build_gui所需源码，主会话收拢实现范围，现在直接写实现文件，不再读源码/运行探针/做字符串返回值自测，不重写整段build_gui。继续同一任务；主会话已经实测中文可渲染，图标正常，但现有MSYH子集丢269个原字符且不适合分发。字体更换与资产整理由主会话负责，你只改下面代码文件，不改assets或字体。
+请立即用一次文件写入交付 scripts/studiod/studio_zh.py（维护源codex-robotics-skills/skills/mujoco-studio-web），再在scripts/studiod.py集成。目标是MuJoCo4.0.1的Python主菜单/窗口/侧栏标题中英切换。
+最短结构：保存imgui.BeginMenu/MenuItem/Begin/TreeNodeEx原函数，以小字典将明确已知英文标签映射为 中文###原英文ID，英语模式也用相同###原英文ID；未知标签原样透传，保留原有###和##语义及函数参数/返回值，不碰C++底层函数。包装EndMainMenuBar，在原bar结束前加一个稳定ID的语言切换项，调用原始MenuItem，点击只改变此模块语言状态，不改变场景或App对象。保留uninstall()恢复全部原函数，重复install避免双重包装。仅支持mujoco.__version__==4.0.1，否则明确报错/提示用关闭开关，不偷偷假称兼容。
+字体初始化：当前维护源scripts/studiod/assets里已有字体和原生资产，主会话会整理字体/许可。集成时只为当前进程设置MUJOCO_STUDIO_ASSETS_DIR到此目录，结束恢复旧值；不要修改全局包。启动环境MUJOCO_STUDIO_ZH=0用于完全关闭补丁（不装包装函数、不改资产env）；默认开启中文，可runtime切English。无需再改options.py或启动器。
+集成保留main原结构，启动前install，最终finally执行uninstall并恢复env；如需确保退出清理可用contextmanager，但不要为此重构main。
+字典至少包含File/Simulation/View/Help，Quit、Save Config、Reset Config、Options/Inspector/Toolbar/View Gizmo/Status Bar/Info/Profiler/Console，Physics Settings/Rendering Settings/Visibility Groups/Visualization/Noise/Joints/Controls/Sensors/Watch/State等原Python标签。技术变量名不翻译，C++面板仍英文。
+不修改部署镜像、状态、历史、索引、ZIP。代码写出后立即更新work/studio-zh-supervision/implementation-v2-report.md，提供启动/关闭补丁方法。不要浏览器操作、不启动服务。主会话负责真实GUI验收、字体与打包。若确需运行编译检查，只能用原已授权命令python work/studio-zh-supervision/prototype-check.py。请用约8分钟内完成，优先交付代码。

@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "checks": [
+    "uninstall_without_asset_change_preserves_existing_environment_and_functions",
+    "asset_override_restores_previous_environment",
+    "asset_override_restores_absent_environment",
+    "one_language_control_per_frame_with_two_menu_bar_submitters",
+    "explicit_ids_unknown_hidden_ids_and_language_state",
+    "unsupported_version_and_disable_switch_do_not_patch"
+  ]
+}

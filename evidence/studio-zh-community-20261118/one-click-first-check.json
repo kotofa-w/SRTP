@@ -1,0 +1,144 @@
+{
+  "all_passed": false,
+  "cases": [
+    {
+      "name": "ps-on",
+      "passed": false,
+      "child": {
+        "zh": "1",
+        "argv": [
+          "--workspace_dir=D:\\Agent\\Chatgpt\\SRTP\\work\\studio-zh-supervision\\switch-check-c08bo0dq\\工作区 空格",
+          "--http_port=18123"
+        ]
+      },
+      "parent": {
+        "after": "",
+        "code": 0
+      },
+      "host_exit": 0,
+      "stderr": "",
+      "stdout_tail": "==========================================================\n  启动 MuJoCo Studio Web 仿真服务...\n  工作空间 (Workspace): D:\\Agent\\Chatgpt\\SRTP\\work\\studio-zh-supervision\\switch-check-c08bo0dq\\工作区 空格\n==========================================================\n正在启动守护进程...\n"
+    },
+    {
+      "name": "ps-off",
+      "passed": true,
+      "child": {
+        "zh": "0",
+        "argv": [
+          "--workspace_dir=D:\\Agent\\Chatgpt\\SRTP\\work\\studio-zh-supervision\\switch-check-c08bo0dq\\工作区 空格",
+          "--http_port=18123"
+        ]
+      },
+      "parent": {
+        "code": 0,
+        "after": "1"
+      },
+      "host_exit": 0,
+      "stderr": "",
+      "stdout_tail": ""
+    },
+    {
+      "name": "ps-default-unset",
+      "passed": false,
+      "child": {
+        "zh": null,
+        "argv": [
+          "--workspace_dir=D:\\Agent\\Chatgpt\\SRTP\\work\\studio-zh-supervision\\switch-check-c08bo0dq\\工作区 空格",
+          "--http_port=18123"
+        ]
+      },
+      "parent": {
+        "code": 0,
+        "after": ""
+      },
+      "host_exit": 0,
+      "stderr": "",
+      "stdout_tail": "==========================================================\n  启动 MuJoCo Studio Web 仿真服务...\n  工作空间 (Workspace): D:\\Agent\\Chatgpt\\SRTP\\work\\studio-zh-supervision\\switch-check-c08bo0dq\\工作区 空格\n==========================================================\n正在启动守护进程...\n"
+    },
+    {
+      "name": "ps-default-inherited",
+      "passed": true,
+      "child": {
+        "zh": "0",
+        "argv": [
+          "--workspace_dir=D:\\Agent\\Chatgpt\\SRTP\\work\\studio-zh-supervision\\switch-check-c08bo0dq\\工作区 空格",
+          "--http_port=18123"
+        ]
+      },
+      "parent": {
+        "after": "0",
+        "code": 0
+      },
+      "host_exit": 0,
+      "stderr": "",
+      "stdout_tail": ""
+    },
+    {
+      "name": "ps-error-restore",
+      "passed": true,
+      "child": {
+        "zh": "1",
+        "argv": [
+          "--workspace_dir=D:\\Agent\\Chatgpt\\SRTP\\work\\studio-zh-supervision\\switch-check-c08bo0dq\\工作区 空格",
+          "--http_port=18123"
+        ]
+      },
+      "parent": {
+        "after": "0",
+        "code": 7
+      },
+      "host_exit": 0,
+      "stderr": "",
+      "stdout_tail": ""
+    },
+    {
+      "name": "cmd-on-arguments",
+      "passed": true,
+      "child": {
+        "zh": "1",
+        "argv": [
+          "--workspace_dir=D:\\Agent\\Chatgpt\\SRTP\\work\\studio-zh-supervision\\switch-check-c08bo0dq\\工作区 空格",
+          "--http_port=18123"
+        ]
+      },
+      "parent": {
+        "code": 0,
+        "after": "0"
+      },
+      "host_exit": 0,
+      "stderr": "",
+      "stdout_tail": ""
+    },
+    {
+      "name": "cmd-off-default-space-profile",
+      "passed": false,
+      "child": {},
+      "parent": {
+        "code": 1,
+        "after": "1"
+      },
+      "host_exit": 0,
+      "stderr": "start-studiod.ps1: 无法处理参数 'Port' 上的自变量转换。无法将值 \"空格\\mujoco_studio_default\" 转换为类型 \"System.Int32\"。错误:“The input string '空格\\mujoco_studio_default' was not in a correct format.”\n",
+      "stdout_tail": "[ERROR] Process exited with code 1.\nPress any key to continue . . . \n"
+    },
+    {
+      "name": "cmd-error-code",
+      "passed": true,
+      "child": {
+        "zh": "1",
+        "argv": [
+          "--workspace_dir=D:\\Agent\\Chatgpt\\SRTP\\work\\studio-zh-supervision\\switch-check-c08bo0dq\\工作区 空格",
+          "--http_port=18123"
+        ]
+      },
+      "parent": {
+        "code": 7,
+        "after": "0"
+      },
+      "host_exit": 0,
+      "stderr": "",
+      "stdout_tail": ""
+    }
+  ],
+  "note": "Real PowerShell/CMD launchers executed with a recording Python child; no GUI/browser/dependency install started."
+}

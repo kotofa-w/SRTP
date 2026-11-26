@@ -1,0 +1,14 @@
+{
+  "global-config.json": {
+    "exists": true,
+    "unchanged": true
+  },
+  "cli-settings.json": {
+    "exists": true,
+    "unchanged": true
+  },
+  "agentapi.bat": {
+    "exists": true,
+    "unchanged": true
+  }
+}

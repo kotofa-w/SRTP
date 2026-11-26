@@ -1,0 +1,44 @@
+{
+  "native_ids_equal": true,
+  "panel_seed_preserved": true,
+  "language_after": "zh",
+  "ids": {
+    "zh": {
+      "File": [
+        192068191,
+        192068191
+      ],
+      "Options": [
+        3628441784,
+        3628441784
+      ],
+      "Inspector": [
+        130739281,
+        130739281
+      ],
+      "Physics Settings": [
+        69345882,
+        69345882
+      ]
+    },
+    "en": {
+      "File": [
+        192068191,
+        192068191
+      ],
+      "Options": [
+        3628441784,
+        3628441784
+      ],
+      "Inspector": [
+        130739281,
+        130739281
+      ],
+      "Physics Settings": [
+        69345882,
+        69345882
+      ]
+    }
+  },
+  "hot_reload_handler_executed": true
+}

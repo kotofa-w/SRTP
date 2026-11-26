@@ -1,0 +1,1351 @@
+--- a/studio/app.cc
++++ b/studio/app.cc
+@@ -13,6 +13,7 @@
+ // limitations under the License.
+ 
+ #include "studio/app.h"
++#include "studio/ux/studio_zh.h"
+ 
+ #include <algorithm>
+ #include <array>
+@@ -1290,33 +1291,33 @@
+   }
+ 
+   if (tmp_.options_panel) {
+-    if (ImGui::Begin("Options", &tmp_.options_panel)) {
++    if (ImGui::Begin(StudioText("Options", "选项###Options"), &tmp_.options_panel)) {
+       ModelOptionsGui();
+     }
+     ImGui::End();
+   }
+ 
+   if (tmp_.inspector_panel) {
+-    if (ImGui::Begin("Explorer", &tmp_.inspector_panel)) {
++    if (ImGui::Begin(StudioText("Explorer", "模型浏览器###Explorer"), &tmp_.inspector_panel)) {
+       SpecExplorerGui();
+     }
+     ImGui::End();
+ 
+-    if (ImGui::Begin("Inspector", &tmp_.inspector_panel)) {
++    if (ImGui::Begin(StudioText("Inspector", "检查器###Inspector"), &tmp_.inspector_panel)) {
+       DataInspectorGui();
+     }
+     ImGui::End();
+   }
+ 
+   if (tmp_.editor_panel) {
+-    if (ImGui::Begin("Editor (\xEF\x83\x83)", &tmp_.editor_panel)) {
++    if (ImGui::Begin(StudioText("Editor (\xEF\x83\x83)", "编辑器 (\xEF\x83\x83)###Editor (\xEF\x83\x83)"), &tmp_.editor_panel)) {
+       SpecEditorGui();
+     }
+     ImGui::End();
+   }
+ 
+   if (tmp_.profiler) {
+-    if (ImGui::Begin("Profiler", &tmp_.profiler,
++    if (ImGui::Begin(StudioText("Profiler", "性能分析器###Profiler"), &tmp_.profiler,
+                      ImGuiWindowFlags_NoScrollbar | ImGuiWindowFlags_NoScrollWithMouse)) {
+       ProfilerGui(model(), data(), &profiler_, tmp_.profiler_show_iter);
+     }
+@@ -1324,7 +1325,7 @@
+   }
+ 
+   if (tmp_.console) {
+-    if (ImGui::Begin("Console", &tmp_.console)) {
++    if (ImGui::Begin(StudioText("Console", "控制台###Console"), &tmp_.console)) {
+       Console::Get().WindowGui();
+     } else if (ImGui::IsWindowCollapsed()) {
+       ImGui::SetWindowCollapsed(false);
+@@ -1334,7 +1335,7 @@
+   }
+ 
+   if (tmp_.picture_in_picture) {
+-    if (ImGui::Begin("Picture-in-Picture", &tmp_.picture_in_picture)) {
++    if (ImGui::Begin(StudioText("Picture-in-Picture", "画中画###Picture-in-Picture"), &tmp_.picture_in_picture)) {
+       auto render_cb = [this](const PipState& pip, int width, int height) {
+         mjtByte* flags = render_flags_;
+         const int prev_depth = flags[mjRND_DEPTH];
+@@ -1365,7 +1366,7 @@
+     style.Var(ImGuiStyleVar_Alpha, 0.8f);
+     ImGui::SetNextWindowPos(ImVec2(workspace_rect.x, workspace_rect.y), ImGuiCond_Appearing);
+     ImGui::SetNextWindowSize(ImVec2(0, 0), ImGuiCond_Appearing);
+-    if (ImGui::Begin("Help", &tmp_.help, ImGuiWindowFlags_AlwaysAutoResize)) {
++    if (ImGui::Begin(StudioText("Help", "帮助###Help"), &tmp_.help, ImGuiWindowFlags_AlwaysAutoResize)) {
+       ImGui::PushStyleVar(ImGuiStyleVar_ItemSpacing, ImVec2(2.0f, 5.0f));
+       HelpGui();
+       ImGui::PopStyleVar();
+@@ -1477,7 +1478,7 @@
+     ImPlot::ShowDemoWindow();
+   }
+   if (tmp_.style_editor) {
+-    if (ImGui::Begin("Style Editor", &tmp_.style_editor)) {
++    if (ImGui::Begin(StudioText("Style Editor", "样式编辑器###Style Editor"), &tmp_.style_editor)) {
+       ImGui::ShowStyleEditor();
+     }
+     ImGui::End();
+@@ -1486,7 +1487,7 @@
+   mjrfScene* scene = renderer_->GetScene("studio");
+   if (scene) {
+     if (ImGui::BeginMainMenuBar()) {
+-      if (ImGui::BeginMenu("Plugins")) {
++      if (ImGui::BeginMenu(StudioText("Plugins", "插件###Plugins"))) {
+         if (ImGui::MenuItem("Filament", "", tmp_.filament_editor)) {
+           tmp_.filament_editor = !tmp_.filament_editor;
+         }
+@@ -1506,7 +1507,7 @@
+       return;
+     }
+     if (ImGui::BeginMainMenuBar()) {
+-      if (ImGui::BeginMenu("Plugins")) {
++      if (ImGui::BeginMenu(StudioText("Plugins", "插件###Plugins"))) {
+         if (ImGui::MenuItem(plugin->name, "", plugin->active)) {
+           plugin->active = !plugin->active;
+         }
+@@ -1567,14 +1568,14 @@
+   ApplyTimelineScrub();
+ 
+   ImGui::BeginChild("PhysicsGui", {0, 0}, child_flags);
+-  if (SectionHeader("Physics", node_flags, 0.65f)) {
++  if (SectionHeader(StudioText("Physics", "物理###Physics"), node_flags, 0.65f)) {
+     PhysicsGui(model(), spec(), min_width);
+     ImGui::TreePop();
+   }
+   ImGui::EndChild();
+ 
+   ImGui::BeginChild("RenderingGui", {0, 0}, child_flags);
+-  if (SectionHeader("Rendering", node_flags, 0.65f)) {
++  if (SectionHeader(StudioText("Rendering", "渲染###Rendering"), node_flags, 0.65f)) {
+     ImGui::PushID("RenderingSection");
+ 
+     // Compute combo width so labels align on the right.
+@@ -1661,14 +1662,14 @@
+   ImGui::EndChild();
+ 
+   ImGui::BeginChild("GroupsGui", {0, 0}, child_flags);
+-  if (SectionHeader("Visibility Groups", node_flags, 0.65f)) {
++  if (SectionHeader(StudioText("Visibility Groups", "可见性分组###Visibility Groups"), node_flags, 0.65f)) {
+     GroupsGui(model(), &vis_options_, min_width);
+     ImGui::TreePop();
+   }
+   ImGui::EndChild();
+ 
+   ImGui::BeginChild("VisualizationGui", {0, 0}, child_flags);
+-  if (SectionHeader("Visualization", node_flags, 0.65f)) {
++  if (SectionHeader(StudioText("Visualization", "可视化###Visualization"), node_flags, 0.65f)) {
+     VisualizationGui(model(), &vis_options_, &camera_, min_width);
+     ImGui::TreePop();
+   }
+@@ -1677,7 +1678,7 @@
+ 
+ void App::DataInspectorGui() {
+   if (!has_data()) {
+-    ImGui::Text("No mjData loaded.");
++    ImGui::Text(StudioText("No mjData loaded.", "未加载 mjData。"));
+     return;
+   }
+ 
+@@ -1688,14 +1689,14 @@
+       ImGuiTreeNodeFlags_SpanAvailWidth | ImGuiTreeNodeFlags_Framed;
+ 
+   ImGui::BeginChild("JointsGui", {0, 0}, child_flags);
+-  if (SectionHeader("Joints", node_flags, 0.65f)) {
++  if (SectionHeader(StudioText("Joints", "关节###Joints"), node_flags, 0.65f)) {
+     JointsGui(model(), data(), &vis_options_);
+     ImGui::TreePop();
+   }
+   ImGui::EndChild();
+ 
+   ImGui::BeginChild("ControlsGui", {0, 0}, child_flags);
+-  if (SectionHeader("Controls", node_flags, 0.65f)) {
++  if (SectionHeader(StudioText("Controls", "控制###Controls"), node_flags, 0.65f)) {
+     NoiseGui(&step_control_);
+     ImGui::Separator();
+ 
+@@ -1705,21 +1706,21 @@
+   ImGui::EndChild();
+ 
+   ImGui::BeginChild("SensorGui", {0, 0}, child_flags);
+-  if (SectionHeader("Sensor", node_flags, 0.65f)) {
++  if (SectionHeader(StudioText("Sensor", "传感器###Sensor"), node_flags, 0.65f)) {
+     SensorGui(model(), data());
+     ImGui::TreePop();
+   }
+   ImGui::EndChild();
+ 
+   ImGui::BeginChild("WatchGui", {0, 0}, child_flags);
+-  if (SectionHeader("Watch", node_flags, 0.65f)) {
++  if (SectionHeader(StudioText("Watch", "监视###Watch"), node_flags, 0.65f)) {
+     WatchGui(model(), data(), tmp_.watch_field, sizeof(tmp_.watch_field), tmp_.watch_index);
+     ImGui::TreePop();
+   }
+   ImGui::EndChild();
+ 
+   ImGui::BeginChild("StateGui", {0, 0}, child_flags);
+-  if (SectionHeader("State", node_flags, 0.65f)) {
++  if (SectionHeader(StudioText("State", "状态###State"), node_flags, 0.65f)) {
+     StateGui(model(), data(), tmp_.state, tmp_.state_sig, min_width);
+     ImGui::TreePop();
+   }
+@@ -1728,7 +1729,7 @@
+ 
+ void App::SpecExplorerGui() {
+   if (!has_spec()) {
+-    ImGui::Text("No mjSpec loaded.");
++    ImGui::Text(StudioText("No mjSpec loaded.", "未加载 mjSpec。"));
+     return;
+   }
+ 
+@@ -1825,7 +1826,7 @@
+       bool is_dark = ImGui::GetStyle().Colors[ImGuiCol_WindowBg].x < 0.5f;
+       ImColor compile_green = is_dark ? ImColor(40, 125, 60, 255) : ImColor(40, 180, 40, 255);
+       ImGui::PushStyleColor(ImGuiCol_Button, compile_green.Value);
+-      if (ImGui::Button("Compile and Reload", ImVec2(-1, 0))) {
++      if (ImGui::Button(StudioText("Compile and Reload", "编译并重载###Compile and Reload"), ImVec2(-1, 0))) {
+         recompile_spec_ = true;
+       }
+       ImGui::PopStyleColor();
+@@ -1917,42 +1918,42 @@
+   ImGui::SetColumnWidth(3, col3);
+ 
+   ImGui::SeparatorText("Windows & UI");
+-  ImGui::Text("Help");
+-  ImGui::Text("Info");
+-  ImGui::Text("Profiler");
+-  ImGui::Text("Toggle Fullscreen");
+-  ImGui::Text("Toggle Left UI");
+-  ImGui::Text("Toggle Right UI");
+-  ImGui::Text("Font Bigger");
+-  ImGui::Text("Font Smaller");
++  ImGui::Text(StudioText("Help", "帮助"));
++  ImGui::Text(StudioText("Info", "信息"));
++  ImGui::Text(StudioText("Profiler", "性能分析器"));
++  ImGui::Text(StudioText("Toggle Fullscreen", "切换全屏"));
++  ImGui::Text(StudioText("Toggle Left UI", "切换左侧界面"));
++  ImGui::Text(StudioText("Toggle Right UI", "切换右侧界面"));
++  ImGui::Text(StudioText("Font Bigger", "放大字体"));
++  ImGui::Text(StudioText("Font Smaller", "缩小字体"));
+   ImGui::SeparatorText("Simulation");
+-  ImGui::Text("Toggle Pause");
+-  ImGui::Text("Reset Sim");
+-  ImGui::Text("Step Back");
+-  ImGui::Text("Step Forward");
+-  ImGui::Text("Speed Up");
+-  ImGui::Text("Speed Down");
+-  ImGui::Text("Copy Keyframe");
++  ImGui::Text(StudioText("Toggle Pause", "切换暂停"));
++  ImGui::Text(StudioText("Reset Sim", "重置仿真"));
++  ImGui::Text(StudioText("Step Back", "后退一帧"));
++  ImGui::Text(StudioText("Step Forward", "单步前进"));
++  ImGui::Text(StudioText("Speed Up", "加速"));
++  ImGui::Text(StudioText("Speed Down", "减速"));
++  ImGui::Text(StudioText("Copy Keyframe", "复制关键帧"));
+   ImGui::SeparatorText("Camera");
+-  ImGui::Text("Tumble Camera");
+-  ImGui::Text("Prev Camera");
+-  ImGui::Text("Next Camera");
+-  ImGui::Text("Align Camera");
+-  ImGui::Text("Orbit Camera");
+-  ImGui::Text("Pan Camera");
+-  ImGui::Text("Zoom Camera");
+-  ImGui::Text("Center Camera");
+-  ImGui::Text("Track Camera");
++  ImGui::Text(StudioText("Tumble Camera", "旋转相机"));
++  ImGui::Text(StudioText("Prev Camera", "上一相机"));
++  ImGui::Text(StudioText("Next Camera", "下一相机"));
++  ImGui::Text(StudioText("Align Camera", "对齐相机"));
++  ImGui::Text(StudioText("Orbit Camera", "环绕相机"));
++  ImGui::Text(StudioText("Pan Camera", "平移相机"));
++  ImGui::Text(StudioText("Zoom Camera", "缩放相机"));
++  ImGui::Text(StudioText("Center Camera", "居中相机"));
++  ImGui::Text(StudioText("Track Camera", "跟踪相机"));
+   ImGui::SeparatorText("Selection");
+-  ImGui::Text("Select");
+-  ImGui::Text("Select Parent");
+-  ImGui::Text("Rotate Object");
+-  ImGui::Text("Move Object");
++  ImGui::Text(StudioText("Select", "选择"));
++  ImGui::Text(StudioText("Select Parent", "选择父级"));
++  ImGui::Text(StudioText("Rotate Object", "旋转物体"));
++  ImGui::Text(StudioText("Move Object", "移动物体"));
+   ImGui::SeparatorText("Visualization");
+-  ImGui::Text("Cycle Frames");
+-  ImGui::Text("Cycle Labels");
+-  ImGui::Text("Geom Group");
+-  ImGui::Text("Site Group");
++  ImGui::Text(StudioText("Cycle Frames", "切换坐标系"));
++  ImGui::Text(StudioText("Cycle Labels", "切换标签"));
++  ImGui::Text(StudioText("Geom Group", "几何体分组"));
++  ImGui::Text(StudioText("Site Group", "位姿点分组"));
+ 
+   ImGui::NextColumn();
+   ImGui::Indent(indent);
+@@ -1997,32 +1998,32 @@
+   ImGui::NextColumn();
+   ImGui::Indent(indent);
+   ImGui::SeparatorText("Flags");
+-  ImGui::Text("Activation");
+-  ImGui::Text("Actuator");
+-  ImGui::Text("Auto Connect");
+-  ImGui::Text("Body Tree");
+-  ImGui::Text("Camera");
+-  ImGui::Text("Center of Mass");
+-  ImGui::Text("Constraint");
+-  ImGui::Text("Contact Force");
+-  ImGui::Text("Contact Point");
+-  ImGui::Text("Contact Split");
+-  ImGui::Text("Convex Hull");
+-  ImGui::Text("Inertia");
+-  ImGui::Text("Island");
+-  ImGui::Text("Joint");
+-  ImGui::Text("Light");
+-  ImGui::Text("Mesh Tree");
+-  ImGui::Text("Perturb Force");
+-  ImGui::Text("Perturb Object");
+-  ImGui::Text("Range Finder");
+-  ImGui::Text("Scale Inertia");
+-  ImGui::Text("Skin");
+-  ImGui::Text("Static Body");
+-  ImGui::Text("Tendon");
+-  ImGui::Text("Texture");
+-  ImGui::Text("Transparent");
+-  ImGui::Text("Wireframe");
++  ImGui::Text(StudioText("Activation", "激活状态"));
++  ImGui::Text(StudioText("Actuator", "执行器"));
++  ImGui::Text(StudioText("Auto Connect", "自动连接"));
++  ImGui::Text(StudioText("Body Tree", "刚体树"));
++  ImGui::Text(StudioText("Camera", "相机"));
++  ImGui::Text(StudioText("Center of Mass", "质心"));
++  ImGui::Text(StudioText("Constraint", "约束"));
++  ImGui::Text(StudioText("Contact Force", "接触力"));
++  ImGui::Text(StudioText("Contact Point", "接触点"));
++  ImGui::Text(StudioText("Contact Split", "接触分离"));
++  ImGui::Text(StudioText("Convex Hull", "凸包"));
++  ImGui::Text(StudioText("Inertia", "惯量"));
++  ImGui::Text(StudioText("Island", "计算岛"));
++  ImGui::Text(StudioText("Joint", "关节"));
++  ImGui::Text(StudioText("Light", "浅色"));
++  ImGui::Text(StudioText("Mesh Tree", "网格树"));
++  ImGui::Text(StudioText("Perturb Force", "扰动力"));
++  ImGui::Text(StudioText("Perturb Object", "扰动物体"));
++  ImGui::Text(StudioText("Range Finder", "测距仪"));
++  ImGui::Text(StudioText("Scale Inertia", "缩放惯量"));
++  ImGui::Text(StudioText("Skin", "蒙皮"));
++  ImGui::Text(StudioText("Static Body", "静态刚体"));
++  ImGui::Text(StudioText("Tendon", "肌腱"));
++  ImGui::Text(StudioText("Texture", "纹理"));
++  ImGui::Text(StudioText("Transparent", "半透明"));
++  ImGui::Text(StudioText("Wireframe", "线框"));
+ 
+   ImGui::NextColumn();
+   ImGui::Indent(indent);
+@@ -2126,11 +2127,11 @@
+     ImGui::TableNextColumn();
+ 
+     if (!has_model()) {
+-      ImGui::Text("No model loaded");
++      ImGui::Text(StudioText("No model loaded", "未加载模型"));
+     } else if (step_control_.GetPauseState() == PauseState::kNormalPaused) {
+-      ImGui::Text("Paused");
++      ImGui::Text(StudioText("Paused", "已暂停"));
+     } else {
+-      ImGui::Text("Running");
++      ImGui::Text(StudioText("Running", "运行中"));
+     }
+ 
+     ImGui::TableNextColumn();
+@@ -2144,44 +2145,44 @@
+   ImGui::PushStyleVar(ImGuiStyleVar_ItemSpacing, ImVec2(12.0f * ImGui::GetStyle().FontScaleDpi,
+                                                         ImGui::GetStyle().ItemSpacing.y));
+   if (ImGui::BeginMainMenuBar()) {
+-    if (ImGui::BeginMenu("File")) {
++    if (ImGui::BeginMenu(StudioText("File", "文件###File"))) {
+ #ifndef __EMSCRIPTEN__
+-      if (ImGui::MenuItem("Open Model File", "Ctrl+O")) {
++      if (ImGui::MenuItem(StudioText("Open Model File", "打开模型文件###Open Model File"), "Ctrl+O")) {
+         tmp_.file_dialog = UiTempState::FileDialog_Load;
+       }
+       ImGui::Separator();
+-      if (ImGui::MenuItem("Save XML", "Ctrl+S")) {
++      if (ImGui::MenuItem(StudioText("Save XML", "保存 XML###Save XML"), "Ctrl+S")) {
+         tmp_.file_dialog = UiTempState::FileDialog_SaveXml;
+       }
+-      if (ImGui::MenuItem("Save MJB", "Ctrl+Shift+S")) {
++      if (ImGui::MenuItem(StudioText("Save MJB", "保存 MJB###Save MJB"), "Ctrl+Shift+S")) {
+         tmp_.file_dialog = UiTempState::FileDialog_SaveMjb;
+       }
+-      if (ImGui::MenuItem("Save Screenshot", "Ctrl+P")) {
++      if (ImGui::MenuItem(StudioText("Save Screenshot", "保存截图###Save Screenshot"), "Ctrl+P")) {
+         tmp_.file_dialog = UiTempState::FileDialog_SaveScreenshot;
+       }
+       ImGui::Separator();
+-      if (ImGui::MenuItem("Print Model", "Ctrl+M")) {
++      if (ImGui::MenuItem(StudioText("Print Model", "打印模型###Print Model"), "Ctrl+M")) {
+         tmp_.file_dialog = UiTempState::FileDialog_PrintModel;
+       }
+-      if (ImGui::MenuItem("Print Data", "Ctrl+D")) {
++      if (ImGui::MenuItem(StudioText("Print Data", "打印数据###Print Data"), "Ctrl+D")) {
+         tmp_.file_dialog = UiTempState::FileDialog_PrintData;
+       }
+       ImGui::Separator();
+ #endif  // !__EMSCRIPTEN__
+-      if (ImGui::MenuItem("Unload", "Ctrl+U")) {
++      if (ImGui::MenuItem(StudioText("Unload", "卸载###Unload"), "Ctrl+U")) {
+         BuildModel(EmptyModel{});
+       }
+ #ifndef __EMSCRIPTEN__
+       ImGui::Separator();
+-      if (ImGui::MenuItem("Quit", "Ctrl+Q")) {
++      if (ImGui::MenuItem(StudioText("Quit", "退出###Quit"), "Ctrl+Q")) {
+         tmp_.should_exit = true;
+       }
+ #endif  // !__EMSCRIPTEN__
+       ImGui::EndMenu();
+     }
+ 
+-    if (ImGui::BeginMenu("Simulation")) {
+-      if (ImGui::MenuItem("Pause", "Space",
++    if (ImGui::BeginMenu(StudioText("Simulation", "仿真###Simulation"))) {
++      if (ImGui::MenuItem(StudioText("Pause", "暂停###Pause"), "Space",
+                           step_control_.GetPauseState() == PauseState::kNormalPaused)) {
+         if (step_control_.GetPauseState() != PauseState::kNormalPaused) {
+           step_control_.SetPauseState(PauseState::kNormalPaused);
+@@ -2189,15 +2190,15 @@
+           step_control_.SetPauseState(PauseState::kUnpaused);
+         }
+       }
+-      if (ImGui::MenuItem("Reset", "Backspace")) {
++      if (ImGui::MenuItem(StudioText("Reset", "重置###Reset"), "Backspace")) {
+         ResetPhysics();
+       }
+-      if (ImGui::MenuItem("Reload", "Ctrl+L")) {
++      if (ImGui::MenuItem(StudioText("Reload", "重载###Reload"), "Ctrl+L")) {
+         RequestModelReload();
+       }
+       if (model()->nkey > 0) {
+         ImGui::Separator();
+-        if (ImGui::BeginMenu("Keyframes")) {
++        if (ImGui::BeginMenu(StudioText("Keyframes", "关键帧###Keyframes"))) {
+           if (tmp_.key_idx >= model()->nkey || tmp_.key_idx < -1) {
+             tmp_.key_idx = -1;
+           }
+@@ -2220,11 +2221,11 @@
+             ImGui::EndCombo();
+           }
+           ImGui::BeginDisabled(tmp_.key_idx < 0 || tmp_.key_idx >= model()->nkey);
+-          if (ImGui::MenuItem("Save")) {
++          if (ImGui::MenuItem(StudioText("Save", "保存###Save"))) {
+             mj_setKeyframe(model(), data(), tmp_.key_idx);
+           }
+           ImGui::EndDisabled();
+-          if (ImGui::MenuItem("Copy")) {
++          if (ImGui::MenuItem(StudioText("Copy", "复制###Copy"))) {
+             std::string str = KeyframeToString(model(), data(), false);
+             MaybeSaveToClipboard(str);
+           }
+@@ -2234,46 +2235,46 @@
+       ImGui::EndMenu();
+     }
+ 
+-    if (ImGui::BeginMenu("View")) {
+-      if (ImGui::MenuItem("Save Config")) {
++    if (ImGui::BeginMenu(StudioText("View", "视图###View"))) {
++      if (ImGui::MenuItem(StudioText("Save Config", "保存配置###Save Config"))) {
+         SaveSettings();
+       }
+-      if (ImGui::MenuItem("Reset Config")) {
++      if (ImGui::MenuItem(StudioText("Reset Config", "重置配置###Reset Config"))) {
+         ResetConfig(ini_path_);
+         LoadSettings();
+       }
+       ImGui::Separator();
+ 
+-      if (ImGui::MenuItem("Options", "Tab", tmp_.options_panel)) {
++      if (ImGui::MenuItem(StudioText("Options", "选项###Options"), "Tab", tmp_.options_panel)) {
+         tmp_.options_panel = !tmp_.options_panel;
+       }
+-      if (ImGui::MenuItem("Inspector", "Shift+Tab", tmp_.inspector_panel)) {
++      if (ImGui::MenuItem(StudioText("Inspector", "检查器###Inspector"), "Shift+Tab", tmp_.inspector_panel)) {
+         tmp_.inspector_panel = !tmp_.inspector_panel;
+       }
+-      if (ImGui::MenuItem("Editor (\xEF\x83\x83)", nullptr, tmp_.editor_panel)) {
++      if (ImGui::MenuItem(StudioText("Editor (\xEF\x83\x83)", "编辑器 (\xEF\x83\x83)###Editor (\xEF\x83\x83)"), nullptr, tmp_.editor_panel)) {
+         tmp_.editor_panel = !tmp_.editor_panel;
+         if (tmp_.editor_panel) {
+           tmp_.inspector_panel = true;
+         }
+       }
+-      if (ImGui::MenuItem("Toolbar", nullptr, tmp_.toolbar)) {
++      if (ImGui::MenuItem(StudioText("Toolbar", "工具栏###Toolbar"), nullptr, tmp_.toolbar)) {
+         tmp_.toolbar = !tmp_.toolbar;
+       }
+-      if (ImGui::MenuItem("View Gizmo", nullptr, tmp_.view_gizmo)) {
++      if (ImGui::MenuItem(StudioText("View Gizmo", "视角指示标###View Gizmo"), nullptr, tmp_.view_gizmo)) {
+         tmp_.view_gizmo = !tmp_.view_gizmo;
+       }
+-      if (ImGui::MenuItem("Status Bar", nullptr, tmp_.status_bar)) {
++      if (ImGui::MenuItem(StudioText("Status Bar", "状态栏###Status Bar"), nullptr, tmp_.status_bar)) {
+         tmp_.status_bar = !tmp_.status_bar;
+       }
+-      if (ImGui::MenuItem("Full Screen", "F11", tmp_.full_screen)) {
++      if (ImGui::MenuItem(StudioText("Full Screen", "全屏###Full Screen"), "F11", tmp_.full_screen)) {
+         tmp_.full_screen = !tmp_.full_screen;
+       }
+       ImGui::Separator();
+ 
+-      if (ImGui::MenuItem("Info", "F2", tmp_.info)) {
++      if (ImGui::MenuItem(StudioText("Info", "信息###Info"), "F2", tmp_.info)) {
+         ToggleWindow(tmp_.info);
+       }
+-      if (ImGui::MenuItem("Profiler", "F3", tmp_.profiler)) {
++      if (ImGui::MenuItem(StudioText("Profiler", "性能分析器###Profiler"), "F3", tmp_.profiler)) {
+         if (!tmp_.profiler) {
+           tmp_.profiler = true;
+           tmp_.profiler_show_iter = false;
+@@ -2283,12 +2284,12 @@
+           tmp_.profiler = false;
+         }
+       }
+-      if (ImGui::MenuItem("Console", nullptr, tmp_.console)) {
++      if (ImGui::MenuItem(StudioText("Console", "控制台###Console"), nullptr, tmp_.console)) {
+         ToggleWindow(tmp_.console);
+       }
+       ImGui::Separator();
+ 
+-      if (ImGui::MenuItem("Picture-in-Picture", nullptr, tmp_.picture_in_picture)) {
++      if (ImGui::MenuItem(StudioText("Picture-in-Picture", "画中画###Picture-in-Picture"), nullptr, tmp_.picture_in_picture)) {
+         tmp_.picture_in_picture = !tmp_.picture_in_picture;
+       }
+       ImGui::Separator();
+@@ -2296,17 +2297,17 @@
+       ThemeMenuGui(&ui_.theme);
+ 
+ #ifdef __linux__
+-      if (ImGui::BeginMenu("Graphics Mode (Experimental)")) {
++      if (ImGui::BeginMenu(StudioText("Graphics Mode (Experimental)", "图形模式 (实验性)###Graphics Mode (Experimental)"))) {
+         std::optional<GraphicsMode> mode;
+         if (ImGui::MenuItem("Filament OpenGL", nullptr,
+                             window_->GetGraphicsMode() == GraphicsMode::FilamentOpenGl)) {
+           mode = GraphicsMode::FilamentOpenGl;
+         }
+-        if (ImGui::MenuItem("Filament OpenGL Headless", nullptr,
++        if (ImGui::MenuItem(StudioText("Filament OpenGL Headless", "Filament OpenGL 无头模式###Filament OpenGL Headless"), nullptr,
+                             window_->GetGraphicsMode() == GraphicsMode::FilamentOpenGlHeadless)) {
+           mode = GraphicsMode::FilamentOpenGlHeadless;
+         }
+-        if (ImGui::MenuItem("Filament OpenGL Software", nullptr,
++        if (ImGui::MenuItem(StudioText("Filament OpenGL Software", "Filament OpenGL 软件渲染###Filament OpenGL Software"), nullptr,
+                             window_->GetGraphicsMode() == GraphicsMode::FilamentOpenGlSoftware)) {
+           mode = GraphicsMode::FilamentOpenGlSoftware;
+         }
+@@ -2314,7 +2315,7 @@
+                             window_->GetGraphicsMode() == GraphicsMode::FilamentVulkan)) {
+           mode = GraphicsMode::FilamentVulkan;
+         }
+-        if (ImGui::MenuItem("Filament Vulkan Software", nullptr,
++        if (ImGui::MenuItem(StudioText("Filament Vulkan Software", "Filament Vulkan 软件渲染###Filament Vulkan Software"), nullptr,
+                             window_->GetGraphicsMode() == GraphicsMode::FilamentVulkanSoftware)) {
+           mode = GraphicsMode::FilamentVulkanSoftware;
+         }
+@@ -2333,30 +2334,33 @@
+       ImGui::EndMenu();
+     }
+ 
+-    if (ImGui::BeginMenu("Plugins")) {
++    if (ImGui::BeginMenu(StudioText("Plugins", "插件###Plugins"))) {
+       // Placeholder menu item that will be populated by plugins later on. We
+       // do this now in so that the menu is present at the right place.
+       ImGui::EndMenu();
+     }
+-    if (ImGui::BeginMenu("Help")) {
+-      if (ImGui::MenuItem("Help", "F1", tmp_.help)) {
++    if (ImGui::BeginMenu(StudioText("Help", "帮助###Help"))) {
++      if (ImGui::MenuItem(StudioText("Help", "帮助###Help"), "F1", tmp_.help)) {
+         ToggleWindow(tmp_.help);
+       }
+       ImGui::Separator();
+-      if (ImGui::MenuItem("Style Editor", "", tmp_.style_editor)) {
++      if (ImGui::MenuItem(StudioText("Style Editor", "样式编辑器###Style Editor"), "", tmp_.style_editor)) {
+         tmp_.style_editor = !tmp_.style_editor;
+       }
+       ImGui::Separator();
+-      if (ImGui::MenuItem("ImGui Demo")) {
++      if (ImGui::MenuItem(StudioText("ImGui Demo", "ImGui 示例###ImGui Demo"))) {
+         tmp_.imgui_demo = !tmp_.imgui_demo;
+       }
+-      if (ImGui::MenuItem("ImPlot Demo")) {
++      if (ImGui::MenuItem(StudioText("ImPlot Demo", "ImPlot 示例###ImPlot Demo"))) {
+         tmp_.implot_demo = !tmp_.implot_demo;
+       }
+       ImGui::Separator();
+       std::string version = "Version " + std::string(mj_versionString());
+       ImGui::MenuItem(version.c_str());
+       ImGui::EndMenu();
++    }
++    if (ImGui::MenuItem(StudioText("简体中文###StudioLanguage", "English###StudioLanguage"))) {
++      studio_chinese = !studio_chinese;
+     }
+     ImGui::EndMainMenuBar();
+   }
+--- a/studio/CMakeLists.txt
++++ b/studio/CMakeLists.txt
+@@ -25,6 +25,11 @@
+ set(MUJOCO_STUDIO_PLATFORM_TARGET_NAME mujoco_studio_platform)
+ 
+ add_library(${MUJOCO_STUDIO_PLATFORM_TARGET_NAME} STATIC)
++
++if(MSVC)
++  set_source_files_properties(app.cc ux/gui.cc ux/gui_spec.cc ux/console.cc
++                              PROPERTIES COMPILE_OPTIONS /utf-8)
++endif()
+ 
+ target_sources(${MUJOCO_STUDIO_PLATFORM_TARGET_NAME}
+     PRIVATE
+--- a/studio/ux/console.cc
++++ b/studio/ux/console.cc
+@@ -13,6 +13,7 @@
+ // limitations under the License.
+ 
+ #include "studio/ux/console.h"
++#include "studio/ux/studio_zh.h"
+ 
+ #include <algorithm>
+ #include <atomic>
+@@ -270,7 +271,7 @@
+             cfg.logto_console = log_terminal;
+             mju_setLogConfig(cfg);
+           }
+-          if (ImGui::Checkbox("File", &log_file)) {
++          if (ImGui::Checkbox(StudioText("File", "文件###File"), &log_file)) {
+             cfg.logto_file = log_file;
+             mju_setLogConfig(cfg);
+           }
+@@ -354,7 +355,8 @@
+   const ConsoleCounts counts = GetCounts();
+   char label[128];
+   std::snprintf(label, sizeof(label),
+-                "Logs: %" PRId64 " | Warnings: %" PRId64 " | Errors: %" PRId64 "###ConsoleStatus",
++                StudioText("Logs: %" PRId64 " | Warnings: %" PRId64 " | Errors: %" PRId64 "###ConsoleStatus",
++                           "日志: %" PRId64 " | 警告: %" PRId64 " | 错误: %" PRId64 "###ConsoleStatus"),
+                 counts.messages, counts.warnings, counts.errors);
+ 
+   ScopedStyle style;
+--- a/studio/ux/fonts.cc
++++ b/studio/ux/fonts.cc
+@@ -93,6 +93,15 @@
+     AddFontCopy(icon_data, 13.0f, &icon_config, kIconRanges);
+   }
+ 
++  if (!main_data.empty()) {
++    const std::vector<std::byte> chinese_data = load("SrtpStudioZh.ttf");
++    if (!chinese_data.empty()) {
++      ImFontConfig config;
++      config.MergeMode = true;
++      AddFontCopy(chinese_data, 16.0f, &config);
++    }
++  }
++
+   const std::vector<std::byte> mono_data = load(kMonoFontFile);
+   if (!mono_data.empty()) {
+     AddFontCopy(mono_data, 14.0f);
+--- a/studio/ux/gui.cc
++++ b/studio/ux/gui.cc
+@@ -13,6 +13,7 @@
+ // limitations under the License.
+ 
+ #include "studio/ux/gui.h"
++#include "studio/ux/studio_zh.h"
+ 
+ #include <algorithm>
+ #include <array>
+@@ -737,7 +738,7 @@
+       ImGuiTreeNodeFlags_SpanAvailWidth | ImGuiTreeNodeFlags_Framed;
+ 
+   ImGui::BeginChild("SimulationGui", {0, 0}, child_flags);
+-  if (SectionHeader("Simulation", node_flags | ImGuiTreeNodeFlags_DefaultOpen, 0.65f)) {
++  if (SectionHeader(StudioText("Simulation", "仿真###Simulation"), node_flags | ImGuiTreeNodeFlags_DefaultOpen, 0.65f)) {
+     ImGui::PushID("SimSection");
+ 
+     const float slider_w =
+@@ -749,12 +750,24 @@
+ 
+     // Reset / Reload / Align buttons.
+     {
+-      char reset_label[32];
+-      std::snprintf(reset_label, sizeof(reset_label), "%s  Reset", ICON_FA_UNDO);
+-      char reload_label[32];
+-      std::snprintf(reload_label, sizeof(reload_label), "%s  Reload", ICON_FA_REFRESH);
+-      char align_label[32];
+-      std::snprintf(align_label, sizeof(align_label), "%s  Align", ICON_FA_CROSSHAIRS);
++      char reset_label[64];
++      if (studio_chinese) {
++        std::snprintf(reset_label, sizeof(reset_label), "%s  重置###%s  Reset", ICON_FA_UNDO, ICON_FA_UNDO);
++      } else {
++        std::snprintf(reset_label, sizeof(reset_label), "%s  Reset", ICON_FA_UNDO);
++      }
++      char reload_label[64];
++      if (studio_chinese) {
++        std::snprintf(reload_label, sizeof(reload_label), "%s  重载###%s  Reload", ICON_FA_REFRESH, ICON_FA_REFRESH);
++      } else {
++        std::snprintf(reload_label, sizeof(reload_label), "%s  Reload", ICON_FA_REFRESH);
++      }
++      char align_label[64];
++      if (studio_chinese) {
++        std::snprintf(align_label, sizeof(align_label), "%s  对齐###%s  Align", ICON_FA_CROSSHAIRS, ICON_FA_CROSSHAIRS);
++      } else {
++        std::snprintf(align_label, sizeof(align_label), "%s  Align", ICON_FA_CROSSHAIRS);
++      }
+ 
+       const float avail = ImGui::GetContentRegionAvail().x;
+       const float spacing = ImGui::GetStyle().ItemSpacing.x;
+@@ -776,10 +789,18 @@
+     // Pause / Run toggle.
+     {
+       ImGui::Spacing();
+-      char pause_label[32];
+-      std::snprintf(pause_label, sizeof(pause_label), "%s  Pause", ICON_FA_PAUSE);
+-      char run_label[32];
+-      std::snprintf(run_label, sizeof(run_label), "%s  Run", ICON_FA_PLAY);
++      char pause_label[64];
++      if (studio_chinese) {
++        std::snprintf(pause_label, sizeof(pause_label), "%s  暂停###%s  Pause", ICON_FA_PAUSE, ICON_FA_PAUSE);
++      } else {
++        std::snprintf(pause_label, sizeof(pause_label), "%s  Pause", ICON_FA_PAUSE);
++      }
++      char run_label[64];
++      if (studio_chinese) {
++        std::snprintf(run_label, sizeof(run_label), "%s  运行###%s  Run", ICON_FA_PLAY, ICON_FA_PLAY);
++      } else {
++        std::snprintf(run_label, sizeof(run_label), "%s  Run", ICON_FA_PLAY);
++      }
+ 
+       bool paused = ctx.step_control->GetPauseState() != StepControl::PauseState::kUnpaused;
+       bool running = ctx.step_control->GetPauseState() == StepControl::PauseState::kUnpaused;
+@@ -818,7 +839,7 @@
+       }
+ 
+       ImGui::SetNextItemWidth(slider_w);
+-      if (ImGui::SliderInt("Speed", &slider_val, 0, max_idx, fmt)) {
++      if (ImGui::SliderInt(StudioText("Speed", "速度###Speed"), &slider_val, 0, max_idx, fmt)) {
+         SetSpeedIndex(ctx.step_control, *ctx.speed_index, max_idx - slider_val);
+       }
+       if (misaligned) {
+@@ -833,10 +854,18 @@
+       ImGui::Spacing();
+       ImGui::Separator();
+       ImGui::Spacing();
+-      char prev_label[32];
+-      std::snprintf(prev_label, sizeof(prev_label), "%s Step Back", ICON_FA_CARET_LEFT);
+-      char next_label[32];
+-      std::snprintf(next_label, sizeof(next_label), "%s Step Fwd", ICON_FA_CARET_RIGHT);
++      char prev_label[64];
++      if (studio_chinese) {
++        std::snprintf(prev_label, sizeof(prev_label), "%s  后退一帧###%s Step Back", ICON_FA_CARET_LEFT, ICON_FA_CARET_LEFT);
++      } else {
++        std::snprintf(prev_label, sizeof(prev_label), "%s Step Back", ICON_FA_CARET_LEFT);
++      }
++      char next_label[64];
++      if (studio_chinese) {
++        std::snprintf(next_label, sizeof(next_label), "%s  前进一帧###%s Step Fwd", ICON_FA_CARET_RIGHT, ICON_FA_CARET_RIGHT);
++      } else {
++        std::snprintf(next_label, sizeof(next_label), "%s Step Fwd", ICON_FA_CARET_RIGHT);
++      }
+ 
+       const float avail = ImGui::GetContentRegionAvail().x;
+       const float spacing = ImGui::GetStyle().ItemSpacing.x;
+@@ -873,7 +902,7 @@
+         }
+         std::string key_name = GetKeyframeName(ctx.model, *ctx.key_idx);
+         ImGui::SetNextItemWidth(slider_w);
+-        if (ImGui::BeginCombo("Keyframe", key_name.c_str())) {
++        if (ImGui::BeginCombo(StudioText("Keyframe", "关键帧###Keyframe"), key_name.c_str())) {
+           if (ImGui::Selectable("\xE2\x80\x94", (*ctx.key_idx == -1))) {
+             *ctx.key_idx = -1;
+             ctx.reset();
+@@ -893,9 +922,9 @@
+ 
+       // Keyframe buttons.
+       {
+-        char save_label[32];
++        char save_label[64];
+         std::snprintf(save_label, sizeof(save_label), "%s Save keyframe", ICON_FA_UPLOAD);
+-        char copy_label[32];
++        char copy_label[64];
+         std::snprintf(copy_label, sizeof(copy_label), "%s Copy keyframe", ICON_FA_COPY);
+ 
+         const float avail = ImGui::GetContentRegionAvail().x;
+@@ -924,7 +953,7 @@
+     // Thread control.
+     ImGui::SetNextItemWidth(slider_w);
+     ImGui::BeginDisabled(std::thread::hardware_concurrency() <= 1);
+-    if (ImGui::SliderInt("Threads", &(*ctx.nthread), 0, 8, "%d worker threads")) {
++    if (ImGui::SliderInt(StudioText("Threads", "线程数###Threads"), &(*ctx.nthread), 0, 8, StudioText("%d worker threads", "%d 个工作线程"))) {
+       (*ctx.update_threadpool) = true;
+     }
+     ImGui::EndDisabled();
+@@ -956,20 +985,20 @@
+ 
+ bool ThemeMenuGui(GuiTheme* theme) {
+   bool changed = false;
+-  if (ImGui::BeginMenu("Theme")) {
+-    if (ImGui::MenuItem("Light", nullptr, *theme == GuiTheme::kLight)) {
++  if (ImGui::BeginMenu(StudioText("Theme", "主题###Theme"))) {
++    if (ImGui::MenuItem(StudioText("Light", "浅色###Light"), nullptr, *theme == GuiTheme::kLight)) {
+       *theme = GuiTheme::kLight;
+       SetupTheme(*theme);
+       ImGui::GetIO().WantSaveIniSettings = true;
+       changed = true;
+     }
+-    if (ImGui::MenuItem("Dark", nullptr, *theme == GuiTheme::kDark)) {
++    if (ImGui::MenuItem(StudioText("Dark", "深色###Dark"), nullptr, *theme == GuiTheme::kDark)) {
+       *theme = GuiTheme::kDark;
+       SetupTheme(*theme);
+       ImGui::GetIO().WantSaveIniSettings = true;
+       changed = true;
+     }
+-    if (ImGui::MenuItem("Classic", nullptr, *theme == GuiTheme::kClassic)) {
++    if (ImGui::MenuItem(StudioText("Classic", "经典###Classic"), nullptr, *theme == GuiTheme::kClassic)) {
+       *theme = GuiTheme::kClassic;
+       SetupTheme(*theme);
+       ImGui::GetIO().WantSaveIniSettings = true;
+@@ -1278,7 +1307,7 @@
+     }
+   }
+   if (hot >= 0) {
+-    ImGui::SetTooltip("View from %s%s", bubbles[hot].sign > 0 ? "+" : "-",
++    ImGui::SetTooltip(StudioText("View from %s%s", "从 %s%s 视角观察"), bubbles[hot].sign > 0 ? "+" : "-",
+                       kAxisLabels[bubbles[hot].axis]);
+   }
+ 
+@@ -1355,7 +1384,7 @@
+ 
+   ImGui::Unindent(0.5f * ImGui::GetTreeNodeToLabelSpacing());
+   // State component names and tooltips.
+-  static constexpr const char* name_and_tooltip[mjNSTATE][2] = {
++  static constexpr const char* name_and_tooltip[][2] = {
+       {"TIME", "Time"},
+       {"QPOS", "Position"},
+       {"QVEL", "Velocity"},
+@@ -1372,14 +1401,8 @@
+       {"PLUGIN", "Plugin state"},
+       {"PLASTIC", "Plastic state"},
+   };
+-  static_assert(
+-      [] {
+-        for (const auto& row : name_and_tooltip) {
+-          if (row[0] == nullptr || row[1] == nullptr) return false;
+-        }
+-        return true;
+-      }(),
+-      "name_and_tooltip is missing a row for an mjtState component");
++  static_assert(std::size(name_and_tooltip) == mjNSTATE,
++                "name_and_tooltip is missing a row for an mjtState component");
+   static_assert(mjSTATE_INTEGRATION == (1 << mjNSTATE) - 1,
+                 "mjNSTATE does not match the number of mjtState components");
+ 
+@@ -1402,19 +1425,19 @@
+   // Buttons to select commonly used state signatures.
+   if (ImGui::BeginTable("##CommonSignatures", num_cols)) {
+     ImGui::TableNextColumn();
+-    if (ImGui::Button("Physics", size)) {
++    if (ImGui::Button(StudioText("Physics", "物理###Physics"), size)) {
+       state_sig = (state_sig == mjSTATE_PHYSICS) ? 0 : mjSTATE_PHYSICS;
+     }
+     ImGui::TableNextColumn();
+-    if (ImGui::Button("Full Physics", size)) {
++    if (ImGui::Button(StudioText("Full Physics", "完整物理###Full Physics"), size)) {
+       state_sig = (state_sig == mjSTATE_FULLPHYSICS) ? 0 : mjSTATE_FULLPHYSICS;
+     }
+     ImGui::TableNextColumn();
+-    if (ImGui::Button("User", size)) {
++    if (ImGui::Button(StudioText("User", "用户###User"), size)) {
+       state_sig = (state_sig == mjSTATE_USER) ? 0 : mjSTATE_USER;
+     }
+     ImGui::TableNextColumn();
+-    if (ImGui::Button("Integration", size)) {
++    if (ImGui::Button(StudioText("Integration", "积分###Integration"), size)) {
+       state_sig = (state_sig == mjSTATE_INTEGRATION) ? 0 : mjSTATE_INTEGRATION;
+     }
+     ImGui::EndTable();
+@@ -1441,9 +1464,9 @@
+                               ImGuiTableFlags_BordersV | ImGuiTableFlags_Resizable |
+                               ImGuiTableFlags_ScrollY,
+                           ImVec2(0, ImGui::GetTextLineHeightWithSpacing() * 20))) {
+-      ImGui::TableSetupColumn("Index");
+-      ImGui::TableSetupColumn("Name");
+-      ImGui::TableSetupColumn("Value", ImGuiTableColumnFlags_WidthStretch);
++      ImGui::TableSetupColumn(StudioText("Index", "索引###Index"));
++      ImGui::TableSetupColumn(StudioText("Name", "名称###Name"));
++      ImGui::TableSetupColumn(StudioText("Value", "数值###Value"), ImGuiTableColumnFlags_WidthStretch);
+       ImGui::TableSetupScrollFreeze(0, 1);
+       ImGui::TableHeadersRow();
+ 
+@@ -1498,8 +1521,8 @@
+   const float item_width = ImGui::GetWindowWidth() * .6f;
+   ImGui::PushItemWidth(item_width);
+ 
+-  ImGui::InputText("Field", field_name, field_len);
+-  ImGui::InputInt("Index", &field_index);
++  ImGui::InputText(StudioText("Field", "字段###Field"), field_name, field_len);
++  ImGui::InputInt(StudioText("Index", "索引###Index"), &field_index);
+   const mjtNum* value = static_cast<const mjtNum*>(GetValue(model, data, field_name, field_index));
+ 
+   ScopedStyle style;
+@@ -1508,12 +1531,12 @@
+   if (value) {
+     char buf[100];
+     int size = std::snprintf(buf, sizeof(buf), "%0.3f", *value);
+-    ImGui::InputText("Value", buf, size, ImGuiInputTextFlags_ReadOnly);
++    ImGui::InputText(StudioText("Value", "数值###Value"), buf, size, ImGuiInputTextFlags_ReadOnly);
+   } else {
+     ImGui::BeginDisabled();
+     style.Color(ImGuiCol_Text, ImColor(255, 0, 0, 255));
+     char buf[] = "Invalid field/index!";
+-    ImGui::InputText("Value", buf, sizeof(buf), ImGuiInputTextFlags_ReadOnly);
++    ImGui::InputText(StudioText("Value", "数值###Value"), buf, sizeof(buf), ImGuiInputTextFlags_ReadOnly);
+     ImGui::EndDisabled();
+   }
+ 
+@@ -1534,43 +1557,43 @@
+   auto& opt = spec ? spec->option : model->opt;
+ 
+   const char* opts0[] = {"Euler", "RK4", "implicit", "implicitfast", "discrete"};
+-  ImGui::Combo("Integrator", &opt.integrator, opts0, IM_ARRAYSIZE(opts0));
++  ImGui::Combo(StudioText("Integrator", "积分器###Integrator"), &opt.integrator, opts0, IM_ARRAYSIZE(opts0));
+ 
+   const char* opts1[] = {"Pyramidal", "Elliptic"};
+-  ImGui::Combo("Cone", &opt.cone, opts1, IM_ARRAYSIZE(opts1));
++  ImGui::Combo(StudioText("Cone", "摩擦锥###Cone"), &opt.cone, opts1, IM_ARRAYSIZE(opts1));
+ 
+   const char* opts2[] = {"Dense", "Sparse", "Auto"};
+-  ImGui::Combo("Jacobian", &opt.jacobian, opts2, IM_ARRAYSIZE(opts2));
++  ImGui::Combo(StudioText("Jacobian", "雅可比矩阵###Jacobian"), &opt.jacobian, opts2, IM_ARRAYSIZE(opts2));
+ 
+   const char* opts3[] = {"PGS", "CG", "Newton"};
+-  ImGui::Combo("Solver", &opt.solver, opts3, IM_ARRAYSIZE(opts3));
+-
+-  if (SectionHeader("Algorithmic Parameters", ImGuiTreeNodeFlags_DefaultOpen)) {
+-    ImGui_LogStepper("Timestep", &opt.timestep, {0, 1});
+-    ImGui_Input("Iterations", &opt.iterations, {0, 1000, 1, 10});
+-    ImGui_LogStepper("Tolerance", &opt.tolerance, {.min = 0.0, .max = 1.0, .zero_below = 1e-10});
+-    ImGui_Input("LS Iter", &opt.ls_iterations, {0, 100, 1, 0.1});
+-    ImGui_LogStepper("LS Tol", &opt.ls_tolerance, {.min = 0.0, .max = 0.1, .zero_below = 1e-4});
+-    ImGui_Input("Noslip Iter", &opt.noslip_iterations, {0, 1000, 1, 100});
+-    ImGui_LogStepper("Noslip Tol", &opt.noslip_tolerance,
++  ImGui::Combo(StudioText("Solver", "求解器###Solver"), &opt.solver, opts3, IM_ARRAYSIZE(opts3));
++
++  if (SectionHeader(StudioText("Algorithmic Parameters", "算法参数###Algorithmic Parameters"), ImGuiTreeNodeFlags_DefaultOpen)) {
++    ImGui_LogStepper(StudioText("Timestep", "仿真步长###Timestep"), &opt.timestep, {0, 1});
++    ImGui_Input(StudioText("Iterations", "迭代次数###Iterations"), &opt.iterations, {0, 1000, 1, 10});
++    ImGui_LogStepper(StudioText("Tolerance", "容差###Tolerance"), &opt.tolerance, {.min = 0.0, .max = 1.0, .zero_below = 1e-10});
++    ImGui_Input(StudioText("LS Iter", "LS 迭代###LS Iter"), &opt.ls_iterations, {0, 100, 1, 0.1});
++    ImGui_LogStepper(StudioText("LS Tol", "LS 容差###LS Tol"), &opt.ls_tolerance, {.min = 0.0, .max = 0.1, .zero_below = 1e-4});
++    ImGui_Input(StudioText("Noslip Iter", "Noslip 迭代###Noslip Iter"), &opt.noslip_iterations, {0, 1000, 1, 100});
++    ImGui_LogStepper(StudioText("Noslip Tol", "Noslip 容差###Noslip Tol"), &opt.noslip_tolerance,
+                      {.min = 0.0, .max = 1.0, .zero_below = 1e-8});
+-    ImGui_Input("CCD Iter", &opt.ccd_iterations, {0, 1000, 1, 100});
+-    ImGui_LogStepper("CCD Tol", &opt.ccd_tolerance, {.min = 0.0, .max = 1.0, .zero_below = 1e-8});
+-    ImGui_LogStepper("Sleep Tol", &opt.sleep_tolerance,
++    ImGui_Input(StudioText("CCD Iter", "CCD 迭代###CCD Iter"), &opt.ccd_iterations, {0, 1000, 1, 100});
++    ImGui_LogStepper(StudioText("CCD Tol", "CCD 容差###CCD Tol"), &opt.ccd_tolerance, {.min = 0.0, .max = 1.0, .zero_below = 1e-8});
++    ImGui_LogStepper(StudioText("Sleep Tol", "休眠容差###Sleep Tol"), &opt.sleep_tolerance,
+                      {.min = 0.0, .max = 1.0, .zero_below = 1e-6});
+-    ImGui_Input("SDF Iter", &opt.sdf_iterations, {1, 20, 1, 10});
+-    ImGui_Input("SDF Init", &opt.sdf_initpoints, {1, 100, 1, 10});
++    ImGui_Input(StudioText("SDF Iter", "SDF 迭代###SDF Iter"), &opt.sdf_iterations, {1, 20, 1, 10});
++    ImGui_Input(StudioText("SDF Init", "SDF 初始点###SDF Init"), &opt.sdf_initpoints, {1, 100, 1, 10});
+     ImGui::TreePop();
+   }
+ 
+-  if (SectionHeader("Physical Parameters")) {
++  if (SectionHeader(StudioText("Physical Parameters", "物理参数###Physical Parameters"))) {
+     // Viscous posing mode toggle: disables gravity and passive springs, adds
+     // viscosity. All changes are directly visible in the parameters below.
+     {
+       constexpr mjtNum kPosingViscosity = 10;
+       bool active = (opt.disableflags & mjDSBL_GRAVITY) && (opt.disableflags & mjDSBL_SPRING) &&
+                     (opt.viscosity >= kPosingViscosity);
+-      if (ImGui_ButtonToggle("Viscous posing mode", &active)) {
++      if (ImGui_ButtonToggle(StudioText("Viscous posing mode", "黏性姿态调整模式###Viscous posing mode"), &active)) {
+         if (active) {
+           opt.disableflags |= mjDSBL_GRAVITY;
+           opt.disableflags |= mjDSBL_SPRING;
+@@ -1587,16 +1610,16 @@
+     }
+     ImGui::Spacing();
+ 
+-    ImGui_InputN("Gravity", opt.gravity, 3);
+-    ImGui_InputN("Wind", opt.wind, 3);
+-    ImGui_InputN("Magnetic", opt.magnetic, 3);
+-    ImGui_Input("Density", &opt.density, {.min = 0.0});
+-    ImGui_Input("Viscosity", &opt.viscosity, {.min = 0.0});
+-    ImGui_LogStepper("Imp Ratio", &opt.impratio, {.min = 0.0});
++    ImGui_InputN(StudioText("Gravity", "重力###Gravity"), opt.gravity, 3);
++    ImGui_InputN(StudioText("Wind", "风速###Wind"), opt.wind, 3);
++    ImGui_InputN(StudioText("Magnetic", "磁场###Magnetic"), opt.magnetic, 3);
++    ImGui_Input(StudioText("Density", "密度###Density"), &opt.density, {.min = 0.0});
++    ImGui_Input(StudioText("Viscosity", "粘度###Viscosity"), &opt.viscosity, {.min = 0.0});
++    ImGui_LogStepper(StudioText("Imp Ratio", "阻抗比###Imp Ratio"), &opt.impratio, {.min = 0.0});
+     ImGui::TreePop();
+   };
+ 
+-  if (SectionHeader("Flags", ImGuiTreeNodeFlags_DefaultOpen)) {
++  if (SectionHeader(StudioText("Flags", "标志###Flags"), ImGuiTreeNodeFlags_DefaultOpen)) {
+     if (ImGui::BeginTable("##PhysicsFlagsTable", num_cols)) {
+       const ImVec2 size = GetFlexElementSize(num_cols);
+       for (int i = 0; i < mjNDISABLE; ++i) {
+@@ -1614,15 +1637,15 @@
+     ImGui::TreePop();
+   }
+ 
+-  if (SectionHeader("Contact Override")) {
+-    ImGui_Input("Margin", &opt.o_margin, {.min = 0.0});
+-    ImGui_InputN("Sol Imp", opt.o_solimp, 5, {.format = "%0.3f"});
+-    ImGui_InputN("Sol Ref", opt.o_solref, 2, {.format = "%0.3f"});
+-    ImGui_InputN("Friction", opt.o_friction, 5, {.format = "%.3f"});
++  if (SectionHeader(StudioText("Contact Override", "接触参数覆盖###Contact Override"))) {
++    ImGui_Input(StudioText("Margin", "裕度###Margin"), &opt.o_margin, {.min = 0.0});
++    ImGui_InputN(StudioText("Sol Imp", "求解器阻抗###Sol Imp"), opt.o_solimp, 5, {.format = "%0.3f"});
++    ImGui_InputN(StudioText("Sol Ref", "求解器参考###Sol Ref"), opt.o_solref, 2, {.format = "%0.3f"});
++    ImGui_InputN(StudioText("Friction", "摩擦###Friction"), opt.o_friction, 5, {.format = "%.3f"});
+     ImGui::TreePop();
+   }
+ 
+-  if (SectionHeader("Actuator Groups")) {
++  if (SectionHeader(StudioText("Actuator Groups", "执行器分组###Actuator Groups"))) {
+     if (ImGui::BeginTable("##ActuatorGroupsTable", num_cols)) {
+       const ImVec2 size = GetFlexElementSize(num_cols);
+       for (int i = 0; i < 6; ++i) {
+@@ -1652,111 +1675,111 @@
+   const float item_width = ImGui::GetWindowWidth() * .6f;
+   ImGui::PushItemWidth(item_width);
+ 
+-  ImGui::SliderInt("Tree depth", &vis_options->bvh_depth, 0, 20);
+-  ImGui::SliderInt("Flex layer", &vis_options->flex_layer, 0, 10);
+-
+-  if (SectionHeader("Headlight")) {
++  ImGui::SliderInt(StudioText("Tree depth", "树深度###Tree depth"), &vis_options->bvh_depth, 0, 20);
++  ImGui::SliderInt(StudioText("Flex layer", "柔性体层级###Flex layer"), &vis_options->flex_layer, 0, 10);
++
++  if (SectionHeader(StudioText("Headlight", "头灯###Headlight"))) {
+     const char* opts[] = {"Off", "On", "Auto"};
+-    ImGui::Combo("Active", &vis.headlight.active, opts, IM_ARRAYSIZE(opts));
+-    ImGui::ColorEdit3("Ambient", vis.headlight.ambient);
+-    ImGui::ColorEdit3("Diffuse", vis.headlight.diffuse);
+-    ImGui::ColorEdit3("Specular", vis.headlight.specular);
++    ImGui::Combo(StudioText("Active", "启用###Active"), &vis.headlight.active, opts, IM_ARRAYSIZE(opts));
++    ImGui::ColorEdit3(StudioText("Ambient", "环境光###Ambient"), vis.headlight.ambient);
++    ImGui::ColorEdit3(StudioText("Diffuse", "漫反射###Diffuse"), vis.headlight.diffuse);
++    ImGui::ColorEdit3(StudioText("Specular", "高光###Specular"), vis.headlight.specular);
+     ImGui::TreePop();
+   }
+-  if (SectionHeader("Free Camera")) {
++  if (SectionHeader(StudioText("Free Camera", "自由相机###Free Camera"))) {
+     if (ImGui_SwitchToggle("Orthographic", &camera->orthographic)) {
+       vis.global.orthographic = camera->orthographic;
+     }
+-    ImGui_Input("FOV", &vis.global.fovy, {.format = "%0.2f"});
+-    ImGui_InputN("Center", stat.center, 3, {.format = "%0.2f"});
+-    ImGui_Input("Azimuth", &vis.global.azimuth, {.format = "%0.2f"});
+-    ImGui_Input("Elevation", &vis.global.elevation, {.format = "%0.2f"});
+-    if (ImGui::Button("Align")) {
++    ImGui_Input(StudioText("FOV", "视场角###FOV"), &vis.global.fovy, {.format = "%0.2f"});
++    ImGui_InputN(StudioText("Center", "中心###Center"), stat.center, 3, {.format = "%0.2f"});
++    ImGui_Input(StudioText("Azimuth", "方位角###Azimuth"), &vis.global.azimuth, {.format = "%0.2f"});
++    ImGui_Input(StudioText("Elevation", "仰角###Elevation"), &vis.global.elevation, {.format = "%0.2f"});
++    if (ImGui::Button(StudioText("Align", "对齐###Align"))) {
+       mjv_defaultFreeCamera(model, camera);
+     }
+     ImGui::TreePop();
+   }
+-  if (SectionHeader("Global")) {
+-    ImGui_Input("Extent", &stat.extent);
++  if (SectionHeader(StudioText("Global", "全局###Global"))) {
++    ImGui_Input(StudioText("Extent", "范围###Extent"), &stat.extent);
+     const char* opts[] = {"Box", "Ellipsoid"};
+-    ImGui::SliderInt("Inertia", &vis.global.ellipsoidinertia, 0, 1,
++    ImGui::SliderInt(StudioText("Inertia", "惯量###Inertia"), &vis.global.ellipsoidinertia, 0, 1,
+                      opts[vis.global.ellipsoidinertia]);
+-    ImGui_ButtonToggle("BVH active", &vis.global.bvactive);
++    ImGui_ButtonToggle(StudioText("BVH active", "BVH 激活###BVH active"), &vis.global.bvactive);
+     ImGui::TreePop();
+   }
+-  if (SectionHeader("Quality")) {
+-    ImGui_LogStepper("Shadow size", &vis.quality.shadowsize, {.min = 8});
+-    ImGui_Input("Offsamples", &vis.quality.offsamples, {.min = 0});
+-    ImGui_Input("Slices", &vis.quality.numslices, {.min = 1});
+-    ImGui_Input("Stacks", &vis.quality.numstacks, {.min = 1});
+-    ImGui_Input("Quads", &vis.quality.numquads, {.min = 1});
++  if (SectionHeader(StudioText("Quality", "质量###Quality"))) {
++    ImGui_LogStepper(StudioText("Shadow size", "阴影尺寸###Shadow size"), &vis.quality.shadowsize, {.min = 8});
++    ImGui_Input(StudioText("Offsamples", "离屏采样数###Offsamples"), &vis.quality.offsamples, {.min = 0});
++    ImGui_Input(StudioText("Slices", "切片数###Slices"), &vis.quality.numslices, {.min = 1});
++    ImGui_Input(StudioText("Stacks", "堆叠数###Stacks"), &vis.quality.numstacks, {.min = 1});
++    ImGui_Input(StudioText("Quads", "四边形数###Quads"), &vis.quality.numquads, {.min = 1});
+     ImGui::TreePop();
+   }
+-  if (SectionHeader("Mapping")) {
++  if (SectionHeader(StudioText("Mapping", "映射###Mapping"))) {
+     ImGui::PushItemWidth(ImGui::GetWindowWidth() * 0.3f);
+-    ImGui_Input("Stiffness", &vis.map.stiffness);
+-    ImGui_Input("Rot stiffness", &vis.map.stiffnessrot);
+-    ImGui_Input("Force", &vis.map.force);
+-    ImGui_Input("Torque", &vis.map.torque);
+-    ImGui_Input("Alpha", &vis.map.alpha);
+-    ImGui_Input("Fog start", &vis.map.fogstart);
+-    ImGui_Input("Fog end", &vis.map.fogend);
+-    ImGui_Input("Z near", &vis.map.znear);
+-    ImGui_Input("Z far", &vis.map.zfar);
+-    ImGui_Input("Haze", &vis.map.haze);
+-    ImGui_Input("Shadow clip", &vis.map.shadowclip);
+-    ImGui_Input("Shadow scale", &vis.map.shadowscale);
++    ImGui_Input(StudioText("Stiffness", "刚度###Stiffness"), &vis.map.stiffness);
++    ImGui_Input(StudioText("Rot stiffness", "旋转刚度###Rot stiffness"), &vis.map.stiffnessrot);
++    ImGui_Input(StudioText("Force", "力###Force"), &vis.map.force);
++    ImGui_Input(StudioText("Torque", "力矩###Torque"), &vis.map.torque);
++    ImGui_Input(StudioText("Alpha", "透明度###Alpha"), &vis.map.alpha);
++    ImGui_Input(StudioText("Fog start", "雾化起始###Fog start"), &vis.map.fogstart);
++    ImGui_Input(StudioText("Fog end", "雾化终止###Fog end"), &vis.map.fogend);
++    ImGui_Input(StudioText("Z near", "近裁剪面###Z near"), &vis.map.znear);
++    ImGui_Input(StudioText("Z far", "远裁剪面###Z far"), &vis.map.zfar);
++    ImGui_Input(StudioText("Haze", "薄雾###Haze"), &vis.map.haze);
++    ImGui_Input(StudioText("Shadow clip", "阴影裁剪###Shadow clip"), &vis.map.shadowclip);
++    ImGui_Input(StudioText("Shadow scale", "阴影缩放###Shadow scale"), &vis.map.shadowscale);
+     ImGui::PopItemWidth();
+     ImGui::TreePop();
+   }
+-  if (SectionHeader("Scale")) {
++  if (SectionHeader(StudioText("Scale", "缩放###Scale"))) {
+     ImGui::PushItemWidth(ImGui::GetWindowWidth() * 0.3f);
+-    ImGui_Input("All (meansize)", &stat.meansize, {.format = "%0.3f"});
+-    ImGui_Input("Force width", &vis.scale.forcewidth);
+-    ImGui_Input("Contact width", &vis.scale.contactwidth);
+-    ImGui_Input("Contact height", &vis.scale.contactheight);
+-    ImGui_Input("Connect", &vis.scale.connect);
+-    ImGui_Input("Com", &vis.scale.com);
+-    ImGui_Input("Camera", &vis.scale.camera);
+-    ImGui_Input("Light", &vis.scale.light);
+-    ImGui_Input("Select point", &vis.scale.selectpoint);
+-    ImGui_Input("Joint length", &vis.scale.jointlength);
+-    ImGui_Input("Joint width", &vis.scale.jointwidth);
+-    ImGui_Input("Actuator length", &vis.scale.actuatorlength);
+-    ImGui_Input("Actuator width", &vis.scale.actuatorwidth);
+-    ImGui_Input("Frame length", &vis.scale.framelength);
+-    ImGui_Input("Frame width", &vis.scale.framewidth);
+-    ImGui_Input("Constraint", &vis.scale.constraint);
+-    ImGui_Input("Slider-crank", &vis.scale.slidercrank);
++    ImGui_Input(StudioText("All (meansize)", "全部 (meansize)###All (meansize)"), &stat.meansize, {.format = "%0.3f"});
++    ImGui_Input(StudioText("Force width", "受力线宽###Force width"), &vis.scale.forcewidth);
++    ImGui_Input(StudioText("Contact width", "接触宽度###Contact width"), &vis.scale.contactwidth);
++    ImGui_Input(StudioText("Contact height", "接触高度###Contact height"), &vis.scale.contactheight);
++    ImGui_Input(StudioText("Connect", "连接###Connect"), &vis.scale.connect);
++    ImGui_Input(StudioText("Com", "质心###Com"), &vis.scale.com);
++    ImGui_Input(StudioText("Camera", "相机###Camera"), &vis.scale.camera);
++    ImGui_Input(StudioText("Light", "浅色###Light"), &vis.scale.light);
++    ImGui_Input(StudioText("Select point", "选择点###Select point"), &vis.scale.selectpoint);
++    ImGui_Input(StudioText("Joint length", "关节长度###Joint length"), &vis.scale.jointlength);
++    ImGui_Input(StudioText("Joint width", "关节宽度###Joint width"), &vis.scale.jointwidth);
++    ImGui_Input(StudioText("Actuator length", "执行器长度###Actuator length"), &vis.scale.actuatorlength);
++    ImGui_Input(StudioText("Actuator width", "执行器宽度###Actuator width"), &vis.scale.actuatorwidth);
++    ImGui_Input(StudioText("Frame length", "坐标系长度###Frame length"), &vis.scale.framelength);
++    ImGui_Input(StudioText("Frame width", "坐标系宽度###Frame width"), &vis.scale.framewidth);
++    ImGui_Input(StudioText("Constraint", "约束###Constraint"), &vis.scale.constraint);
++    ImGui_Input(StudioText("Slider-crank", "曲柄滑块###Slider-crank"), &vis.scale.slidercrank);
+     ImGui::PopItemWidth();
+     ImGui::TreePop();
+   }
+   if (ImGui::TreeNodeEx("Colors")) {
+-    ImGui::ColorEdit4("Fog", vis.rgba.fog);
+-    ImGui::ColorEdit4("Haze", vis.rgba.haze);
+-    ImGui::ColorEdit4("Force", vis.rgba.force);
+-    ImGui::ColorEdit4("Inertia", vis.rgba.inertia);
+-    ImGui::ColorEdit4("Joint", vis.rgba.joint);
+-    ImGui::ColorEdit4("Actuator", vis.rgba.actuator);
+-    ImGui::ColorEdit4("Act. Negative", vis.rgba.actuatornegative);
+-    ImGui::ColorEdit4("Act. Positive", vis.rgba.actuatorpositive);
+-    ImGui::ColorEdit4("Center of Mass", vis.rgba.com);
+-    ImGui::ColorEdit4("Camera", vis.rgba.camera);
+-    ImGui::ColorEdit4("Light", vis.rgba.light);
+-    ImGui::ColorEdit4("Select Point", vis.rgba.selectpoint);
+-    ImGui::ColorEdit4("Auto Connect", vis.rgba.connect);
+-    ImGui::ColorEdit4("Contact Point", vis.rgba.contactpoint);
+-    ImGui::ColorEdit4("Contact Force", vis.rgba.contactforce);
+-    ImGui::ColorEdit4("Contact Friction", vis.rgba.contactfriction);
+-    ImGui::ColorEdit4("Contact Torque", vis.rgba.contacttorque);
+-    ImGui::ColorEdit4("Contact Gap", vis.rgba.contactgap);
+-    ImGui::ColorEdit4("Range Finder", vis.rgba.rangefinder);
+-    ImGui::ColorEdit4("Constraint", vis.rgba.constraint);
+-    ImGui::ColorEdit4("Slider Crank", vis.rgba.slidercrank);
+-    ImGui::ColorEdit4("Crank Broken", vis.rgba.crankbroken);
+-    ImGui::ColorEdit4("Frustum", vis.rgba.frustum);
+-    ImGui::ColorEdit4("Bounding Vol.", vis.rgba.bv);
+-    ImGui::ColorEdit4("BV Active", vis.rgba.bvactive);
++    ImGui::ColorEdit4(StudioText("Fog", "雾化###Fog"), vis.rgba.fog);
++    ImGui::ColorEdit4(StudioText("Haze", "薄雾###Haze"), vis.rgba.haze);
++    ImGui::ColorEdit4(StudioText("Force", "力###Force"), vis.rgba.force);
++    ImGui::ColorEdit4(StudioText("Inertia", "惯量###Inertia"), vis.rgba.inertia);
++    ImGui::ColorEdit4(StudioText("Joint", "关节###Joint"), vis.rgba.joint);
++    ImGui::ColorEdit4(StudioText("Actuator", "执行器###Actuator"), vis.rgba.actuator);
++    ImGui::ColorEdit4(StudioText("Act. Negative", "执行器负向###Act. Negative"), vis.rgba.actuatornegative);
++    ImGui::ColorEdit4(StudioText("Act. Positive", "执行器正向###Act. Positive"), vis.rgba.actuatorpositive);
++    ImGui::ColorEdit4(StudioText("Center of Mass", "质心###Center of Mass"), vis.rgba.com);
++    ImGui::ColorEdit4(StudioText("Camera", "相机###Camera"), vis.rgba.camera);
++    ImGui::ColorEdit4(StudioText("Light", "浅色###Light"), vis.rgba.light);
++    ImGui::ColorEdit4(StudioText("Select Point", "选择点###Select Point"), vis.rgba.selectpoint);
++    ImGui::ColorEdit4(StudioText("Auto Connect", "自动连接###Auto Connect"), vis.rgba.connect);
++    ImGui::ColorEdit4(StudioText("Contact Point", "接触点###Contact Point"), vis.rgba.contactpoint);
++    ImGui::ColorEdit4(StudioText("Contact Force", "接触力###Contact Force"), vis.rgba.contactforce);
++    ImGui::ColorEdit4(StudioText("Contact Friction", "接触摩擦力###Contact Friction"), vis.rgba.contactfriction);
++    ImGui::ColorEdit4(StudioText("Contact Torque", "接触力矩###Contact Torque"), vis.rgba.contacttorque);
++    ImGui::ColorEdit4(StudioText("Contact Gap", "接触间隙###Contact Gap"), vis.rgba.contactgap);
++    ImGui::ColorEdit4(StudioText("Range Finder", "测距仪###Range Finder"), vis.rgba.rangefinder);
++    ImGui::ColorEdit4(StudioText("Constraint", "约束###Constraint"), vis.rgba.constraint);
++    ImGui::ColorEdit4(StudioText("Slider Crank", "曲柄滑块###Slider Crank"), vis.rgba.slidercrank);
++    ImGui::ColorEdit4(StudioText("Crank Broken", "曲柄断裂###Crank Broken"), vis.rgba.crankbroken);
++    ImGui::ColorEdit4(StudioText("Frustum", "视锥体###Frustum"), vis.rgba.frustum);
++    ImGui::ColorEdit4(StudioText("Bounding Vol.", "包围体###Bounding Vol."), vis.rgba.bv);
++    ImGui::ColorEdit4(StudioText("BV Active", "BV 激活###BV Active"), vis.rgba.bvactive);
+     ImGui::TreePop();
+   }
+ 
+@@ -1834,8 +1857,8 @@
+   step_control->GetNoiseParameters(noise_scale, noise_rate);
+   const float item_width = ImGui::GetWindowWidth() * .6f;
+   ImGui::PushItemWidth(item_width);
+-  ImGui::SliderFloat("Noise scale", &noise_scale, 0, 1);
+-  ImGui::SliderFloat("Noise rate", &noise_rate, 0, 4);
++  ImGui::SliderFloat(StudioText("Noise scale", "噪声尺度###Noise scale"), &noise_scale, 0, 1);
++  ImGui::SliderFloat(StudioText("Noise rate", "噪声速率###Noise rate"), &noise_rate, 0, 4);
+   ImGui::PopItemWidth();
+   step_control->SetNoiseParameters(noise_scale, noise_rate);
+ }
+@@ -1902,7 +1925,7 @@
+ }
+ 
+ void ControlsGui(const mjModel* model, mjData* data, const mjvOption* vis_options) {
+-  if (ImGui::Button("Clear All")) {
++  if (ImGui::Button(StudioText("Clear All", "全部清除###Clear All"))) {
+     mj_resetCtrl(model, data);
+   }
+ 
+@@ -2141,21 +2164,21 @@
+   ImGui::SetColumnWidth(0, ImGui::GetWindowWidth() * 0.4f);
+   ImGui::SetColumnWidth(1, ImGui::GetWindowWidth() * 0.6f);
+ 
+-  ImGui::Text("Time");
+-  ImGui::Text("Size");
++  ImGui::Text(StudioText("Time", "时间"));
++  ImGui::Text(StudioText("Size", "规模"));
+   ImGui::Text("CPU");
+-  ImGui::Text("Solver");
++  ImGui::Text(StudioText("Solver", "求解器"));
+   ImGui::Text("FPS");
+   ImGui::Text("GPU");
+-  ImGui::Text("Memory");
++  ImGui::Text(StudioText("Memory", "内存"));
+   if (model->opt.enableflags & mjENBL_ENERGY) {
+-    ImGui::Text("Energy");
++    ImGui::Text(StudioText("Energy", "能量"));
+   }
+   if (model->opt.enableflags & mjENBL_FWDINV) {
+-    ImGui::Text("FwdInv");
++    ImGui::Text(StudioText("FwdInv", "前向逆向"));
+   }
+   if (!(model->opt.disableflags & mjDSBL_ISLAND)) {
+-    ImGui::Text("Islands");
++    ImGui::Text(StudioText("Islands", "计算岛"));
+   }
+ 
+   ImGui::NextColumn();
+--- a/studio/ux/gui_spec.cc
++++ b/studio/ux/gui_spec.cc
+@@ -13,6 +13,7 @@
+ // limitations under the License.
+ 
+ #include "studio/ux/gui_spec.h"
++#include "studio/ux/studio_zh.h"
+ 
+ #include <string>
+ #include <string_view>
+@@ -225,7 +226,7 @@
+   style.Var(ImGuiStyleVar_FramePadding, ImVec2(4, 0));
+   style.Color(ImGuiCol_Border, ImGuiCol_WindowBg);
+ 
+-  if (SectionHeader("Body Tree", flags, 0.65f)) {
++  if (SectionHeader(StudioText("Body Tree", "刚体树###Body Tree"), flags, 0.65f)) {
+     mjsElement* root = mjs_firstElement(spec, mjOBJ_BODY);
+     if (root) {
+       mjsBody* body = mjs_asBody(root);
+@@ -243,7 +244,7 @@
+   ImGui::PushID("$spec$");
+ 
+   // Non-tree elements.
+-  if (SectionHeader("Elements", flags, 0.65f)) {
++  if (SectionHeader(StudioText("Elements", "元素###Elements"), flags, 0.65f)) {
+     list("Actuators", mjOBJ_ACTUATOR);
+     list("Sensors", mjOBJ_SENSOR);
+     list("Flexes", mjOBJ_FLEX);
+@@ -260,7 +261,7 @@
+   }
+ 
+   // Assets.
+-  if (SectionHeader("Assets", flags, 0.65f)) {
++  if (SectionHeader(StudioText("Assets", "资源###Assets"), flags, 0.65f)) {
+     list("Meshes", mjOBJ_MESH);
+     list("Height Fields", mjOBJ_HFIELD);
+     list("Skins", mjOBJ_SKIN);
+--- a/studio/ux/imgui_widgets.h
++++ b/studio/ux/imgui_widgets.h
+@@ -494,9 +494,13 @@
+   style.Color(ImGuiCol_Button, ImGui::GetStyle().Colors[color]);
+   style.Var(ImGuiStyleVar_ButtonTextAlign, ImVec2(0.0f, 0.5f));
+ 
+-  const std::string txt = std::string(" ") +
+-                          std::string(*boolean ? ICON_FA_CHECK_SQUARE_O : ICON_FA_SQUARE_O) + "  " +
+-                          label;
++  const std::string prefix = std::string(" ") +
++                             (*boolean ? ICON_FA_CHECK_SQUARE_O : ICON_FA_SQUARE_O) + "  ";
++  std::string txt = prefix + label;
++  const size_t id = txt.find("###");
++  if (id != std::string::npos) {
++    txt.insert(id + 3, prefix);
++  }
+   if (ImGui::Button(txt.c_str(), size)) {
+     *boolean = !(*boolean);
+     return true;
+@@ -652,7 +656,7 @@
+   ImGui::PopButtonRepeat();
+ 
+   ImGui::SameLine(0, spacing);
+-  ImGui::TextUnformatted(name);
++  ImGui::TextUnformatted(name, ImGui::FindRenderedTextEnd(name));
+   ImGui::PopID();
+   return changed;
+ }
+@@ -721,7 +725,8 @@
+   // Draw label centered.
+   const ImVec2 text_pos(pos.x + (btn_size.x - label_size.x) * 0.5f,
+                         pos.y + (btn_size.y - label_size.y) * 0.5f);
+-  dl->AddText(text_pos, ImGui::GetColorU32(ImGuiCol_Text), label);
++  dl->AddText(text_pos, ImGui::GetColorU32(ImGuiCol_Text), label,
++              ImGui::FindRenderedTextEnd(label));
+ 
+   return clicked;
+ }
+--- /dev/null
++++ b/studio/ux/studio_zh.h
+@@ -0,0 +1,15 @@
++// Simplified Chinese display strings for Windows MuJoCo Studio 4.0.1.
++#ifndef STUDIO_UX_STUDIO_ZH_H_
++#define STUDIO_UX_STUDIO_ZH_H_
++
++namespace mujoco::studio {
++
++inline bool studio_chinese = true;
++
++inline const char* StudioText(const char* english, const char* chinese) {
++  return studio_chinese ? chinese : english;
++}
++
++}  // namespace mujoco::studio
++
++#endif  // STUDIO_UX_STUDIO_ZH_H_

@@ -1,0 +1,128 @@
+{
+  "date": "2026-11-18",
+  "installed_runtime": {
+    "version": "1.5.11",
+    "url": "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.11-6132547114106880/windows-x64/cli_windows_x64.exe",
+    "sha512": "7de2a90b3a351c5c1d089b50a773d4fc455062870fa62fc4d50ee2779d7b9f1b630a7025c31163671f6c82ae0426aeda838f98f67270a50fdd2c7de2f2d7eb3f",
+    "matches_official_manifest": true,
+    "bytes": 234827416,
+    "elapsed_seconds": 185.11
+  },
+  "official_manifest": {
+    "version": "1.5.11",
+    "url": "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.11-6132547114106880/windows-x64/cli_windows_x64.exe",
+    "sha512": "7de2a90b3a351c5c1d089b50a773d4fc455062870fa62fc4d50ee2779d7b9f1b630a7025c31163671f6c82ae0426aeda838f98f67270a50fdd2c7de2f2d7eb3f"
+  },
+  "changelog_url": "https://github.com/google-antigravity/antigravity-cli/blob/main/CHANGELOG.md",
+  "changelog_excerpts": [
+    "- Improved rate-limit handling: when the model API asks the CLI to wait before retrying, the CLI now waits and retries for delays of up to 4 minutes instead of stopping the turn when the delay is longer than 30 seconds, so per-minute rate and capacity limits no longer end your turn, while spend-cap, prepaid-balance, and weekly quota errors now stop the turn right away.",
+    "- Fixed agent turns failing when a network connection silently went stale or the network dropped a shared HTTP/2 connection, for example with `http2: client connection force closed via ClientConn.Close` or after a socket write error; model requests now retry on a fresh connection and, if retries run out, show the CLI's network error message. Slow model responses also no longer time out after 60 seconds when an organization's admin settings configure a proxy or custom CA certificate.",
+    "- Changed headless `-p` runs without `--print-timeout` to wait for background tasks to finish, where they previously stopped them after a hidden 30-minute limit and exited with success; when `--print-timeout` cuts a turn short, the run now exits with code `3`, prints an `AGY_ERROR` line naming the tasks it terminated, and writes a `[agy] print timeout after ...` line to stderr.",
+    "- Added a `finished_reason` field to the result of `--output-format json` and `stream-json` runs that says why a turn ended early, `print_timeout` when `--print-timeout` expired and the response is partial, `interrupted` when the run was canceled such as with `Ctrl+C`, or `error` for any other failure, so scripts can tell a cut-off answer from a complete one; the field is omitted when the turn finishes normally."
+  ],
+  "community_links": [
+    "https://github.com/google-antigravity/antigravity-cli/issues/1635",
+    "https://github.com/google-antigravity/antigravity-cli/issues/1012",
+    "https://github.com/google-antigravity/antigravity-cli/issues/1255"
+  ],
+  "success_check": {
+    "response_completed": true,
+    "failures": [],
+    "exit_code": 0,
+    "finished_reason": null,
+    "cli_print_timeout": false,
+    "watchdog_timeout": false,
+    "tool_events": [],
+    "result": {
+      "conversation_id": "d2fe6f7e-9bc8-4b9e-9042-5e6f07ccb339",
+      "status": "SUCCESS",
+      "response": "SRTP_CALL_OK\n",
+      "duration_seconds": 105.3809542,
+      "num_turns": 1,
+      "usage": {
+        "input_tokens": 24211,
+        "output_tokens": 171,
+        "thinking_tokens": 165,
+        "cache_read_tokens": 0,
+        "total_tokens": 24382
+      }
+    },
+    "pid": 49296,
+    "model": "gemini-3.8-flash-high",
+    "cli_version": "1.5.11",
+    "timeout_seconds": 360,
+    "conversation": null,
+    "elapsed_seconds": 118.57,
+    "logs": "D:\\Agent\\Chatgpt\\SRTP\\work\\antigravity-runs\\20261118T153401Z-df850629"
+  },
+  "intentional_timeout_check": {
+    "response_completed": false,
+    "failures": [
+      "cli_print_timeout",
+      "nonzero_exit",
+      "finished_reason:print_timeout",
+      "agy_error",
+      "missing_success_result",
+      "empty_response",
+      "unexpected_reply"
+    ],
+    "exit_code": 3,
+    "finished_reason": "print_timeout",
+    "cli_print_timeout": true,
+    "watchdog_timeout": false,
+    "tool_events": [],
+    "result": {
+      "conversation_id": "09389ca7-0d21-4dcd-a6d1-46cadbeb5606",
+      "status": "ERROR",
+      "response": "",
+      "error": "print timeout after 1s with the turn still in progress; the response is partial",
+      "duration_seconds": 0,
+      "num_turns": 1,
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "thinking_tokens": 0,
+        "cache_read_tokens": 0,
+        "total_tokens": 0
+      },
+      "finished_reason": "print_timeout"
+    },
+    "pid": 57508,
+    "model": "gemini-3.8-flash-high",
+    "cli_version": "1.5.11",
+    "timeout_seconds": 1,
+    "conversation": null,
+    "elapsed_seconds": 10.89,
+    "logs": "D:\\Agent\\Chatgpt\\SRTP\\work\\antigravity-runs\\20261118T153644Z-62b10e68"
+  },
+  "global_configuration_check": {
+    "global-config.json": {
+      "exists": true,
+      "unchanged": true
+    },
+    "cli-settings.json": {
+      "exists": true,
+      "unchanged": true
+    },
+    "agentapi.bat": {
+      "exists": true,
+      "unchanged": true
+    }
+  },
+  "backup_manifest": {
+    "global-config.json": {
+      "original": "C:\\Users\\123\\.gemini\\config\\config.json",
+      "sha256": "2bd0d5c1be4758dadbb26f1171e4651b430a5d8bf80b08516d42e4255422fa91"
+    },
+    "cli-settings.json": {
+      "original": "C:\\Users\\123\\.gemini\\antigravity-cli\\settings.json",
+      "sha256": "666e2a9c3f2e18c5ea625dcb77acec6453ac68d00690a49ca6b7b4aa9ad39e09"
+    },
+    "agentapi.bat": {
+      "original": "C:\\Users\\123\\.gemini\\antigravity-cli\\bin\\agentapi.bat",
+      "sha256": "551975ef053c65b2879a2945425800120742b4ac47a44c47df3359d16560b512"
+    }
+  },
+  "scope": "Project task caller upgraded; shared Agent协作 executable and global agentapi entry retained.",
+  "attribution_limit": "Version fixes match recorded symptoms; a successful new call does not prove every prior stall had the same cause."
+}

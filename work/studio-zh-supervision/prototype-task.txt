@@ -1,0 +1,12 @@
+你是用户指定的反重力实现者，Codex 主会话负责监工和关键检验。用户原话：调用反重力做mujoco studio汉化补丁，你做监工以及关键检验。
+工作目录 D:/Agent/Chatgpt/SRTP。读取 AGENTS.md 和当前 02_STATUS.md。此次目标是 MuJoCo Studio Web 原生菜单/工具界面汉化补丁，不是 3.3.6 文档翻译，也不是只改现有示例面板。维护源 codex-robotics-skills/skills/mujoco-studio-web，项目部署镜像 .agents/skills/mujoco-studio-web，既有1.0.3已汉化示例，原生菜单仍英文。
+请检查本机 Python MuJoCo 版本与 mujoco.studio 实际实现、可替换接口，制作可逆、版本校验的本地补丁。专业 API/MJCF 标识符保留英文；优先中英切换，中文必须真实显示，不能问号或乱码；保持 ImGui 稳定控件 ID 与菜单行为。优先实现原生常用菜单/工具栏和主要面板。若核心在已编译二进制不适合安全修改，先准确说明边界，提供可落地的源码补丁或可靠替代实现，不伪称全界面已汉化。
+允许在项目内创建隔离测试依赖/源码与验证场景，不改全局 Python、不改 C:/Users/123/AppData/Local/Programs/MuJoCo-4.0.1、不改 WSL/LeKiwi、不升级系统依赖、不上传、不提交 Git、不修改 AGENTS/HANDOVER/02_STATUS/03_HISTORY/04_FILE_INDEX（由主会话写）。仅编辑上述维护源及相应镜像，补丁说明可放 docs/MUJOCO_STUDIO_ZH_PATCH.md，工作/日志在 work/studio-zh-supervision。归档由主会话收尾。现有文件不得无依据覆盖/删除。
+自主完成实现和必要针对性检查；不要调用其他模型，不做浏览器操作（主会话负责），不要等待确认。请将进度及最终结果、修改文件、版本约束、验证命令、启动入口、翻译覆盖和剩余英文边界写入 work/studio-zh-supervision/implementation-report.md。出现阻塞及时写明，不以配置生成当作完成。工作限本阶段约20分钟，有可用运行入口后尽早写盘让主会话检验。回复中文。
+
+补充新授权与资料：用户先要求收集社区资料，现已收集 docs/MUJOCO_STUDIO_ZH_RESEARCH.md，并已明确同意“本次临时放行查看项目文件、运行补丁检查和测试服务的具体命令”。这次不要重复原任务失败；会话 settings 仅允许两个精确命令：
+1. Get-ChildItem -Path "codex-robotics-skills/skills/mujoco-studio-web" -Recurse | Select-Object FullName
+2. python work/studio-zh-supervision/prototype-check.py
+如需 Python 探针、源码检查、字体下载或有界自检，可先用文件写工具创建/更新项目内 prototype-check.py，再运行第2条固定命令；脚本仅操作本项目与读取 C:/Python313/Lib/site-packages/mujoco 源码，不改全局包、权限或其他目录。不要换壳、提权或调用未授权命令。其他文件读取/编辑使用原生文件工具，修改必须限于任务要求。不要调用其他 agent。
+本阶段交付是可用字体与菜单原型，不强行完整汉化 C++ 面板。字体加载API在4.0.1 Python FontAtlas中缺失，先核实官方资产目录/加载机制能否在隔离副本中安全接入中文字体；不要猜测不存在的API，不做二进制字符串替换。若能不修改全局包实现，请完成稳定ID的Python菜单中英切换并交付可运行入口；C++面板保留英文并清楚说明。可用系统中文字体仅作本机测试；可分发字体须核对开源许可（优先已有Noto说明对应字体）。
+每个重要判断请尽早写入 implementation-report.md，使主会话能看到进度。首次启动服务的权限由主会话处理，请提供启动命令，不要留后台服务。优先完成原型及必要自检，不要花时间重写已交付文档。

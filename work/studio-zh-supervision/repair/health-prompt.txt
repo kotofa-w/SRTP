@@ -1,0 +1,1 @@
+This is a read-only health check. Do not use tools, read files, edit files, run commands or continue any previous task. Reply with exactly: SRTP_CALL_OK

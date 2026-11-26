@@ -1,0 +1,18 @@
+{
+  "version": "1.0.5",
+  "date": "2026-11-19",
+  "launcher_paths": [
+    ".agents/skills/mujoco-studio-web/scripts/开启汉化.cmd",
+    ".agents/skills/mujoco-studio-web/scripts/关闭汉化.cmd"
+  ],
+  "default_workspace": "%USERPROFILE%\\mujoco_studio_default",
+  "native_switch_scope": "Current Python launch only; example panel language remains independent",
+  "test_cases_passed": 8,
+  "source_installation_equal": true,
+  "installed_files": 54,
+  "archive_matches_source": true,
+  "archive_files": 62,
+  "archive_sha256": "d531cd9d2bc1a9abea66179d74ce4deb3098d7bcdb5ae00339f6ada96fad26df",
+  "gui_baseline": "final-acceptance.json (1.0.4); localization module unchanged",
+  "processes": "Model call and all recording-child launcher tests exited; no GUI/server started by launcher tests."
+}

@@ -2,7 +2,7 @@
 
 本技能包专为 **Codex** 等 AI Agent 环境制作。它将 Antigravity 官方 Robotics 插件的核心能力提取并全面适配：
 - **替代方案落地**：将原版依赖特定 IDE 侧边栏的 3D 渲染，重构为通用的 **MuJoCo Studio Web 浏览器直连模式**（支持自动拉起浏览器，在 `http://127.0.0.1:<port>` 交互调参）。
-- **中文语言包与术语保留**：启动提示和引导文档提供中文，示例 Dear ImGui 面板提供双语标签和提示，保留 `MuJoCo`, `Simulation`, `qpos`, `qvel`, `Actuator`, `Hot-Reload`, `MjModel`, `MjData`, `Bake` 等术语。MuJoCo Studio 自带菜单沿用其界面语言。
+- **中文语言包与术语保留**：启动提示和引导文档提供中文，示例 Dear ImGui 面板提供双语标签和提示，保留 `MuJoCo`, `Simulation`, `qpos`, `qvel`, `Actuator`, `Hot-Reload`, `MjModel`, `MjData`, `Bake` 等术语。1.0.5 为 MuJoCo 4.0.1 的 Python 主菜单和侧栏标题提供原生中英切换；C++ 面板内部控件仍为英文，语言双向切换、菜单与暂停/继续、关闭补丁后的原生界面均已实测。
 
 ---
 
@@ -58,6 +58,8 @@ Copy-Item -Path ".\skills\*" -Destination ".\.codex\skills\" -Recurse -Force
 ## 🎮 使用与演示：启动 3D 仿真 WebViewer
 
 ### 1. 运行一键启动脚本
+
+Windows 可直接双击 `skills/mujoco-studio-web/scripts/开启汉化.cmd` 或 `关闭汉化.cmd`。无参数时在用户目录的 `mujoco_studio_default` 工作区启动；需要自定工作区时可向CMD入口传 `-WorkspaceDir "D:\仿真工程"`。原生汉化开关仅作用于本次启动，示例面板仍保留独立语言按钮。
 在任意命令行或由 Codex 调度运行：
 
 - **Windows**:
@@ -74,7 +76,7 @@ Copy-Item -Path ".\skills\*" -Destination ".\.codex\skills\" -Recurse -Force
 
 ### 3. 中文双语交互面板
 
-1.0.3 的示例面板可通过顶部 **English only** 隐藏中文，点 **Show Chinese** 恢复双语。切换即时生效，仿真继续运行。面板使用抗锯齿中文字形，宽度随视口收缩。新版模板用于新建工作区，已有工作区可按需合并新版 `viewer_plugin.py` 的开关和布局改动。
+1.0.5 在主菜单末尾增加原生界面语言项；`MUJOCO_STUDIO_ZH=0` 可完全关闭原生补丁。示例面板仍保留独立开关，可通过顶部 **English only** 隐藏中文，点 **Show Chinese** 恢复双语。切换即时生效，仿真继续运行。面板使用抗锯齿中文字形，宽度随视口收缩。新版模板用于新建工作区，已有工作区可按需合并新版 `viewer_plugin.py` 的开关和布局改动。
 在浏览器页面中，你将看到中文本地化的 Dear ImGui 交互面板：
 - **随机种子 (Seed)**：调整初始状态
 - **投放高度 (Drop Height)**：调节跌落/放置高度

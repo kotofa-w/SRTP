@@ -6,7 +6,7 @@ description: >-
   适用于在 Codex 等外部 Agent 中构建、调试和可视化 MuJoCo 物理场景。
 metadata:
   publisher: google-robotics-community
-  version: 1.0.3
+  version: 1.0.5
 ---
 
 # MuJoCo Studio Web 交互仿真工作流 (Codex 适配版)
@@ -15,7 +15,7 @@ metadata:
 
 > [!NOTE]
 > **中文语言包与术语保留原则**:
-> 启动提示提供中文，示例面板的固定说明与控件标签提供中英双语。中文标签采用抗锯齿 Noto Sans CJK 字形，标题与控件标签分级显示，面板宽度随浏览器视口收缩。MuJoCo Studio 自带菜单沿用其界面语言。
+> 启动提示提供中文，示例面板的固定说明与控件标签提供中英双语。中文标签采用抗锯齿 Noto Sans CJK 字形，标题与控件标签分级显示，面板宽度随浏览器视口收缩。MuJoCo 4.0.1 的 Python 主菜单、窗口与侧栏标题提供原生中英切换；C++ 面板内部控件保留英文。已在Windows MuJoCo 4.0.1中验证原生语言双向切换、菜单开关、暂停/继续及完全关闭补丁。
 
 ---
 
@@ -47,6 +47,18 @@ metadata:
   ```bash
   pip install --upgrade "mujoco>=4.0.1"
   ```
+
+### Windows 双击开关
+
+双击 `scripts/开启汉化.cmd` 或 `scripts/关闭汉化.cmd`，分别以原生汉化开启/关闭模式启动。无参数时使用 `%USERPROFILE%\mujoco_studio_default`，不会在技能脚本目录创建场景。示例面板语言开关仍独立保留。
+
+支持沿用 `-WorkspaceDir`、`-Port`、`-NoBrowser`，例如：
+
+```powershell
+& "<skill_dir>/scripts/开启汉化.cmd" -WorkspaceDir "D:\仿真工程" -NoBrowser
+```
+
+PowerShell启动器也支持 `-Localization On` / `Off` / `Default`（默认保持调用者已有设置）。仅本次Python进程采用指定模式，退出或失败后恢复启动器环境；不修改用户/系统持久环境。
 
 ### 一键启动方式
 
@@ -80,7 +92,9 @@ metadata:
 
 在浏览器中打开的 `WebViewer` 包含以下原生 Dear ImGui 交互面板（中英双语）：
 
-面板顶部的 **English only** 可即时隐藏中文，**Show Chinese** 可恢复双语。切换只影响示例面板文字，仿真和控件当前值保持有效。新启动的示例面板默认显示双语。
+主菜单末尾的语言项控制原生 Python 界面文字。设置进程环境变量 `MUJOCO_STUDIO_ZH=0` 可完全关闭原生补丁。其他 MuJoCo 版本会跳过该补丁并提示。
+
+示例面板顶部的 **English only** 可即时隐藏中文，**Show Chinese** 可恢复双语。切换只影响示例面板文字，仿真和控件当前值保持有效。新启动的示例面板默认显示双语。
 
 1. **随机种子 (Seed)**：调整初始随机数种子，重新初始化物理场景布局；
 2. **投放高度 (Drop Height, m)**：动态调节被测试物体从空中自由下落的高度；

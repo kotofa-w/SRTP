@@ -1,0 +1,94 @@
+{
+  "version": "1.0.4",
+  "date": "2026-11-19",
+  "gui_verified": {
+    "chinese_english_chinese_button": true,
+    "single_language_control": true,
+    "view_menu_hides_inspector": true,
+    "shift_tab_restores_inspector": true,
+    "pause_and_run": true,
+    "align_camera": true,
+    "disabled_patch_returns_original_native_english_without_language_item": true,
+    "3d_and_icons": true
+  },
+  "fresh_english_state": {
+    "sim_time": 131.218,
+    "qpos_unchanged": true,
+    "fresh": true
+  },
+  "resumed_state": {
+    "paused_time": 131.218,
+    "resumed_time": 175.17,
+    "advanced": true,
+    "fresh": true
+  },
+  "source_installation": {
+    "version": "1.0.4",
+    "files": 52,
+    "changed_files": [
+      "scripts/studiod/assets/ATKINSON-FONT-LICENSE.txt",
+      "scripts/studiod/assets/AtkinsonHyperlegibleMono-Regular.ttf",
+      "scripts/studiod/assets/AtkinsonHyperlegibleNext[wght].ttf",
+      "scripts/studiod/assets/decor.filamat",
+      "scripts/studiod/assets/decor_fade.filamat",
+      "scripts/studiod/assets/fontawesome-webfont.ttf",
+      "scripts/studiod/assets/haze.filamat",
+      "scripts/studiod/assets/ibl.ktx",
+      "scripts/studiod/assets/MUJOCO-LICENSE.txt",
+      "scripts/studiod/assets/MUJOCO-THIRD-PARTY-NOTICES.md",
+      "scripts/studiod/assets/NotoSansSC-OFL.txt",
+      "scripts/studiod/assets/outline_composite.filamat",
+      "scripts/studiod/assets/outline_flatten.filamat",
+      "scripts/studiod/assets/outline_jumpflood.filamat",
+      "scripts/studiod/assets/pbr.filamat",
+      "scripts/studiod/assets/pbr_packed.filamat",
+      "scripts/studiod/assets/pbr_packed_reflect.filamat",
+      "scripts/studiod/assets/pbr_packed_transparent.filamat",
+      "scripts/studiod/assets/pbr_reflect.filamat",
+      "scripts/studiod/assets/pbr_transparent.filamat",
+      "scripts/studiod/assets/phong_2d.filamat",
+      "scripts/studiod/assets/phong_2d_fade.filamat",
+      "scripts/studiod/assets/phong_2d_uv.filamat",
+      "scripts/studiod/assets/phong_2d_uv_fade.filamat",
+      "scripts/studiod/assets/phong_2d_uv_reflect.filamat",
+      "scripts/studiod/assets/phong_color.filamat",
+      "scripts/studiod/assets/phong_color_fade.filamat",
+      "scripts/studiod/assets/phong_color_reflect.filamat",
+      "scripts/studiod/assets/phong_cube.filamat",
+      "scripts/studiod/assets/phong_cube_fade.filamat",
+      "scripts/studiod/assets/phong_cube_reflect.filamat",
+      "scripts/studiod/assets/unlit_depth.filamat",
+      "scripts/studiod/assets/unlit_segmentation.filamat",
+      "scripts/studiod/assets/unlit_ui.filamat",
+      "scripts/studiod/studio_zh.py",
+      "scripts/studiod.py",
+      "SKILL.md"
+    ],
+    "source_matches_installation": true
+  },
+  "archive": {
+    "version": "1.0.4",
+    "archive_files": 60,
+    "archive_matches_source": true,
+    "sha256": "5e634af0c318655b91c6ed396f1622af98f2f65febb8de41d3b02b5e430b3f06",
+    "bytes": 3377717
+  },
+  "installed_entry_smoke": {
+    "headless_test_steps": 3,
+    "exit_code": 0
+  },
+  "global_mujoco_changed_files": [],
+  "pending_checks": [],
+  "scope_limitations": [
+    "MuJoCo 4.0.1 on Windows only verified",
+    "C++ internal controls remain English",
+    "Example panel language toggle remains independent"
+  ],
+  "processes": "GUI tests, disabled-patch test and installed entry smoke have all exited; no keepalive",
+  "correction": "Initial resume API assertion read cached /context; revalidated with /context?fresh=1.",
+  "screenshots": [
+    "gui-chinese-final.jpg",
+    "gui-english-final.jpg",
+    "gui-original-final.jpg"
+  ]
+}

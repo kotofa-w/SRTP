@@ -69,6 +69,7 @@ except ModuleNotFoundError as exc:
 from studiod import control
 from studiod import plugins as daemon_plugins
 from studiod import state
+from studiod import studio_zh
 
 logger = logging.getLogger(__name__)
 
@@ -149,6 +150,10 @@ def main(argv: Sequence[str] | None = None) -> None:
       show_inspector=not opts.compact_ui,
   )
   session_published = False
+  assets_path = os.path.join(_STUDIOD_PKG_DIR, 'assets')
+  patch_installed = studio_zh.install_patch(
+      assets_dir=assets_path if os.path.isdir(assets_path) else None
+  )
 
   try:
     with launch_web.launch(
@@ -218,6 +223,8 @@ def main(argv: Sequence[str] | None = None) -> None:
     unsubscribe_hot_reload()
     server.shutdown()
     server.server_close()
+    if patch_installed:
+      studio_zh.uninstall_patch()
 
 
 if __name__ == '__main__':

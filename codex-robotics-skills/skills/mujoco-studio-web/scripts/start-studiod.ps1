@@ -7,7 +7,8 @@
 param (
     [string]$WorkspaceDir = "",
     [int]$Port = 0,
-    [switch]$NoBrowser
+    [switch]$NoBrowser,
+    [ValidateSet('Default','On','Off')][string]$Localization = 'Default'
 )
 
 $ErrorActionPreference = "Stop"
@@ -64,4 +65,21 @@ if ($Port -gt 0) {
 }
 
 Write-Host "正在启动守护进程..." -ForegroundColor Green
-& $PythonCmd @ArgsList
+
+$hadZh = Test-Path Env:MUJOCO_STUDIO_ZH
+$origZh = [Environment]::GetEnvironmentVariable("MUJOCO_STUDIO_ZH", "Process")
+try {
+    if ($Localization -eq 'On') {
+        [Environment]::SetEnvironmentVariable("MUJOCO_STUDIO_ZH", "1", "Process")
+    } elseif ($Localization -eq 'Off') {
+        [Environment]::SetEnvironmentVariable("MUJOCO_STUDIO_ZH", "0", "Process")
+    }
+    & $PythonCmd @ArgsList
+    exit $LASTEXITCODE
+} finally {
+    if ($hadZh) {
+        [Environment]::SetEnvironmentVariable("MUJOCO_STUDIO_ZH", $origZh, "Process")
+    } else {
+        Remove-Item Env:MUJOCO_STUDIO_ZH -ErrorAction SilentlyContinue
+    }
+}

@@ -1,0 +1,17 @@
+{
+  "date": "2026-11-18",
+  "mujoco_version": "4.0.1",
+  "font": "C:\\Python313\\Lib\\site-packages\\mujoco\\studio\\assets\\AtkinsonHyperlegibleNext[wght].ttf",
+  "font_sha256": "5a455d1cfa099b601ab70751bb9673e8fe1854dc4500c80e1a220d0d75e31745",
+  "chinese_glyphs": {
+    "文": false,
+    "件": false,
+    "视": false,
+    "图": false,
+    "帮": false,
+    "助": false,
+    "中": false
+  },
+  "icon_font_present": true,
+  "global_agy_config_sha256": "2BD0D5C1BE4758DADBB26F1171E4651B430A5D8BF80B08516D42E4255422FA91"
+}

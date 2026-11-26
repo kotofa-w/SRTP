@@ -1,0 +1,22 @@
+{
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 195.98,
+  "tool_events": [],
+  "result": {
+    "conversation_id": "28e839c7-9913-4f3b-955b-02dedae4c16f",
+    "status": "SUCCESS",
+    "response": "",
+    "duration_seconds": 0,
+    "num_turns": 1,
+    "usage": {
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "thinking_tokens": 0,
+      "cache_read_tokens": 0,
+      "total_tokens": 0
+    }
+  },
+  "cli_print_timeout": true,
+  "verified_reply": false
+}

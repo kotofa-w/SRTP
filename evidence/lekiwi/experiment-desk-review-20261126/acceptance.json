@@ -1,0 +1,47 @@
+{
+  "source_session": "live-e890ee1151da",
+  "replay_record": "20261126-002400-2900f034",
+  "replay_rendered": true,
+  "excluded_id": "20261126-002417-6e3f91d4",
+  "rejected_excluded_input": true,
+  "original_records_retained": true,
+  "batch_id": "20261126-014834-1c65df52",
+  "selected_order": [
+    "20261126-002400-2900f034",
+    "20261126-002430-e0eb523a"
+  ],
+  "frames": 75,
+  "episodes": 2,
+  "readback": [
+    "states",
+    "actions",
+    "object_quat",
+    "timestamps",
+    "episode_index"
+  ],
+  "original_sources": [
+    {
+      "id": "20261126-002400-2900f034",
+      "source": "keyboard",
+      "sha256": "16d67d7a69440eeea95be14c4f32e9586f47879b2bd3be7cac3a2f3a099ebb4e",
+      "frame_start": 0,
+      "frame_stop": 26
+    },
+    {
+      "id": "20261126-002430-e0eb523a",
+      "source": "keyboard",
+      "sha256": "7543293da92d2589084990c1b3bdfd0da12c1a04ce4a6a4fc92c28a74892f2b9",
+      "frame_start": 26,
+      "frame_stop": 75
+    }
+  ],
+  "dataset": {
+    "root": "/home/kotofa/projects/srtp-lekiwi/runs/experiment-desk/20261126-014834-1c65df52/export-59122a5c/lerobot",
+    "frames": 75,
+    "episodes": 2,
+    "source": "keyboard",
+    "readback_matches": true,
+    "uploaded": false,
+    "roundtrip_npz": "/home/kotofa/projects/srtp-lekiwi/runs/experiment-desk/20261126-014834-1c65df52/export-59122a5c/lerobot-roundtrip.npz"
+  }
+}

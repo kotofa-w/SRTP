@@ -1,16 +1,30 @@
 # 当前状态
 
-更新日期：2026-11-18（Asia/Hong_Kong）
+更新日期：2026-11-26（Asia/Hong_Kong）
 
 ## 接手摘要
 
+- **回看、审核与批量导出已验收**：使用上一阶段 3 段验收轨迹，在网页回看状态时间轴、标记保留和排除，按选中顺序导出第 1、3 段。合并共 75 帧，5 项字段经 LeRobot 实际回读；排除的原文件仍在。选集记录 `20261126-014834-1c65df52` 可接已有 GPU 训练。 [审核验收](evidence/lekiwi/experiment-desk-review-20261126/acceptance.json) · [回看界面](evidence/lekiwi/experiment-desk-review-20261126/state-replay.png)
+- **审核选集一键评价与训练已验收**：选集 `20261126-014834-1c65df52` 复用两段 75 帧的现有 LeRobot 导出。RTX 5060 完成 200 步 BC，模型重载误差为 0。浏览器重开后能从原选集访问评价报告、训练报告与模型。两段验收轨迹均未达到暂定推物条件，仅验证工作流。 [训练验收](evidence/lekiwi/experiment-desk-review-20261126/training-acceptance.json)
+
+- **单窗采集改造第一阶段已验收**：双击原 Windows 入口，点击「打开单窗仿真」。同一 WSL MuJoCo 3.3.6 实例负责物理、控制和采集，内嵌 Rerun 0.26.2 显示画面。页面可试操作、录制、停止保存、复位再录，并保留实际保存时刻的分钟和序号。现有独立窗口和离线链路仍可使用。 [开发说明](docs/DEVELOPMENT.md#单窗采集)
+- **单窗采集验收**：浏览器自动按键驱动真实 WSL 底盘与机械臂，同一实例录制 3 段并从第三条记录评价。控制约 29.69 Hz，预览发布约 14.84 Hz，浏览器时间轴持续推进。松键、失焦、断线、预览冻结均验证撤销运动指令，断线租约实测 274.64 ms。两本机监听均已释放。人工演示质量待验证。 [验收记录](evidence/lekiwi/experiment-desk-live-20261126/acceptance.json)
+- **备份范围**：实验台单窗采集、审核、选集训练及其验收材料纳入项目 `main` 的版本管理。改造前基线为 `b3bc0dc24e471d716341fbcaba03db2178166c63`。WSL 运行数据、模型与本地缓存由本机保存。
+
+- **SRTP 实验台第一阶段已验收**：在 Windows 双击 [启动SRTP实验台.cmd](scripts/启动SRTP实验台.cmd) 打开本地页面。可发起现有 WSLg 键盘试采，选择已有轨迹评价、导出和训练，查看同一记录的状态、报告和模型。入口与操作见 [开发说明](docs/DEVELOPMENT.md#srtp-实验台)。本机端口 `48766`，产物保存在 WSL 的 `~/projects/srtp-lekiwi/runs/experiment-desk/`。
+- **实验台使用修订已验收**：新试采按实际保存时间标到分钟，同分钟用序号区分，界面、保存目录和下载名可对应。刷新恢复本浏览器的选择，切回新建恢复默认参数，可明确沿用旧参数。结果页显示逐段评价、下一步和打开产物目录。 [使用验收](evidence/lekiwi/experiment-desk-20261125/usage-acceptance.json)
+
+- **Windows 独立 Studio 汉化**：本机已生成隔离的 4.0.1 汉化 EXE，位于 `work/studio-native-zh/release-4.0.1-zh/`。已有初版窗口中文界面和三维渲染检查，末版 Run/Reload 译文仍待界面复核。桌面 25 号入口指向官方安装版，26、27 号为 WebViewer 入口。
+
+- **Studio 界面汉化当前停点**：正式1.0.5已同步项目安装和正式ZIP，新增可双击的“开启汉化.cmd / 关闭汉化.cmd”；用户已确认采用启动入口方式。原有1.0.4 GUI证据继续有效，8项一键入口参数/环境/退出检查通过；安装54文件、正式包62文件一致。C++内部控件仍英文；使用见 docs/MUJOCO_STUDIO_ZH_PATCH.md。
+
 - **当前停点**：MuJoCo 3.3.6 汉化计划的五个阶段已完成，八章均已交付。入口为 [中文概述](docs/mujoco_zh/00_OVERVIEW.md)。MJCF 中文属性参考覆盖实际接受的 1,446 个路径–属性组合，另注明两个被同版读取器拒绝的文档条目。
 - **首先读取**：`HANDOVER.md`、`01_PROJECT.md`、本文件、`docs/MUJOCO_3_COMPLEMENTARY_ZH.md`；实际操作按 `docs/DEVELOPMENT.md`，历史见 `03_HISTORY.md`。
-- **交付技能包**：目录位于 `D:/Agent/Chatgpt/SRTP/codex-robotics-skills/`，归档为 `codex-robotics-skills.zip`。`mujoco-studio-web` 1.0.1 修复 Windows 启动和示例中文显示。MuJoCo 4.0.1 下实测 PowerShell 启动、Chrome 3D 渲染、中文标签、Seed 调节、Control API 和 Hot-Reload。现有 LeKiwi 试采继续使用 WSLg，WebViewer 尚未接入 LeKiwi 场景。
-- **项目级技能**：`mujoco-studio-web` 已升级为 1.0.3，部署目录 `.agents/skills/mujoco-studio-web` 的 17 个文件与压缩包一致。示例面板的 **English only** 和 **Show Chinese** 可即时开关中文，MuJoCo 4.0.1 浏览器实测双向切换且保留 Seed 和仿真进度。默认 Chrome 自动打开和 Codex 自动发现未确认。测试环境与服务已清理。
+- **交付技能包**：维护源 `codex-robotics-skills/`，正式包 `codex-robotics-skills.zip`。Web 技能含 Windows MuJoCo 4.0.1 的 Python 菜单和侧栏汉化。LeKiwi 实验台使用自己的 Rerun 预览，独立窗口试采仍可通过 WSLg 启动。
+- **项目级技能**：已升级1.0.5，`.agents/skills/mujoco-studio-web`与维护源54文件一致，正式ZIP62文件一致。汉化界面及退出恢复复用1.0.4已通过证据；新双击入口及失败环境恢复8项检查通过。无运行测试服务。
 - **代码与数据**：Windows 维护源 `D:/Agent/Chatgpt/SRTP/extension/srtp_lekiwi`；运行脚本 `scripts/run-lekiwi.sh` 同步到 WSL `~/projects/srtp-lekiwi`；上游源码和虚拟环境在 `~/projects/lekiwi`。既有 3 段脚本轨迹为 `~/projects/srtp-lekiwi/runs/scripted-collection/demonstrations.npz`，评价结果为 `evidence/lekiwi/evaluation-20261117/evaluation.json`。
 - **已完成与边界**：WSLg 显示、控制、终端键盘输入、物理接触推物、RTX 5060 CUDA、本地 LeRobot 数据及最小行为克隆均有实际证据；3 段脚本轨迹满足暂定平面评价条件，但不是人工专家示范或策略成功率。原版上游 host 未完整通过，已验证的是本项目兼容桥接。
-- **恢复建议**：用户准备好后，在 Windows PowerShell 7 交互终端运行 `pwsh -NoProfile -File .\scripts\start-lekiwi-trial.ps1` 进行 LeKiwi 试采；Codex 技能包按 `codex-robotics-skills/README.md` 说明直接复制到 `~/.codex/skills/` 即可。详细操作见 `docs/DEVELOPMENT.md`。
+- **恢复建议**：先按 [接手说明](HANDOVER.md#从这里接手) 在实验台开展人工试采。验收选集 `20261126-014834-1c65df52` 供检查既有产物，当前无须重跑导出或训练。原交互终端入口仍可使用。
 - **操作边界**：优先 CLI/Python，数据与模型只保存在本地；不自动上传或改上游锁文件。主项目已建立 Git，`main` 跟踪私有远端 `kotofa-w/SRTP`；项目目录外的 WSL 数据和模型未包含在备份中。前次有界检查和评价命令均已退出，未安排常驻服务；本次新增的技能包与压缩包均已生成并索引。
 
 ## 汉化交付验收
@@ -66,6 +80,14 @@
 - 旧文件清理核对：本次没有发现可确认已被替代且符合清理条件的文件，原有成果及失败证据保留。
 
 ## LeKiwi 既有阶段
+
+### SRTP 实验台第一阶段
+
+- 已从 Windows 启动入口，通过 Edge 选择已存在的脚本轨迹，并用一次点击完成评价、导出和 GPU 小训练。记录 `20261125-141504-ba834095` 保留脚本来源及原轨迹 SHA-256。三条轨迹满足暂定平面条件，LeRobot v3 导出与回读一致（3 段、702 帧），随后 RTX 5060 用该回读数据训练 200 步，模型重载误差为 0。
+- 页面同一记录可打开报告、下载模型。刷新与重启后可重新选择已保存记录，续跑复用已完成步骤。页面发起的 4 秒限时试采保存后可在同一记录评价，标记为键盘采集、未人工复核、无按键输入。验收记录见 [浏览器验收](evidence/lekiwi/experiment-desk-20261125/browser-acceptance.json)。
+- 阶段边界：试采仍使用独立终端和 WSLg 窗口。单窗遥操、多段录制、人工示范质量、策略仿真闭环与接触时序记录待后续验证。验收已从页面退出实验台。
+
+### 实验台之前的阶段
 
 基础环境与最小仿真—控制—数据—GPU 训练闭环已打通；本次完成共享推物初态和可复用人工试采入口。按照用户最新选择，在人工采集前停止；没有新训练或科研算法结果。原版上游 host 的限制仍独立保留。
 
@@ -125,10 +147,78 @@
 
 ## 下一步
 
-汉化计划内无剩余阶段。维护时以 MuJoCo 3.3.6 标签为真源，从 [中文概述](docs/mujoco_zh/00_OVERVIEW.md) 进入各章，按具体问题补译、勘误或增加验证。LeKiwi 人工试采等待用户另行安排。
+汉化文档计划内无剩余阶段。实验台改造的单窗采集、回看审核、批量导出及选集训练均已验收。科研主线可从单窗真实人工试采继续，固定初态的策略闭环和接触时序仍待建立。
 
 ## 清理核对
 
 已清理本次 skills.sh 检索的临时 npm 缓存。原上游 host 失败日志、早期姿态探针与既有 WSL1 修复记录是必要证据，保留并与正式通过结果区分；没有仅凭日期删除旧记录或当前成果。
 
 11 月 17 日增量后复核：没有可确认已被替代的独立旧文件，原证据和脚本均保留。本轮回归检查临时数据由 TemporaryDirectory 自动清理，未修改或覆盖已有示范/模型。
+
+## 2026-11-18 · Studio 汉化监工与社区资料阶段
+
+- 用户指定反重力实现、Codex 监工与关键检验；随后明确先收集社区资料。当前只完成资料阶段，不把八章文档已完成解释为界面补丁已完成。
+- 已查询反重力模型并派发 Gemini 3.8 Flash High；无交互 command 权限被拒后无代码交付，未绕过或扩大权限。会话 ID 与结果见资料说明和 sources.json。
+- 本机 Python MuJoCo 为 4.0.1；原始 WebViewer 成功打开，原生菜单与底层面板为英文；Control API shutdown 返回 200。未改全局环境/WSL，无新补丁、Git 提交或上传。
+- 当前 5 小时剩余 22%、周剩余 50%（阶段开始读数）；没有使用重置额度。远端 Git 查询遇 Schannel 凭据错误，未确认当前远端差异，本地任务开始时干净。
+- 证据：evidence/studio-zh-community-20261118/sources.json；委派原始日志在 work/studio-zh-supervision/。下一阶段首个动作是解决反重力无交互命令授权方式，并在隔离副本验证 CJK 字体接入；不自动重放被拒命令。
+- 清理核对：仅收回本次临时测试场景和检索中间文件；既有技能包、文档、失败证据与成果保留，未发现可确认符合旧版本清理条件的额外文件。
+
+## 2026-11-18 · 反重力临时许可验证与容量失败收尾
+
+- 已完成：会话级精确命令许可实跑退出0；全局反重力配置和Studio全局32个相关文件哈希不变。
+- 未完成：字体接入、菜单汉化、语言切换、补丁运行和撤销验收；没有修改技能维护源/部署镜像/ZIP。
+- 失败：High两次503无容量，同会话改Medium仍503，按重试限制停止。临时脚本覆盖错误已处理；主会话哈希校验大小写格式差异已修正。证据见 evidence/studio-zh-community-20261118/delegation-check.json。
+- 进程：本轮High/Medium均已退出，未启动新测试服务器，无保活。临时settings文件与可再生探针已清理，全局权限未改。
+- 额度：五小时窗口自然重置后剩余100%、周48%（进入原型前读数），未使用reset credit；停止原因是外部模型容量。
+- 恢复：先读 work/studio-zh-supervision/implementation-report.md；容量恢复后续接240db338-82b4-4234-8da9-332e960ff705，直接推进字体原型。用户本次具体命令授权持续有效，不重复询问；每次仅生成随进程生效的许可。
+- 清理：仅删除本次可再生探针与临时许可文件；旧成果、源码与必要失败日志保留，无可确认符合替代清理条件的其他文件。
+
+## 2026-11-18 · 用户额度截图后的调用审计
+
+- 截图显示反重力Gemini周/5小时额度各98%剩余；历史错误无额度耗尽证据，不能把503容量与账号额度混同。
+- 程序入口、模型解析、登录、临时权限与会话续接均有有效记录。Medium报503后仍有agent_response及write_file步骤；前次“持续不可用/尚无实现步骤”的概括已在审计中修正，补丁仍未产出。
+- 两次新建High纯回复检查（90秒、3分钟）均内部print timeout，退出0/SUCCESS、空回复、无工具事件；不能据SUCCESS判断通过。原始日志与结果在 work/studio-zh-supervision/call-audit/，结论见 docs/MUJOCO_STUDIO_CALL_AUDIT.md。
+- 本轮首测参数组合有mode被忽略警告，去掉该组合后复测仍超时；没有依据归因为参数组合或额度。历史另有EOF，具体上游/传输/客户端因素尚未隔离，不做第三次同类调用。
+- 两次诊断进程均自然退出，无测试服务、无保活。恢复首个动作是取得一次真实回复成功，再以已授权的临时具体命令续接补丁原型；不重复询问授权。
+- 清理核对：诊断入口、结果和失败日志为本次可复现证据，保留；既有成果没有新增可确认替代关系，不删除。
+
+## 2026-11-18 · 按官方与社区记录修复调用
+
+- 原因依据：本地“latest”缓存为10月29日，实际调用1.4.10且禁用自动更新；官方当前Windows清单为1.5.11。官方后续版本明确修复超时假成功、失效HTTP/2连接和部分代理慢响应问题。
+- 实现：任务隔离目录安装1.5.11并核对官方SHA-512；新增 scripts/run-antigravity-task.py 与集中运行配置。直接落盘原始日志，检查进程退出、finished_reason、stderr超时/AGY_ERROR、拒绝动作及非空回复；不自动重放任务。
+- 验证：真实High调用118.57秒完整返回SRTP_CALL_OK，无工具/超时；1秒有意超时返回CLI退出3、ERROR、finished_reason=print_timeout，调用入口正确返回未完成。旧版真实超时日志、新版partial样例及正常/错误回复判定检查通过。
+- 范围：只切换本项目任务入口，未覆盖共享Agent协作旧程序；global-config、cli-settings、agentapi三个文件哈希不变。没有删配置、重登录或修改全局网络。此次成功不证明历史所有停顿均有同一原因。
+- 证据：evidence/studio-zh-community-20261118/runtime-repair.json；说明 docs/MUJOCO_STUDIO_CALL_AUDIT.md。原始运行日志在Git排除的 work/antigravity-runs/，运行包在排除的 repair/runtime/。
+- 进程与恢复：两个检查进程均退出，无常驻服务/保活。下一步直接用新入口及已授权临时settings续接反重力字体/菜单原型；不要再直接使用旧CLI路径，不重跑已通过目录许可测试。
+- 清理：删除本次确认无变动的临时全局配置备份副本；保留校验值、官方清单、旧失败证据与共享旧程序（仍供其他入口使用）。无其他可确认符合替代清理条件的旧文件。
+
+## 当前Studio汉化进程与恢复（2026-11-19）
+
+正式1.0.4当前约定交付已完成，无待补GUI检验，无运行模型/测试服务及保活。日常入口见docs/MUJOCO_STUDIO_ZH_PATCH.md；无需重跑已通过检查。若扩展C++内部汉化或其他版本，需另定范围。预览与早期失败证据按阶段记录保留。
+
+## 2026-11-19 · 汉化预览交付与GUI复验阻塞
+
+- 交付：codex-robotics-skills-studio-zh-preview.zip，1.0.4-preview；维护源新增studio_zh.py并集成启动，配开放许可字体和资产许可。C++内部控件仍为英文。
+- 角色：反重力写主菜单/窗口翻译代码与自检；主会话修复重复语言项、环境恢复边界及启动清理顺序，替换字库并独立检验。无最终GUI验收前不覆盖.agents正式安装及原ZIP。
+- 已验证：实际中文菜单/侧栏、图标与3D；362原字符+270中文字形无缺字；原生ImGui中英ID相等；Seed状态保留、Hot-Reload处理器实际执行；六组恢复/版本/禁用/每帧去重边界检查通过；预览ZIP逐项与源文件一致，全局MuJoCo32文件未变。
+- 未完成与阻塞：修正后的按钮双向点击、菜单/暂停操作及关闭补丁后的GUI画面。电脑工具Transport closed，重连失败，已异步请求恢复；未用逻辑检查冒充GUI通过。
+- 失败记录：实现准备探针耗时偏长后收拢；自检命名空间导入冲突已修正；MSYH试验子集缺269原字符，已换开放字形；字体竖排表合并失败已处理；反重力续接终端ERROR仍指Medium503，本轮日志未见对应新错误，疑似历史会话状态沿用，未改写为SUCCESS。
+- 证据：evidence/studio-zh-community-20261118/preview-acceptance.json，及同目录font、boundary、native-id、原始截图记录；完整范围见 docs/MUJOCO_STUDIO_ZH_PATCH.md。
+- 进程/清理：模型调用和GUI测试服务均退出；清理临时测试场景、运行缓存、字体源中间文件及临时settings，保留来源哈希、构建脚本、预览包和失败证据。正式旧版仍有效且被入口依赖，不删除。
+
+## 2026-11-19 · 正式1.0.4验收完成
+
+- 恢复电脑操作连接后，只补剩余GUI检验。实际按钮完成中文→英文→中文，只有一个语言项；中文View菜单隐藏Inspector，Shift+Tab恢复；Pause/Run停止并恢复推进；关闭补丁后恢复原生英文且移除语言项，3D/图标正常。
+- 状态证据：暂停时实时131.218，英文切换后全部qpos与时间不变；恢复运行后实时推进。首个恢复断言使用了缓存context而失败，改用fresh=1重新取证，保留事实，不改验收口径。
+- 部署：版本1.0.4，正式安装52文件与源一致，正式ZIP60文件与源一致；安装入口3次sync有界启动退出0。全局MuJoCo32文件仍未变。未上传或提交。
+- 证据：evidence/studio-zh-community-20261118/final-acceptance.json与最终中英/禁用截图；说明docs/MUJOCO_STUDIO_ZH_PATCH.md。
+- 进程/清理：本轮GUI及安装检查进程均退出，无保活。清理本次独立测试场景、runtime/session及截图提取临时脚本；保留最终证据。当天preview尚未满足旧文件删除条件，保留阶段交付；正式旧ZIP同名更新，旧版由Git历史恢复。不删除其他方向成果。
+
+## 2026-11-19 · 一键开启/关闭入口
+
+- 用户确认采用“开启汉化启动 / 关闭原生汉化启动”两个双击入口，保留运行时语言按钮和示例独立语言开关。入口在项目安装scripts/目录，默认工作区为用户目录mujoco_studio_default；支持-WorkspaceDir/-Port/-NoBrowser。
+- 反重力仅改启动PowerShell并新增两个CMD；主会话修正默认路径引号，增加缺省变量存在性判断和显式恢复。仅为本次Python启动设置原生补丁开关，不写系统/用户持久环境。
+- 8项原生PS/CMD执行检查通过，使用记录用Python子程序接收实际参数和环境；无GUI/服务启动，不重跑未改动的MuJoCo功能。包含中文/空格路径、默认含空格用户目录、继承/未设置、错误退出恢复。初次受限目录权限失败改为正常Windows环境检查，未修改系统权限；首轮失败保留。
+- 1.0.5源/安装54文件、正式ZIP62文件一致。证据one-click-check.json、one-click-first-check.json、one-click-acceptance.json。无未完成项、无模型/测试进程或保活。后续直接双击入口使用。
+- 清理：已移除本次权限异常留下的隔离临时目录，其余测试夹具自动回收；保留可复现检查脚本和必要失败记录。当天旧preview及既有证据不满足删除条件，保留。

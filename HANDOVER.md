@@ -1,11 +1,25 @@
-# MuJoCo 3.3.6 官方文档汉化工程接手文件 (HANDOVER.md)
+# SRTP 项目接手
 
-更新日期：2026-11-18（Asia/Hong_Kong）  
-项目根目录：`D:/Agent/Chatgpt/SRTP`  
-专项任务：**MuJoCo 3.3.6 官方文档与技术体系全面汉化与本地化**  
-适用接手角色：Codex / 翻译与文档专项 Agent / 开发者
+更新日期：2026-11-26（Asia/Hong_Kong）
 
-计划内五个阶段已完成。阅读入口为 [中文概述](docs/mujoco_zh/00_OVERVIEW.md)，包含八章导航。当前交付与实测范围见 [02_STATUS.md](02_STATUS.md#汉化交付验收)，下方保留原任务范围及可复用的接手提示词。
+## 从这里接手
+
+先读 [项目目标](01_PROJECT.md) 与 [当前状态](02_STATUS.md)。实验台已经跑通单窗采集、逐回合回看、审核、批量导出和 GPU 训练。下一步是做真实人工试采，确认哪些轨迹可作为示范，再开启策略闭环实验。
+
+1. 在 Windows 文件资源管理器双击 [启动SRTP实验台.cmd](scripts/启动SRTP实验台.cmd)。点击「打开单窗仿真」，按「开始本段录制」后取得键盘控制。试采结束点「停止并保存」；需要同一初态时先复位，再录下一段。
+2. 点「关闭仿真」，进入「回合审核」。回看底盘、物体和动作时间轴，标记保留或排除，勾选需要的回合并导出。排除只影响选集，原轨迹仍保留。
+3. 可从选集直接点「评价并训练」，报告和模型保存在同一选集记录，重开页面也能查看。详细键位、安装条件和检查入口见 [开发说明](docs/DEVELOPMENT.md#srtp-实验台)。
+
+## 运行与证据
+
+- 环境为 Windows Python 3、WSL Ubuntu 24.04、MuJoCo 3.3.6、LeRobot 0.4.0 和 Rerun 0.26.2。上游与虚拟环境在 WSL 的 `~/projects/lekiwi`。项目扩展通过 `scripts/run-lekiwi.sh` 同步到 WSL；运行数据、模型和报告位于 `~/projects/srtp-lekiwi/runs/experiment-desk/`。
+- 浏览器自动按键在同一个 MuJoCo 实例录完三段，验证了松键、失焦、断线和画面冻结保护。审核选集 `20261126-014834-1c65df52` 导出第 1、3 段，共 75 帧，复用该 LeRobot 数据完成 RTX 5060 的 200 步行为克隆。两条验收轨迹均未达到暂定推物条件。 [单窗验收](evidence/lekiwi/experiment-desk-live-20261126/acceptance.json) · [导出验收](evidence/lekiwi/experiment-desk-review-20261126/acceptance.json) · [训练验收](evidence/lekiwi/experiment-desk-review-20261126/training-acceptance.json)
+- 实验台和临时保活已退出。仓库保存源码、操作说明和小型验收记录。WSL 运行数据、模型及本地查看器缓存随本机环境保存。异机接手先按 [环境说明](docs/ENVIRONMENT.md) 核对环境；如需续用相同选集，再从原机另行迁移数据。
+- 策略闭环成功率、持续接触、一次转向任务、人工示范质量和实物验证尚无验收结论。开发记录见 [项目历史](03_HISTORY.md)，本机工作区导航见 [文件索引](04_FILE_INDEX.md)。
+
+## 汉化专项历史交接
+
+2026-11-18 的 MuJoCo 3.3.6 文档汉化计划内五个阶段已完成。阅读入口为 [中文概述](docs/mujoco_zh/00_OVERVIEW.md)，包含八章导航。交付与实测范围见 [当前状态](02_STATUS.md#汉化交付验收)，下方保留原任务范围和接手提示词。
 
 ---
 

@@ -15,4 +15,15 @@ if [ "${1:-}" = host ]; then
   shift
   exec "$repo/.venv/bin/python" -m srtp_lekiwi.bridge "$@"
 fi
+if [ "${1:-}" = live-session ]; then
+  shift
+  exec "$repo/.venv/bin/python" -u -m srtp_lekiwi.live_session "$@"
+fi
+case "${1:-}" in
+  review-view|review-batch)
+    review_module="${1//-/_}"
+    shift
+    exec "$repo/.venv/bin/python" -m "srtp_lekiwi.$review_module" "$@"
+    ;;
+esac
 exec "$repo/.venv/bin/python" -m srtp_lekiwi.cli "$@"

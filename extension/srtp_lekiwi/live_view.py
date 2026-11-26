@@ -1,0 +1,155 @@
+"""Local Rerun geometry stream for the existing MuJoCo simulation.
+
+The SDK's serve_grpc() has no bind-address option in 0.26.2, so its bundled
+CLI owns an explicitly loopback-only server. No native or web viewer starts.
+"""
+import json
+import os
+from pathlib import Path
+import socket
+import subprocess
+import sys
+import tempfile
+import time
+
+import mujoco
+import numpy as np
+import rerun as rr
+import rerun.blueprint as rrb
+import rerun_cli
+
+
+class LiveView:
+    def __init__(self, sim, grpc_port):
+        if isinstance(grpc_port, bool) or not isinstance(grpc_port, int) or not 1 <= grpc_port <= 65535:
+            raise ValueError('Expected a TCP port between 1 and 65535')
+        self.uri = f'rerun+http://127.0.0.1:{grpc_port}/proxy'
+        self._process = None
+        self._recording = None
+        self._config = tempfile.TemporaryDirectory(prefix='srtp-rerun-')
+        self._geoms = []
+        self._model = sim.model
+        try:
+            # Refuse an occupied port rather than attaching to another experiment.
+            with socket.socket() as check:
+                check.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+                check.bind(('127.0.0.1', grpc_port))
+            root = Path(self._config.name)
+            config = root / 'config' / 'rerun' / 'analytics.json'
+            config.parent.mkdir(parents=True)
+            config.write_text(json.dumps({
+                'analytics_enabled': False, 'analytics_id': 'srtp-local',
+                'metadata': {}, 'config_file_path': str(config),
+                'data_dir_path': str(root / 'data' / 'rerun' / 'analytics'),
+            }))
+            env = dict(os.environ, XDG_CONFIG_HOME=str(root / 'config'), XDG_DATA_HOME=str(root / 'data'))
+            self._process = subprocess.Popen([
+                str(Path(rerun_cli.__file__).parent / 'rerun'), '--bind', '127.0.0.1',
+                '--port', str(grpc_port), '--serve-grpc', '--server-memory-limit', '64MB',
+            ], stdout=sys.stderr, stderr=sys.stderr, env=env)
+            deadline = time.monotonic() + 10
+            while True:
+                if self._process.poll() is not None:
+                    raise RuntimeError('Rerun loopback server exited during startup')
+                try:
+                    with socket.create_connection(('127.0.0.1', grpc_port), timeout=.1):
+                        break
+                except OSError:
+                    if time.monotonic() >= deadline:
+                        raise TimeoutError('Rerun loopback server did not become ready')
+                    time.sleep(.05)
+            self._recording = rr.RecordingStream('srtp-lekiwi-live')
+            self._recording.connect_grpc(self.uri)
+            self._recording.send_blueprint(rrb.Spatial3DView(origin='world', name='LeKiwi'))
+            self._recording.log('world', rr.ViewCoordinates.RIGHT_HAND_Z_UP, static=True)
+            self._log_geometry(sim)
+            self.publish(sim, 0)
+            self._recording.flush(timeout_sec=3)
+        except BaseException:
+            self.close()
+            raise
+
+    def _log_geometry(self, sim):
+        model = sim.model
+        option = mujoco.MjvOption()
+        for geom in range(model.ngeom):
+            if not option.geomgroup[model.geom_group[geom]]:
+                continue
+            rgba = model.geom_rgba[geom].copy()
+            material = model.geom_matid[geom]
+            if material >= 0:
+                rgba = model.mat_rgba[material].copy()
+            if rgba[3] <= 0:
+                continue
+            color = np.rint(np.clip(rgba, 0, 1) * 255).astype(np.uint8)
+            size = model.geom_size[geom]
+            kind = model.geom_type[geom]
+            solid = {'colors': color, 'fill_mode': rr.components.FillMode.Solid}
+            if kind == mujoco.mjtGeom.mjGEOM_MESH:
+                mesh = model.geom_dataid[geom]
+                vertex = model.mesh_vertadr[mesh]
+                face = model.mesh_faceadr[mesh]
+                # MuJoCo has already applied mesh scale/centering; geom_xmat and
+                # geom_xpos place these compiled vertices. Do not apply mesh_pos,
+                # mesh_quat or mesh_scale a second time.
+                shape = rr.Mesh3D(
+                    vertex_positions=model.mesh_vert[vertex:vertex + model.mesh_vertnum[mesh]],
+                    triangle_indices=model.mesh_face[face:face + model.mesh_facenum[mesh]],
+                    albedo_factor=color,
+                )
+            elif kind == mujoco.mjtGeom.mjGEOM_BOX:
+                shape = rr.Boxes3D(half_sizes=size, **solid)
+            elif kind == mujoco.mjtGeom.mjGEOM_PLANE:
+                # A preview patch keeps the default camera near the robot and
+                # object while preserving the actual plane height.
+                x = min(float(size[0]), .70) if size[0] > 0 else .70
+                y = min(float(size[1]), .50) if size[1] > 0 else .50
+                shape = rr.Mesh3D(vertex_positions=[[-x, -y, 0], [x, -y, 0], [x, y, 0], [-x, y, 0]],
+                                  triangle_indices=[[0, 1, 2], [0, 2, 3]], albedo_factor=color)
+            elif kind == mujoco.mjtGeom.mjGEOM_SPHERE:
+                shape = rr.Ellipsoids3D(radii=float(size[0]), **solid)
+            elif kind == mujoco.mjtGeom.mjGEOM_ELLIPSOID:
+                shape = rr.Ellipsoids3D(half_sizes=size, **solid)
+            elif kind == mujoco.mjtGeom.mjGEOM_CAPSULE:
+                shape = rr.Capsules3D(lengths=float(2 * size[1]), radii=float(size[0]),
+                                     translations=[0, 0, -float(size[1])], **solid)
+            elif kind == mujoco.mjtGeom.mjGEOM_CYLINDER:
+                shape = rr.Cylinders3D(lengths=float(2 * size[1]), radii=float(size[0]), **solid)
+            else:
+                raise ValueError(f'Unsupported visible MuJoCo geom type: {kind}')
+            name = mujoco.mj_id2name(model, mujoco.mjtObj.mjOBJ_GEOM, geom) or 'geom'
+            path = f'world/geoms/{geom}_{name}'
+            self._recording.log(path, shape, static=True)
+            self._geoms.append((geom, path))
+
+    def publish(self, sim, frame):
+        if self._recording is None or sim.model is not self._model:
+            raise RuntimeError('LiveView requires its original active simulation')
+        if self._process.poll() is not None:
+            raise RuntimeError('Rerun loopback server has stopped')
+        self._recording.set_time('frame', sequence=int(frame))
+        self._recording.set_time('sim_time', duration=float(sim.data.time))
+        for geom, path in self._geoms:
+            self._recording.log(path, rr.Transform3D(
+                translation=sim.data.geom_xpos[geom],
+                mat3x3=sim.data.geom_xmat[geom].reshape(3, 3),
+            ))
+
+    def close(self):
+        try:
+            if self._recording is not None:
+                self._recording.disconnect()
+                self._recording = None
+        finally:
+            try:
+                if self._process is not None:
+                    if self._process.poll() is None:
+                        self._process.terminate()
+                        try:
+                            self._process.wait(timeout=3)
+                        except subprocess.TimeoutExpired:
+                            self._process.kill()
+                            self._process.wait(timeout=3)
+                    self._process = None
+            finally:
+                self._config.cleanup()

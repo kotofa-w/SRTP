@@ -1,0 +1,96 @@
+{
+  "batch_id": "20261126-014834-1c65df52",
+  "episodes": 2,
+  "frames": 75,
+  "evaluation": {
+    "protocol": "straight-push-world-x-v1",
+    "dataset": "/home/kotofa/projects/srtp-lekiwi/runs/experiment-desk/20261126-014834-1c65df52/export-59122a5c/selected.npz",
+    "dataset_sha256": "fceaebcdb4867937aeb541634f65dbe23cc936b0c76fed80daa95cbd441b4523",
+    "source": "keyboard",
+    "target_distance_m": 0.05,
+    "lateral_tolerance_m": 0.02,
+    "episodes": [
+      {
+        "episode_index": 0,
+        "frames": 26,
+        "sampled_duration_s": 0.8330000000000108,
+        "object_initial_xy_m": [
+          0.4498344361782074,
+          9.696921097201994e-7
+        ],
+        "object_final_xy_m": [
+          0.4498344361782074,
+          9.696921097201994e-7
+        ],
+        "forward_progress_m": 0,
+        "final_lateral_offset_m": 0,
+        "max_abs_lateral_offset_m": 0,
+        "horizontal_displacement_m": 0,
+        "sampled_path_length_m": 0,
+        "sampled_backward_travel_m": 0,
+        "mean_sampled_speed_m_s": 0,
+        "straightness_ratio": null,
+        "planar_target_met": false
+      },
+      {
+        "episode_index": 1,
+        "frames": 49,
+        "sampled_duration_s": 1.6000000000005343,
+        "object_initial_xy_m": [
+          0.4498344361782074,
+          9.696921097201994e-7
+        ],
+        "object_final_xy_m": [
+          0.4498344361782074,
+          9.696921097201994e-7
+        ],
+        "forward_progress_m": 0,
+        "final_lateral_offset_m": 0,
+        "max_abs_lateral_offset_m": 0,
+        "horizontal_displacement_m": 0,
+        "sampled_path_length_m": 0,
+        "sampled_backward_travel_m": 0,
+        "mean_sampled_speed_m_s": 0,
+        "straightness_ratio": null,
+        "planar_target_met": false
+      }
+    ],
+    "episode_count": 2,
+    "frames": 75,
+    "planar_target_count": 0,
+    "physical_contact_verified": null,
+    "scope": "Sampled planar kinematics only; no contact, force, policy success or generalization claim."
+  },
+  "training": {
+    "dataset": "/home/kotofa/projects/srtp-lekiwi/runs/experiment-desk/20261126-014834-1c65df52/export-59122a5c/lerobot-roundtrip.npz",
+    "model": "/home/kotofa/projects/srtp-lekiwi/runs/experiment-desk/20261126-014834-1c65df52/train-9af8a43e/bc/bc_model.pt",
+    "status": "holdout",
+    "device": "cuda",
+    "gpu_verified": true,
+    "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+    "torch_version": "2.7.1+cu128",
+    "cuda_version": "12.8",
+    "steps": 200,
+    "batch_size": 128,
+    "width": 64,
+    "seed": 0,
+    "train_frames": 49,
+    "validation_frames": 26,
+    "train_episodes": [
+      1
+    ],
+    "validation_episodes": [
+      0
+    ],
+    "initial_train_normalized_mse": 7.300740283092404,
+    "train_normalized_mse": 0.04237198775587709,
+    "validation_normalized_mse": 4.583185179620727,
+    "reload_max_abs_error": 0,
+    "reload_verified": true,
+    "elapsed_seconds": 3.385399080000001
+  },
+  "dataset_reused": true,
+  "browser_reopened": true,
+  "model_link_verified": true,
+  "shutdown": true
+}

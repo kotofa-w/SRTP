@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>LeKiwi 实时预览</title>
+<style>
+html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #172322 }
+</style>
+<body>
+<script type="module">
+import {WebViewer} from '/live/rerun/index.js';
+
+const report = payload => parent.postMessage({srtpPreview:true,...payload}, location.origin);
+try {
+  const query = new URL(location.href).searchParams;
+  const record = query.get('record');
+  const port = query.get('port') || '';
+  let source;
+  if(record){
+    if(!/^\d{8}-\d{6}-[a-f0-9]{8}$/.test(record)) throw new Error('回看记录无效');
+    source = new URL(`/live/replay/${record}.rrd`, location.origin).href;
+  }else{
+    if(!/^[1-9][0-9]{0,4}$/.test(port) || Number(port)>65535) throw new Error('预览端口无效');
+    source = `rerun+http://127.0.0.1:${port}/proxy`;
+  }
+  const viewer = new WebViewer();
+  await viewer.start(source, document.body, {
+    width:'100%', height:'100%', hide_welcome_screen:true,
+  });
+  for(const panel of record ? ['top','blueprint','selection'] : ['top','blueprint','selection','time']){
+    viewer.override_panel_state(panel, 'hidden');
+  }
+  viewer.toggle_panel_overrides(true);
+  let frame = 0;
+  const observe = setInterval(() => {
+    const recording = viewer.get_active_recording_id();
+    if(!recording) return;
+    if(record){
+      document.body.dataset.replayReady = 'true';
+      clearInterval(observe);
+      return;
+    }
+    if(viewer.get_active_timeline(recording) !== 'frame') viewer.set_active_timeline(recording, 'frame');
+    const visible = viewer.get_current_time(recording, 'frame');
+    if(visible > frame){
+      frame = visible;
+      report({frame});
+    }
+  }, 80);
+} catch (cause) {
+  report({error:cause.message});
+}
+</script>
+</body>
+</html>

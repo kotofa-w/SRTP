@@ -267,12 +267,58 @@ details summary {
   color:var(--accent);
 }
 </style>
+<style>
+.live-grid{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:18px}.live-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}.live-heading h2{margin:0}#live-viewer{height:480px;min-height:300px;background:#172322;border-radius:8px;overflow:hidden;position:relative}#live-viewer iframe{border:0;width:100%;height:100%}#live-control-zone{padding:18px;border:2px dashed #8aa49b;border-radius:8px;margin:12px 0;background:var(--back);outline-offset:3px}#live-control-zone[data-controlled="true"]{border:2px solid var(--accent);background:#e5f4eb}#live-control-zone:focus-visible{outline:3px solid #d08b26}#live-stop{background:#a82d29;border-color:#a82d29;font-weight:700;width:100%;font-size:18px}#live-controls .buttons{margin-top:10px}#live-telemetry{font-size:14px}#live-message{min-height:26px}#live-saved{font-size:14px;padding-left:20px}#live-saved button{font-size:13px;padding:3px 8px;margin-left:8px}.live-key{font-family:monospace;background:#e8edea;padding:1px 5px;border-radius:4px}#live-status{white-space:nowrap}@media(max-width:860px){.live-grid{grid-template-columns:1fr}#live-viewer{height:390px}}@media(max-width:500px){#live-viewer{height:300px}.live-heading{align-items:flex-start;flex-direction:column}}
+</style>
+<style>
+.review-table{margin-top:16px}.review-table th,.review-table td{text-align:left;vertical-align:middle}.review-table input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent)}.review-table select{min-width:110px;padding:7px}.review-table button{white-space:nowrap;padding:7px 12px}.review-table td:nth-child(2){min-width:145px}.review-row-error{display:block;color:#9f2828;font-size:12px;max-width:220px;overflow-wrap:anywhere}.review-preview-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px}#review-replay{display:block;width:100%;height:520px;border:1px solid var(--line);border-radius:8px;background:#172322}#review-exports button{padding:3px 8px;margin-left:10px;font-size:14px}#review-exports a{margin-left:12px}#review-export{flex:0 1 auto}@media(max-width:760px){#review-replay{height:370px}}
+</style>
 </head>
 <body>
 <main>
 <header><h1>SRTP 实验台</h1><button id="shutdown" class="secondary" type="button">退出实验台</button></header>
 <p id="connection" class="muted" role="status" aria-live="polite">正在连接本地服务…</p>
 <p id="global-error" class="error" role="alert" hidden></p>
+<section id="live-panel" class="panel" aria-labelledby="live-heading">
+<div class="live-heading"><h2 id="live-heading">单窗采集</h2><span id="live-status" class="status" role="status">尚未启动</span></div>
+<p id="live-message" class="muted" role="status" aria-live="polite">打开仿真后，在本页查看画面并采集多段轨迹。</p>
+<p id="live-error" class="error" role="alert" hidden></p>
+<div class="live-grid">
+<div><div id="live-viewer" aria-label="仿真实时画面"></div><p id="live-telemetry" class="muted">等待仿真状态</p></div>
+<div id="live-controls">
+<div class="buttons"><button id="live-open" type="button">打开单窗仿真</button><button id="live-close" class="secondary" type="button" disabled>关闭仿真</button></div>
+<div id="live-control-zone" tabindex="0" role="group" aria-label="键盘控制区" aria-describedby="live-shortcuts" data-controlled="false">尚未取得控制。点击下方按钮后，在此区域按键。</div>
+<button id="live-acquire" class="secondary" type="button" disabled>取得键盘控制</button>
+<p id="live-shortcuts"><small>快捷键正在加载。按键仅在控制区获得焦点时生效；移开焦点即停轮。Esc 随时释放控制。</small></p>
+<button id="live-stop" type="button" disabled>立即停轮 · 释放控制</button>
+<div class="buttons"><button id="live-start-recording" type="button" disabled>开始本段录制</button><button id="live-stop-recording" type="button" disabled>停止并保存</button></div>
+<div class="buttons"><button id="live-reset" class="secondary" type="button" disabled>复位场景</button></div>
+<h3>本页已保存</h3><ol id="live-saved"></ol><p id="live-saved-empty" class="muted"><small>停止并保存后，可继续在同一实例录下一段。</small></p>
+</div>
+</div>
+</section>
+
+<section id="review-panel" class="panel" aria-labelledby="review-heading">
+<h2 id="review-heading">回合审核</h2>
+<p class="muted">回看采集回合，标记保留或排除，再勾选需要导出的回合。审核不会删除原始数据。</p>
+<label for="review-session">采集会话</label>
+<select id="review-session"><option value="">正在读取会话…</option></select>
+<p id="review-status" class="muted" role="status" aria-live="polite">正在读取审核状态…</p>
+<p id="review-error" class="error" role="alert" hidden></p>
+<div class="episode-table review-table">
+<table aria-label="采集回合审核"><thead><tr><th scope="col">导出选择</th><th scope="col">回合 / 时间</th><th scope="col">帧数</th><th scope="col">来源</th><th scope="col">结束原因</th><th scope="col">审核状态</th><th scope="col">回看</th></tr></thead><tbody id="review-rows"></tbody></table>
+</div>
+<p id="review-empty" class="muted" hidden>此会话还没有已保存的回合。</p>
+<div class="buttons"><button id="review-export" type="button" disabled>导出已选回合（0）</button><button id="review-select-kept" type="button" class="secondary" disabled>勾选所有保留回合</button><button id="review-clear-selection" type="button" class="secondary" disabled>清空勾选</button></div>
+<p id="review-export-note" class="muted"><small>只有标为“保留”的回合可勾选；点击导出后才会创建数据集。</small></p>
+<div id="review-preview" hidden>
+<div class="review-preview-heading"><h3 id="review-preview-title">回合回看</h3><button id="review-close-replay" class="secondary" type="button">关闭回看</button></div>
+<p id="review-replay-status" role="status" class="muted"></p>
+<p class="muted"><small>按原始状态和动作回放。蓝色是底盘及朝向，红色是物体；X 向右，Y 向上。右侧可切换关节角、场景、速度和动作。</small></p>
+<iframe id="review-replay" title="已保存回合的独立回看" hidden allow="fullscreen"></iframe>
+</div>
+<h3>导出记录</h3><ul id="review-exports"></ul><p id="review-exports-empty" class="muted">尚无批量导出记录。</p>
+</section>
 <div class="layout">
 <section class="panel" aria-labelledby="operation-heading">
 <h2 id="operation-heading">运行实验</h2>
@@ -294,7 +340,7 @@ details summary {
 <div class="buttons"><button id="run-pipeline" type="button" data-action="pipeline">评价 → 导出 → GPU 训练</button>
 <button id="run-evaluate" class="secondary" type="button" data-action="evaluate">只评价</button>
 <button id="run-train" class="secondary" type="button" data-action="train">导出并 GPU 训练</button></div>
-<div class="buttons"><button id="run-trial" class="secondary" type="button" data-action="trial">启动键盘试采</button></div>
+<div class="buttons"><button id="run-trial" class="secondary" type="button" data-action="trial">独立窗口试采（WSLg）</button></div>
 <p id="trial-note" class="muted"><small>试采会打开终端和 WSLg 窗口。在终端操作，按 Q 保存。采集结果需人工复核。</small></p>
 <p id="action-message" role="status" aria-live="polite"></p>
 </section>
@@ -346,6 +392,7 @@ function recordStatus(record){
   if(record.status === 'interrupted') return '已中断';
   if(record.results?.training) return '模型可下载';
   if(record.results?.evaluation) return '评价已完成';
+  if(record.review_export && record.results?.dataset) return '数据集已导出';
   return record.trajectory ? '轨迹已保存' : '已完成';
 }
 
@@ -624,6 +671,13 @@ $('shutdown').addEventListener('click',async()=>{
 });
 async function poll(){await refresh();if(!stopped) setTimeout(poll,2000);}
 syncInputs();poll();
+window.addEventListener('srtp-live-saved',async event=>{
+  await refresh();
+  if(state.records.some(record=>record.id===event.detail.record_id)) showRecord(event.detail.record_id);
+  if(event.detail.navigate) $('operation-heading').scrollIntoView({behavior:'smooth',block:'start'});
+});
 </script>
+<script type="module" src="/experiment-desk-live.js"></script>
+<script type="module" src="/experiment-desk-review.js"></script>
 </body>
 </html>

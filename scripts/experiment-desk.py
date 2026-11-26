@@ -16,7 +16,11 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path, PurePosixPath
 from shutil import copyfileobj
 from urllib.error import URLError
+from urllib.parse import urlsplit
 from urllib.request import ProxyHandler, build_opener
+
+from experiment_desk_live import ASSETS, VIEWER_FILES, LiveWorker, ensure_viewer
+from experiment_desk_review import ReviewDesk
 
 
 SCRIPTS = Path(__file__).resolve().parent
@@ -24,6 +28,7 @@ DISTRO = "Ubuntu-24.04"
 HOST = "127.0.0.1"
 PORT = 48766
 IDENTITY = str(SCRIPTS)
+DESK_VERSION = 4
 DEFAULTS = dict(target_distance=0.05, lateral_tolerance=0.02, seed=0,
                 trial_seconds=30)
 OUTPUT_LABELS = {
@@ -33,6 +38,7 @@ OUTPUT_LABELS = {
     "roundtrip": "导出回读轨迹",
     "trial_log": "试采报告", "evaluate_log": "评价日志",
     "export_log": "导出日志", "train_log": "训练日志",
+    "replay": "状态回看", "replay_log": "回看日志", "batch_report": "回合选集与来源",
 }
 RECORD_ID = re.compile(r"\d{8}-\d{6}-[0-9a-f]{8}")
 
@@ -80,6 +86,11 @@ class Desk:
         self.lock = threading.RLock()
         self.active = None
         self.closing = False
+        self.live = None
+        self.live_capture = None
+        self.live_opening = False
+        self.live_lock = threading.Lock()
+        self.review = ReviewDesk(self, load_json)
 
     def wsl_value(self, *args):
         """Read a path from WSL without starting a console."""
@@ -141,6 +152,8 @@ class Desk:
             temporary.write_text(json.dumps(record, ensure_ascii=False, indent=2),
                                  encoding="utf-8")
             temporary.replace(path)
+            if record.get("review_export") or record.get("live_session_id"):
+                self.review.cached = None
 
     def open_folder(self, record_id):
         """Open only an existing generated record's Windows-accessible folder."""
@@ -174,6 +187,8 @@ class Desk:
                 continue
             path = self.root / record["id"] / relative
             if path.is_file():
+                if key == "trajectory" and record.get("review_export"):
+                    label = "合并轨迹"
                 yield {"label": label, "path": self.linux_path(path),
                        "url": f"/api/artifact/{record['id']}/{key}"}
             elif key == "dataset_dir" and path.is_dir():
@@ -188,12 +203,137 @@ class Desk:
                 if not RECORD_ID.fullmatch(path.parent.name):
                     continue
                 record = load_json(path)
-                if record["status"] == "running" and record["id"] != self.active:
+                active_capture = self.live_capture and self.live_capture[0]["id"]
+                if (record["status"] == "running"
+                        and record["id"] not in (self.active, active_capture)):
                     record.update(status="interrupted", error="上次运行中断，可继续。")
                 record["artifacts"] = list(self.artifacts(record))
                 records.append(record)
-            return {"busy": self.active is not None, "error": None,
+            return {"busy": self.active is not None or self.live_active(), "error": None,
                     "trajectories": list(self.trajectories()), "records": records}
+
+    def live_active(self):
+        """Prevent another CLI task from modifying the shared runtime during capture."""
+        return self.live_opening or bool(self.live and not self.live.exited)
+
+    def live_state(self):
+        """Expose the currently active WSL session and its latest capture."""
+        worker = self.live
+        return {"session": worker.snapshot() if worker else None}
+
+    def live_action(self, request):
+        """Connect browser transport commands to the current session."""
+        action = request.get("action")
+        if action in ("acquire", "input", "release"):
+            worker = self.live
+            if not worker:
+                raise RuntimeError("请先打开仿真。")
+            arguments = {"owner": request.get("owner")}
+            if action == "input":
+                arguments.update(seq=request.get("seq"), keys=request.get("keys"))
+            worker.call(action, **arguments)
+            return self.live_state()
+        with self.live_lock:
+            if action == "open":
+                self.open_live()
+                return self.live_state()
+            worker = self.live
+            if not worker:
+                raise RuntimeError("请先打开仿真。")
+            if action == "reset":
+                worker.call(action)
+            elif action == "start_recording":
+                self.start_live_capture(worker, parameters(request))
+            elif action == "stop_recording":
+                if not self.live_capture:
+                    raise RuntimeError("当前没有正在录制的回合。")
+                worker.call(action)
+                self.finish_live_capture(worker)
+            elif action == "close":
+                return self.close_live()
+            else:
+                raise ValueError("未知的仿真操作。")
+            return self.live_state()
+
+    def open_live(self):
+        """Start one persistent WSL session without opening its own window."""
+        if self.live and not self.live.exited:
+            return
+        if self.live:
+            self.close_live()
+        with self.lock:
+            if self.active or self.closing:
+                raise RuntimeError("请等当前实验任务完成再打开仿真。")
+            self.live_opening = True
+        try:
+            ensure_viewer()
+            directory = self.root / f"live-{uuid.uuid4().hex[:12]}"
+            directory.mkdir()
+            self.live = LiveWorker(self.wsl, self.run_script, directory,
+                                   self.linux_path(directory))
+        finally:
+            self.live_opening = False
+
+    def start_live_capture(self, worker, params):
+        """Allocate a new record and its own output before the worker records."""
+        if self.live_capture:
+            raise RuntimeError("请先停止并保存当前回合。")
+        now = datetime.now().astimezone()
+        record_id = now.strftime("%Y%m%d-%H%M%S-") + uuid.uuid4().hex[:8]
+        self.manifest(record_id).parent.mkdir()
+        record = {
+            "id": record_id, "created_at": now.isoformat(timespec="seconds"),
+            "label": "键盘采集（未保存）", "source": "keyboard", "scene": "push",
+            "trajectory": None, "trajectory_metadata": None, "params": params,
+            "status": "running", "stage": "trial", "last_action": "trial",
+            "live_session_id": worker.id, "results": {}, "files": {}, "error": None,
+        }
+        parent, output = self.attempt(record, "trial")
+        record["pending_capture"] = output.relative_to(parent).as_posix()
+        self.live_capture = record, output
+        self.save(record)
+        try:
+            worker.call("start_recording", output=self.linux_path(output))
+        except (OSError, RuntimeError) as exc:
+            record.update(status="failed", error=str(exc))
+            self.save(record)
+            self.live_capture = None
+            raise
+
+    def finish_live_capture(self, worker):
+        """Register the completed WSL files using the established naming rule."""
+        record, output = self.live_capture
+        try:
+            output = self.register_trajectory(record, output)
+            if not record["trajectory"]:
+                raise RuntimeError("本回合没有完整的轨迹与来源文件。")
+            record.update(status="completed", stage=None, error=None)
+            record.pop("pending_capture", None)
+            worker.record_id = record["id"]
+            worker.captures.append({key: record[key] for key in ("id", "label", "saved_at")})
+        except (OSError, ValueError, RuntimeError) as exc:
+            record.update(status="failed", error=str(exc))
+            raise
+        finally:
+            self.save(record)
+            self.live_capture = None
+
+    def close_live(self):
+        """Close the worker, retaining a recording saved while closing."""
+        worker = self.live
+        if not worker:
+            return self.live_state()
+        record_id = worker.record_id
+        try:
+            if not worker.exited:
+                worker.call("close")
+        finally:
+            worker.finish()
+            self.live = None
+            if self.live_capture:
+                self.finish_live_capture(worker)
+                record_id = worker.record_id
+        return {"session": None, "record_id": record_id}
 
     def start(self, request):
         """Start one experiment operation and return its persistent record ID."""
@@ -201,7 +341,7 @@ class Desk:
         if action not in ("trial", "evaluate", "train", "pipeline"):
             raise ValueError("未知操作。")
         with self.lock:
-            if self.active or self.closing:
+            if self.active or self.closing or self.live_active():
                 raise RuntimeError("实验台正忙，请等当前操作结束。")
             if request.get("record_id"):
                 record = load_json(self.manifest(request["record_id"]))
@@ -274,6 +414,18 @@ class Desk:
                    "-Distro", DISTRO, "-RunDir", self.linux_path(output),
                    "-Seconds", str(record["params"]["trial_seconds"]), "-NoPrompt"]
         result = subprocess.run(command, creationflags=subprocess.CREATE_NEW_CONSOLE)
+        output = self.register_trajectory(record, output)
+        report = output / "trial-result.json"
+        report.write_text(json.dumps(dict(
+            exit_code=result.returncode, trajectory_saved=bool(record["trajectory"])
+        ), indent=2), encoding="utf-8")
+        record["files"]["trial_log"] = report.relative_to(parent).as_posix()
+        if result.returncode or not record["trajectory"]:
+            raise RuntimeError("试采未正常完成，请检查交互终端与已保存的轨迹。")
+
+    def register_trajectory(self, record, output):
+        """Mark any saved trial and associate its original data with the record."""
+        parent = self.manifest(record["id"]).parent
         trajectory = output / "trajectory.npz"
         if trajectory.is_file() and trajectory.with_suffix(".json").is_file():
             saved = datetime.fromtimestamp(trajectory.stat().st_mtime).astimezone()
@@ -290,13 +442,7 @@ class Desk:
             record["trajectory"] = trajectory.relative_to(self.runs).as_posix()
             record["files"]["trajectory"] = trajectory.relative_to(parent).as_posix()
             record["trajectory_metadata"] = load_json(trajectory.with_suffix(".json"))
-        report = output / "trial-result.json"
-        report.write_text(json.dumps(dict(
-            exit_code=result.returncode, trajectory_saved=bool(record["trajectory"])
-        ), indent=2), encoding="utf-8")
-        record["files"]["trial_log"] = report.relative_to(parent).as_posix()
-        if result.returncode or not record["trajectory"]:
-            raise RuntimeError("试采未正常完成，请检查交互终端与已保存的轨迹。")
+        return output
 
     def step(self, record, stage, product):
         """Run the project's original CLI and read its durable result."""
@@ -351,14 +497,23 @@ class Desk:
 class RequestHandler(BaseHTTPRequestHandler):
     """Serve the one local page and its small JSON API."""
 
-    def send_bytes(self, data, content_type, status=HTTPStatus.OK):
+    def send_bytes(self, data, content_type, status=HTTPStatus.OK, *, embeddable=False):
         """Send a non-cacheable response."""
         self.send_response(status)
         self.send_header("Content-Type", content_type)
         self.send_header("Content-Length", str(len(data)))
         self.send_header("Cache-Control", "no-store")
         self.send_header("X-Content-Type-Options", "nosniff")
-        self.send_header("X-Frame-Options", "DENY")
+        self.send_header("X-Frame-Options", "SAMEORIGIN" if embeddable else "DENY")
+        if content_type.startswith("text/html"):
+            ancestors = "'self'" if embeddable else "'none'"
+            self.send_header(
+                "Content-Security-Policy",
+                "default-src 'self'; connect-src 'self' http://127.0.0.1:*; "
+                "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; "
+                "style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; "
+                f"worker-src 'self' blob:; frame-ancestors {ancestors}",
+            )
         self.end_headers()
         self.wfile.write(data)
 
@@ -378,9 +533,34 @@ class RequestHandler(BaseHTTPRequestHandler):
                 self.send_bytes((SCRIPTS / "experiment-desk.html").read_bytes(),
                                 "text/html; charset=utf-8")
             elif self.path == "/api/identity":
-                self.send_json({"project": IDENTITY})
+                self.send_json({"project": IDENTITY, "version": DESK_VERSION})
             elif self.path == "/api/state":
                 self.send_json(desk.state())
+            elif self.path == "/api/live":
+                self.send_json(desk.live_state())
+            elif self.path == "/api/review":
+                self.send_json(desk.review.state())
+            elif self.path == "/experiment-desk-review.js":
+                self.send_bytes((SCRIPTS / "experiment-desk-review.js").read_bytes(),
+                                "text/javascript; charset=utf-8")
+            elif self.path == "/experiment-desk-live.js":
+                self.send_bytes((SCRIPTS / "experiment-desk-live.js").read_bytes(),
+                                "text/javascript; charset=utf-8")
+            elif urlsplit(self.path).path == "/live/preview":
+                self.send_bytes((SCRIPTS / "experiment-desk-preview.html").read_bytes(),
+                                "text/html; charset=utf-8", embeddable=True)
+            elif replay := re.fullmatch(r"/live/replay/([^/]+)\.rrd", self.path):
+                with desk.lock:
+                    path = desk.review.replay_file(replay[1])
+                self.send_bytes(path.read_bytes(), "application/octet-stream")
+            elif self.path.startswith("/live/rerun/"):
+                name = self.path.removeprefix("/live/rerun/")
+                # The pinned npm module uses an extensionless ESM import.
+                if name == "re_viewer":
+                    name = "re_viewer.js"
+                if name not in VIEWER_FILES:
+                    raise FileNotFoundError
+                self.send_bytes((ASSETS / name).read_bytes(), VIEWER_FILES[name])
             elif match := re.fullmatch(r"/api/artifact/([^/]+)/([a-z_]+)", self.path):
                 record_id, key = match.groups()
                 with desk.lock:
@@ -436,12 +616,16 @@ class RequestHandler(BaseHTTPRequestHandler):
                 raise ValueError("无效的实验操作参数。")
             if self.path == "/api/run":
                 self.send_json({"id": desk.start(data)}, HTTPStatus.ACCEPTED)
+            elif self.path == "/api/live":
+                self.send_json(desk.live_action(data))
+            elif self.path == "/api/review":
+                self.send_json({"id": desk.review.action(data)})
             elif self.path == "/api/open-folder":
                 desk.open_folder(data.get("record_id"))
                 self.send_json({"opened": True})
             elif self.path == "/api/shutdown":
                 with desk.lock:
-                    if desk.active:
+                    if desk.active or desk.live_active():
                         raise RuntimeError("请等待当前操作完成再关闭实验台。")
                     desk.closing = True
                 self.send_json({"stopped": True})
@@ -484,8 +668,10 @@ def main():
                 identity = json.load(response)
         except (ValueError, URLError) as exc:
             raise SystemExit(f"实验台端口 {PORT} 无法使用：{bind_error}") from exc
-        if identity != {"project": IDENTITY}:
+        if identity.get("project") != IDENTITY:
             raise SystemExit(f"实验台端口 {PORT} 已被其他程序使用。")
+        if identity.get("version") != DESK_VERSION:
+            raise SystemExit("旧版实验台仍在运行，请先在旧页面退出，再双击启动。")
         if not args.no_browser:
             webbrowser.open(url)
         return
@@ -501,7 +687,8 @@ def main():
         try:
             server.serve_forever()
         except KeyboardInterrupt:
-            pass
+            if server.desk.live:
+                server.desk.close_live()
 
 
 if __name__ == "__main__":

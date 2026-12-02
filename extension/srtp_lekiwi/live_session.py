@@ -23,6 +23,12 @@ LEASE_SECONDS = .25
 KEYS = frozenset('wasdzxgtyhujikolp;rf ')
 ARM_FIELDS = ('shoulder_pan', 'shoulder_lift', 'elbow_flex',
               'wrist_flex', 'wrist_roll', 'gripper')
+GAMEPAD_ARM_RATE = 60.0
+
+
+def valid_axes(values, count):
+    return (isinstance(values, list) and len(values) == count
+            and all(type(value) in (int, float) and -1.0 <= value <= 1.0 for value in values))
 
 
 class LiveSession:
@@ -40,6 +46,8 @@ class LiveSession:
         self.controller = None
         self.retired_owners = set()
         self.keys = set()
+        self.gamepad = None
+        self.camera_input = (0.0, 0.0)
         self.seq = -1
         self.last_input = None
         self.input_deadline = None
@@ -49,7 +57,7 @@ class LiveSession:
         self.rows = []
         self.capture_path = None
         self.recording_origin = None
-        self.input_events = self.key_events = 0
+        self.input_events = self.key_events = self.gamepad_events = 0
         self.error = None
         self.notify = None
         self.trace = trace
@@ -73,6 +81,7 @@ class LiveSession:
             'last_stop': self.last_stop, 'lease_stop_ms': self.lease_stop_ms,
             'render_frame': self.render_frame,
             'capture': self.capture, 'error': self.error,
+            'camera': self.view.camera_state(),
         }
         if self.trace:
             state['applied_input'] = self.applied_input
@@ -85,6 +94,8 @@ class LiveSession:
             self.retired_owners.add(self.controller)
         self.controller = None
         self.keys.clear()
+        self.gamepad = None
+        self.camera_input = (0.0, 0.0)
         self.pending_trace = None
         self.last_input = None
         self.input_deadline = None
@@ -129,7 +140,7 @@ class LiveSession:
         self.capture_path = capture_path
         self.recording_origin = float(self.sim.data.time)
         self.initial_state = self.sim.get_observation()['state'].tolist()
-        self.input_events = self.key_events = 0
+        self.input_events = self.key_events = self.gamepad_events = 0
         self.rows = [(self.observation(), self.sim.action.copy())]
         self.capture = None
         self.error = None
@@ -144,10 +155,12 @@ class LiveSession:
             self.notify()
         append_final_frame(self.rows, self.observation(), self.sim.action.copy())
         try:
+            source = ('keyboard-gamepad' if self.key_events else 'gamepad') if self.gamepad_events else 'keyboard'
             metadata = {
-                'scene': 'push', 'input': 'web-keyboard', 'termination': reason,
+                'scene': 'push', 'input': f'web-{source}', 'termination': reason,
                 'operator_verified': False, 'input_event_count': self.input_events,
-                'key_event_count': self.key_events, 'initial_state': self.initial_state,
+                'key_event_count': self.key_events, 'gamepad_event_count': self.gamepad_events,
+                'initial_state': self.initial_state,
                 'final_base_velocity': self.sim.get_observation()['state'][12:15].tolist(),
                 'control_hz': 30, 'physics_timestep': float(self.sim.model.opt.timestep),
                 'scope': 'Input source only; human operation and demonstration quality require review.',
@@ -157,7 +170,7 @@ class LiveSession:
             with tempfile.TemporaryDirectory(dir=self.capture_path.parent.parent) as directory:
                 staged = Path(directory) / 'capture'
                 save_trajectory(staged / self.capture_path.name, self.rows,
-                                source='keyboard', metadata=metadata)
+                                source=source, metadata=metadata)
                 staged.rename(self.capture_path.parent)
         except Exception:
             # Keep rows available for diagnosis; never overwrite a partial product.
@@ -216,11 +229,19 @@ class LiveSession:
                     or any(not isinstance(key, str) or key.lower() not in KEYS for key in keys)):
                 raise ValueError('Input must be a list of supported keyboard keys')
             keys = {key.lower() for key in keys}
-            if self.trace and keys != self.keys:
+            gamepad = request.get('gamepad')
+            if gamepad is not None and (keys or not valid_axes(gamepad, 9)):
+                raise ValueError('Invalid gamepad axes or simultaneous keyboard input')
+            camera = request.get('camera')
+            if camera is not None and not valid_axes(camera, 2):
+                raise ValueError('Invalid camera axes')
+            if self.trace and (keys != self.keys or gamepad != self.gamepad):
                 self.pending_trace = (seq, sorted(keys), received)
             self.seq, self.input_deadline = seq, deadline
             self.input_events += 1
             self.key_events += len(keys - self.keys)
+            if gamepad and any(gamepad) and gamepad != self.gamepad:
+                self.gamepad_events += 1
             if ' ' in keys:
                 self.stop_motion('space')
             else:
@@ -228,6 +249,8 @@ class LiveSession:
                 for key in (keys - self.keys) & {'r', 'f'}:
                     self.keyboard.on_key(ord(key.upper()))
                 self.keys = keys
+                self.gamepad = gamepad
+                self.camera_input = tuple(camera) if camera is not None else (0.0, 0.0)
         elif action == 'release':
             if self.controller is not None and owner != self.controller:
                 raise ValueError('Controller owner does not match')
@@ -257,7 +280,18 @@ class LiveSession:
             self.stop_motion('expired_input')
         self.input_deadline = None
         self.keyboard.recent = {key: now for key in self.keys - {'r', 'f'}}
-        action = self.sim.send_action(self.keyboard.get_action())
+        if self.gamepad is None:
+            command = self.keyboard.get_action()
+            if command[6] and command[7]:
+                command[6] /= 2 ** .5
+                command[7] /= 2 ** .5
+        else:
+            *arm, forward, left, yaw = self.gamepad
+            command = [
+                current + rate * GAMEPAD_ARM_RATE * PERIOD
+                for current, rate in zip(self.sim.action[:6], arm, strict=True)
+            ] + [self.keyboard.speed * forward, self.keyboard.speed * left, 20.0 * yaw]
+        action = self.sim.send_action(command)
         # Reflect actuator clipping in the incremental arm controller too.
         for name, value in zip(ARM_FIELDS, action[:6], strict=True):
             setattr(self.keyboard.arm, name + '_cmd', float(value))
@@ -268,6 +302,8 @@ class LiveSession:
         self.step_index += 1
         after = round(self.step_index / 30 / self.sim.model.opt.timestep)
         self.sim.step((after - before) * self.sim.model.opt.timestep)
+        if any(self.camera_input):
+            self.view.orbit(*self.camera_input, PERIOD)
         self.frame += 1
         stepped_at = time.monotonic() if self.pending_trace else None
         if self.frame % 2 == 0:

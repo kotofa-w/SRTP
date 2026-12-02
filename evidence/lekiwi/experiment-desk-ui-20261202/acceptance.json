@@ -1,0 +1,993 @@
+{
+  "session": "live-2a0301446dad",
+  "viewer": "rerun+http://127.0.0.1:59711/proxy",
+  "preview_published_hz": 15.83,
+  "control_hz": 31.65,
+  "viewer_frames": [
+    76,
+    138
+  ],
+  "lease_stop_ms": 266.9,
+  "key_up_and_blur_zero_command": true,
+  "independent_stop_preserved_recording": true,
+  "lease_expiry_and_no_resume": true,
+  "frozen_view_releases_control": true,
+  "base_settled_after_stop": true,
+  "inputs": "automated browser keys against real WSL simulation",
+  "records": [
+    {
+      "id": "20261202-145452-ad59513c",
+      "label": "键盘采集 2026-12-02 14:54",
+      "trajectory": "experiment-desk/20261202-145452-ad59513c/trial-20261202-1454-01/trajectory.npz",
+      "metadata": {
+        "scene": "push",
+        "input": "web-keyboard",
+        "termination": "stop_recording",
+        "operator_verified": false,
+        "input_event_count": 4,
+        "key_event_count": 3,
+        "initial_state": [
+          1.26053845197507e-7,
+          30.429616615326957,
+          10.802341773323759,
+          34.48670183180164,
+          -0.006890298621056704,
+          -0.0000033188412704671068,
+          -1.2360864909159587e-7,
+          7.219986430418248e-10,
+          -0.0000017658063159638232,
+          0.4498344407906595,
+          9.696921062145473e-7,
+          -0.06010775542021624,
+          -4.978234659055637e-10,
+          -2.492281145702651e-13,
+          -0.000014572479142175648
+        ],
+        "final_base_velocity": [
+          -5.074667190801322e-8,
+          -6.907296155609171e-10,
+          -0.00001556251658480832
+        ],
+        "control_hz": 30,
+        "physics_timestep": 0.001,
+        "scope": "Input source only; human operation and demonstration quality require review."
+      },
+      "frames": 68
+    },
+    {
+      "id": "20261202-145503-a946e3d3",
+      "label": "键盘采集 2026-12-02 14:55",
+      "trajectory": "experiment-desk/20261202-145503-a946e3d3/trial-20261202-1455-01/trajectory.npz",
+      "metadata": {
+        "scene": "push",
+        "input": "web-keyboard",
+        "termination": "stop_recording",
+        "operator_verified": false,
+        "input_event_count": 1,
+        "key_event_count": 1,
+        "initial_state": [
+          0,
+          29.461823389999996,
+          10.32118446,
+          34.45842732,
+          0,
+          0,
+          -1.23783661520332e-7,
+          7.216661934308681e-10,
+          -5.668733633290453e-7,
+          0.4498344407906595,
+          9.696921062151504e-7,
+          -0.059,
+          0,
+          0,
+          0
+        ],
+        "final_base_velocity": [
+          -5.625634813248195e-10,
+          9.58398606694556e-12,
+          -0.000014670430962073682
+        ],
+        "control_hz": 30,
+        "physics_timestep": 0.001,
+        "scope": "Input source only; human operation and demonstration quality require review."
+      },
+      "frames": 89
+    },
+    {
+      "id": "20261202-145512-5cc19aab",
+      "label": "键盘采集 2026-12-02 14:55 · 02",
+      "trajectory": "experiment-desk/20261202-145512-5cc19aab/trial-20261202-1455-02/trajectory.npz",
+      "metadata": {
+        "scene": "push",
+        "input": "web-keyboard",
+        "termination": "stop_recording",
+        "operator_verified": false,
+        "input_event_count": 3,
+        "key_event_count": 2,
+        "initial_state": [
+          0,
+          29.461823389999996,
+          10.32118446,
+          34.45842732,
+          0,
+          0,
+          -1.23783661520332e-7,
+          7.216661934308681e-10,
+          -5.668733633290453e-7,
+          0.4498344407906595,
+          9.696921062151504e-7,
+          -0.059,
+          0,
+          0,
+          0
+        ],
+        "final_base_velocity": [
+          2.3885822371909295e-9,
+          -1.8306241869824028e-9,
+          -0.00002306920058920974
+        ],
+        "control_hz": 30,
+        "physics_timestep": 0.001,
+        "scope": "Input source only; human operation and demonstration quality require review."
+      },
+      "frames": 158
+    }
+  ],
+  "same_reset_initial_state": true,
+  "save_failure_kept_recording": true,
+  "reopened_recording_without_control": true,
+  "excluded_episode_replayed": true,
+  "export_id": null,
+  "excluded_trajectory_sha256": "2b4de63f7cff0112c75c4d83a2155561f90917c8de423ab94dd72bc206585781",
+  "dataset": null,
+  "ordered_export": null,
+  "layouts": [
+    {
+      "phase": "before-open",
+      "width": 1440,
+      "height": 900,
+      "boxes": [
+        {
+          "selector": "#live-primary",
+          "x": 965.6666870117188,
+          "y": 199.58334350585938,
+          "width": 290,
+          "height": 46.927085876464844,
+          "visible": true
+        },
+        {
+          "selector": "#live-stop",
+          "x": 965.6666870117188,
+          "y": 254.5104217529297,
+          "width": 290,
+          "height": 46.927085876464844,
+          "visible": true
+        },
+        {
+          "selector": "#live-status",
+          "x": 1175.666748046875,
+          "y": 155.1875,
+          "width": 80,
+          "height": 32.395835876464844,
+          "visible": true
+        },
+        {
+          "selector": "#live-viewer",
+          "x": 169,
+          "y": 199.58334350585938,
+          "width": 780.6666870117188,
+          "height": 500,
+          "visible": true
+        },
+        {
+          "selector": "#live-control-zone",
+          "x": 965.6666870117188,
+          "y": 309.4375,
+          "width": 290,
+          "height": 44.395835876464844,
+          "visible": true
+        },
+        {
+          "selector": "#live-shortcuts",
+          "x": 965.6666870117188,
+          "y": 361.8333435058594,
+          "width": 290,
+          "height": 89.58333587646484,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "phase": "before-open",
+      "width": 1280,
+      "height": 720,
+      "boxes": [
+        {
+          "selector": "#live-primary",
+          "x": 885.6666870117188,
+          "y": 199.58334350585938,
+          "width": 290,
+          "height": 46.927085876464844,
+          "visible": true
+        },
+        {
+          "selector": "#live-stop",
+          "x": 885.6666870117188,
+          "y": 254.5104217529297,
+          "width": 290,
+          "height": 46.927085876464844,
+          "visible": true
+        },
+        {
+          "selector": "#live-status",
+          "x": 1095.666748046875,
+          "y": 155.1875,
+          "width": 80,
+          "height": 32.395835876464844,
+          "visible": true
+        },
+        {
+          "selector": "#live-viewer",
+          "x": 89,
+          "y": 199.58334350585938,
+          "width": 780.6666870117188,
+          "height": 470,
+          "visible": true
+        },
+        {
+          "selector": "#live-control-zone",
+          "x": 885.6666870117188,
+          "y": 309.4375,
+          "width": 290,
+          "height": 44.395835876464844,
+          "visible": true
+        },
+        {
+          "selector": "#live-shortcuts",
+          "x": 885.6666870117188,
+          "y": 361.8333435058594,
+          "width": 290,
+          "height": 89.58333587646484,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "phase": "before-open",
+      "width": 540,
+      "height": 800,
+      "boxes": [
+        {
+          "selector": "#live-primary",
+          "x": 30.666667938232422,
+          "y": 517.4479370117188,
+          "width": 227.6666717529297,
+          "height": 46.927085876464844,
+          "visible": true
+        },
+        {
+          "selector": "#live-stop",
+          "x": 266.3333435058594,
+          "y": 517.4479370117188,
+          "width": 227.6666717529297,
+          "height": 46.927085876464844,
+          "visible": true
+        },
+        {
+          "selector": "#live-status",
+          "x": 414,
+          "y": 130.65625,
+          "width": 80,
+          "height": 32.395835876464844,
+          "visible": true
+        },
+        {
+          "selector": "#live-viewer",
+          "x": 30.666667938232422,
+          "y": 175.05209350585938,
+          "width": 463.3333435058594,
+          "height": 296,
+          "visible": true
+        },
+        {
+          "selector": "#live-control-zone",
+          "x": 30.666667938232422,
+          "y": 572.375,
+          "width": 463.3333435058594,
+          "height": 44.395835876464844,
+          "visible": true
+        },
+        {
+          "selector": "#live-shortcuts",
+          "x": 30.666667938232422,
+          "y": 624.7708740234375,
+          "width": 463.3333435058594,
+          "height": 67.1875,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "phase": "ready",
+      "width": 1440,
+      "height": 900,
+      "boxes": [
+        {
+          "selector": "#live-primary",
+          "x": 965.6666870117188,
+          "y": 199.58334350585938,
+          "width": 290,
+          "height": 46.927085876464844,
+          "visible": true
+        },
+        {
+          "selector": "#live-stop",
+          "x": 965.6666870117188,
+          "y": 254.5104217529297,
+          "width": 290,
+          "height": 46.927085876464844,
+          "visible": true
+        },
+        {
+          "selector": "#live-status",
+          "x": 1189.666748046875,
+          "y": 155.1875,
+          "width": 66,
+          "height": 32.395835876464844,
+          "visible": true
+        },
+        {
+          "selector": "#live-viewer",
+          "x": 169,
+          "y": 199.58334350585938,
+          "width": 780.6666870117188,
+          "height": 500,
+          "visible": true
+        },
+        {
+          "selector": "#live-control-zone",
+          "x": 965.6666870117188,
+          "y": 309.4375,
+          "width": 290,
+          "height": 44.395835876464844,
+          "visible": true
+        },
+        {
+          "selector": "#live-shortcuts",
+          "x": 965.6666870117188,
+          "y": 424.76043701171875,
+          "width": 290,
+          "height": 89.58333587646484,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "phase": "ready",
+      "width": 1280,
+      "height": 720,
+      "boxes": [
+        {
+          "selector": "#live-primary",
+          "x": 885.6666870117188,
+          "y": 199.58334350585938,
+          "width": 290,
+          "height": 46.927085876464844,
+          "visible": true
+        },
+        {
+          "selector": "#live-stop",
+          "x": 885.6666870117188,
+          "y": 254.5104217529297,
+          "width": 290,
+          "height": 46.927085876464844,
+          "visible": true
+        },
+        {
+          "selector": "#live-status",
+          "x": 1109.666748046875,
+          "y": 155.1875,
+          "width": 66,
+          "height": 32.395835876464844,
+          "visible": true
+        },
+        {
+          "selector": "#live-viewer",
+          "x": 89,
+          "y": 199.58334350585938,
+          "width": 780.6666870117188,
+          "height": 470,
+          "visible": true
+        },
+        {
+          "selector": "#live-control-zone",
+          "x": 885.6666870117188,
+          "y": 309.4375,
+          "width": 290,
+          "height": 44.395835876464844,
+          "visible": true
+        },
+        {
+          "selector": "#live-shortcuts",
+          "x": 885.6666870117188,
+          "y": 424.76043701171875,
+          "width": 290,
+          "height": 89.58333587646484,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "phase": "ready",
+      "width": 540,
+      "height": 800,
+      "boxes": [
+        {
+          "selector": "#live-primary",
+          "x": 30.666667938232422,
+          "y": 517.4479370117188,
+          "width": 227.6666717529297,
+          "height": 46.927085876464844,
+          "visible": true
+        },
+        {
+          "selector": "#live-stop",
+          "x": 266.3333435058594,
+          "y": 517.4479370117188,
+          "width": 227.6666717529297,
+          "height": 46.927085876464844,
+          "visible": true
+        },
+        {
+          "selector": "#live-status",
+          "x": 428,
+          "y": 130.65625,
+          "width": 66,
+          "height": 32.395835876464844,
+          "visible": true
+        },
+        {
+          "selector": "#live-viewer",
+          "x": 30.666667938232422,
+          "y": 175.05209350585938,
+          "width": 463.3333435058594,
+          "height": 296,
+          "visible": true
+        },
+        {
+          "selector": "#live-control-zone",
+          "x": 30.666667938232422,
+          "y": 572.375,
+          "width": 463.3333435058594,
+          "height": 44.395835876464844,
+          "visible": true
+        },
+        {
+          "selector": "#live-shortcuts",
+          "x": 30.666667938232422,
+          "y": 687.6979370117188,
+          "width": 463.3333435058594,
+          "height": 67.1875,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "phase": "recording",
+      "width": 1440,
+      "height": 900,
+      "boxes": [
+        {
+          "selector": "#live-primary",
+          "x": 965.6666870117188,
+          "y": 199.58334350585938,
+          "width": 290,
+          "height": 46.927085876464844,
+          "visible": true
+        },
+        {
+          "selector": "#live-stop",
+          "x": 965.6666870117188,
+          "y": 254.5104217529297,
+          "width": 290,
+          "height": 46.927085876464844,
+          "visible": true
+        },
+        {
+          "selector": "#live-status",
+          "x": 1175.666748046875,
+          "y": 155.1875,
+          "width": 80,
+          "height": 32.395835876464844,
+          "visible": true
+        },
+        {
+          "selector": "#live-viewer",
+          "x": 169,
+          "y": 199.58334350585938,
+          "width": 780.6666870117188,
+          "height": 500,
+          "visible": true
+        },
+        {
+          "selector": "#live-control-zone",
+          "x": 965.6666870117188,
+          "y": 309.4375,
+          "width": 290,
+          "height": 44.395835876464844,
+          "visible": true
+        },
+        {
+          "selector": "#live-shortcuts",
+          "x": 965.6666870117188,
+          "y": 424.76043701171875,
+          "width": 290,
+          "height": 89.58333587646484,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "phase": "recording",
+      "width": 1280,
+      "height": 720,
+      "boxes": [
+        {
+          "selector": "#live-primary",
+          "x": 885.6666870117188,
+          "y": 199.58334350585938,
+          "width": 290,
+          "height": 46.927085876464844,
+          "visible": true
+        },
+        {
+          "selector": "#live-stop",
+          "x": 885.6666870117188,
+          "y": 254.5104217529297,
+          "width": 290,
+          "height": 46.927085876464844,
+          "visible": true
+        },
+        {
+          "selector": "#live-status",
+          "x": 1095.666748046875,
+          "y": 155.1875,
+          "width": 80,
+          "height": 32.395835876464844,
+          "visible": true
+        },
+        {
+          "selector": "#live-viewer",
+          "x": 89,
+          "y": 199.58334350585938,
+          "width": 780.6666870117188,
+          "height": 470,
+          "visible": true
+        },
+        {
+          "selector": "#live-control-zone",
+          "x": 885.6666870117188,
+          "y": 309.4375,
+          "width": 290,
+          "height": 44.395835876464844,
+          "visible": true
+        },
+        {
+          "selector": "#live-shortcuts",
+          "x": 885.6666870117188,
+          "y": 424.76043701171875,
+          "width": 290,
+          "height": 89.58333587646484,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "phase": "recording",
+      "width": 540,
+      "height": 800,
+      "boxes": [
+        {
+          "selector": "#live-primary",
+          "x": 30.666667938232422,
+          "y": 517.4479370117188,
+          "width": 227.6666717529297,
+          "height": 46.927085876464844,
+          "visible": true
+        },
+        {
+          "selector": "#live-stop",
+          "x": 266.3333435058594,
+          "y": 517.4479370117188,
+          "width": 227.6666717529297,
+          "height": 46.927085876464844,
+          "visible": true
+        },
+        {
+          "selector": "#live-status",
+          "x": 414,
+          "y": 130.65625,
+          "width": 80,
+          "height": 32.395835876464844,
+          "visible": true
+        },
+        {
+          "selector": "#live-viewer",
+          "x": 30.666667938232422,
+          "y": 175.05209350585938,
+          "width": 463.3333435058594,
+          "height": 296,
+          "visible": true
+        },
+        {
+          "selector": "#live-control-zone",
+          "x": 30.666667938232422,
+          "y": 572.375,
+          "width": 463.3333435058594,
+          "height": 44.395835876464844,
+          "visible": true
+        },
+        {
+          "selector": "#live-shortcuts",
+          "x": 30.666667938232422,
+          "y": 687.6979370117188,
+          "width": 463.3333435058594,
+          "height": 67.1875,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "phase": "focus-released",
+      "width": 1440,
+      "height": 900,
+      "boxes": [
+        {
+          "selector": "#live-primary",
+          "x": 965.6666870117188,
+          "y": 199.58334350585938,
+          "width": 290,
+          "height": 46.927085876464844,
+          "visible": true
+        },
+        {
+          "selector": "#live-stop",
+          "x": 965.6666870117188,
+          "y": 254.5104217529297,
+          "width": 290,
+          "height": 46.927085876464844,
+          "visible": true
+        },
+        {
+          "selector": "#live-status",
+          "x": 1175.666748046875,
+          "y": 155.1875,
+          "width": 80,
+          "height": 32.395835876464844,
+          "visible": true
+        },
+        {
+          "selector": "#live-viewer",
+          "x": 169,
+          "y": 199.58334350585938,
+          "width": 780.6666870117188,
+          "height": 500,
+          "visible": true
+        },
+        {
+          "selector": "#live-control-zone",
+          "x": 965.6666870117188,
+          "y": 309.4375,
+          "width": 290,
+          "height": 44.395835876464844,
+          "visible": true
+        },
+        {
+          "selector": "#live-shortcuts",
+          "x": 965.6666870117188,
+          "y": 424.76043701171875,
+          "width": 290,
+          "height": 89.58333587646484,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "phase": "focus-released",
+      "width": 1280,
+      "height": 720,
+      "boxes": [
+        {
+          "selector": "#live-primary",
+          "x": 885.6666870117188,
+          "y": 199.58334350585938,
+          "width": 290,
+          "height": 46.927085876464844,
+          "visible": true
+        },
+        {
+          "selector": "#live-stop",
+          "x": 885.6666870117188,
+          "y": 254.5104217529297,
+          "width": 290,
+          "height": 46.927085876464844,
+          "visible": true
+        },
+        {
+          "selector": "#live-status",
+          "x": 1095.666748046875,
+          "y": 155.1875,
+          "width": 80,
+          "height": 32.395835876464844,
+          "visible": true
+        },
+        {
+          "selector": "#live-viewer",
+          "x": 89,
+          "y": 199.58334350585938,
+          "width": 780.6666870117188,
+          "height": 470,
+          "visible": true
+        },
+        {
+          "selector": "#live-control-zone",
+          "x": 885.6666870117188,
+          "y": 309.4375,
+          "width": 290,
+          "height": 44.395835876464844,
+          "visible": true
+        },
+        {
+          "selector": "#live-shortcuts",
+          "x": 885.6666870117188,
+          "y": 424.76043701171875,
+          "width": 290,
+          "height": 89.58333587646484,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "phase": "focus-released",
+      "width": 540,
+      "height": 800,
+      "boxes": [
+        {
+          "selector": "#live-primary",
+          "x": 30.666667938232422,
+          "y": 517.4479370117188,
+          "width": 227.6666717529297,
+          "height": 46.927085876464844,
+          "visible": true
+        },
+        {
+          "selector": "#live-stop",
+          "x": 266.3333435058594,
+          "y": 517.4479370117188,
+          "width": 227.6666717529297,
+          "height": 46.927085876464844,
+          "visible": true
+        },
+        {
+          "selector": "#live-status",
+          "x": 414,
+          "y": 130.65625,
+          "width": 80,
+          "height": 32.395835876464844,
+          "visible": true
+        },
+        {
+          "selector": "#live-viewer",
+          "x": 30.666667938232422,
+          "y": 175.05209350585938,
+          "width": 463.3333435058594,
+          "height": 296,
+          "visible": true
+        },
+        {
+          "selector": "#live-control-zone",
+          "x": 30.666667938232422,
+          "y": 572.375,
+          "width": 463.3333435058594,
+          "height": 44.395835876464844,
+          "visible": true
+        },
+        {
+          "selector": "#live-shortcuts",
+          "x": 30.666667938232422,
+          "y": 687.6979370117188,
+          "width": 463.3333435058594,
+          "height": 67.1875,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "phase": "saving",
+      "width": 1440,
+      "height": 900,
+      "boxes": [
+        {
+          "selector": "#live-primary",
+          "x": 965.6666870117188,
+          "y": 199.58334350585938,
+          "width": 290,
+          "height": 46.927085876464844,
+          "visible": true
+        },
+        {
+          "selector": "#live-stop",
+          "x": 965.6666870117188,
+          "y": 254.5104217529297,
+          "width": 290,
+          "height": 46.927085876464844,
+          "visible": true
+        },
+        {
+          "selector": "#live-status",
+          "x": 1164.2708740234375,
+          "y": 155.1875,
+          "width": 91.39583587646484,
+          "height": 32.395835876464844,
+          "visible": true
+        },
+        {
+          "selector": "#live-viewer",
+          "x": 169,
+          "y": 199.58334350585938,
+          "width": 780.6666870117188,
+          "height": 500,
+          "visible": true
+        },
+        {
+          "selector": "#live-control-zone",
+          "x": 965.6666870117188,
+          "y": 309.4375,
+          "width": 290,
+          "height": 44.395835876464844,
+          "visible": true
+        },
+        {
+          "selector": "#live-shortcuts",
+          "x": 965.6666870117188,
+          "y": 424.76043701171875,
+          "width": 290,
+          "height": 89.58333587646484,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "phase": "saving",
+      "width": 1280,
+      "height": 720,
+      "boxes": [
+        {
+          "selector": "#live-primary",
+          "x": 885.6666870117188,
+          "y": 199.58334350585938,
+          "width": 290,
+          "height": 46.927085876464844,
+          "visible": true
+        },
+        {
+          "selector": "#live-stop",
+          "x": 885.6666870117188,
+          "y": 254.5104217529297,
+          "width": 290,
+          "height": 46.927085876464844,
+          "visible": true
+        },
+        {
+          "selector": "#live-status",
+          "x": 1084.2708740234375,
+          "y": 155.1875,
+          "width": 91.39583587646484,
+          "height": 32.395835876464844,
+          "visible": true
+        },
+        {
+          "selector": "#live-viewer",
+          "x": 89,
+          "y": 199.58334350585938,
+          "width": 780.6666870117188,
+          "height": 470,
+          "visible": true
+        },
+        {
+          "selector": "#live-control-zone",
+          "x": 885.6666870117188,
+          "y": 309.4375,
+          "width": 290,
+          "height": 44.395835876464844,
+          "visible": true
+        },
+        {
+          "selector": "#live-shortcuts",
+          "x": 885.6666870117188,
+          "y": 424.76043701171875,
+          "width": 290,
+          "height": 89.58333587646484,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "phase": "saving",
+      "width": 540,
+      "height": 800,
+      "boxes": [
+        {
+          "selector": "#live-primary",
+          "x": 30.666667938232422,
+          "y": 539.84375,
+          "width": 227.6666717529297,
+          "height": 46.927085876464844,
+          "visible": true
+        },
+        {
+          "selector": "#live-stop",
+          "x": 266.3333435058594,
+          "y": 539.84375,
+          "width": 227.6666717529297,
+          "height": 46.927085876464844,
+          "visible": true
+        },
+        {
+          "selector": "#live-status",
+          "x": 402.60418701171875,
+          "y": 130.65625,
+          "width": 91.39583587646484,
+          "height": 32.395835876464844,
+          "visible": true
+        },
+        {
+          "selector": "#live-viewer",
+          "x": 30.666667938232422,
+          "y": 175.05209350585938,
+          "width": 463.3333435058594,
+          "height": 296,
+          "visible": true
+        },
+        {
+          "selector": "#live-control-zone",
+          "x": 30.666667938232422,
+          "y": 594.7708740234375,
+          "width": 463.3333435058594,
+          "height": 44.395835876464844,
+          "visible": true
+        },
+        {
+          "selector": "#live-shortcuts",
+          "x": 30.666667938232422,
+          "y": 710.09375,
+          "width": 463.3333435058594,
+          "height": 67.1875,
+          "visible": true
+        }
+      ]
+    }
+  ],
+  "latest_receipt_only": true,
+  "continuous_recording_actions": [
+    "stop_recording",
+    "record_next"
+  ],
+  "replay_cancel_preserved_recording": true,
+  "replay_save_failure_recoverable": true,
+  "replay_close_failure_recoverable": true,
+  "replay_target_preserved": "20261202-145503-a946e3d3",
+  "ready_replay_reused": true,
+  "shutdown": true,
+  "narrow_review": {
+    "client": 470,
+    "content": 470,
+    "page": 540,
+    "viewport": 540,
+    "outside": [],
+    "scrolled": 0,
+    "keyboard_opened": true,
+    "background_busy_injection_blocked_generation": true,
+    "existing_replay_available_while_busy": true
+  }
+}

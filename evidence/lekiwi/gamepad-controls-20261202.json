@@ -1,0 +1,101 @@
+{
+  "session": "live-f151af688e03",
+  "inputs": "simulated standard Xbox gamepad against real WSL simulation",
+  "initial_neutral_guard": true,
+  "lb_required": true,
+  "base_forward_sideways_yaw": true,
+  "keyboard_yaw_aliases": true,
+  "keyboard_shoulder_arrow": true,
+  "mode_switch_neutral_guard": true,
+  "real_arm_motion": true,
+  "b_releases_control": true,
+  "disconnect_releases_control": true,
+  "no_automatic_reacquire": true,
+  "focus_releases_control": true,
+  "keymap_keyboard_and_xbox": true,
+  "keymap_focus_releases_control": true,
+  "keymap_narrow_view": true,
+  "records": [
+    {
+      "id": "20261202-204200-5db04cc7",
+      "source": "gamepad",
+      "trajectory": "srtp-gamepad-test-nwyo2ak1/20261202-204200-5db04cc7/trial-20261202-2042-01/trajectory.npz",
+      "metadata": {
+        "scene": "push",
+        "input": "web-gamepad",
+        "termination": "stop_recording",
+        "operator_verified": false,
+        "input_event_count": 11,
+        "key_event_count": 0,
+        "gamepad_event_count": 8,
+        "initial_state": [
+          5.652779707935406e-7,
+          30.398041405396,
+          10.773504108224978,
+          34.48031131594604,
+          -0.0053016374187062265,
+          -0.000003502502399210955,
+          -1.2205545487656305e-7,
+          7.211405268741813e-10,
+          -0.0000011468130558787802,
+          0.4498344407906595,
+          9.69692106214627e-7,
+          -0.06010775542021624,
+          -1.5780920728660063e-9,
+          1.0324808798237548e-12,
+          -0.000014795837641956766
+        ],
+        "final_base_velocity": [
+          3.636319536294314e-10,
+          6.783715191800614e-10,
+          -0.000011480341986868347
+        ],
+        "control_hz": 30,
+        "physics_timestep": 0.001,
+        "scope": "Input source only; human operation and demonstration quality require review."
+      },
+      "frames": 274
+    },
+    {
+      "id": "20261202-204210-acc80a5d",
+      "source": "keyboard-gamepad",
+      "trajectory": "srtp-gamepad-test-nwyo2ak1/20261202-204210-acc80a5d/trial-20261202-2042-02/trajectory.npz",
+      "metadata": {
+        "scene": "push",
+        "input": "web-keyboard-gamepad",
+        "termination": "stop_recording",
+        "operator_verified": false,
+        "input_event_count": 8,
+        "key_event_count": 3,
+        "gamepad_event_count": 1,
+        "initial_state": [
+          0,
+          29.461823389999996,
+          10.32118446,
+          34.45842732,
+          0,
+          0,
+          -1.23783661520332e-7,
+          7.216661934308681e-10,
+          -5.668733633290453e-7,
+          0.4498344407906595,
+          9.696921062151504e-7,
+          -0.059,
+          0,
+          0,
+          0
+        ],
+        "final_base_velocity": [
+          -9.964046933585061e-10,
+          -6.098349015964896e-10,
+          -0.000013230970108981313
+        ],
+        "control_hz": 30,
+        "physics_timestep": 0.001,
+        "scope": "Input source only; human operation and demonstration quality require review."
+      },
+      "frames": 52
+    }
+  ],
+  "shutdown": true
+}

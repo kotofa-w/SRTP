@@ -51,6 +51,7 @@ function writeEvidence(evidence) {
 }
 
 async function checkUsage(page) {
+  await page.locator('#experiment-advanced > summary').click();
   assert.equal(await page.locator('#episodes tr').count(), 3);
   assert.match(await page.locator('#episodes tr').first().innerText(), /6\.55\s+0\.16\s+达到/);
   assert.equal(await page.locator('#artifact-details').getAttribute('open'), null);
@@ -77,6 +78,7 @@ async function checkUsage(page) {
   assert.notEqual(first.trajectory, second.trajectory);
   await page.reload();
   await page.waitForFunction(id => document.getElementById('record-select').value === id, second.id);
+  await page.locator('#experiment-advanced > summary').click();
   assert.match(await page.locator('#record-status').innerText(), /轨迹已保存/);
   assert.equal(await page.locator('#seed').inputValue(), '15');
   const [download] = await Promise.all([
@@ -194,6 +196,7 @@ async function main() {
     await page.waitForFunction(async () => !(await (await fetch('/api/state')).json()).busy);
     assert.deepEqual((await evaluate(page)).files, job.files);
     await page.locator('#record-select').selectOption('');
+    await page.locator('#experiment-advanced > summary').click();
     await page.locator('#trial-seconds').fill('4');
     const trial = await waitForResult(page, '#run-trial');
     assert.equal(trial.source, 'keyboard');

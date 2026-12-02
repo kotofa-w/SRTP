@@ -28,7 +28,7 @@ DISTRO = "Ubuntu-24.04"
 HOST = "127.0.0.1"
 PORT = 48766
 IDENTITY = str(SCRIPTS)
-DESK_VERSION = 6
+DESK_VERSION = 10
 DEFAULTS = dict(target_distance=0.05, lateral_tolerance=0.02, seed=0,
                 trial_seconds=30)
 OUTPUT_LABELS = {
@@ -85,6 +85,7 @@ class Desk:
         self.root.mkdir(exist_ok=True)
         self.lock = threading.RLock()
         self.active = None
+        self.last_closed_live = {}
         self.closing = False
         self.live = None
         self.live_capture = None
@@ -174,7 +175,8 @@ class Desk:
             item.get("capture_sequence", 1) for item in same_minute
             if item.get("capture_stamp") == minute
         ), default=0)
-        label = "键盘采集 " + when.strftime("%Y-%m-%d %H:%M")
+        source_label = {"gamepad": "手柄采集", "keyboard-gamepad": "键盘＋手柄采集"}
+        label = source_label.get(record.get("source"), "键盘采集") + when.strftime(" %Y-%m-%d %H:%M")
         if sequence > 1:
             label += f" · {sequence:02d}"
         record.update(label=label, capture_stamp=minute, capture_sequence=sequence)
@@ -222,7 +224,8 @@ class Desk:
         session = worker.snapshot() if worker else None
         if session:
             session["capture_pending"] = self.live_capture is not None
-        return {"session": session}
+        return {"session": session, "gamepad_supported": True, "camera_supported": True,
+                **(self.last_closed_live if not worker else {})}
 
     def live_action(self, request):
         """Connect browser transport commands to the current session."""
@@ -236,7 +239,8 @@ class Desk:
             arguments = {"owner": request.get("owner")}
             if action == "input":
                 arguments.update(seq=request.get("seq"), keys=request.get("keys"),
-                                 expires_at_ms=request.get("expires_at_ms"))
+                                 expires_at_ms=request.get("expires_at_ms"), gamepad=request.get("gamepad"),
+                                 camera=request.get("camera"))
             worker.call(action, **arguments)
             return self.live_state()
         with self.live_lock:
@@ -273,6 +277,8 @@ class Desk:
                     raise RuntimeError("当前没有正在录制的回合。")
                 self.save_live_capture(worker)
             elif action == "close":
+                if request.get("require_saved") and self.live_capture:
+                    raise RuntimeError("请先完成当前回合的保存。")
                 return self.close_live()
             else:
                 raise ValueError("未知的仿真操作。")
@@ -336,15 +342,17 @@ class Desk:
             output = self.register_trajectory(record, output)
             if not record["trajectory"]:
                 raise RuntimeError("本回合没有完整的轨迹与来源文件。")
-        record.update(status="completed", stage=None, error=None)
+        capture = worker.snapshot()["state"].get("capture") or {}
+        record.update(status="completed", stage=None, error=None,
+                      duration_seconds=capture.get("seconds"))
         record.pop("pending_capture", None)
         self.save(record)
         worker.record_id = record["id"]
         receipt = {key: record[key] for key in ("id", "label", "saved_at")}
-        capture = worker.snapshot()["state"].get("capture") or {}
         metadata = record["trajectory_metadata"]
         receipt.update(frames=metadata.get("frames"), seconds=capture.get("seconds"),
-                       key_events=(metadata.get("metadata") or {}).get("key_event_count"))
+                       key_events=(metadata.get("metadata") or {}).get("key_event_count"),
+                       gamepad_events=(metadata.get("metadata") or {}).get("gamepad_event_count"))
         worker.captures.append(receipt)
         self.live_capture = None
 
@@ -369,8 +377,12 @@ class Desk:
                 worker.call("close")
         finally:
             worker.finish()
+            self.last_closed_live = {
+                "capture_session_id": worker.id, "record_id": worker.record_id,
+                "captures": list(worker.captures),
+            }
             self.live = None
-        return {"session": None, "record_id": worker.record_id, "captures": list(worker.captures)}
+        return self.live_state()
 
     def start(self, request):
         """Start one experiment operation and return its persistent record ID."""
@@ -467,6 +479,8 @@ class Desk:
         if trajectory.is_file() and trajectory.with_suffix(".json").is_file():
             metadata = load_json(trajectory.with_suffix(".json"))
             saved = datetime.fromtimestamp(trajectory.stat().st_mtime).astimezone()
+            if record.get("live_session_id"):
+                record["source"] = metadata.get("source", record["source"])
             self.mark_capture(record, saved)
             record["saved_at"] = saved.isoformat(timespec="seconds")
             marked_output = parent / f"trial-{record['capture_stamp']}-{record['capture_sequence']:02d}"

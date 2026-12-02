@@ -15,6 +15,11 @@ REVIEW_VALUES = {"pending", "keep", "exclude"}
 REPLAY_VERSION = 2
 
 
+def capture_order(record):
+    return (record.get("saved_at") or record["created_at"],
+            record.get("capture_sequence", 0), record["id"])
+
+
 class ReviewDesk:
     """Reuse the existing desk job lock, record store and WSL environment."""
 
@@ -54,10 +59,17 @@ class ReviewDesk:
     def state(self):
         """Project review and export manifests into the browser workspace."""
         with self.desk.lock:
-            busy = self.desk.active is not None or self.desk.live_active()
+            live = self.desk.live_active()
+            job = self.desk.active is not None or self.desk.closing
+            worker = self.desk.live
+            occupancy = {
+                "busy": job or live, "background_busy": job, "live_busy": live,
+                "active_session_id": worker.id if live and worker else None,
+                "closed_session_id": self.desk.last_closed_live.get("capture_session_id"),
+            }
             if self.cached is not None:
-                return dict(self.cached, busy=busy)
-            sessions, exports = {}, []
+                return dict(self.cached, **occupancy)
+            sessions, exports, order = {}, [], {}
             active = self.desk.active
             for record in self.epochs():
                 record_id = record["id"]
@@ -82,6 +94,12 @@ class ReviewDesk:
                         "id": session_id, "label": f"{stamp} · {session_id[-6:]}", "records": [],
                     }
                 metadata = record.get("trajectory_metadata") or {}
+                details = metadata.get("metadata") or {}
+                frames, hz = metadata.get("frames"), details.get("control_hz")
+                seconds = record.get("duration_seconds")
+                approximate = seconds is None and isinstance(frames, int) and isinstance(hz, (int, float)) and hz > 0
+                if approximate:
+                    seconds = max(0, frames - 1) / hz
                 replay = record.get("replay") or {}
                 replay_state, error = replay.get("status", "idle"), replay.get("error")
                 if replay_state == "running" and record_id != active:
@@ -97,15 +115,17 @@ class ReviewDesk:
                         replay_state, error = "failed", "回看文件已不可用，可以重新生成。"
                 sessions[session_id]["records"].append({
                     "id": record_id, "label": record["label"], "source": record["source"],
-                    "frames": metadata.get("frames"),
-                    "termination": (metadata.get("metadata") or {}).get("termination"),
+                    "frames": frames, "seconds": seconds, "seconds_approximate": approximate,
+                    "termination": details.get("termination"),
                     "review": (record.get("review") or {}).get("state", "pending"),
                     "replay_state": replay_state, "replay_url": replay_url, "error": error,
                 })
+                order[record_id] = capture_order(record)
             for session in sessions.values():
-                session["records"].reverse()
-            self.cached = {"sessions": list(sessions.values()), "exports": exports}
-            return dict(self.cached, busy=busy)
+                session["records"].sort(key=lambda item: order[item["id"]])
+            sessions = sorted(sessions.values(), key=lambda item: order[item["records"][-1]["id"]], reverse=True)
+            self.cached = {"sessions": sessions, "exports": exports}
+            return dict(self.cached, **occupancy)
 
     def action(self, request):
         """Persist a review label or start one asynchronous job."""
@@ -125,6 +145,8 @@ class ReviewDesk:
                 raise RuntimeError("请先关闭仿真或等待当前任务完成。")
             if action == "replay":
                 record = self.capture(request.get("record_id"))
+                if request.get("session_id", record["live_session_id"]) != record["live_session_id"]:
+                    raise ValueError("回合不属于所选采集会话。")
                 try:
                     if self.replay_file(record["id"]).is_file():
                         return record["id"]
@@ -152,9 +174,9 @@ class ReviewDesk:
                 or len(set(ids)) != len(ids)):
             raise ValueError("请选择 1–100 个不同的保留回合。")
         session_id = request.get("session_id")
+        captures = sorted((self.capture(record_id) for record_id in ids), key=capture_order)
         sources = []
-        for record_id in ids:
-            capture = self.capture(record_id)
+        for capture in captures:
             if capture["live_session_id"] != session_id:
                 raise ValueError("请选择同一采集会话的回合。")
             if (capture.get("review") or {}).get("state") != "keep":
@@ -163,7 +185,7 @@ class ReviewDesk:
             with path.open("rb") as stream:
                 digest = hashlib.file_digest(stream, "sha256").hexdigest()
             sources.append(dict(
-                id=record_id, label=capture["label"], source=capture["source"],
+                id=capture["id"], label=capture["label"], source=capture["source"],
                 trajectory=self.desk.linux_path(path), sha256=digest,
                 params=capture["params"], review=capture["review"],
             ))
@@ -174,7 +196,7 @@ class ReviewDesk:
             "id": record_id, "created_at": now.isoformat(timespec="seconds"),
             "label": now.strftime("回合选集 %Y-%m-%d %H:%M"),
             "source": sources[0]["source"], "scene": "push",
-            "params": self.capture(ids[0])["params"], "trajectory": None,
+            "params": captures[0]["params"], "trajectory": None,
             "status": "running", "files": {}, "results": {}, "error": None,
             "review_export": {"records": sources, "session_id": session_id},
         }

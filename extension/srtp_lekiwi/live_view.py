@@ -4,6 +4,7 @@ The SDK's serve_grpc() has no bind-address option in 0.26.2, so its bundled
 CLI owns an explicitly loopback-only server. No native or web viewer starts.
 """
 import json
+import math
 import os
 from pathlib import Path
 import socket
@@ -19,6 +20,18 @@ import rerun.blueprint as rrb
 import rerun_cli
 
 
+DEFAULT_EYE_RIGHT = np.array([3.0, -1.0, 0.0]) / math.sqrt(10)
+WORLD_UP = np.array([0.0, 0.0, 1.0])
+
+
+def axis_rotation(axis, angle_degrees):
+    quaternion = np.empty(4)
+    matrix = np.empty(9)
+    mujoco.mju_axisAngle2Quat(quaternion, axis, math.radians(angle_degrees))
+    mujoco.mju_quat2Mat(matrix, quaternion)
+    return matrix.reshape(3, 3)
+
+
 class LiveView:
     def __init__(self, sim, grpc_port):
         if isinstance(grpc_port, bool) or not isinstance(grpc_port, int) or not 1 <= grpc_port <= 65535:
@@ -29,6 +42,12 @@ class LiveView:
         self._config = tempfile.TemporaryDirectory(prefix='srtp-rerun-')
         self._geoms = []
         self._model = sim.model
+        base = sim.data.xpos[sim.base]
+        cube = sim.data.xpos[sim.object]
+        self._pivot = (base + cube) / 2
+        self._pivot[2] = max(base[2], cube[2]) + .08
+        self._yaw = self._pitch = 0.0
+        self._camera_changed = False
         try:
             # Refuse an occupied port rather than attaching to another experiment.
             with socket.socket() as check:
@@ -60,8 +79,20 @@ class LiveView:
                     time.sleep(.05)
             self._recording = rr.RecordingStream('srtp-lekiwi-live')
             self._recording.connect_grpc(self.uri)
-            self._recording.send_blueprint(rrb.Spatial3DView(origin='world', name='LeKiwi'))
+            self._recording.send_blueprint(rrb.Spatial3DView(
+                origin='world', name='LeKiwi', background=rrb.Background(color=[143, 158, 171]),
+                line_grid=False,
+            ))
             self._recording.log('world', rr.ViewCoordinates.RIGHT_HAND_Z_UP, static=True)
+            # Rerun 0.26 fits its untouched view to the visible bounds. Keep the
+            # fit centered at the workspace pivot as the preview geometry turns.
+            corners = [
+                self._pivot + (x, y, z)
+                for x in (-1.05, 1.05) for y in (-1.05, 1.05) for z in (-.70, .70)
+            ]
+            self._recording.log('world/view_bounds', rr.Points3D(
+                corners, colors=[0, 0, 0, 0], radii=0,
+            ), static=True)
             self._log_geometry(sim)
             self.publish(sim, 0)
             self._recording.flush(timeout_sec=3)
@@ -86,6 +117,9 @@ class LiveView:
             kind = model.geom_type[geom]
             solid = {'colors': color, 'fill_mode': rr.components.FillMode.Solid}
             if kind == mujoco.mjtGeom.mjGEOM_MESH:
+                # Leave headroom for Rerun's lighting on near-white robot parts.
+                if color[:3].min() >= 200:
+                    color[:3] = np.rint(color[:3] * [.76, .79, .82])
                 mesh = model.geom_dataid[geom]
                 vertex = model.mesh_vertadr[mesh]
                 face = model.mesh_faceadr[mesh]
@@ -104,6 +138,7 @@ class LiveView:
                 # object while preserving the actual plane height.
                 x = min(float(size[0]), .70) if size[0] > 0 else .70
                 y = min(float(size[1]), .50) if size[1] > 0 else .50
+                color[:3] = [100, 120, 136]
                 shape = rr.Mesh3D(vertex_positions=[[-x, -y, 0], [x, -y, 0], [x, y, 0], [-x, y, 0]],
                                   triangle_indices=[[0, 1, 2], [0, 2, 3]], albedo_factor=color)
             elif kind == mujoco.mjtGeom.mjGEOM_SPHERE:
@@ -122,6 +157,16 @@ class LiveView:
             self._recording.log(path, shape, static=True)
             self._geoms.append((geom, path))
 
+    def camera_state(self):
+        return {'pivot': self._pivot.tolist(), 'yaw_deg': self._yaw, 'pitch_deg': self._pitch}
+
+    def orbit(self, right, up, seconds):
+        yaw = (self._yaw + right * 75 * seconds + 180) % 360 - 180
+        pitch = max(-35.0, min(16.0, self._pitch + up * 45 * seconds))
+        if (yaw, pitch) != (self._yaw, self._pitch):
+            self._yaw, self._pitch = yaw, pitch
+            self._camera_changed = True
+
     def publish(self, sim, frame):
         if self._recording is None or sim.model is not self._model:
             raise RuntimeError('LiveView requires its original active simulation')
@@ -129,6 +174,15 @@ class LiveView:
             raise RuntimeError('Rerun loopback server has stopped')
         self._recording.set_time('frame', sequence=int(frame))
         self._recording.set_time('sim_time', duration=float(sim.data.time))
+        if self._camera_changed:
+            # The pinned viewer has no camera pose setter. The inverse orbit
+            # rotates just its geometry, so MuJoCo and recorded poses stay real.
+            transform = (axis_rotation(WORLD_UP, -self._yaw)
+                         @ axis_rotation(DEFAULT_EYE_RIGHT, self._pitch)).T
+            self._recording.log('world/geoms', rr.Transform3D(
+                translation=self._pivot - transform @ self._pivot, mat3x3=transform,
+            ))
+            self._camera_changed = False
         for geom, path in self._geoms:
             self._recording.log(path, rr.Transform3D(
                 translation=sim.data.geom_xpos[geom],

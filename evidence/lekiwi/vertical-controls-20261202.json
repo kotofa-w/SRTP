@@ -1,0 +1,152 @@
+{
+  "actions": [
+    {
+      "key": "ArrowUp",
+      "axis": 1,
+      "delta_deg": -1.0487042140521226
+    },
+    {
+      "key": "ArrowDown",
+      "axis": 1,
+      "delta_deg": 0.8790308311984631
+    },
+    {
+      "key": "y",
+      "axis": 1,
+      "delta_deg": -1.1829438736738354
+    },
+    {
+      "key": "h",
+      "axis": 1,
+      "delta_deg": 1.182851176891763
+    },
+    {
+      "key": "u",
+      "axis": 2,
+      "delta_deg": -1.1117914612488242
+    },
+    {
+      "key": "j",
+      "axis": 2,
+      "delta_deg": 1.3330314445371902
+    },
+    {
+      "key": "i",
+      "axis": 3,
+      "delta_deg": -0.5638504276051464
+    },
+    {
+      "key": "k",
+      "axis": 3,
+      "delta_deg": 1.2394924576131672
+    }
+  ],
+  "scroll_px": {
+    "before": 70,
+    "during": 70,
+    "after_escape": 500
+  },
+  "canceled_browser_events": [
+    {
+      "type": "keydown",
+      "key": "ArrowUp",
+      "prevented": true
+    },
+    {
+      "type": "keydown",
+      "key": "ArrowDown",
+      "prevented": true
+    },
+    {
+      "type": "wheel",
+      "prevented": true
+    },
+    {
+      "type": "pointerdown",
+      "prevented": true
+    },
+    {
+      "type": "keydown",
+      "key": "PageDown",
+      "prevented": true
+    }
+  ],
+  "save": {
+    "id": "20261202-234606-62a4236f",
+    "frames": 99,
+    "key_events": 8
+  },
+  "shutdown": true,
+  "vertical_geometry": {
+    "joint_delta_deg": [
+      -4,
+      0,
+      4
+    ],
+    "shoulder_distal_z_m": [
+      0.2002382,
+      0.1948805,
+      0.1891125
+    ],
+    "elbow_distal_z_m": [
+      0.1202201,
+      0.112556,
+      0.105293
+    ],
+    "wrist_distal_z_m": [
+      0.0398592,
+      0.0367175,
+      0.0339454
+    ]
+  },
+  "after_gamepad_switch": {
+    "q_z_alias": true,
+    "actions": [
+      {
+        "key": "ArrowUp",
+        "axis": 1,
+        "delta_deg": -1.0121718250090623
+      },
+      {
+        "key": "ArrowDown",
+        "axis": 1,
+        "delta_deg": 1.6904125723016818
+      },
+      {
+        "key": "y",
+        "axis": 1,
+        "delta_deg": -1.1831495420078575
+      },
+      {
+        "key": "h",
+        "axis": 1,
+        "delta_deg": 0.551482019810198
+      },
+      {
+        "key": "u",
+        "axis": 2,
+        "delta_deg": -0.5064491166431786
+      },
+      {
+        "key": "j",
+        "axis": 2,
+        "delta_deg": 1.081958240827241
+      },
+      {
+        "key": "i",
+        "axis": 3,
+        "delta_deg": -0.5611823264262199
+      },
+      {
+        "key": "k",
+        "axis": 3,
+        "delta_deg": 1.5132901478696006
+      }
+    ],
+    "scroll_px": {
+      "before": 70,
+      "during": 70,
+      "after_escape": 500
+    }
+  }
+}

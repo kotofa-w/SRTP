@@ -4,7 +4,7 @@
 根目录：D:/Agent/Chatgpt/SRTP；Git 分支 `main`；版本以 `git rev-parse HEAD` 为准。
 
 排除可再生的 __pycache__、pyc、egg-info 和 .venv，以及 CLI 隔离运行包 work/studio-zh-supervision/repair/runtime/、原始任务会话日志 work/antigravity-runs/、独立 Studio 上游源码与构建目录 work/studio-native-zh/ 和实验台查看器缓存 work/experiment-desk-runtime/。不扫描 WSL 外部源码、运行数据和模型目录。
-本项目范围共 325 个文件，以下为完整路径清单。
+本项目范围共 352 个文件，以下为完整路径清单。
 
 此索引面向本机工作区，也列出本地阶段产物。私有仓库实际检出的文件范围以 `git ls-files` 为准。
 
@@ -143,6 +143,7 @@
 | docs/COLLECTION_IMPROVEMENTS.md | .md |
 | docs/DEVELOPMENT.md | .md |
 | docs/ENVIRONMENT.md | .md |
+| docs/EXPERIMENT_DESK_UI_PLAN.md | .md |
 | docs/EVALUATION.md | .md |
 | docs/MUJOCO_3_COMPLEMENTARY_ZH.md | .md |
 | docs/MUJOCO_STUDIO_CALL_AUDIT.md | .md |
@@ -185,6 +186,31 @@
 | evidence/lekiwi/experiment-desk-review-20261126/acceptance.json | .json |
 | evidence/lekiwi/experiment-desk-review-20261126/state-replay.png | .png |
 | evidence/lekiwi/experiment-desk-review-20261126/training-acceptance.json | .json |
+| evidence/lekiwi/experiment-desk-review-ui-20261202/acceptance.json | .json |
+| evidence/lekiwi/experiment-desk-review-ui-20261202/review-custom-selection.png | .png |
+| evidence/lekiwi/experiment-desk-review-ui-20261202/review-export-result.png | .png |
+| evidence/lekiwi/experiment-desk-review-ui-20261202/review-limit-101.png | .png |
+| evidence/lekiwi/experiment-desk-review-ui-20261202/review-narrow.png | .png |
+| evidence/lekiwi/experiment-desk-ui-20261202/acceptance.json | .json |
+| evidence/lekiwi/experiment-desk-ui-20261202/before-open-1280x720.png | .png |
+| evidence/lekiwi/experiment-desk-ui-20261202/before-open-1440x900.png | .png |
+| evidence/lekiwi/experiment-desk-ui-20261202/before-open-540x800.png | .png |
+| evidence/lekiwi/experiment-desk-ui-20261202/focus-released-1280x720.png | .png |
+| evidence/lekiwi/experiment-desk-ui-20261202/focus-released-1440x900.png | .png |
+| evidence/lekiwi/experiment-desk-ui-20261202/focus-released-540x800.png | .png |
+| evidence/lekiwi/experiment-desk-ui-20261202/ready-1280x720.png | .png |
+| evidence/lekiwi/experiment-desk-ui-20261202/ready-1440x900.png | .png |
+| evidence/lekiwi/experiment-desk-ui-20261202/ready-540x800.png | .png |
+| evidence/lekiwi/experiment-desk-ui-20261202/recording-1280x720.png | .png |
+| evidence/lekiwi/experiment-desk-ui-20261202/recording-1440x900.png | .png |
+| evidence/lekiwi/experiment-desk-ui-20261202/recording-540x800.png | .png |
+| evidence/lekiwi/experiment-desk-ui-20261202/replay-540x800.png | .png |
+| evidence/lekiwi/experiment-desk-ui-20261202/review-540x800.png | .png |
+| evidence/lekiwi/experiment-desk-ui-20261202/saving-1280x720.png | .png |
+| evidence/lekiwi/experiment-desk-ui-20261202/saving-1440x900.png | .png |
+| evidence/lekiwi/experiment-desk-ui-20261202/saving-540x800.png | .png |
+| evidence/lekiwi/gamepad-camera-20261202.json | .json |
+| evidence/lekiwi/gamepad-controls-20261202.json | .json |
 | evidence/lekiwi/ffmpeg-install.log | .log |
 | evidence/lekiwi/keyboard-ui.log | .log |
 | evidence/lekiwi/keyboard.json | .json |
@@ -205,6 +231,7 @@
 | evidence/lekiwi/trial-entry-20261117/terminal-check.json | .json |
 | evidence/lekiwi/trial-entry-20261117/terminal-interrupt.log | .log |
 | evidence/lekiwi/trial-entry-20261117/terminal-q.log | .log |
+| evidence/lekiwi/vertical-controls-20261202.json | .json |
 | evidence/lekiwi/upstream-client-host-02.log | .log |
 | evidence/lekiwi/upstream-client-host-03.log | .log |
 | evidence/lekiwi/upstream-client-host.log | .log |

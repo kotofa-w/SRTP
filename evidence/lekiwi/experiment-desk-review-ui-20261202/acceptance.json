@@ -1,0 +1,113 @@
+{
+  "source_evidence": "evidence/lekiwi/experiment-desk-ui-20261202/acceptance.json",
+  "source_session": "live-2a0301446dad",
+  "replay_record": "20261202-145503-a946e3d3",
+  "replay_rendered": true,
+  "excluded_id": "20261202-145503-a946e3d3",
+  "rejected_excluded_input": true,
+  "original_records_retained": true,
+  "review_counts": {
+    "pending": 0,
+    "keep": 2,
+    "exclude": 1
+  },
+  "navigation": [
+    "live-panel",
+    "review-panel",
+    "experiment-panel"
+  ],
+  "back_navigation": true,
+  "manual_session_preserved": "live-87ab23af5eec",
+  "export_entry_payloads": [
+    {
+      "action": "export",
+      "session_id": "live-2a0301446dad",
+      "record_ids": [
+        "20261202-145452-ad59513c",
+        "20261202-145512-5cc19aab"
+      ]
+    },
+    {
+      "action": "export",
+      "session_id": "live-2a0301446dad",
+      "record_ids": [
+        "20261202-145452-ad59513c",
+        "20261202-145512-5cc19aab"
+      ]
+    }
+  ],
+  "export_failure_recoverable": true,
+  "selection_limits": [
+    0,
+    100,
+    101
+  ],
+  "training_entry_reachable": true,
+  "results_entry_reachable": true,
+  "retrained": false,
+  "batch_id": "20261202-152634-ca34b7c1",
+  "selected_order": [
+    "20261202-145452-ad59513c",
+    "20261202-145512-5cc19aab"
+  ],
+  "frames": 226,
+  "episodes": 2,
+  "readback": [
+    "states",
+    "actions",
+    "object_quat",
+    "timestamps",
+    "episode_index"
+  ],
+  "original_sources": [
+    {
+      "id": "20261202-145452-ad59513c",
+      "source": "keyboard",
+      "sha256": "f655c165d51e8ef259288eaa6ae5887d0a855506480452f7bb172faa2acf9636",
+      "frame_start": 0,
+      "frame_stop": 68
+    },
+    {
+      "id": "20261202-145512-5cc19aab",
+      "source": "keyboard",
+      "sha256": "488e982326a12171e25fb070dc186a4aa300c1d6343139254c136e5fc65de29e",
+      "frame_start": 68,
+      "frame_stop": 226
+    }
+  ],
+  "dataset": {
+    "root": "/home/kotofa/projects/srtp-lekiwi/runs/experiment-desk/20261202-152634-ca34b7c1/export-e06be59e/lerobot",
+    "frames": 226,
+    "episodes": 2,
+    "source": "keyboard",
+    "readback_matches": true,
+    "uploaded": false,
+    "roundtrip_npz": "/home/kotofa/projects/srtp-lekiwi/runs/experiment-desk/20261202-152634-ca34b7c1/export-e06be59e/lerobot-roundtrip.npz"
+  },
+  "followup": {
+    "record_id": "20261202-153302-5ab4bfaf",
+    "exact_duration_seconds": 1.1669999999724041,
+    "recording_viewports": [
+      [
+        1440,
+        900
+      ],
+      [
+        1280,
+        720
+      ],
+      [
+        540,
+        800
+      ]
+    ],
+    "advanced_defaults_preserved": true,
+    "existing_model_opened": true,
+    "narrow_review_width": {
+      "page": 540,
+      "viewport": 540,
+      "table": 470,
+      "tableContent": 470
+    }
+  }
+}

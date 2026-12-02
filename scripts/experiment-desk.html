@@ -32,9 +32,13 @@ header {
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:16px;
-  margin-bottom:20px
+  flex-wrap:wrap;
+  gap:8px 16px;
+  margin-bottom:12px
 }
+header nav{display:flex;flex-wrap:wrap;gap:4px}
+header nav a{padding:7px 9px;font-size:14px;text-underline-offset:3px}
+#experiment-heading{margin:24px 0 12px}
 h1 {
   font-size:24px;
   margin:0
@@ -222,7 +226,7 @@ footer {
     padding:16px
   }
   .layout {
-    grid-template-columns:1fr;
+    grid-template-columns:minmax(0,1fr);
     gap:0
   }
   .panel {
@@ -238,6 +242,9 @@ footer {
   dl {
     grid-template-columns:85px minmax(0,1fr)
   }
+}
+@media(max-width:480px){
+  header nav{order:1;width:100%}
 }
 .layout {
   align-items:start
@@ -268,67 +275,300 @@ details summary {
 }
 </style>
 <style>
-.live-grid{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:18px}.live-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}.live-heading h2{margin:0}#live-viewer{height:480px;min-height:300px;background:#172322;border-radius:8px;overflow:hidden;position:relative}#live-viewer iframe{border:0;width:100%;height:100%}#live-control-zone{padding:18px;border:2px dashed #8aa49b;border-radius:8px;margin:12px 0;background:var(--back);outline-offset:3px}#live-control-zone[data-controlled="true"]{border:2px solid var(--accent);background:#e5f4eb}#live-control-zone:focus-visible{outline:3px solid #d08b26}#live-stop{background:#a82d29;border-color:#a82d29;font-weight:700;width:100%;font-size:18px}#live-controls .buttons{margin-top:10px}#live-telemetry{font-size:14px}#live-message{min-height:26px}#live-saved{font-size:14px;padding-left:20px}#live-saved button{font-size:13px;padding:3px 8px;margin-left:8px}.live-key{font-family:monospace;background:#e8edea;padding:1px 5px;border-radius:4px}#live-status{white-space:nowrap}@media(max-width:860px){.live-grid{grid-template-columns:1fr}#live-viewer{height:390px}}@media(max-width:500px){#live-viewer{height:300px}.live-heading{align-items:flex-start;flex-direction:column}}
+.live-grid{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:16px;align-items:start}
+.live-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.live-heading h2{margin:0}
+#live-viewer{height:clamp(270px,calc(100svh - 250px),500px);background:#172322;border-radius:8px;overflow:hidden}
+#live-viewer iframe{display:block;border:0;width:100%;height:100%}
+#live-viewer[data-control-capture] iframe{pointer-events:none}
+.live-actions{display:grid;gap:8px}
+#live-primary>*{width:100%;min-height:44px}
+#live-stop{background:#a82d29;border-color:#a82d29;font-weight:700;min-height:44px}
+#live-control-zone{padding:9px 12px;border:2px dashed #8aa49b;border-radius:8px;margin:0;background:var(--back);outline-offset:3px;font-size:14px}
+#live-control-zone[data-controlled="true"]{border-color:var(--accent);background:#e5f4eb}#live-control-zone:focus-visible{outline:3px solid #d08b26}
+#live-controls p,#live-telemetry{font-size:14px}
+#live-gamepad{overflow-wrap:anywhere}
+.keymap-entry{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-top:8px}
+.keymap-entry p{margin:0}
+.keymap-entry button{padding:5px 10px;font-size:14px}
+#live-keymap{width:min(1020px,calc(100% - 28px));max-height:calc(100dvh - 28px);overflow:auto;padding:clamp(14px,3vw,26px);background:#15232d;color:#f1f7f8;border:1px solid #526b75;border-radius:14px}
+#live-keymap::backdrop{background:#0b141bcc}
+.keymap-header{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0;background:#15232d}
+.keymap-header h2{margin:0}
+.keymap-header button,.keymap-tabs button{color:#e3f1f2;background:#253943;border-color:#52727c;padding:6px 14px}
+.keymap-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.keymap-tabs button[aria-pressed="true"]{background:#a5e2d3;color:#133b36;border-color:#a5e2d3;font-weight:700}
+.keymap-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:12px}
+.keymap-pad-figure{padding:14px clamp(10px,2vw,24px);background:radial-gradient(ellipse at 50% 45%,#253945,#101b25 76%);border:1px solid #3a535d;border-radius:10px}
+.keymap-pad-note{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin:8px 0 2px;text-align:center;font-size:14px;color:#d3dfe4}
+.keymap-pad-note span{white-space:nowrap}
+.keymap-pad-compact{display:none}
+.controller-compact-labels{display:none}
+.controller-callouts text{font-family:system-ui,"Microsoft YaHei",sans-serif;dominant-baseline:central}
+.controller-callouts .controller-label{fill:#f6e8cf;font-size:17px;font-weight:650}
+.controller-callouts .controller-detail{fill:#cedde4;font-size:15px}
+.controller-callouts .controller-stop{fill:#ffa99c}
+.keymap-card{background:#1e303d;border:1px solid #3a535d;border-radius:10px;padding:14px;min-width:0}
+.keymap-card h3{margin:0 0 10px;color:#d0e9e6}
+#live-keymap kbd{padding:2px 6px;border:1px solid #65838f;border-bottom-width:3px;border-radius:5px;background:#2a424d;color:#f5fbfc;font-family:inherit}
+.keymap-keyboard-diagram{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end;padding:12px;margin-bottom:12px;background:#111d26;border:1px solid #344d5c;border-radius:10px}
+.keymap-key-row,.keymap-arrow-row{display:flex;gap:4px;margin-top:4px}
+#live-keymap :is(.keymap-key-row,.keymap-arrow-row) kbd{display:grid;place-items:center;min-width:0;min-height:30px;line-height:1;font-size:clamp(10px,2vw,15px);font-weight:650;padding:2px}
+.keymap-key-row kbd{flex:1}
+.keymap-key-row.home{padding-left:3%}
+.keymap-key-row.bottom{padding-left:7%;padding-right:5%}
+.keymap-key-row.edge{justify-content:center}
+#live-keymap .keymap-key-row.edge .keymap-space{flex:none;min-width:min(50%,230px)}
+.keymap-arrow-row{justify-content:center}
+.keymap-arrow-row kbd{width:29px}
+#live-keymap .key-idle{color:#98aeb9;background:#253441;border-color:#40596a}
+#live-keymap .key-base{color:#132e2a;background:#a5e2d3;border-color:#75b5a6}
+#live-keymap .key-arm{color:#192e4a;background:#bfdbf1;border-color:#86abc9}
+#live-keymap .key-stop{color:#4e2021;background:#ffc0b6;border-color:#cf8d85}
+.keymap-bindings{list-style:none;padding:0;margin:0;display:grid;gap:0}
+.keymap-bindings li{min-width:0;margin:0;display:grid;grid-template-columns:minmax(5.6rem,auto) minmax(0,1fr);align-items:baseline;gap:10px;padding:6px 0;border-top:1px solid #344a59;font-size:14px;color:#e4eef3}
+.keymap-bindings li:first-child{border-top:0}
+.keymap-bindings .binding-label{font-weight:650;color:#c4d8e5;white-space:nowrap}
+.keymap-bindings .binding-description{min-width:0}
+.keymap-note{font-size:14px;color:#c7dbde;margin:12px 0 0}
+.keymap-note .keymap-stop{color:#ffc2bb}
+.keymap-controller{display:block;width:100%;height:auto;margin:2px auto 0}
+@media(max-width:700px){
+  .keymap-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:840px){
+  .controller-callouts{display:none}
+  .controller-compact-labels{display:inline}
+  .keymap-pad-compact{display:block;margin-top:12px}
+  .keymap-controller{max-width:460px}
+}
+@media(max-width:510px){
+  .keymap-keyboard-diagram{grid-template-columns:minmax(0,1fr);gap:2px}
+  .keymap-arrows{justify-self:end}
+  #live-keymap :is(.keymap-key-row,.keymap-arrow-row) kbd{min-height:26px}
+  .keymap-arrow-row kbd{width:23px}
+}
+#live-more{margin-top:10px}#live-more summary{cursor:pointer}
+#live-saved{font-size:14px;padding:0;list-style:none;margin:4px 0}
+#live-saved .buttons{margin-top:6px;gap:6px}
+#live-saved button,#live-review-session{flex:none;font-size:14px;padding:5px 10px}
+#live-review-session{margin-top:6px}
+#live-receipt{border-top:1px solid var(--line);margin-top:10px}
+#live-receipt h3{margin-top:10px}
+@media(max-width:760px){
+  #live-panel{padding:14px}
+  .live-grid{grid-template-columns:minmax(0,1fr);gap:8px}
+  #live-viewer{height:clamp(160px,37svh,310px)}
+  .live-actions{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .live-actions>*{min-width:0}
+  #live-control-zone{grid-column:1/-1}
+}
 </style>
 <style>
-.review-table{margin-top:16px}.review-table th,.review-table td{text-align:left;vertical-align:middle}.review-table input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent)}.review-table select{min-width:110px;padding:7px}.review-table button{white-space:nowrap;padding:7px 12px}.review-table td:nth-child(2){min-width:145px}.review-row-error{display:block;color:#9f2828;font-size:12px;max-width:220px;overflow-wrap:anywhere}.review-preview-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px}#review-replay{display:block;width:100%;height:520px;border:1px solid var(--line);border-radius:8px;background:#172322}#review-exports button{padding:3px 8px;margin-left:10px;font-size:14px}#review-exports a{margin-left:12px}#review-export{flex:0 1 auto}@media(max-width:760px){#review-replay{height:370px}}
+.review-table{margin-top:16px}.review-table th,.review-table td{text-align:left;vertical-align:middle}.review-table input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent)}.review-table select{min-width:110px;padding:7px}.review-table button{white-space:nowrap;padding:7px 12px}.review-table td:nth-child(2){min-width:128px}.review-table :is(th,td):nth-child(3){white-space:nowrap}.review-row-error{display:block;color:#9f2828;font-size:12px;max-width:220px;overflow-wrap:anywhere}.review-preview-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px}#review-replay{display:block;width:100%;height:520px;border:1px solid var(--line);border-radius:8px;background:#172322}#review-exports button{padding:3px 8px;margin-left:10px;font-size:14px}#review-exports a{margin-left:12px}#review-export{flex:0 1 auto}@media(max-width:760px){#review-replay{height:370px}}
 </style>
 </head>
 <body>
 <main>
-<header><h1>SRTP 实验台</h1><button id="shutdown" class="secondary" type="button">退出实验台</button></header>
+<header>
+<h1>SRTP 实验台</h1>
+<nav aria-label="实验台导航"><a href="#live-panel">采集</a><a href="#review-panel">审核与导出</a><a href="#experiment-panel">实验与结果</a></nav>
+<button id="shutdown" class="secondary" type="button">退出实验台</button>
+</header>
 <p id="connection" class="muted" role="status" aria-live="polite">正在连接本地服务…</p>
 <p id="global-error" class="error" role="alert" hidden></p>
-<section id="live-panel" class="panel" aria-labelledby="live-heading">
+<section id="live-panel" class="panel" aria-labelledby="live-heading" tabindex="-1">
 <div class="live-heading"><h2 id="live-heading">单窗采集</h2><span id="live-status" class="status" role="status">尚未启动</span></div>
-<p id="live-message" class="muted" role="status" aria-live="polite">打开仿真后，在本页查看画面并采集多段轨迹。</p>
-<p id="live-error" class="error" role="alert" hidden></p>
 <div class="live-grid">
 <div><div id="live-viewer" aria-label="仿真实时画面"></div><p id="live-telemetry" class="muted">等待仿真状态</p></div>
 <div id="live-controls">
-<div class="buttons"><button id="live-open" type="button">打开单窗仿真</button><button id="live-close" class="secondary" type="button" disabled>关闭仿真</button></div>
-<div id="live-control-zone" tabindex="0" role="group" aria-label="键盘控制区" aria-describedby="live-shortcuts" data-controlled="false">尚未取得控制。点击下方按钮后，在此区域按键。</div>
-<button id="live-acquire" class="secondary" type="button" disabled>取得键盘控制</button>
-<p id="live-shortcuts"><small>快捷键正在加载。按键仅在控制区获得焦点时生效；移开焦点即停轮。Esc 随时释放控制。</small></p>
-<button id="live-stop" type="button" disabled>立即停轮 · 释放控制</button>
-<div class="buttons"><button id="live-start-recording" type="button" disabled>开始录制并控制</button><button id="live-stop-recording" type="button" disabled>停止并保存</button></div>
-<div class="buttons"><button id="live-record-next" type="button" hidden disabled>复位并录下一段</button><button id="live-exclude-retry" class="secondary" type="button" hidden disabled>排除并重录</button><button id="live-reset" class="secondary" type="button" disabled>复位场景</button></div>
-<h3>本页已保存</h3><ol id="live-saved"></ol><p id="live-saved-empty" class="muted"><small>停止并保存后，可继续在同一实例录下一段。</small></p>
+<div class="live-actions">
+<div id="live-primary">
+<button id="live-open" type="button">打开单窗仿真</button>
+<button id="live-start-recording" type="button" hidden disabled>开始录制并控制</button>
+<button id="live-stop-recording" type="button" hidden disabled>停止并保存</button>
+<button id="live-record-next" type="button" hidden disabled>复位并录下一段</button>
+<button id="live-progress" type="button" hidden disabled></button>
 </div>
+<button id="live-stop" type="button" disabled>停轮并释放控制</button>
+<div id="live-control-zone" tabindex="0" role="group" aria-label="遥操作控制区" aria-describedby="live-shortcuts live-gamepad" data-controlled="false">控制已释放</div>
+</div>
+<div id="live-recovery" class="buttons" hidden><button id="live-acquire" class="secondary" type="button" disabled>取得控制</button></div>
+<div class="keymap-entry">
+<p id="live-shortcuts" class="muted">WASD 平移 · Q/E 转向 · 空格停轮</p>
+<button id="live-keymap-open" class="secondary" type="button" aria-haspopup="dialog">键位图</button>
+</div>
+<p id="live-gamepad" class="muted"></p>
+<p id="live-message" class="muted" role="status" aria-live="polite"></p>
+<p id="live-error" class="error" role="alert" hidden></p>
+<details id="live-more">
+<summary>其他采集操作</summary>
+<div class="buttons"><button id="live-reset" class="secondary" type="button" disabled>仅复位</button><button id="live-continue" class="secondary" type="button" disabled>从当前位置续录</button><button id="live-close" class="secondary" type="button" disabled>关闭仿真</button></div>
+</details>
+</div>
+</div>
+<div id="live-receipt" hidden>
+<h3>最新回执</h3><ol id="live-saved"></ol><button id="live-review-session" class="secondary" type="button"></button>
 </div>
 </section>
 
-<section id="review-panel" class="panel" aria-labelledby="review-heading">
-<h2 id="review-heading">回合审核</h2>
-<p class="muted">回看采集回合，标记保留或排除，再勾选需要导出的回合。审核不会删除原始数据。</p>
+<dialog id="live-keymap" aria-labelledby="live-keymap-heading">
+<header class="keymap-header">
+<h2 id="live-keymap-heading">键位图</h2>
+<form method="dialog"><button type="submit">关闭</button></form>
+</header>
+<div class="keymap-tabs" role="group" aria-label="输入设备">
+<button type="button" data-keymap="keyboard" aria-controls="keymap-keyboard" aria-pressed="true">键盘</button>
+<button type="button" data-keymap="xbox" aria-controls="keymap-xbox" aria-pressed="false">Xbox One</button>
+</div>
+<div id="keymap-keyboard">
+<div class="keymap-keyboard-diagram" role="img" aria-label="键盘物理位置。绿色键控制底盘，浅蓝键控制机械臂，红色键停轮。下方列出动作。">
+<div>
+<div class="keymap-key-row"><kbd class="key-stop">Esc</kbd><kbd class="key-idle">F1</kbd><kbd class="key-idle">F2</kbd><kbd class="key-idle">F3</kbd><kbd class="key-idle">F4</kbd><kbd class="key-idle">F5</kbd><kbd class="key-idle">F6</kbd><kbd class="key-idle">F7</kbd><kbd class="key-idle">F8</kbd><kbd class="key-idle">F9</kbd><kbd class="key-idle">F10</kbd><kbd class="key-idle">F11</kbd><kbd class="key-idle">F12</kbd></div>
+<div class="keymap-key-row"><kbd class="key-idle">1</kbd><kbd class="key-idle">2</kbd><kbd class="key-idle">3</kbd><kbd class="key-idle">4</kbd><kbd class="key-idle">5</kbd><kbd class="key-idle">6</kbd><kbd class="key-idle">7</kbd><kbd class="key-idle">8</kbd><kbd class="key-idle">9</kbd><kbd class="key-idle">0</kbd></div>
+<div class="keymap-key-row"><kbd class="key-base">Q</kbd><kbd class="key-base">W</kbd><kbd class="key-base">E</kbd><kbd class="key-idle">R</kbd><kbd class="key-arm">T</kbd><kbd class="key-arm">Y</kbd><kbd class="key-arm">U</kbd><kbd class="key-arm">I</kbd><kbd class="key-arm">O</kbd><kbd class="key-arm">P</kbd></div>
+<div class="keymap-key-row home"><kbd class="key-base">A</kbd><kbd class="key-base">S</kbd><kbd class="key-base">D</kbd><kbd class="key-idle">F</kbd><kbd class="key-arm">G</kbd><kbd class="key-arm">H</kbd><kbd class="key-arm">J</kbd><kbd class="key-arm">K</kbd><kbd class="key-arm">L</kbd><kbd class="key-arm">;</kbd></div>
+<div class="keymap-key-row bottom"><kbd class="key-base">Z</kbd><kbd class="key-base">X</kbd><kbd class="key-idle">C</kbd><kbd class="key-idle">V</kbd><kbd class="key-idle">B</kbd><kbd class="key-idle">N</kbd><kbd class="key-idle">M</kbd><kbd class="key-idle">,</kbd><kbd class="key-idle">.</kbd><kbd class="key-idle">/</kbd></div>
+<div class="keymap-key-row edge"><kbd class="key-stop keymap-space">空格</kbd></div>
+</div>
+<div class="keymap-arrows">
+<div class="keymap-arrow-row"><kbd class="key-arm">↑</kbd></div>
+<div class="keymap-arrow-row"><kbd class="key-arm">←</kbd><kbd class="key-arm">↓</kbd><kbd class="key-arm">→</kbd></div>
+</div>
+</div>
+<div class="keymap-grid">
+<section class="keymap-card" aria-labelledby="keymap-base-heading">
+<h3 id="keymap-base-heading">底盘</h3>
+<ul class="keymap-bindings">
+<li><span class="binding-label"><kbd class="key-base">W</kbd> / <kbd class="key-base">S</kbd></span><span class="binding-description">前进 / 后退</span></li>
+<li><span class="binding-label"><kbd class="key-base">A</kbd> / <kbd class="key-base">D</kbd></span><span class="binding-description">左移 / 右移</span></li>
+<li><span class="binding-label"><kbd class="key-base">Q</kbd> / <kbd class="key-base">E</kbd></span><span class="binding-description">左转 / 右转（也可按 Z / X）</span></li>
+</ul>
+</section>
+<section class="keymap-card" aria-labelledby="keymap-arm-heading">
+<h3 id="keymap-arm-heading">机械臂</h3>
+<ul class="keymap-bindings">
+<li><span class="binding-label"><kbd class="key-arm">←</kbd> / <kbd class="key-arm">→</kbd></span><span class="binding-description">肩部水平（G / T）</span></li>
+<li><span class="binding-label"><kbd class="key-arm">↑</kbd> / <kbd class="key-arm">↓</kbd></span><span class="binding-description">肩部升降（Y / H）</span></li>
+<li><span class="binding-label"><kbd class="key-arm">U</kbd> / <kbd class="key-arm">J</kbd></span><span class="binding-description">肘部</span></li>
+<li><span class="binding-label"><kbd class="key-arm">I</kbd> / <kbd class="key-arm">K</kbd></span><span class="binding-description">腕部屈伸</span></li>
+<li><span class="binding-label"><kbd class="key-arm">O</kbd> / <kbd class="key-arm">L</kbd></span><span class="binding-description">腕部旋转</span></li>
+<li><span class="binding-label"><kbd class="key-arm">P</kbd> / <kbd class="key-arm">;</kbd></span><span class="binding-description">夹爪</span></li>
+</ul>
+</section>
+</div>
+<p class="keymap-note"><kbd class="key-stop">空格</kbd> 或 <kbd class="key-stop">Esc</kbd> <span class="keymap-stop">停轮并释放控制</span></p>
+</div>
+<div id="keymap-xbox" hidden>
+<div class="keymap-pad-figure">
+<svg id="keymap-controller-diagram" class="keymap-controller" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 360" fill="none" role="img" aria-labelledby="controller-title controller-desc">
+  <title id="controller-title">Xbox One 按键位置</title>
+  <desc id="controller-desc">正面手柄图。左摇杆位于左上，十字键在左下，右摇杆在右下。引线标出肩键和扳机，右侧红色 B 键用于停轮。</desc>
+  <!-- The controller pixels are cropped from the user's reference. -->
+  <image x="282" y="86" width="416" height="252.43" href="data:image/png;base64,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"/>
+  <g class="controller-callouts" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke="#cfad75" stroke-width="1.6">
+      <path d="M205 63H348V99H372"/>
+      <path d="M205 117H362L371 114H403"/>
+      <path d="M205 196H350"/>
+      <path d="M205 280H377V255H401"/>
+      <path d="M775 63H632V99H603"/>
+      <path d="M775 117H620L611 114H574"/>
+      <path d="M775 281H601V256H572"/>
+    </g>
+    <path d="M775 194H639" stroke="#ff9c8e" stroke-width="1.8"/>
+    <g text-anchor="end">
+      <text class="controller-label" x="190" y="63">LT · 夹爪</text>
+      <text class="controller-label" x="190" y="117">LB · 按住使能</text>
+      <text class="controller-label" x="190" y="194">LS · 左摇杆</text>
+      <text class="controller-detail" x="190" y="217">底盘前后、横移</text>
+      <text class="controller-detail" x="190" y="237">机械臂肩部水平、升降</text>
+      <text class="controller-label" x="190" y="280">十字键</text>
+      <text class="controller-detail" x="190" y="302">左右 · 底盘转向／腕旋转</text>
+      <text class="controller-detail" x="190" y="322">上下 · 腕部屈伸</text>
+    </g>
+    <g>
+      <text class="controller-label" x="790" y="63">RT · 夹爪</text>
+      <text class="controller-label" x="790" y="117">RB · 按住切机械臂</text>
+      <text class="controller-label controller-stop" x="790" y="194">B · 停轮并释放控制</text>
+      <text class="controller-label" x="790" y="281">RS · 右摇杆</text>
+      <text class="controller-detail" x="790" y="304">左右环绕视角</text>
+      <text class="controller-detail" x="790" y="324">上推抬高视线</text>
+    </g>
+  </g>
+  <g class="controller-compact-labels" fill="#f6e8cf" font-family="system-ui,sans-serif" font-size="18" font-weight="700"
+     text-anchor="middle" dominant-baseline="central">
+    <g fill="none" stroke="#cfad75" stroke-width="1.5" stroke-linecap="round">
+      <path d="M353 74L372 99M415 76L403 114M562 76L574 114M622 74L603 99"/>
+    </g>
+    <text x="348" y="65">LT</text><text x="423" y="65">LB</text>
+    <text x="554" y="65">RB</text><text x="628" y="65">RT</text>
+    <text x="381" y="197">LS</text><text x="542" y="258">RS</text>
+  </g>
+</svg>
+<p class="keymap-pad-note"><span><kbd class="key-base">LB</kbd> 底盘</span><span><kbd class="key-base">LB</kbd> ＋ <kbd class="key-arm">RB</kbd> 机械臂</span><span><kbd>Y</kbd> / <kbd>A</kbd> 肘部升降</span><span><kbd class="key-stop">B</kbd> 停轮并释放控制</span></p>
+</div>
+<section class="keymap-card keymap-pad-compact" aria-labelledby="keymap-pad-modes">
+<h3 id="keymap-pad-modes">底盘 <kbd class="key-base">LB</kbd></h3>
+<ul class="keymap-bindings">
+<li><span class="binding-label"><kbd>LS</kbd> 左杆</span><span class="binding-description">前后、横移</span></li>
+<li><span class="binding-label">十字键 ← / →</span><span class="binding-description">底盘转向</span></li>
+</ul>
+<h3 class="keymap-note">机械臂 <kbd class="key-base">LB</kbd> ＋ <kbd class="key-arm">RB</kbd></h3>
+<ul class="keymap-bindings">
+<li><span class="binding-label"><kbd>LS</kbd> 左杆</span><span class="binding-description">左右调肩部水平，上下调肩部升降</span></li>
+<li><span class="binding-label">十字键 ← / →</span><span class="binding-description">腕部旋转</span></li>
+<li><span class="binding-label">十字键 ↑ / ↓</span><span class="binding-description">腕部屈伸</span></li>
+<li><span class="binding-label"><kbd>LT</kbd> / <kbd>RT</kbd></span><span class="binding-description">夹爪</span></li>
+</ul>
+</section>
+<p class="keymap-note">取得控制后可直接用右杆观察。上推抬高视线，中心固定在底盘和方块的初始位置之间。</p>
+<p class="keymap-note">启用运动前松开 LB 并让运动键回中。切换模式时也要回中。</p>
+</div>
+</dialog>
+
+<section id="review-panel" class="panel" aria-labelledby="review-heading" tabindex="-1">
+<h2 id="review-heading" tabindex="-1">审核与导出</h2>
 <label for="review-session">采集会话</label>
 <select id="review-session"><option value="">正在读取会话…</option></select>
 <p id="review-status" class="muted" role="status" aria-live="polite">正在读取审核状态…</p>
+<p id="review-counts" role="status"></p>
 <p id="review-error" class="error" role="alert" hidden></p>
-<div class="episode-table review-table">
-<table aria-label="采集回合审核"><thead><tr><th scope="col">导出选择</th><th scope="col">回合 / 时间</th><th scope="col">帧数</th><th scope="col">来源</th><th scope="col">结束原因</th><th scope="col">审核状态</th><th scope="col">回看</th></tr></thead><tbody id="review-rows"></tbody></table>
+<div class="buttons">
+<button id="review-export-all" type="button" aria-describedby="review-export-note" disabled>导出全部保留（0）</button>
+<button id="review-custom" type="button" class="secondary" aria-expanded="false" aria-controls="review-custom-actions review-table">自定义选集</button>
+</div>
+<p id="review-export-note" class="muted"></p>
+<div id="review-custom-actions" class="buttons" hidden>
+<button id="review-export" type="button" disabled>导出已选回合（0）</button>
+<button id="review-select-kept" type="button" class="secondary" disabled>勾选所有保留回合</button>
+<button id="review-clear-selection" type="button" class="secondary" disabled>清空勾选</button>
+</div>
+<div id="review-table" class="episode-table review-table">
+<table aria-label="采集回合审核"><thead><tr><th id="review-select-column" scope="col" hidden>导出选择</th><th scope="col">回合</th><th scope="col">时长</th><th scope="col">审核状态</th><th scope="col">回看</th></tr></thead><tbody id="review-rows"></tbody></table>
 </div>
 <p id="review-empty" class="muted" hidden>此会话还没有已保存的回合。</p>
-<div class="buttons"><button id="review-export" type="button" disabled>导出已选回合（0）</button><button id="review-select-kept" type="button" class="secondary" disabled>勾选所有保留回合</button><button id="review-clear-selection" type="button" class="secondary" disabled>清空勾选</button></div>
-<p id="review-export-note" class="muted"><small>只有标为“保留”的回合可勾选；点击导出后才会创建数据集。</small></p>
 <div id="review-preview" hidden>
-<div class="review-preview-heading"><h3 id="review-preview-title">回合回看</h3><button id="review-close-replay" class="secondary" type="button">关闭回看</button></div>
+<div class="review-preview-heading"><h3 id="review-preview-title" tabindex="-1">回合回看</h3><button id="review-close-replay" class="secondary" type="button">关闭回看</button></div>
 <p id="review-replay-status" role="status" class="muted"></p>
 <p class="muted"><small>按原始状态和动作回放。蓝色是底盘及朝向，红色是物体；X 向右，Y 向上。右侧可切换关节角、场景、速度和动作。</small></p>
 <iframe id="review-replay" title="已保存回合的独立回看" hidden allow="fullscreen"></iframe>
 </div>
 <h3>导出记录</h3><ul id="review-exports"></ul><p id="review-exports-empty" class="muted">尚无批量导出记录。</p>
 </section>
+<section id="experiment-panel" aria-labelledby="experiment-heading" tabindex="-1">
+<h2 id="experiment-heading">实验与结果</h2>
 <div class="layout">
 <section class="panel" aria-labelledby="operation-heading">
 <h2 id="operation-heading">运行实验</h2>
 <label for="record-select">实验记录</label>
 <select id="record-select"><option value="">新建实验</option></select>
 <p id="record-note" class="muted">选择已有轨迹，或启动键盘试采。</p>
-<button id="copy-parameters" class="secondary" type="button" hidden>沿用参数新建</button>
 <label for="trajectory-select">轨迹</label>
 <select id="trajectory-select"><option value="">正在读取轨迹…</option></select>
 <p id="trajectory-info" class="muted"></p>
+<details id="experiment-advanced">
+<summary>高级操作</summary>
+<button id="copy-parameters" class="secondary" type="button" hidden>沿用参数新建</button>
 <fieldset id="parameters"><legend class="muted">新实验参数</legend>
 <div class="params">
 <div><label for="target-distance">目标距离（米）</label><input id="target-distance" type="number" min="0.001" step="any" value="0.05" required></div>
@@ -336,16 +576,17 @@ details summary {
 <div><label for="seed">随机种子</label><input id="seed" type="number" min="0" max="4294967295" step="1" value="0" required></div>
 <div><label for="trial-seconds">试采时长（秒）</label><input id="trial-seconds" type="number" min="1" max="600" step="1" value="30" required></div>
 </div></fieldset>
+<div class="buttons"><button id="run-trial" class="secondary" type="button" data-action="trial">独立窗口试采（WSLg）</button></div>
+<p id="trial-note" class="muted"><small>试采会打开终端和 WSLg 窗口。在终端操作，按 Q 保存。采集结果需人工复核。</small></p>
+</details>
 <p id="next-step" class="muted" hidden></p>
 <div class="buttons"><button id="run-pipeline" type="button" data-action="pipeline">评价 → 导出 → GPU 训练</button>
 <button id="run-evaluate" class="secondary" type="button" data-action="evaluate">只评价</button>
 <button id="run-train" class="secondary" type="button" data-action="train">导出并 GPU 训练</button></div>
-<div class="buttons"><button id="run-trial" class="secondary" type="button" data-action="trial">独立窗口试采（WSLg）</button></div>
-<p id="trial-note" class="muted"><small>试采会打开终端和 WSLg 窗口。在终端操作，按 Q 保存。采集结果需人工复核。</small></p>
 <p id="action-message" role="status" aria-live="polite"></p>
 </section>
 <section class="panel" aria-labelledby="result-heading">
-<h2 id="result-heading">状态与结果 <span id="record-status" class="status">尚未选择</span></h2>
+<h2 id="result-heading" tabindex="-1">状态与结果 <span id="record-status" class="status">尚未选择</span></h2>
 <p id="empty-record" class="muted">运行后，轨迹、评价、数据集和模型会关联在同一条记录中。</p>
 <div id="record-detail" hidden>
 <dl id="record-summary"></dl>
@@ -369,12 +610,14 @@ details summary {
 <p class="muted"><small>离线平面评价与训练误差用于检查数据和学习链路，不能证明策略闭环成功。脚本轨迹会保留脚本来源标注。</small></p>
 </section>
 </div>
+</section>
 <footer>本地运行 · 状态每 2 秒更新 · 关闭页面不会中断任务；空闲时可退出实验台</footer>
 </main>
 <script>
 'use strict';
 const $ = id => document.getElementById(id);
-const sourceNames = {scripted:'脚本轨迹',keyboard:'键盘采集（待人工复核）'};
+const sourceNames = {scripted:'脚本轨迹',keyboard:'键盘采集（待人工复核）',
+  gamepad:'手柄采集（待人工复核）','keyboard-gamepad':'键盘＋手柄采集（待人工复核）'};
 const stageNames = {trial:'键盘试采',evaluate:'离线评价',export:'导出数据集',train:'GPU 训练'};
 const parameterIds = {target_distance:'target-distance',lateral_tolerance:'lateral-tolerance',seed:'seed',trial_seconds:'trial-seconds'};
 const selectionKey = 'srtp.experiment-desk.record';
@@ -438,7 +681,7 @@ function syncInputs(){
   lastRecordSelection = record?.id || '';
   $('parameters').disabled = Boolean(record) || posting;
   $('trajectory-select').disabled = Boolean(record) || posting;
-  $('record-note').textContent = record ? '当前记录已关联轨迹与参数。' : '选择已有轨迹，或启动键盘试采。';
+  $('record-note').textContent = record ? '当前记录已关联轨迹与参数。' : '独立窗口试采在高级操作中。';
   $('copy-parameters').hidden = !record;
   $('copy-parameters').disabled = posting;
   const trajectory = record ? null : state.trajectories.find(item => item.id === $('trajectory-select').value);
@@ -552,7 +795,7 @@ function renderRecord(){
   detailRow('来源',sourceName(record.source));
   detailRow('场景',record.scene === 'push' ? '推物' : record.scene);
   const keyEvents = record.trajectory_metadata?.metadata?.key_event_count;
-  if(keyEvents === 0) detailRow('试采复核','未记录到按键输入');
+  if(keyEvents === 0 && !record.trajectory_metadata?.metadata?.gamepad_event_count) detailRow('试采复核','未记录到操作输入');
   if(record.params) detailRow('参数',`目标 ${record.params.target_distance} m / 横向容差 ${record.params.lateral_tolerance} m / 种子 ${record.params.seed} / 试采 ${record.params.trial_seconds} s`);
   $('record-error').textContent = record.error || ''; $('record-error').hidden = !record.error;
   $('result-metrics').replaceChildren();
@@ -583,7 +826,7 @@ function render(){
     try{remembered = localStorage.getItem(selectionKey);}catch{}
     const running = state.records.find(record => record.status === 'running');
     const valid = remembered === '' || records.some(([id]) => id === remembered);
-    $('record-select').value = running?.id ?? (valid ? remembered : (records[0]?.[0] ?? ''));
+    $('record-select').value = valid ? remembered : (running?.id ?? records[0]?.[0] ?? '');
     restored = true;
   }
   syncInputs();
@@ -601,8 +844,8 @@ async function refresh(){
     if(data.error || !connected) setError(data.error);
     state = data; connected = true;
     const running = state.records.find(record => record.status === 'running');
-    $('connection').textContent = running ? `${recordStatus(running)} · ${running.label}` :
-      '本地服务已连接 · 当前空闲';
+    $('connection').textContent = `本地服务已连接 · ${running ? `${recordStatus(running)} · ${running.label}` :
+      state.busy ? '仿真或后台任务运行中' : '当前空闲'}`;
     const signature = JSON.stringify(state);
     if(signature !== stateSignature){stateSignature = signature;render();}else syncInputs();
   }catch(error){
@@ -625,8 +868,13 @@ async function run(action){
   if(record && action !== 'trial') payload.record_id = record.id;
   else{
     for(const [key,id] of Object.entries(parameterIds)){
-      if(!$(id).reportValidity()) return;
-      payload[key] = Number($(id).value);
+      const input = $(id);
+      if(!input.validity.valid){
+        $('experiment-advanced').open = true;
+        input.reportValidity();
+        return;
+      }
+      payload[key] = Number(input.value);
     }
     if(action !== 'trial') payload.trajectory_id = $('trajectory-select').value;
   }
@@ -670,11 +918,21 @@ $('shutdown').addEventListener('click',async()=>{
   finally{posting = false;syncInputs();}
 });
 async function poll(){await refresh();if(!stopped) setTimeout(poll,2000);}
+window.addEventListener('hashchange',()=>{
+  const id=location.hash.slice(1);
+  if(!['live-panel','review-panel','experiment-panel'].includes(id)) return;
+  const target=$(id);
+  if(!target.contains(document.activeElement)) target.focus({preventScroll:true});
+});
 syncInputs();poll();
-window.addEventListener('srtp-live-saved',async event=>{
+window.addEventListener('srtp-live-saved',refresh);
+window.addEventListener('srtp-experiment-request',async event=>{
   await refresh();
-  if(state.records.some(record=>record.id===event.detail.record_id)) showRecord(event.detail.record_id);
-  if(event.detail.navigate) $('operation-heading').scrollIntoView({behavior:'smooth',block:'start'});
+  const id = event.detail.recordId;
+  if(!state.records.some(record=>record.id===id)) return;
+  showRecord(id);
+  location.hash = 'experiment-panel';
+  $('result-heading').focus();
 });
 </script>
 <script type="module" src="/experiment-desk-live.js"></script>

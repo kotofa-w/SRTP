@@ -1,0 +1,241 @@
+{
+  "session": "live-1f75cb74a0e0",
+  "inputs": "simulated standard Xbox gamepad against real WSL simulation",
+  "initial_neutral_guard": true,
+  "lb_required": true,
+  "base_forward_sideways_yaw": true,
+  "keyboard_yaw_aliases": true,
+  "keyboard_shoulder_arrow": true,
+  "dpad_base_yaw": true,
+  "camera_without_lb": true,
+  "camera_pitch_stick_up_positive": true,
+  "camera_fixed_pivot": true,
+  "left_stick_shoulder_y": true,
+  "camera_mode_switch_no_robot_motion": true,
+  "camera_samples": [
+    {
+      "label": "Right stick without LB must move camera right and up",
+      "before": {
+        "pivot": [
+          0.22491715850349897,
+          4.852068862042906E-07,
+          0.021000000000000005
+        ],
+        "yaw_deg": 0,
+        "pitch_deg": -16.799999999999997
+      },
+      "after": {
+        "pivot": [
+          0.22491715850349897,
+          4.852068862042906E-07,
+          0.021000000000000005
+        ],
+        "yaw_deg": 22.75,
+        "pitch_deg": -3.1499999999999924
+      }
+    },
+    {
+      "label": "Stick down must lower camera pitch",
+      "before": {
+        "pivot": [
+          0.22491715850349897,
+          4.852068862042906E-07,
+          0.021000000000000005
+        ],
+        "yaw_deg": 22.75,
+        "pitch_deg": -3.1499999999999924
+      },
+      "after": {
+        "pivot": [
+          0.22491715850349897,
+          4.852068862042906E-07,
+          0.021000000000000005
+        ],
+        "yaw_deg": 29.75,
+        "pitch_deg": -17.534999999999993
+      }
+    },
+    {
+      "label": "Camera must move in base mode without robot motion",
+      "before": {
+        "pivot": [
+          0.22491715850349897,
+          4.852068862042906E-07,
+          0.021000000000000005
+        ],
+        "yaw_deg": 29.75,
+        "pitch_deg": -18.419999999999995
+      },
+      "after": {
+        "pivot": [
+          0.22491715850349897,
+          4.852068862042906E-07,
+          0.021000000000000005
+        ],
+        "yaw_deg": 3.5,
+        "pitch_deg": -2.6699999999999893
+      }
+    },
+    {
+      "label": "Changing to arm mode must preserve camera-only motion",
+      "before": {
+        "pivot": [
+          0.22491715850349897,
+          4.852068862042906E-07,
+          0.021000000000000005
+        ],
+        "yaw_deg": 3.5,
+        "pitch_deg": -2.6699999999999893
+      },
+      "after": {
+        "pivot": [
+          0.22491715850349897,
+          4.852068862042906E-07,
+          0.021000000000000005
+        ],
+        "yaw_deg": 29.75,
+        "pitch_deg": -18.419999999999995
+      }
+    },
+    {
+      "label": "Changing back to base must preserve camera-only motion",
+      "before": {
+        "pivot": [
+          0.22491715850349897,
+          4.852068862042906E-07,
+          0.021000000000000005
+        ],
+        "yaw_deg": 29.75,
+        "pitch_deg": -18.419999999999995
+      },
+      "after": {
+        "pivot": [
+          0.22491715850349897,
+          4.852068862042906E-07,
+          0.021000000000000005
+        ],
+        "yaw_deg": 3.5,
+        "pitch_deg": -2.6699999999999893
+      }
+    }
+  ],
+  "dpad_wrist_rotation": true,
+  "ya_elbow": true,
+  "dpad_wrist_flexion": true,
+  "mode_switch_neutral_guard": true,
+  "real_arm_motion": true,
+  "b_releases_control": true,
+  "disconnect_releases_control": true,
+  "no_automatic_reacquire": true,
+  "focus_releases_control": true,
+  "keymap_keyboard_and_xbox": true,
+  "keymap_focus_releases_control": true,
+  "keymap_narrow_view": true,
+  "records": [
+    {
+      "id": "20261202-211757-0d52bbc3",
+      "source": "gamepad",
+      "trajectory": "srtp-gamepad-test-s36_8r61/20261202-211757-0d52bbc3/trial-20261202-2118-01/trajectory.npz",
+      "metadata": {
+        "scene": "push",
+        "input": "web-gamepad",
+        "termination": "stop_recording",
+        "operator_verified": false,
+        "input_event_count": 39,
+        "key_event_count": 0,
+        "gamepad_event_count": 17,
+        "initial_state": [
+          4.0262907114596756E-07,
+          30.410979226387603,
+          10.785395958543516,
+          34.48303500131932,
+          -0.005975089442635094,
+          -3.4267504110195E-06,
+          -1.2269641222757082E-07,
+          7.216202614488087E-10,
+          -1.3259252666810986E-06,
+          0.4498344407906595,
+          9.696921062145723E-07,
+          -0.06010775542021624,
+          -1.1326704041624255E-09,
+          4.682437369242393E-13,
+          -1.4703919730160702E-05
+        ],
+        "final_base_velocity": [
+          8.501408600055788E-10,
+          4.784854304685771E-10,
+          -1.1202059457591464E-05
+        ],
+        "control_hz": 30,
+        "physics_timestep": 0.001,
+        "scope": "Input source only; human operation and demonstration quality require review."
+      },
+      "frames": 552
+    },
+    {
+      "id": "20261202-211815-e4b16e66",
+      "source": "keyboard-gamepad",
+      "trajectory": "srtp-gamepad-test-s36_8r61/20261202-211815-e4b16e66/trial-20261202-2118-02/trajectory.npz",
+      "metadata": {
+        "scene": "push",
+        "input": "web-keyboard-gamepad",
+        "termination": "stop_recording",
+        "operator_verified": false,
+        "input_event_count": 8,
+        "key_event_count": 3,
+        "gamepad_event_count": 1,
+        "initial_state": [
+          0,
+          29.461823389999996,
+          10.32118446,
+          34.45842732,
+          0,
+          0,
+          -1.23783661520332E-07,
+          7.216661934308681E-10,
+          -5.668733633290453E-07,
+          0.4498344407906595,
+          9.696921062151504E-07,
+          -0.059,
+          0,
+          0,
+          0
+        ],
+        "final_base_velocity": [
+          -8.516800013242676E-10,
+          -5.037574729628506E-10,
+          -1.3446811402794454E-05
+        ],
+        "control_hz": 30,
+        "physics_timestep": 0.001,
+        "scope": "Input source only; human operation and demonstration quality require review."
+      },
+      "frames": 51
+    }
+  ],
+  "shutdown": true,
+  "rendered_pitch_check": {
+    "x_px": [
+      270,
+      280,
+      290
+    ],
+    "floor_pixels_by_view": {
+      "neutral": [
+        75,
+        75,
+        74
+      ],
+      "up": [
+        22,
+        23,
+        23
+      ],
+      "down": [
+        125,
+        125,
+        124
+      ]
+    }
+  }
+}

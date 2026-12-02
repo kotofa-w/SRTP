@@ -1,11 +1,15 @@
+import {closeForReplay, liveContext} from './experiment-desk-live.js';
+
 const byId = id => document.getElementById(id);
 const reviewLabels = {pending:'待审核',keep:'保留',exclude:'排除'};
-const sourceLabels = {scripted:'脚本轨迹',keyboard:'键盘采集',keyboard_browser:'网页键盘采集',browser_keyboard:'网页键盘采集'};
+const sourceLabels = {scripted:'脚本轨迹',keyboard:'键盘采集',keyboard_browser:'网页键盘采集',browser_keyboard:'网页键盘采集',
+  gamepad:'手柄采集','keyboard-gamepad':'键盘＋手柄采集'};
 const terminationLabels = {manual:'手动停止',stop_recording:'停止并保存',closed:'关闭仿真',timeout:'达到时限',disconnect:'连接断开',error:'运行错误'};
 const replayLabels = {idle:'尚未生成回看',running:'正在生成回看…',failed:'回看生成失败',ready:'回看已就绪'};
 const exportLabels = {running:'正在导出',completed:'已完成',failed:'失败',pending:'等待导出',interrupted:'已中断'};
+const maxSelection = 100;
 let reviewState = {sessions:[],exports:[],busy:false}, connected = false, exporting = false;
-let initialized = false, revision = 0, replayId = null, exportSignature = '', trainingId = null;
+let sessionChosen = false, custom = false, revision = 0, replayId = null, exportSignature = '', trainingId = null;
 const selected = new Set(), marking = new Set(), replaying = new Set(), rowElements = new Map();
 
 function currentSession(){return reviewState.sessions.find(session=>session.id===byId('review-session').value);}
@@ -13,60 +17,109 @@ function setError(text){byId('review-error').textContent=text || '';byId('review
 function localURL(value){
   try{const url=new URL(value,location.href);return /^https?:$/.test(url.protocol) && url.origin===location.origin ? url.href : null;}catch{return null;}
 }
-function notifyRecord(id){window.dispatchEvent(new CustomEvent('srtp-live-saved',{detail:{record_id:id,navigate:true}}));}
+function notifyRecord(id){window.dispatchEvent(new CustomEvent('srtp-experiment-request',{detail:{recordId:id}}));}
 function updateSelection(){
   const records=currentSession()?.records || [], kept=new Set(records.filter(record=>record.review==='keep').map(record=>record.id));
   for(const id of selected) if(!kept.has(id)) selected.delete(id);
   const busy=!connected || exporting || reviewState.busy || marking.size>0;
+  const tooMany=kept.size>maxSelection;
+  byId('review-export-all').disabled=busy || !kept.size || tooMany;
+  byId('review-export-all').textContent=`导出全部保留（${kept.size}）`;
+  byId('review-custom').disabled=!connected || !currentSession() || exporting;
+  byId('review-custom').setAttribute('aria-expanded',String(custom));
+  byId('review-custom-actions').hidden=!custom;
+  byId('review-select-column').hidden=!custom;
   byId('review-export').disabled=busy || !selected.size;
   byId('review-export').textContent=`导出已选回合（${selected.size}）`;
-  byId('review-select-kept').disabled=!connected || !kept.size || exporting;
+  byId('review-select-kept').disabled=!connected || !kept.size || tooMany || exporting;
   byId('review-clear-selection').disabled=!selected.size || exporting;
   byId('review-session').disabled=exporting;
+  byId('review-export-note').textContent=tooMany ?
+    `本会话保留 ${kept.size} 段，超过单次导出上限 ${maxSelection} 段。请使用自定义选集。` :
+    '每次导出 1–100 个保留回合，按原采集顺序合并。';
   for(const record of records){
     const row=rowElements.get(record.id);
-    if(row){row.checkbox.checked=selected.has(record.id);row.checkbox.disabled=record.review!=='keep' || marking.has(record.id) || exporting || !connected;}
+    if(row){
+      row.cells[0].hidden=!custom;
+      row.checkbox.checked=selected.has(record.id);
+      row.checkbox.disabled=record.review!=='keep' || marking.has(record.id) || exporting ||
+        !connected || (!row.checkbox.checked && selected.size>=maxSelection);
+    }
   }
 }
 function makeRow(record){
   const row=document.createElement('tr');row.dataset.recordId=record.id;
-  const cells=Array.from({length:7},()=>{const cell=document.createElement('td');row.append(cell);return cell;});
+  const cells=Array.from({length:5},()=>row.insertCell());
   const checkbox=document.createElement('input');checkbox.type='checkbox';checkbox.setAttribute('aria-label',`导出 ${record.label || record.id}`);
   checkbox.addEventListener('change',()=>{if(checkbox.checked) selected.add(record.id);else selected.delete(record.id);updateSelection();});cells[0].append(checkbox);
+  const label=document.createElement('span'), details=document.createElement('details');
+  const summary=document.createElement('summary'), captureInfo=document.createElement('p');
+  summary.textContent='详情';captureInfo.className='muted';details.append(summary,captureInfo);cells[1].append(label,details);
   const select=document.createElement('select');select.dataset.recordId=record.id;select.setAttribute('aria-label',`审核 ${record.label || record.id}`);
   for(const [value,label] of Object.entries(reviewLabels)) select.add(new Option(label,value));
-  select.addEventListener('change',()=>mark(record.id,select.value));cells[5].append(select);
+  select.addEventListener('change',()=>mark(record.id,select.value));cells[3].append(select);
   const button=document.createElement('button');button.type='button';button.className='secondary';button.textContent='回看';button.dataset.recordId=record.id;
-  button.addEventListener('click',()=>replay(record.id));cells[6].append(button);
-  const error=document.createElement('span');error.className='review-row-error';cells[6].append(error);
-  const elements={row,cells,checkbox,select,button,error};rowElements.set(record.id,elements);return elements;
+  button.addEventListener('click',()=>openReplay(currentSession().id,record.id));cells[4].append(button);
+  const error=document.createElement('span');error.className='review-row-error';cells[4].append(error);
+  const elements={row,cells,checkbox,label,captureInfo,select,button,error};rowElements.set(record.id,elements);return elements;
+}
+function replayAction(sessionId,record){
+  const live=liveContext();
+  if(!connected) return {title:'回看',disabled:true,note:'审核服务未连接。'};
+  if(replaying.has(record.id) || record.replay_state==='running') return {title:'正在准备回看…',disabled:true};
+  if(record.replay_state==='ready') return {title:'回看'};
+  if(reviewState.background_busy) return {title:'回看',disabled:true,note:'实验台正在处理后台任务，完成后可生成回看。'};
+  if(live.changing==='stop_recording' || live.phase==='saving') return {
+    title:'回看',disabled:true,note:'正在保存当前回合，收到回执后可继续。'
+  };
+  if(live.changing) return {title:'回看',disabled:true,note:'当前采集操作尚未完成。'};
+  if(live.sessionId===sessionId) return {title:'结束采集并回看',
+    note:live.pending ? '当前回合须先保存。确认后会保存当前回合，再回看所选回合。' : ''};
+  if(reviewState.live_busy || live.sessionId) return {title:'回看',disabled:true,note:'另一个采集会话正在使用仿真，关闭后可生成回看。'};
+  return {title:record.replay_state==='failed' ? '重试回看' : '回看'};
 }
 function renderRows(){
-  const records=currentSession()?.records || [], ids=new Set(records.map(record=>record.id));
+  const session=currentSession(), records=session?.records || [], ids=new Set(records.map(record=>record.id));
+  const counts={pending:0,keep:0,exclude:0};
   for(const [id,elements] of rowElements) if(!ids.has(id)){elements.row.remove();rowElements.delete(id);}
   for(const record of records){
     const elements=rowElements.get(record.id) || makeRow(record);
     if(elements.row.parentElement!==byId('review-rows')) byId('review-rows').append(elements.row);
-    elements.cells[1].textContent=record.label || record.id;
-    elements.cells[2].textContent=record.frames ?? '—';
-    elements.cells[3].textContent=sourceLabels[record.source] || record.source || '未记录';
-    elements.cells[4].textContent=terminationLabels[record.termination] || record.termination || '未记录';
-    if(!marking.has(record.id)) elements.select.value=record.review || 'pending';
+    elements.label.textContent=record.label || record.id;
+    elements.cells[2].textContent=Number.isFinite(record.seconds) ?
+      `${record.seconds_approximate ? '约 ' : ''}${record.seconds.toFixed(1)} 秒` : '未记录';
+    elements.captureInfo.textContent=[
+      sourceLabels[record.source] || record.source || '来源未记录',
+      terminationLabels[record.termination] || record.termination || '结束原因未记录',
+      Number.isFinite(record.frames) ? `${record.frames} 帧` : '帧数未记录',
+    ].join(' · ');
+    const state=record.review || 'pending';
+    counts[state]++;
+    if(!marking.has(record.id)) elements.select.value=state;
     elements.select.disabled=!connected || marking.has(record.id);
-    elements.button.disabled=!connected || replaying.has(record.id) || record.replay_state==='running' || (reviewState.busy && record.replay_state!=='ready');
-    elements.button.textContent=record.replay_state==='running' ? '生成中…' : record.replay_state==='failed' ? '重试回看' : '回看';
-    elements.error.textContent=record.error || '';
+    const action=replayAction(session.id,record);
+    elements.button.disabled=Boolean(action.disabled);
+    elements.button.textContent=action.title;
+    elements.error.textContent=record.error || action.note || '';
   }
+  const totals=`待审核 ${counts.pending} · 保留 ${counts.keep} · 排除 ${counts.exclude}`;
+  if(byId('review-counts').textContent!==totals) byId('review-counts').textContent=totals;
   byId('review-empty').hidden=records.length>0;
   updateSelection();renderReplay();
-  const states=new Map(reviewState.sessions.flatMap(session=>session.records.map(record=>[record.id,record.review])));
-  window.dispatchEvent(new CustomEvent('srtp-review-state',{detail:{states,connected,marking}}));
+  const states=new Map(), replayActions=new Map();
+  for(const session of reviewState.sessions){
+    for(const record of session.records){
+      states.set(record.id,record.review);
+      replayActions.set(record.id,replayAction(session.id,record));
+    }
+  }
+  window.dispatchEvent(new CustomEvent('srtp-review-state',{detail:{states,replayActions,connected,marking}}));
 }
 function renderReplay(){
   const record=currentSession()?.records.find(record=>record.id===replayId);
   const frame=byId('review-replay');byId('review-preview').hidden=!record;
   if(!record){frame.removeAttribute('src');frame.hidden=true;return;}
-  byId('review-preview-title').textContent=`回看 · ${record.label || record.id}`;
+  byId('review-preview-title').textContent=`回看 · ${record.label || record.id} · ${reviewLabels[record.review] || '待审核'}`;
   byId('review-replay-status').textContent=record.error || replayLabels[record.replay_state] || '等待回看状态';
   const url=record.replay_state==='ready' && record.replay_url ? localURL(record.replay_url) : null;
   frame.hidden=!url;
@@ -106,6 +159,11 @@ function renderExports(){
     byId('review-exports').append(row);
   }
 }
+function defaultSession(){
+  const sessions=reviewState.sessions;
+  return sessions.find(session=>session.id===reviewState.closed_session_id) ||
+    sessions.find(session=>session.id!==reviewState.active_session_id) || sessions[0];
+}
 function render(){
   const select=byId('review-session'), previous=select.value;
   const signature=JSON.stringify(reviewState.sessions.map(session=>[session.id,session.label,session.records.length]));
@@ -113,11 +171,13 @@ function render(){
     select.dataset.signature=signature;select.replaceChildren();
     if(!reviewState.sessions.length) select.add(new Option('暂无采集会话',''));
     for(const session of reviewState.sessions) select.add(new Option(`${session.label || session.id} · ${session.records.length} 段`,session.id));
-    if(reviewState.sessions.some(session=>session.id===previous)) select.value=previous;
+    select.value=reviewState.sessions.some(session=>session.id===previous) ? previous : defaultSession()?.id || '';
   }
-  if(!initialized && reviewState.sessions.length){select.value=(reviewState.sessions.find(session=>session.records.length) || reviewState.sessions[0]).id;initialized=true;}
   if(previous && previous!==select.value){selected.clear();replayId=null;}
-  byId('review-status').textContent=reviewState.busy ? '后台任务进行中，可继续查看和标记回合。' : `已连接 · 当前会话 ${currentSession()?.records.length || 0} 段`;
+  const status=reviewState.background_busy ? '后台任务进行中，可继续查看和标记回合。' :
+    reviewState.live_busy ? '仿真运行中，关闭仿真后可导出。' : '';
+  byId('review-status').hidden=!status;
+  byId('review-status').textContent=status;
   renderRows();renderExports();
 }
 async function refresh(){
@@ -130,7 +190,7 @@ async function refresh(){
     if(version!==revision) return;
     if(!connected) setError('');
     reviewState=data;connected=true;render();
-  }catch(cause){if(version===revision){connected=false;byId('review-status').textContent='审核服务未连接，正在重试…';setError(cause.message);renderRows();renderExports();}}
+  }catch(cause){if(version===revision){connected=false;byId('review-status').hidden=false;byId('review-status').textContent='审核服务未连接，正在重试…';setError(cause.message);renderRows();renderExports();}}
 }
 async function post(payload, endpoint='/api/review'){
   revision++;
@@ -160,49 +220,86 @@ async function mark(id,review){
   finally{marking.delete(id);renderRows();}
   return failure;
 }
-async function replay(id){
-  replayId=id;renderReplay();
-  const record=currentSession()?.records.find(record=>record.id===id);
-  if(!record || record.replay_state==='ready' || record.replay_state==='running') return;
+function showSession(sessionId){
+  const select=byId('review-session');
+  if(!reviewState.sessions.some(session=>session.id===sessionId)) return false;
+  if(select.value!==sessionId){
+    select.value=sessionId;selected.clear();replayId=null;
+    render();
+  }
+  return true;
+}
+function focusReview(target){
+  if(location.hash!=='#review-panel') location.hash='review-panel';
+  target.focus({preventScroll:true});
+  target.scrollIntoView({block:'start'});
+}
+async function openReplay(sessionId,id){
+  const record=reviewState.sessions.find(session=>session.id===sessionId)?.records.find(record=>record.id===id);
+  if(!record || replayAction(sessionId,record).disabled) return;
   replaying.add(id);setError('');renderRows();
-  try{await post({action:'replay',record_id:id});await refresh();}
-  catch(cause){setError(cause.message);}
+  try{
+    if(record.replay_state!=='ready' && liveContext().sessionId===sessionId){
+      const outcome=await closeForReplay(sessionId);
+      if(outcome!=='closed'){
+        if(outcome==='close-failed' && showSession(sessionId)){
+          setError('关闭仿真未确认。请在同一回合重试。');
+          const row=rowElements.get(id).row;
+          row.tabIndex=-1;
+          focusReview(row);
+        }
+        return;
+      }
+      await refresh();
+    }
+    if(!showSession(sessionId)) return;
+    sessionChosen=true;
+    replayId=id;renderReplay();
+    focusReview(byId('review-preview-title'));
+    const current=currentSession().records.find(record=>record.id===id);
+    if(current.replay_state!=='ready' && current.replay_state!=='running'){
+      await post({action:'replay',session_id:sessionId,record_id:id});
+      await refresh();
+    }
+  }catch(cause){setError(cause.message);}
   finally{replaying.delete(id);renderRows();}
 }
-byId('review-session').addEventListener('change',()=>{selected.clear();replayId=null;setError('');render();});
+byId('review-session').addEventListener('change',()=>{sessionChosen=true;selected.clear();replayId=null;setError('');render();});
+document.querySelector('nav a[href="#review-panel"]').addEventListener('click',()=>{
+  if(!sessionChosen && !exporting && defaultSession()) showSession(defaultSession().id);
+});
+byId('review-custom').addEventListener('click',()=>{custom=!custom;updateSelection();});
 byId('review-select-kept').addEventListener('click',()=>{for(const record of currentSession()?.records || []) if(record.review==='keep') selected.add(record.id);updateSelection();});
 byId('review-clear-selection').addEventListener('click',()=>{selected.clear();updateSelection();});
 byId('review-close-replay').addEventListener('click',()=>{replayId=null;renderReplay();});
+window.addEventListener('srtp-live-state',renderRows);
 window.addEventListener('srtp-review-request',async event=>{
-  const {recordId,mode}=event.detail;
+  const {sessionId,recordId,mode}=event.detail;
   if(mode==='keep' || mode==='exclude'){
     const failure=await mark(recordId,mode);
     window.dispatchEvent(new CustomEvent('srtp-review-result',{detail:{recordId,failure}}));
     return;
   }
-  if(mode!=='replay') return;
-  await refresh();
-  const captureSession=reviewState.sessions.find(session=>session.records.some(record=>record.id===recordId));
-  if(!captureSession) return;
-  const sessionSelect=byId('review-session');
-  if(sessionSelect.value!==captureSession.id){
-    sessionSelect.value=captureSession.id;
-    sessionSelect.dispatchEvent(new Event('change'));
+  if(mode==='replay') await openReplay(sessionId,recordId);
+  if(mode==='session'){
+    await refresh();
+    if(showSession(sessionId)){
+      sessionChosen=true;
+      focusReview(byId('review-heading'));
+    }
+    else window.dispatchEvent(new CustomEvent('srtp-review-result',{detail:{failure:'暂时无法读取这次采集的审核列表，请重试。'}}));
   }
-  const row=rowElements.get(recordId);
-  if(!row) return;
-  row.button.focus();
-  row.row.scrollIntoView({block:'center'});
-  if(row.button.disabled) setError('已定位本回合。关闭仿真或等当前任务结束后可生成回看。');
-  else await replay(recordId);
 });
-byId('review-export').addEventListener('click',async()=>{
-  const session=currentSession();if(!session || !selected.size || exporting || reviewState.busy || marking.size) return;
-  const ids=session.records.filter(record=>record.review==='keep' && selected.has(record.id)).map(record=>record.id);if(!ids.length) return;
+async function exportRecords(allKept){
+  const session=currentSession();if(!session || !connected || exporting || reviewState.busy || marking.size) return;
+  const ids=session.records.filter(record=>record.review==='keep' && (allKept || selected.has(record.id))).map(record=>record.id);
+  if(!ids.length || ids.length>maxSelection) return;
   exporting=true;setError('');updateSelection();
   try{await post({action:'export',session_id:session.id,record_ids:ids});selected.clear();await refresh();}
   catch(cause){setError(cause.message);}
   finally{exporting=false;renderRows();}
-});
+}
+byId('review-export-all').addEventListener('click',()=>exportRecords(true));
+byId('review-export').addEventListener('click',()=>exportRecords(false));
 async function poll(){await refresh();setTimeout(poll,800);}
 poll();

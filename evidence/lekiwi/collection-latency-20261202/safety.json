@@ -1,0 +1,137 @@
+{
+  "session": "live-2ca499165052",
+  "viewer": "rerun+http://127.0.0.1:28993/proxy",
+  "preview_published_hz": 14.77,
+  "control_hz": 29.54,
+  "viewer_frames": [
+    4,
+    108
+  ],
+  "lease_stop_ms": 254.8,
+  "key_up_and_blur_zero_command": true,
+  "lease_expiry_and_no_resume": true,
+  "frozen_view_releases_control": true,
+  "base_settled_after_stop": true,
+  "inputs": "automated browser keys against real WSL simulation",
+  "records": [
+    {
+      "id": "20261202-092048-f7de6d0c",
+      "label": "键盘采集 2026-12-02 09:20",
+      "trajectory": "experiment-desk/20261202-092048-f7de6d0c/trial-20261202-0920-01/trajectory.npz",
+      "metadata": {
+        "scene": "push",
+        "input": "web-keyboard",
+        "termination": "stop_recording",
+        "operator_verified": false,
+        "input_event_count": 3,
+        "key_event_count": 2,
+        "initial_state": [
+          1.8577373392969523e-7,
+          30.425962968251724,
+          10.799043665058836,
+          34.48601534751742,
+          -0.0067177832004614605,
+          -0.000003339840780476239,
+          -1.2343129345395645e-7,
+          7.219730080232423e-10,
+          -0.0000016476304534340804,
+          0.4498344407906595,
+          9.696921062145667e-7,
+          -0.06010775542021624,
+          -6.213349751889934e-10,
+          -1.2038204392412963e-13,
+          -0.000014598109009245784
+        ],
+        "final_base_velocity": [
+          8.027721349681476e-7,
+          2.7282701527416055e-11,
+          -0.000021515544065187535
+        ],
+        "control_hz": 30,
+        "physics_timestep": 0.001,
+        "scope": "Input source only; human operation and demonstration quality require review."
+      },
+      "frames": 15
+    },
+    {
+      "id": "20261202-092052-669f881c",
+      "label": "键盘采集 2026-12-02 09:20 · 02",
+      "trajectory": "experiment-desk/20261202-092052-669f881c/trial-20261202-0920-02/trajectory.npz",
+      "metadata": {
+        "scene": "push",
+        "input": "web-keyboard",
+        "termination": "stop_recording",
+        "operator_verified": false,
+        "input_event_count": 1,
+        "key_event_count": 1,
+        "initial_state": [
+          0.0000010586393073448183,
+          30.349657479081564,
+          10.728523975976286,
+          34.46938330281542,
+          -0.0026234227143647816,
+          -0.000003790150674257515,
+          -1.196309039777839e-7,
+          7.186943018486424e-10,
+          -7.489542393812753e-7,
+          0.4498344407906595,
+          9.696921062145748e-7,
+          -0.06010775542021633,
+          -3.2582485283772646e-9,
+          3.4298696052818103e-12,
+          -0.000015141481737826442
+        ],
+        "final_base_velocity": [
+          -1.3741971251748414e-9,
+          8.342671076820575e-12,
+          -0.000014849446725118314
+        ],
+        "control_hz": 30,
+        "physics_timestep": 0.001,
+        "scope": "Input source only; human operation and demonstration quality require review."
+      },
+      "frames": 34
+    },
+    {
+      "id": "20261202-092057-d7a39010",
+      "label": "键盘采集 2026-12-02 09:20 · 03",
+      "trajectory": "experiment-desk/20261202-092057-d7a39010/trial-20261202-0920-03/trajectory.npz",
+      "metadata": {
+        "scene": "push",
+        "input": "web-keyboard",
+        "termination": "stop_recording",
+        "operator_verified": false,
+        "input_event_count": 3,
+        "key_event_count": 2,
+        "initial_state": [
+          -0.000002590513335548384,
+          30.28382852787772,
+          10.694171280509206,
+          34.46204688341481,
+          -0.0008422921020161115,
+          -0.000005597209278682345,
+          -8.019069279435206e-8,
+          8.695980993751807e-10,
+          -3.332338634416909e-7,
+          0.4498344407906595,
+          9.696921062145746e-7,
+          -0.06010852999920418,
+          -0.0000011547706904897254,
+          -3.964515763944686e-9,
+          -0.0002988882749740465
+        ],
+        "final_base_velocity": [
+          -7.021850384154985e-7,
+          6.808892625951214e-7,
+          0.00043027048760712114
+        ],
+        "control_hz": 30,
+        "physics_timestep": 0.001,
+        "scope": "Input source only; human operation and demonstration quality require review."
+      },
+      "frames": 57
+    }
+  ],
+  "opened_same_record_evaluation": true,
+  "shutdown": true
+}

@@ -2,9 +2,11 @@
 import argparse
 from contextlib import redirect_stdout
 import json
+import os
 from pathlib import Path
 import queue
 import sys
+import tempfile
 import threading
 import time
 
@@ -26,7 +28,7 @@ ARM_FIELDS = ('shoulder_pan', 'shoulder_lift', 'elbow_flex',
 class LiveSession:
     """All simulation, input and capture transitions run on the calling thread."""
 
-    def __init__(self, output, grpc_port):
+    def __init__(self, output, grpc_port, trace=False):
         from .live_view import LiveView
 
         self.output = Path(output).resolve(strict=True)
@@ -40,6 +42,7 @@ class LiveSession:
         self.keys = set()
         self.seq = -1
         self.last_input = None
+        self.input_deadline = None
         self.last_stop = 'startup'
         self.lease_stop_ms = None
         self.capture = None
@@ -49,13 +52,16 @@ class LiveSession:
         self.input_events = self.key_events = 0
         self.error = None
         self.notify = None
+        self.trace = trace
+        self.pending_trace = None
+        self.applied_input = None
         self.reset()
         self.view = LiveView(self.sim, grpc_port)
         self.publish()
 
     def state(self):
         observation = self.sim.get_observation()
-        return {
+        state = {
             'phase': self.phase, 'frame': self.frame,
             'sim_time': observation['timestamp'],
             'recording_seconds': (max(0., observation['timestamp'] - self.recording_origin)
@@ -68,6 +74,9 @@ class LiveSession:
             'render_frame': self.render_frame,
             'capture': self.capture, 'error': self.error,
         }
+        if self.trace:
+            state['applied_input'] = self.applied_input
+        return state
 
     def stop_motion(self, reason):
         if reason == 'lease' and self.last_input is not None:
@@ -76,7 +85,9 @@ class LiveSession:
             self.retired_owners.add(self.controller)
         self.controller = None
         self.keys.clear()
+        self.pending_trace = None
         self.last_input = None
+        self.input_deadline = None
         self.last_stop = reason
         self.sim.send_action([*self.sim.action[:6], 0., 0., 0.])
         self.keyboard = KeyboardController(initial_arm=self.sim.action[:6])
@@ -102,7 +113,7 @@ class LiveSession:
         observation['timestamp'] -= self.recording_origin
         return observation
 
-    def start_recording(self, output):
+    def start_recording(self, output, *, reset=False):
         if self.phase != 'ready':
             raise ValueError('A recording is already in progress')
         if not isinstance(output, str) or not Path(output).is_absolute():
@@ -112,7 +123,10 @@ class LiveSession:
             raise ValueError('Recording output directory does not exist')
         if not directory.is_relative_to(self.output.parent) or directory.is_relative_to(self.output):
             raise ValueError('Recording output must be a separate experiment under the experiment-desk directory')
-        self.capture_path = check_trajectory_path(directory / 'trajectory.npz')
+        capture_path = check_trajectory_path(directory / 'trajectory.npz')
+        if reset:
+            self.reset()
+        self.capture_path = capture_path
         self.recording_origin = float(self.sim.data.time)
         self.initial_state = self.sim.get_observation()['state'].tolist()
         self.input_events = self.key_events = 0
@@ -130,14 +144,21 @@ class LiveSession:
             self.notify()
         append_final_frame(self.rows, self.observation(), self.sim.action.copy())
         try:
-            save_trajectory(self.capture_path, self.rows, source='keyboard', metadata={
+            metadata = {
                 'scene': 'push', 'input': 'web-keyboard', 'termination': reason,
                 'operator_verified': False, 'input_event_count': self.input_events,
                 'key_event_count': self.key_events, 'initial_state': self.initial_state,
                 'final_base_velocity': self.sim.get_observation()['state'][12:15].tolist(),
                 'control_hz': 30, 'physics_timestep': float(self.sim.model.opt.timestep),
                 'scope': 'Input source only; human operation and demonstration quality require review.',
-            })
+            }
+            # Publish the pair together. A failed write leaves the destination
+            # empty and allows another save of the same in-memory recording.
+            with tempfile.TemporaryDirectory(dir=self.capture_path.parent.parent) as directory:
+                staged = Path(directory) / 'capture'
+                save_trajectory(staged / self.capture_path.name, self.rows,
+                                source='keyboard', metadata=metadata)
+                staged.rename(self.capture_path.parent)
         except Exception:
             # Keep rows available for diagnosis; never overwrite a partial product.
             self.phase = 'recording'
@@ -150,6 +171,7 @@ class LiveSession:
         self.rows = []
         self.recording_origin = None
         self.phase = 'ready'
+        self.error = None
         return True
 
     def command(self, request, received):
@@ -168,21 +190,35 @@ class LiveSession:
                 self.controller, self.seq = owner, -1
                 self.last_input = received
                 self.keys.clear()
-        elif action == 'input':
+        elif action in ('heartbeat', 'input'):
             if not owner or owner != self.controller:
                 raise ValueError('Acquire control before sending input')
+            if (time.monotonic() - received > LEASE_SECONDS
+                    or received - self.last_input > LEASE_SECONDS):
+                self.stop_motion('lease')
+                raise ValueError('Input arrived too late; acquire control again')
+            if action == 'heartbeat':
+                self.last_input = received
+                return {}
+            remaining = request.get('remaining_ms')
+            if type(remaining) is not int or not 1 <= remaining <= 150:
+                raise ValueError('Input must have a valid deadline')
+            deadline = received + remaining / 1000
+            if time.monotonic() >= deadline:
+                self.stop_motion('expired_input')
+                raise ValueError('Input expired; acquire control again')
+            if self.input_deadline is not None:
+                raise ValueError('Wait for the preceding input to take effect')
             seq, keys = request.get('seq'), request.get('keys')
             if type(seq) is not int or seq < 0 or seq <= self.seq:
                 raise ValueError('Input sequence must increase')
             if (not isinstance(keys, list) or len(keys) > len(KEYS)
                     or any(not isinstance(key, str) or key.lower() not in KEYS for key in keys)):
                 raise ValueError('Input must be a list of supported keyboard keys')
-            if (time.monotonic() - received > LEASE_SECONDS
-                    or received - self.last_input > LEASE_SECONDS):
-                self.stop_motion('lease')
-                raise ValueError('Input arrived too late; acquire control again')
             keys = {key.lower() for key in keys}
-            self.seq, self.last_input = seq, received
+            if self.trace and keys != self.keys:
+                self.pending_trace = (seq, sorted(keys), received)
+            self.seq, self.input_deadline = seq, deadline
             self.input_events += 1
             self.key_events += len(keys - self.keys)
             if ' ' in keys:
@@ -201,7 +237,9 @@ class LiveSession:
             self.reset()
             self.publish()
         elif action == 'start_recording':
-            self.start_recording(request.get('output'))
+            if request.get('take_control') and self.controller not in (None, owner):
+                raise ValueError('Another page already controls this session')
+            self.start_recording(request.get('output'), reset=request.get('reset') is True)
         elif action == 'stop_recording':
             return {'capture_saved': self.stop_recording()}
         elif action == 'close':
@@ -215,6 +253,9 @@ class LiveSession:
         now = time.monotonic()
         if self.controller and now - self.last_input > LEASE_SECONDS:
             self.stop_motion('lease')
+        if self.input_deadline is not None and now >= self.input_deadline:
+            self.stop_motion('expired_input')
+        self.input_deadline = None
         self.keyboard.recent = {key: now for key in self.keys - {'r', 'f'}}
         action = self.sim.send_action(self.keyboard.get_action())
         # Reflect actuator clipping in the incremental arm controller too.
@@ -228,8 +269,16 @@ class LiveSession:
         after = round(self.step_index / 30 / self.sim.model.opt.timestep)
         self.sim.step((after - before) * self.sim.model.opt.timestep)
         self.frame += 1
+        stepped_at = time.monotonic() if self.pending_trace else None
         if self.frame % 2 == 0:
             self.publish()
+        if self.pending_trace:
+            seq, keys, received = self.pending_trace
+            self.pending_trace = None
+            self.applied_input = dict(seq=seq, keys=keys, frame=self.frame,
+                                      pipe_to_step_ms=(stepped_at - received) * 1000,
+                                      base_command=action[6:].tolist())
+            self.notify()
 
     def close(self, reason):
         if self.phase == 'closed':
@@ -268,9 +317,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--grpc-port', type=int, required=True)
+    parser.add_argument('--trace', action='store_true')
+    parser.add_argument('--preview-batch-ms', type=int, choices=(10, 200))
     args = parser.parse_args()
     if not 1 <= args.grpc_port <= 65535:
         parser.error('--grpc-port must be between 1 and 65535')
+    if args.preview_batch_ms is not None:
+        os.environ['RERUN_FLUSH_TICK_SECS'] = str(args.preview_batch_ms / 1000)
     protocol = sys.stdout
 
     def emit(message):
@@ -281,12 +334,13 @@ def main():
     # Library diagnostics belong on stderr, leaving stdout a strict JSON-lines pipe.
     with redirect_stdout(sys.stderr):
         try:
-            session = LiveSession(args.output, args.grpc_port)
+            session = LiveSession(args.output, args.grpc_port, args.trace)
             session.notify = lambda: emit({'type': 'state', 'state': session.state()})
             emit({'type': 'ready', 'state': session.state(), 'viewer_uri': session.view.uri})
             commands = queue.Queue(maxsize=128)
             threading.Thread(target=read_commands, args=(sys.stdin, commands), daemon=True).start()
             next_tick = next_state = time.monotonic()
+            pending_input = None
             while session.phase != 'closed':
                 # Bound command work per iteration so input floods cannot stop physics/watchdogs.
                 for _ in range(32):
@@ -303,10 +357,14 @@ def main():
                         continue
                     try:
                         result = session.command(request, received)
-                        emit({'type': 'reply', 'id': request['id'], 'ok': True,
-                              'state': session.state(), **result})
+                        if request['action'] == 'input' and session.input_deadline is not None:
+                            pending_input = request
+                        else:
+                            emit({'type': 'reply', 'id': request['id'], 'ok': True,
+                                  'state': session.state(), **result})
                     except (ValueError, OSError, RuntimeError) as exc:
-                        session.error = str(exc)
+                        if request.get('action') not in ('acquire', 'input', 'heartbeat', 'release'):
+                            session.error = str(exc)
                         emit({'type': 'reply', 'id': request['id'], 'ok': False,
                               'state': session.state(), 'error': str(exc)})
                     if session.phase == 'closed':
@@ -315,6 +373,12 @@ def main():
                 if session.phase != 'closed' and now >= next_tick:
                     session.tick()
                     next_tick = max(next_tick + PERIOD, time.monotonic())
+                if pending_input and session.input_deadline is None:
+                    applied = (session.controller == pending_input['owner']
+                               and session.seq == pending_input['seq'])
+                    emit({'type': 'reply', 'id': pending_input['id'], 'ok': applied,
+                          'state': session.state(), 'error': None if applied else 'Input cancelled'})
+                    pending_input = None
                 if now >= next_state or session.phase == 'closed':
                     emit({'type': 'state', 'state': session.state()})
                     next_state = time.monotonic() + .1

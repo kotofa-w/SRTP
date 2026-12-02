@@ -1,0 +1,71 @@
+{
+  "method": "Edge CDP compositor JPEG; two consecutive samples with at least 0.4% ROI color channels differing by >12 from the pre-key image",
+  "configuration": "fixed-default-batch",
+  "frames": 212,
+  "samples": [
+    {
+      "key": "w",
+      "key_time_ms": 5701.79999999702,
+      "physics_frame": 85,
+      "roi_xyxy": [
+        505,
+        470,
+        606,
+        541
+      ],
+      "replay_frame": "0028.jpg",
+      "compare_frame": "0021.jpg",
+      "changed_channel_fraction": 0.05657044577697206,
+      "timeline_ms": 120.1,
+      "compositor_ms": 115.6
+    },
+    {
+      "key": "g",
+      "key_time_ms": 6255.5,
+      "physics_frame": 102,
+      "roi_xyxy": [
+        568,
+        399,
+        682,
+        492
+      ],
+      "replay_frame": "0072.jpg",
+      "compare_frame": "0064.jpg",
+      "changed_channel_fraction": 0.008174558259447903,
+      "timeline_ms": 66.1,
+      "compositor_ms": 84.2
+    },
+    {
+      "key": "s",
+      "key_time_ms": 6824.599999997765,
+      "physics_frame": 119,
+      "roi_xyxy": [
+        505,
+        470,
+        606,
+        541
+      ],
+      "replay_frame": "0121.jpg",
+      "compare_frame": "0113.jpg",
+      "changed_channel_fraction": 0.055454841258773764,
+      "timeline_ms": 115.4,
+      "compositor_ms": 104.0
+    },
+    {
+      "key": "t",
+      "key_time_ms": 7379.39999999851,
+      "physics_frame": 136,
+      "roi_xyxy": [
+        568,
+        399,
+        682,
+        492
+      ],
+      "replay_frame": "0169.jpg",
+      "compare_frame": "0164.jpg",
+      "changed_channel_fraction": 0.008488964346349746,
+      "timeline_ms": 57.9,
+      "compositor_ms": 77.2
+    }
+  ]
+}

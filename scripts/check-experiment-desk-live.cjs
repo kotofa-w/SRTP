@@ -1,10 +1,16 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
+const {createHash} = require('node:crypto');
 const { chromium } = require('playwright');
 
 const url = 'http://127.0.0.1:48766';
 const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
 const get = async path => (await fetch(url + path)).json();
+async function trajectoryHash(record) {
+  const response=await fetch(url + record.artifacts.find(item=>item.label==='采集轨迹').url);
+  assert.equal(response.status,200);
+  return createHash('sha256').update(Buffer.from(await response.arrayBuffer())).digest('hex');
+}
 
 async function waitFor(message, condition, timeout = 12000) {
   const end = Date.now() + timeout;
@@ -24,7 +30,7 @@ async function session() {
 
 async function main() {
   await waitFor('Updated Windows launcher unavailable', async () =>
-    (await get('/api/identity')).version >= 2, 40000);
+    (await get('/api/identity')).version >= 6, 40000);
   const browser = await chromium.launch({
     channel: 'msedge', headless: true, args: ['--enable-unsafe-webgpu'],
   });
@@ -63,31 +69,45 @@ async function main() {
     assert.ok(controlRate >= 26, `Physics control rate only ${controlRate}`);
 
     const records = [];
-    let linkLost = false;
+    let linkLost = false, rejectSave = false, rejectAcquire = false;
     await page.route('**/api/live', route => {
       const request = route.request();
+      if (request.method() === 'POST') {
+        const {action} = request.postDataJSON();
+        if ((rejectSave && action === 'stop_recording') || (rejectAcquire && action === 'acquire')) {
+          return route.fulfill({status:400,json:{error:'验收注入失败'}});
+        }
+      }
       if (linkLost && request.method() === 'POST' &&
-          ['input','release'].includes(request.postDataJSON().action)) return route.abort();
+          ['input','heartbeat','release'].includes(request.postDataJSON().action)) return route.abort();
       return route.continue();
     });
-    async function acquire() {
-      await page.locator('#live-acquire').click();
+    async function waitForControl() {
       await waitFor('No controller lease', async () => (await session()).state.controller);
       await page.waitForFunction(() =>
         document.getElementById('live-control-zone').dataset.controlled === 'true');
     }
+    const receipt = id => page.locator(`#live-saved li[data-record-id="${id}"]`);
+    const reviewRow = id => page.locator(`#review-rows tr[data-record-id="${id}"]`);
+    const originalHashes = [];
+    // Offline experiment inputs must never prevent ordinary recording.
+    await page.locator('#trial-seconds').evaluate(input=>{input.value='0';});
     for (let i = 0; i < 3; i++) {
-      if (i > 0) {
-        const previous = (await session()).state.frame;
-        await page.locator('#live-reset').click();
-        await waitFor('Reset did not retain the session frame sequence', async () => {
-          const state = (await session()).state;
-          return state.frame > previous && state.last_stop === 'reset';
-        });
-      }
-      await page.locator('#live-start-recording').click();
+      const previous = (await session()).state.frame;
+      if(i===2) rejectAcquire=true;
+      await page.locator(['#live-start-recording','#live-record-next','#live-exclude-retry'][i]).click();
       await waitFor('Recording did not start', async () => (await session()).state.phase === 'recording');
-      await acquire();
+      if(i>0) assert.ok((await session()).state.frame>=previous);
+      if(i===2){
+        await page.getByText('本段已开始录制。请重新取得控制，或停止并保存。验收注入失败').waitFor();
+        assert.equal((await session()).state.controller,null);
+        rejectAcquire=false;
+        await page.reload();
+        await page.getByText('正在录制',{exact:true}).waitFor();
+        assert.equal(await page.locator('#live-control-zone').getAttribute('data-controlled'),'false');
+        await page.locator('#live-acquire').click();
+      }
+      await waitForControl();
       await page.keyboard.down('w');
       await waitFor('W key did not move the real simulator', async () => {
         const state = (await session()).state;
@@ -138,6 +158,15 @@ async function main() {
         }
         await page.keyboard.up('w');
       }
+      if(i===0){
+        rejectSave=true;
+        await page.locator('#live-stop-recording').click();
+        await page.locator('#live-error').getByText('验收注入失败').waitFor();
+        assert.equal((await session()).state.phase,'recording');
+        assert.equal((await session()).record_id,null);
+        assert.ok(await page.locator('#live-record-next').isDisabled());
+        rejectSave=false;
+      }
       await page.locator('#live-stop-recording').click();
       const savedId = await waitFor('No saved record', async () => {
         const current = await session();
@@ -151,8 +180,13 @@ async function main() {
       assert.equal(record.trajectory_metadata.metadata.input, 'web-keyboard');
       assert.ok(record.trajectory_metadata.metadata.key_event_count > 0);
       assert.match(record.trajectory, /\/trial-\d{8}-\d{4}-\d+\/trajectory\.npz$/);
-      assert.equal((await fetch(url + record.artifacts.find(item => item.label === '采集轨迹').url)).status, 200);
+      originalHashes.push(await trajectoryHash(record));
       records.push(record);
+      assert.match(await receipt(savedId).innerText(), /秒.*帧.*次按键/);
+      if(i!==1){
+        await receipt(savedId).getByRole('button',{name:'保留',exact:true}).click();
+        await receipt(savedId).getByText('· 已保留').waitFor();
+      }
     }
     const lastState = (await session()).state;
     await waitFor('The base did not settle', async () => {
@@ -160,13 +194,29 @@ async function main() {
       return Math.hypot(vx,vy) < .002 && Math.abs(yaw) < .5;
     });
     assert.equal(new Set(records.map(record => record.trajectory)).size, 3);
+    assert.deepEqual(records[1].trajectory_metadata.metadata.initial_state,
+      records[2].trajectory_metadata.metadata.initial_state);
+    const excluded = records[1];
+    await receipt(excluded.id).getByText('· 已排除').waitFor();
+    await receipt(excluded.id).getByRole('button',{name:'回看',exact:true}).click();
+    await page.locator('#review-error').getByText(/已定位本回合/).waitFor();
+    assert.equal(await reviewRow(excluded.id).locator('select').inputValue(),'exclude');
+    assert.equal(await trajectoryHash(excluded),originalHashes[1]);
     await page.locator('#live-saved li').nth(2).waitFor();
     assert.equal(await page.locator('#live-saved li').count(), 3);
     await page.locator('#live-close').click();
     await waitFor('WSL session did not close', async () => (await session()) === null);
-    await page.locator('#record-select').selectOption(records.at(-1).id);
-    await page.locator('#run-evaluate').click();
-    await page.locator('#episodes tr').waitFor();
+    await receipt(excluded.id).getByRole('button',{name:'回看',exact:true}).click();
+    await page.frameLocator('#review-replay').locator('body[data-replay-ready=true]').waitFor({timeout:60000});
+    await page.locator('#review-select-kept').click();
+    await page.locator('#review-export').click();
+    const exported=await waitFor('Reviewed export did not finish', async()=>{
+      const bundle=await get('/api/state');
+      return bundle.records.find(record=>record.review_export?.session_id===started.id && record.status==='completed');
+    },90000);
+    assert.deepEqual(exported.review_export.records.map(record=>record.id), [records[0].id,records[2].id]);
+    assert.equal(exported.results.dataset.episodes,2);
+    assert.deepEqual(exported.review_export.records.map(record=>record.sha256),[originalHashes[0],originalHashes[2]]);
     assert.deepEqual(errors, []);
     await page.locator('#shutdown').click();
     await page.waitForFunction(() => document.getElementById('connection').textContent.includes('已退出'));
@@ -179,7 +229,10 @@ async function main() {
       base_settled_after_stop:true, inputs:'automated browser keys against real WSL simulation',
       records:records.map(({id,label,trajectory,trajectory_metadata}) =>
         ({id,label,trajectory,metadata:trajectory_metadata.metadata,frames:trajectory_metadata.frames})),
-      opened_same_record_evaluation:true, shutdown:true,
+      same_reset_initial_state:true, save_failure_kept_recording:true, reopened_recording_without_control:true,
+      excluded_episode_replayed:true, export_id:exported.id,
+      excluded_trajectory_sha256:originalHashes[1], dataset:exported.results.dataset,
+      ordered_export:exported.review_export.records.map(({id,sha256})=>({id,sha256})), shutdown:true,
     };
     if (process.env.SRTP_DESK_EVIDENCE) {
       fs.writeFileSync(process.env.SRTP_DESK_EVIDENCE, JSON.stringify(evidence, null, 2) + '\n', {flag:'wx'});

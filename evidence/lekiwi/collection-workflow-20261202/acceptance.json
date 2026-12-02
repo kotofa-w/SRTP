@@ -1,0 +1,161 @@
+{
+  "session": "live-f15d4b3ab641",
+  "viewer": "rerun+http://127.0.0.1:11915/proxy",
+  "preview_published_hz": 14.81,
+  "control_hz": 29.62,
+  "viewer_frames": [
+    4,
+    102
+  ],
+  "lease_stop_ms": 252.28,
+  "key_up_and_blur_zero_command": true,
+  "lease_expiry_and_no_resume": true,
+  "frozen_view_releases_control": true,
+  "base_settled_after_stop": true,
+  "inputs": "automated browser keys against real WSL simulation",
+  "records": [
+    {
+      "id": "20261202-130116-139367c7",
+      "label": "键盘采集 2026-12-02 13:01",
+      "trajectory": "experiment-desk/20261202-130116-139367c7/trial-20261202-1301-01/trajectory.npz",
+      "metadata": {
+        "scene": "push",
+        "input": "web-keyboard",
+        "termination": "stop_recording",
+        "operator_verified": false,
+        "input_event_count": 3,
+        "key_event_count": 2,
+        "initial_state": [
+          2.395720841404375e-7,
+          30.42249245035101,
+          10.79589815810779,
+          34.48534630180938,
+          -0.006550300521139365,
+          -0.0000033598694098890357,
+          -1.2326203381586904e-7,
+          7.219204274654674e-10,
+          -0.0000015548532286730533,
+          0.4498344407906595,
+          9.696921062145509e-7,
+          -0.06010775542021624,
+          -7.39168808183702e-10,
+          8.152728934586484e-15,
+          -0.00001462252971362544
+        ],
+        "final_base_velocity": [
+          -1.7592262771747343e-10,
+          3.809441319133199e-12,
+          -0.000014590016957231135
+        ],
+        "control_hz": 30,
+        "physics_timestep": 0.001,
+        "scope": "Input source only; human operation and demonstration quality require review."
+      },
+      "frames": 23
+    },
+    {
+      "id": "20261202-130122-9db96365",
+      "label": "键盘采集 2026-12-02 13:01 · 02",
+      "trajectory": "experiment-desk/20261202-130122-9db96365/trial-20261202-1301-02/trajectory.npz",
+      "metadata": {
+        "scene": "push",
+        "input": "web-keyboard",
+        "termination": "stop_recording",
+        "operator_verified": false,
+        "input_event_count": 1,
+        "key_event_count": 1,
+        "initial_state": [
+          0,
+          29.461823389999996,
+          10.32118446,
+          34.45842732,
+          0,
+          0,
+          -1.23783661520332e-7,
+          7.216661934308681e-10,
+          -5.668733633290453e-7,
+          0.4498344407906595,
+          9.696921062151504e-7,
+          -0.059,
+          0,
+          0,
+          0
+        ],
+        "final_base_velocity": [
+          -2.326991894223165e-9,
+          3.137778814250996e-12,
+          -0.000015056733571845481
+        ],
+        "control_hz": 30,
+        "physics_timestep": 0.001,
+        "scope": "Input source only; human operation and demonstration quality require review."
+      },
+      "frames": 31
+    },
+    {
+      "id": "20261202-130127-b4587bcb",
+      "label": "键盘采集 2026-12-02 13:01 · 03",
+      "trajectory": "experiment-desk/20261202-130127-b4587bcb/trial-20261202-1301-03/trajectory.npz",
+      "metadata": {
+        "scene": "push",
+        "input": "web-keyboard",
+        "termination": "stop_recording",
+        "operator_verified": false,
+        "input_event_count": 3,
+        "key_event_count": 2,
+        "initial_state": [
+          0,
+          29.461823389999996,
+          10.32118446,
+          34.45842732,
+          0,
+          0,
+          -1.23783661520332e-7,
+          7.216661934308681e-10,
+          -5.668733633290453e-7,
+          0.4498344407906595,
+          9.696921062151504e-7,
+          -0.059,
+          0,
+          0,
+          0
+        ],
+        "final_base_velocity": [
+          -7.985141686451542e-7,
+          3.267015839223465e-7,
+          0.00017785332110062694
+        ],
+        "control_hz": 30,
+        "physics_timestep": 0.001,
+        "scope": "Input source only; human operation and demonstration quality require review."
+      },
+      "frames": 123
+    }
+  ],
+  "same_reset_initial_state": true,
+  "save_failure_kept_recording": true,
+  "reopened_recording_without_control": true,
+  "excluded_episode_replayed": true,
+  "export_id": "20261202-130141-216bc343",
+  "excluded_trajectory_sha256": "5ef024c82a130925778871f88866596fbff871638e19c6c9e85e0b1dd9e3fa2c",
+  "dataset": {
+    "root": "/home/kotofa/projects/srtp-lekiwi/runs/experiment-desk/20261202-130141-216bc343/export-0f8b781d/lerobot",
+    "frames": 146,
+    "episodes": 2,
+    "source": "keyboard",
+    "readback_matches": true,
+    "uploaded": false,
+    "roundtrip_npz": "/home/kotofa/projects/srtp-lekiwi/runs/experiment-desk/20261202-130141-216bc343/export-0f8b781d/lerobot-roundtrip.npz"
+  },
+  "ordered_export": [
+    {
+      "id": "20261202-130116-139367c7",
+      "sha256": "1c05cbf232cd6cf6fa386b3b285ed4c1dbe2a7db3c2f1de2dca995f134c2ff70"
+    },
+    {
+      "id": "20261202-130127-b4587bcb",
+      "sha256": "25ed0211ef7deeb81fd67205ab5bdc3e3f780033ac86625bace4a91f496be9a6"
+    }
+  ],
+  "shutdown": true
+}

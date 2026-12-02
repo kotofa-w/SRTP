@@ -45,7 +45,7 @@ try {
       frame = visible;
       report({frame});
     }
-  }, 80);
+  }, record ? 80 : 16);
 } catch (cause) {
   report({error:cause.message});
 }

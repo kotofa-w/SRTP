@@ -59,6 +59,8 @@ function renderRows(){
   }
   byId('review-empty').hidden=records.length>0;
   updateSelection();renderReplay();
+  const states=new Map(reviewState.sessions.flatMap(session=>session.records.map(record=>[record.id,record.review])));
+  window.dispatchEvent(new CustomEvent('srtp-review-state',{detail:{states,connected,marking}}));
 }
 function renderReplay(){
   const record=currentSession()?.records.find(record=>record.id===replayId);
@@ -152,9 +154,11 @@ async function startTraining(id){
 }
 async function mark(id,review){
   if(marking.has(id)) return;marking.add(id);if(review!=='keep') selected.delete(id);setError('');renderRows();
+  let failure='';
   try{await post({action:'mark',record_id:id,review});await refresh();}
-  catch(cause){setError(cause.message);}
+  catch(cause){failure=cause.message;setError(failure);}
   finally{marking.delete(id);renderRows();}
+  return failure;
 }
 async function replay(id){
   replayId=id;renderReplay();
@@ -169,6 +173,29 @@ byId('review-session').addEventListener('change',()=>{selected.clear();replayId=
 byId('review-select-kept').addEventListener('click',()=>{for(const record of currentSession()?.records || []) if(record.review==='keep') selected.add(record.id);updateSelection();});
 byId('review-clear-selection').addEventListener('click',()=>{selected.clear();updateSelection();});
 byId('review-close-replay').addEventListener('click',()=>{replayId=null;renderReplay();});
+window.addEventListener('srtp-review-request',async event=>{
+  const {recordId,mode}=event.detail;
+  if(mode==='keep' || mode==='exclude'){
+    const failure=await mark(recordId,mode);
+    window.dispatchEvent(new CustomEvent('srtp-review-result',{detail:{recordId,failure}}));
+    return;
+  }
+  if(mode!=='replay') return;
+  await refresh();
+  const captureSession=reviewState.sessions.find(session=>session.records.some(record=>record.id===recordId));
+  if(!captureSession) return;
+  const sessionSelect=byId('review-session');
+  if(sessionSelect.value!==captureSession.id){
+    sessionSelect.value=captureSession.id;
+    sessionSelect.dispatchEvent(new Event('change'));
+  }
+  const row=rowElements.get(recordId);
+  if(!row) return;
+  row.button.focus();
+  row.row.scrollIntoView({block:'center'});
+  if(row.button.disabled) setError('已定位本回合。关闭仿真或等当前任务结束后可生成回看。');
+  else await replay(recordId);
+});
 byId('review-export').addEventListener('click',async()=>{
   const session=currentSession();if(!session || !selected.size || exporting || reviewState.busy || marking.size) return;
   const ids=session.records.filter(record=>record.review==='keep' && selected.has(record.id)).map(record=>record.id);if(!ids.length) return;

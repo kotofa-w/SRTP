@@ -28,7 +28,7 @@ DISTRO = "Ubuntu-24.04"
 HOST = "127.0.0.1"
 PORT = 48766
 IDENTITY = str(SCRIPTS)
-DESK_VERSION = 4
+DESK_VERSION = 6
 DEFAULTS = dict(target_distance=0.05, lateral_tolerance=0.02, seed=0,
                 trial_seconds=30)
 OUTPUT_LABELS = {
@@ -219,18 +219,24 @@ class Desk:
     def live_state(self):
         """Expose the currently active WSL session and its latest capture."""
         worker = self.live
-        return {"session": worker.snapshot() if worker else None}
+        session = worker.snapshot() if worker else None
+        if session:
+            session["capture_pending"] = self.live_capture is not None
+        return {"session": session}
 
     def live_action(self, request):
         """Connect browser transport commands to the current session."""
         action = request.get("action")
-        if action in ("acquire", "input", "release"):
+        if action in ("acquire", "heartbeat", "input", "release"):
             worker = self.live
             if not worker:
                 raise RuntimeError("请先打开仿真。")
+            if request.get("session_id", worker.id) != worker.id:
+                raise ValueError("仿真实例已变化，请刷新后重试。")
             arguments = {"owner": request.get("owner")}
             if action == "input":
-                arguments.update(seq=request.get("seq"), keys=request.get("keys"))
+                arguments.update(seq=request.get("seq"), keys=request.get("keys"),
+                                 expires_at_ms=request.get("expires_at_ms"))
             worker.call(action, **arguments)
             return self.live_state()
         with self.live_lock:
@@ -240,15 +246,32 @@ class Desk:
             worker = self.live
             if not worker:
                 raise RuntimeError("请先打开仿真。")
+            if request.get("session_id", worker.id) != worker.id:
+                raise ValueError("仿真实例已变化，请刷新后重试。")
             if action == "reset":
+                if self.live_capture:
+                    raise RuntimeError("请先完成当前回合的保存。")
                 worker.call(action)
             elif action == "start_recording":
                 self.start_live_capture(worker, parameters(request))
+            elif action in ("start_and_control", "record_next"):
+                if self.live_capture:
+                    raise RuntimeError("请先完成当前回合的保存。")
+                owner = request.get("owner")
+                if worker.snapshot()["state"].get("controller") not in (None, owner):
+                    raise RuntimeError("另一个页面正在控制仿真。")
+                if action == "record_next":
+                    previous = request.get("previous_record")
+                    if not previous or previous != worker.record_id:
+                        raise ValueError("上一段记录已变化，请刷新后重试。")
+                    if request.get("exclude") is True:
+                        self.review.action(dict(action="mark", record_id=previous, review="exclude"))
+                self.start_live_capture(worker, DEFAULTS.copy(), reset=action == "record_next",
+                                        owner=owner, take_control=True)
             elif action == "stop_recording":
                 if not self.live_capture:
                     raise RuntimeError("当前没有正在录制的回合。")
-                worker.call(action)
-                self.finish_live_capture(worker)
+                self.save_live_capture(worker)
             elif action == "close":
                 return self.close_live()
             else:
@@ -274,7 +297,7 @@ class Desk:
         finally:
             self.live_opening = False
 
-    def start_live_capture(self, worker, params):
+    def start_live_capture(self, worker, params, **options):
         """Allocate a new record and its own output before the worker records."""
         if self.live_capture:
             raise RuntimeError("请先停止并保存当前回合。")
@@ -293,47 +316,61 @@ class Desk:
         self.live_capture = record, output
         self.save(record)
         try:
-            worker.call("start_recording", output=self.linux_path(output))
+            worker.call("start_recording", output=self.linux_path(output), **options)
         except (OSError, RuntimeError) as exc:
             record.update(status="failed", error=str(exc))
             self.save(record)
             self.live_capture = None
             raise
 
+    def save_live_capture(self, worker):
+        """Finish the worker save before publishing the receipt, allowing a retry."""
+        if worker.snapshot()["state"].get("phase") != "ready":
+            worker.call("stop_recording")
+        self.finish_live_capture(worker)
+
     def finish_live_capture(self, worker):
         """Register the completed WSL files using the established naming rule."""
         record, output = self.live_capture
-        try:
+        if not record["trajectory"]:
             output = self.register_trajectory(record, output)
             if not record["trajectory"]:
                 raise RuntimeError("本回合没有完整的轨迹与来源文件。")
-            record.update(status="completed", stage=None, error=None)
-            record.pop("pending_capture", None)
-            worker.record_id = record["id"]
-            worker.captures.append({key: record[key] for key in ("id", "label", "saved_at")})
-        except (OSError, ValueError, RuntimeError) as exc:
-            record.update(status="failed", error=str(exc))
-            raise
-        finally:
-            self.save(record)
-            self.live_capture = None
+        record.update(status="completed", stage=None, error=None)
+        record.pop("pending_capture", None)
+        self.save(record)
+        worker.record_id = record["id"]
+        receipt = {key: record[key] for key in ("id", "label", "saved_at")}
+        capture = worker.snapshot()["state"].get("capture") or {}
+        metadata = record["trajectory_metadata"]
+        receipt.update(frames=metadata.get("frames"), seconds=capture.get("seconds"),
+                       key_events=(metadata.get("metadata") or {}).get("key_event_count"))
+        worker.captures.append(receipt)
+        self.live_capture = None
 
     def close_live(self):
         """Close the worker, retaining a recording saved while closing."""
         worker = self.live
         if not worker:
             return self.live_state()
-        record_id = worker.record_id
+        if self.live_capture:
+            if not worker.exited:
+                self.save_live_capture(worker)
+            else:
+                try:
+                    self.finish_live_capture(worker)
+                except (OSError, ValueError, RuntimeError) as exc:
+                    record, _ = self.live_capture
+                    record.update(status="interrupted", error=str(exc))
+                    self.save(record)
+                    self.live_capture = None
         try:
             if not worker.exited:
                 worker.call("close")
         finally:
             worker.finish()
             self.live = None
-            if self.live_capture:
-                self.finish_live_capture(worker)
-                record_id = worker.record_id
-        return {"session": None, "record_id": record_id}
+        return {"session": None, "record_id": worker.record_id, "captures": list(worker.captures)}
 
     def start(self, request):
         """Start one experiment operation and return its persistent record ID."""
@@ -428,6 +465,7 @@ class Desk:
         parent = self.manifest(record["id"]).parent
         trajectory = output / "trajectory.npz"
         if trajectory.is_file() and trajectory.with_suffix(".json").is_file():
+            metadata = load_json(trajectory.with_suffix(".json"))
             saved = datetime.fromtimestamp(trajectory.stat().st_mtime).astimezone()
             self.mark_capture(record, saved)
             record["saved_at"] = saved.isoformat(timespec="seconds")
@@ -441,7 +479,7 @@ class Desk:
             trajectory = output / "trajectory.npz"
             record["trajectory"] = trajectory.relative_to(self.runs).as_posix()
             record["files"]["trajectory"] = trajectory.relative_to(parent).as_posix()
-            record["trajectory_metadata"] = load_json(trajectory.with_suffix(".json"))
+            record["trajectory_metadata"] = metadata
         return output
 
     def step(self, record, stage, product):

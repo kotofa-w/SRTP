@@ -1,10 +1,10 @@
 # 文件索引
 
-扫描日期：2026-11-26（Asia/Hong_Kong）
+扫描日期：2026-12-02（Asia/Hong_Kong）
 根目录：D:/Agent/Chatgpt/SRTP；Git 分支 `main`；版本以 `git rev-parse HEAD` 为准。
 
 排除可再生的 __pycache__、pyc、egg-info 和 .venv，以及 CLI 隔离运行包 work/studio-zh-supervision/repair/runtime/、原始任务会话日志 work/antigravity-runs/、独立 Studio 上游源码与构建目录 work/studio-native-zh/ 和实验台查看器缓存 work/experiment-desk-runtime/。不扫描 WSL 外部源码、运行数据和模型目录。
-本项目范围共 316 个文件，以下为完整路径清单。
+本项目范围共 325 个文件，以下为完整路径清单。
 
 此索引面向本机工作区，也列出本地阶段产物。私有仓库实际检出的文件范围以 `git ls-files` 为准。
 
@@ -76,7 +76,6 @@
 | HANDOVER.md | .md |
 | MUJOCO_LOG.TXT | .TXT |
 | ROS2使用说明.md | .md |
-| codex-robotics-skills-studio-zh-preview.zip | .zip |
 | codex-robotics-skills.zip | .zip |
 | codex-robotics-skills/AGENTS_SNIPPET.md | .md |
 | codex-robotics-skills/README.md | .md |
@@ -141,6 +140,7 @@
 | codex-robotics-skills/skills/mujoco-studio-web/scripts/开启汉化.cmd | .cmd |
 | codex-robotics-skills/skills/mujoco-studio/SKILL.md | .md |
 | docs/AUTOMATION_INTERFACES.md | .md |
+| docs/COLLECTION_IMPROVEMENTS.md | .md |
 | docs/DEVELOPMENT.md | .md |
 | docs/ENVIRONMENT.md | .md |
 | docs/EVALUATION.md | .md |
@@ -161,6 +161,14 @@
 | evidence/lekiwi/bridge-run/bridge-host.json | .json |
 | evidence/lekiwi/bridge-run/scene.xml | .xml |
 | evidence/lekiwi/bridge-smoke.json | .json |
+| evidence/lekiwi/collection-latency-20261202/baseline.json | .json |
+| evidence/lekiwi/collection-latency-20261202/fixed-10ms.json | .json |
+| evidence/lekiwi/collection-latency-20261202/fixed-default-batch.json | .json |
+| evidence/lekiwi/collection-latency-20261202/pixel-check.json | .json |
+| evidence/lekiwi/collection-latency-20261202/pixel-check.mp4 | .mp4 |
+| evidence/lekiwi/collection-latency-20261202/README.md | .md |
+| evidence/lekiwi/collection-latency-20261202/safety.json | .json |
+| evidence/lekiwi/collection-workflow-20261202/acceptance.json | .json |
 | evidence/lekiwi/collection.json | .json |
 | evidence/lekiwi/collection.log | .log |
 | evidence/lekiwi/control-check.json | .json |
@@ -258,6 +266,7 @@
 | patches/mujoco-studio-native-4.0.1-zh/SrtpStudioZh.ttf | .ttf |
 | patches/mujoco-studio-native-4.0.1-zh/studio-zh.patch | .patch |
 | scripts/antigravity-runtime.json | .json |
+| scripts/check-experiment-desk-latency.cjs | .cjs |
 | scripts/check-experiment-desk-live.cjs | .cjs |
 | scripts/check-experiment-desk-review.cjs | .cjs |
 | scripts/check-experiment-desk.cjs | .cjs |

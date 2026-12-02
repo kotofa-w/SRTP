@@ -1,0 +1,2024 @@
+{
+  "label": "baseline",
+  "browser": "158.0.4370.45",
+  "headless": false,
+  "session": "live-eb893ff25c6a",
+  "control_hz": 30.782729095790568,
+  "published_hz": 15.391364547895284,
+  "timeline_max_gap_ms": 116.5,
+  "timeline_gaps_over_150_ms": 0,
+  "samples": [
+    {
+      "key": "w",
+      "down": true,
+      "seq": 10,
+      "keys": [
+        "w"
+      ],
+      "frame": 72,
+      "pipe_to_step_ms": 20.459186000003626,
+      "base_command": [
+        0.04,
+        0,
+        0
+      ],
+      "observed": 8134.60000000149,
+      "hold_ms": 96.90000000223517,
+      "key_to_send_ms": 8.600000001490116,
+      "key_to_ack_ms": 24.700000002980232,
+      "key_to_step_observed_ms": 80.20000000298023,
+      "key_to_view_timeline_ms": 142
+    },
+    {
+      "key": "w",
+      "down": false,
+      "seq": 11,
+      "keys": [],
+      "frame": 75,
+      "pipe_to_step_ms": 27.275471999999468,
+      "base_command": [
+        0,
+        0,
+        0
+      ],
+      "observed": 8200.5,
+      "key_to_send_ms": 3.599999997764826,
+      "key_to_ack_ms": 45.30000000074506,
+      "key_to_step_observed_ms": 49.19999999925494,
+      "key_to_view_timeline_ms": 110.5
+    },
+    {
+      "key": "g",
+      "down": true,
+      "seq": 14,
+      "keys": [
+        "g"
+      ],
+      "frame": 83,
+      "pipe_to_step_ms": 26.633955000001208,
+      "base_command": [
+        0,
+        0,
+        0
+      ],
+      "observed": 8476.89999999851,
+      "hold_ms": 85.40000000223517,
+      "key_to_send_ms": 3.5,
+      "key_to_ack_ms": 47.400000002235174,
+      "key_to_step_observed_ms": 58.5,
+      "key_to_view_timeline_ms": 177.60000000149012
+    },
+    {
+      "key": "g",
+      "down": false,
+      "seq": 16,
+      "keys": [],
+      "frame": 86,
+      "pipe_to_step_ms": 32.42182299999996,
+      "base_command": [
+        0,
+        0,
+        0
+      ],
+      "observed": 8601.5,
+      "key_to_send_ms": 12.699999999254942,
+      "key_to_ack_ms": 37.099999997764826,
+      "key_to_step_observed_ms": 97.69999999925494,
+      "key_to_view_timeline_ms": 92.19999999925494
+    },
+    {
+      "key": "s",
+      "down": true,
+      "hold_ms": 99.20000000298023
+    },
+    {
+      "key": "s",
+      "down": false,
+      "seq": 21,
+      "keys": [],
+      "frame": 100,
+      "pipe_to_step_ms": 30.343882999993355,
+      "base_command": [
+        0,
+        0,
+        0
+      ],
+      "observed": 9067.39999999851,
+      "key_to_send_ms": 105.5,
+      "key_to_ack_ms": 121,
+      "key_to_step_observed_ms": 187.29999999701977,
+      "key_to_view_timeline_ms": 183.09999999776483
+    },
+    {
+      "key": "t",
+      "down": true,
+      "seq": 23,
+      "keys": [
+        "t"
+      ],
+      "frame": 104,
+      "pipe_to_step_ms": 4.4986409999978605,
+      "base_command": [
+        0,
+        0,
+        0
+      ],
+      "observed": 9201.199999999255,
+      "hold_ms": 85.90000000223517,
+      "key_to_send_ms": 0.8000000007450581,
+      "key_to_ack_ms": 11.199999999254942,
+      "key_to_step_observed_ms": 57,
+      "key_to_view_timeline_ms": 71.90000000223517
+    },
+    {
+      "key": "t",
+      "down": false,
+      "seq": 25,
+      "keys": [],
+      "frame": 107,
+      "pipe_to_step_ms": 17.030269999999348,
+      "base_command": [
+        0,
+        0,
+        0
+      ],
+      "observed": 9273,
+      "key_to_send_ms": 1,
+      "key_to_ack_ms": 34.099999997764826,
+      "key_to_step_observed_ms": 42.899999998509884,
+      "key_to_view_timeline_ms": 165.09999999776483
+    },
+    {
+      "key": "w",
+      "down": true,
+      "seq": 29,
+      "keys": [
+        "w"
+      ],
+      "frame": 115,
+      "pipe_to_step_ms": 17.204210999999248,
+      "base_command": [
+        0.04,
+        0,
+        0
+      ],
+      "observed": 9532.60000000149,
+      "hold_ms": 92.5,
+      "key_to_send_ms": 3.899999998509884,
+      "key_to_ack_ms": 37.69999999925494,
+      "key_to_step_observed_ms": 40.100000001490116,
+      "key_to_view_timeline_ms": 124.89999999850988
+    },
+    {
+      "key": "w",
+      "down": false,
+      "seq": 30,
+      "keys": [],
+      "frame": 118,
+      "pipe_to_step_ms": 13.994164999999725,
+      "base_command": [
+        0,
+        0,
+        0
+      ],
+      "observed": 9662.10000000149,
+      "key_to_send_ms": 11.600000001490116,
+      "key_to_ack_ms": 27.600000001490116,
+      "key_to_step_observed_ms": 77.10000000149012,
+      "key_to_view_timeline_ms": 131.5
+    },
+    {
+      "key": "g",
+      "down": true,
+      "seq": 33,
+      "keys": [
+        "g"
+      ],
+      "frame": 127,
+      "pipe_to_step_ms": 27.370601000001216,
+      "base_command": [
+        0,
+        0,
+        0
+      ],
+      "observed": 9915.199999999255,
+      "hold_ms": 88.59999999776483,
+      "key_to_send_ms": 1.8999999985098839,
+      "key_to_ack_ms": 46.599999997764826,
+      "key_to_step_observed_ms": 56.399999998509884,
+      "key_to_view_timeline_ms": 167.19999999925494
+    },
+    {
+      "key": "g",
+      "down": false,
+      "seq": 34,
+      "keys": [],
+      "frame": 130,
+      "pipe_to_step_ms": 19.349742000002834,
+      "base_command": [
+        0,
+        0,
+        0
+      ],
+      "observed": 10025.89999999851,
+      "key_to_send_ms": 12.600000001490116,
+      "key_to_ack_ms": 27.200000002980232,
+      "key_to_step_observed_ms": 78.5,
+      "key_to_view_timeline_ms": 78.60000000149012
+    },
+    {
+      "key": "s",
+      "down": true,
+      "seq": 37,
+      "keys": [
+        "s"
+      ],
+      "frame": 139,
+      "pipe_to_step_ms": 18.00055999999728,
+      "base_command": [
+        -0.04,
+        0,
+        0
+      ],
+      "observed": 10288.5,
+      "hold_ms": 88.09999999776483,
+      "key_to_send_ms": 3.5,
+      "key_to_ack_ms": 42.5,
+      "key_to_step_observed_ms": 53.399999998509884,
+      "key_to_view_timeline_ms": 108.29999999701977
+    },
+    {
+      "key": "s",
+      "down": false,
+      "seq": 38,
+      "keys": [],
+      "frame": 142,
+      "pipe_to_step_ms": 16.091467000002524,
+      "base_command": [
+        0,
+        0,
+        0
+      ],
+      "observed": 10405,
+      "key_to_send_ms": 10.100000001490116,
+      "key_to_ack_ms": 24.5,
+      "key_to_step_observed_ms": 81.80000000074506,
+      "key_to_view_timeline_ms": 88.80000000074506
+    },
+    {
+      "key": "t",
+      "down": true,
+      "seq": 42,
+      "keys": [
+        "t"
+      ],
+      "frame": 151,
+      "pipe_to_step_ms": 21.936007000000757,
+      "base_command": [
+        0,
+        0,
+        0
+      ],
+      "observed": 10649.300000000745,
+      "hold_ms": 84.69999999925494,
+      "key_to_send_ms": 2.599999997764826,
+      "key_to_ack_ms": 43.79999999701977,
+      "key_to_step_observed_ms": 47.69999999925494,
+      "key_to_view_timeline_ms": 146.5
+    },
+    {
+      "key": "t",
+      "down": false,
+      "seq": 43,
+      "keys": [],
+      "frame": 154,
+      "pipe_to_step_ms": 30.455447000001357,
+      "base_command": [
+        0,
+        0,
+        0
+      ],
+      "observed": 10772.5,
+      "key_to_send_ms": 2.099999997764826,
+      "key_to_ack_ms": 25.5,
+      "key_to_step_observed_ms": 86.19999999925494,
+      "key_to_view_timeline_ms": 141.80000000074506
+    },
+    {
+      "key": "w",
+      "down": true,
+      "seq": 46,
+      "keys": [
+        "w"
+      ],
+      "frame": 162,
+      "pipe_to_step_ms": 6.8766090000025315,
+      "base_command": [
+        0.04,
+        0,
+        0
+      ],
+      "observed": 11028.5,
+      "hold_ms": 88.60000000149012,
+      "key_to_send_ms": 3.300000000745058,
+      "key_to_ack_ms": 50.5,
+      "key_to_step_observed_ms": 75.5,
+      "key_to_view_timeline_ms": 122.30000000074506
+    },
+    {
+      "key": "w",
+      "down": false,
+      "seq": 47,
+      "keys": [],
+      "frame": 165,
+      "pipe_to_step_ms": 4.463088000001392,
+      "base_command": [
+        0,
+        0,
+        0
+      ],
+      "observed": 11083.89999999851,
+      "key_to_send_ms": 11.099999997764826,
+      "key_to_ack_ms": 39.399999998509884,
+      "key_to_step_observed_ms": 42.29999999701977,
+      "key_to_view_timeline_ms": 92.69999999925494
+    },
+    {
+      "key": "g",
+      "down": true,
+      "hold_ms": 88.5
+    },
+    {
+      "key": "g",
+      "down": false,
+      "seq": 51,
+      "keys": [],
+      "frame": 177,
+      "pipe_to_step_ms": 13.746857000001,
+      "base_command": [
+        0,
+        0,
+        0
+      ],
+      "observed": 11462.5,
+      "key_to_send_ms": 4.200000002980232,
+      "key_to_ack_ms": 35.20000000298023,
+      "key_to_step_observed_ms": 54.600000001490116,
+      "key_to_view_timeline_ms": 153
+    },
+    {
+      "key": "s",
+      "down": true,
+      "seq": 54,
+      "keys": [
+        "s"
+      ],
+      "frame": 186,
+      "pipe_to_step_ms": 19.761397000003456,
+      "base_command": [
+        -0.04,
+        0,
+        0
+      ],
+      "observed": 11767.199999999255,
+      "hold_ms": 98.20000000298023,
+      "key_to_send_ms": 10.600000001490116,
+      "key_to_ack_ms": 26.900000002235174,
+      "key_to_step_observed_ms": 93.80000000074506,
+      "key_to_view_timeline_ms": 124.60000000149012
+    },
+    {
+      "key": "s",
+      "down": false,
+      "seq": 55,
+      "keys": [],
+      "frame": 189,
+      "pipe_to_step_ms": 23.994509999994307,
+      "base_command": [
+        0,
+        0,
+        0
+      ],
+      "observed": 11835.10000000149,
+      "key_to_send_ms": 0.3999999985098839,
+      "key_to_ack_ms": 43.69999999925494,
+      "key_to_step_observed_ms": 63.5,
+      "key_to_view_timeline_ms": 97.29999999701977
+    },
+    {
+      "key": "t",
+      "down": true,
+      "seq": 58,
+      "keys": [
+        "t"
+      ],
+      "frame": 198,
+      "pipe_to_step_ms": 31.469034000004115,
+      "base_command": [
+        0,
+        0,
+        0
+      ],
+      "observed": 12126.10000000149,
+      "hold_ms": 92.60000000149012,
+      "key_to_send_ms": 3.800000000745058,
+      "key_to_ack_ms": 30.699999999254942,
+      "key_to_step_observed_ms": 87.60000000149012,
+      "key_to_view_timeline_ms": 65.30000000074506
+    },
+    {
+      "key": "t",
+      "down": false,
+      "seq": 60,
+      "keys": [],
+      "frame": 201,
+      "pipe_to_step_ms": 31.52179600000693,
+      "base_command": [
+        0,
+        0,
+        0
+      ],
+      "observed": 12187.39999999851,
+      "key_to_send_ms": 5.599999997764826,
+      "key_to_ack_ms": 52.899999998509884,
+      "key_to_step_observed_ms": 56.29999999701977,
+      "key_to_view_timeline_ms": 125.59999999776483
+    },
+    {
+      "key": "w",
+      "down": true,
+      "seq": 63,
+      "keys": [
+        "w"
+      ],
+      "frame": 210,
+      "pipe_to_step_ms": 24.134019999998202,
+      "base_command": [
+        0.04,
+        0,
+        0
+      ],
+      "observed": 12494.10000000149,
+      "hold_ms": 96,
+      "key_to_send_ms": 9.399999998509884,
+      "key_to_ack_ms": 26,
+      "key_to_step_observed_ms": 85.5,
+      "key_to_view_timeline_ms": 85.59999999776483
+    },
+    {
+      "key": "w",
+      "down": false,
+      "seq": 65,
+      "keys": [],
+      "frame": 213,
+      "pipe_to_step_ms": 29.828121000001317,
+      "base_command": [
+        0,
+        0,
+        0
+      ],
+      "observed": 12559.699999999255,
+      "key_to_send_ms": 0.5999999977648258,
+      "key_to_ack_ms": 46.19999999925494,
+      "key_to_step_observed_ms": 55.099999997764826,
+      "key_to_view_timeline_ms": 166.69999999925494
+    },
+    {
+      "key": "g",
+      "down": true,
+      "seq": 68,
+      "keys": [
+        "g"
+      ],
+      "frame": 221,
+      "pipe_to_step_ms": 12.71694500000109,
+      "base_command": [
+        0,
+        0,
+        0
+      ],
+      "observed": 12805.199999999255,
+      "hold_ms": 87.60000000149012,
+      "key_to_send_ms": 1.4000000022351742,
+      "key_to_ack_ms": 34.80000000074506,
+      "key_to_step_observed_ms": 38,
+      "key_to_view_timeline_ms": 138.90000000223517
+    },
+    {
+      "key": "g",
+      "down": false,
+      "seq": 69,
+      "keys": [],
+      "frame": 224,
+      "pipe_to_step_ms": 16.690616999994745,
+      "base_command": [
+        0,
+        0,
+        0
+      ],
+      "observed": 12920.39999999851,
+      "key_to_send_ms": 1.699999999254942,
+      "key_to_ack_ms": 16.5,
+      "key_to_step_observed_ms": 65.59999999776483,
+      "key_to_view_timeline_ms": 128.59999999776483
+    },
+    {
+      "key": "s",
+      "down": true,
+      "seq": 73,
+      "keys": [
+        "s"
+      ],
+      "frame": 233,
+      "pipe_to_step_ms": 28.11946399999954,
+      "base_command": [
+        -0.04,
+        0,
+        0
+      ],
+      "observed": 13176.800000000745,
+      "hold_ms": 96.39999999850988,
+      "key_to_send_ms": 2.099999997764826,
+      "key_to_ack_ms": 46.899999998509884,
+      "key_to_step_observed_ms": 57.19999999925494,
+      "key_to_view_timeline_ms": 114.5
+    },
+    {
+      "key": "s",
+      "down": false,
+      "seq": 75,
+      "keys": [],
+      "frame": 236,
+      "pipe_to_step_ms": 15.445976000002304,
+      "base_command": [
+        0,
+        0,
+        0
+      ],
+      "observed": 13295.800000000745,
+      "key_to_send_ms": 11.300000000745058,
+      "key_to_ack_ms": 29.899999998509884,
+      "key_to_step_observed_ms": 79.80000000074506,
+      "key_to_view_timeline_ms": 90.10000000149012
+    },
+    {
+      "key": "t",
+      "down": true,
+      "hold_ms": 91.80000000074506
+    },
+    {
+      "key": "t",
+      "down": false
+    },
+    {
+      "key": "w",
+      "down": true,
+      "seq": 82,
+      "keys": [
+        "w"
+      ],
+      "frame": 257,
+      "pipe_to_step_ms": 33.63271900000342,
+      "base_command": [
+        0.04,
+        0,
+        0
+      ],
+      "observed": 13911.60000000149,
+      "hold_ms": 91.69999999925494,
+      "key_to_send_ms": 0.30000000074505806,
+      "key_to_ack_ms": 52,
+      "key_to_step_observed_ms": 55.600000001490116,
+      "key_to_view_timeline_ms": 169.5
+    },
+    {
+      "key": "w",
+      "down": false,
+      "seq": 83,
+      "keys": [],
+      "frame": 260,
+      "pipe_to_step_ms": 20.723951000000795,
+      "base_command": [
+        0,
+        0,
+        0
+      ],
+      "observed": 14033.39999999851,
+      "key_to_send_ms": 11.699999999254942,
+      "key_to_ack_ms": 26.300000000745058,
+      "key_to_step_observed_ms": 85.69999999925494,
+      "key_to_view_timeline_ms": 77.80000000074506
+    },
+    {
+      "key": "g",
+      "down": true,
+      "seq": 86,
+      "keys": [
+        "g"
+      ],
+      "frame": 269,
+      "pipe_to_step_ms": 29.682024999999612,
+      "base_command": [
+        0,
+        0,
+        0
+      ],
+      "observed": 14281.199999999255,
+      "hold_ms": 86.69999999925494,
+      "key_to_send_ms": 1.8999999985098839,
+      "key_to_ack_ms": 50.19999999925494,
+      "key_to_step_observed_ms": 55.19999999925494,
+      "key_to_view_timeline_ms": 118.10000000149012
+    },
+    {
+      "key": "g",
+      "down": false,
+      "seq": 87,
+      "keys": [],
+      "frame": 272,
+      "pipe_to_step_ms": 24.58338499999968,
+      "base_command": [
+        0,
+        0,
+        0
+      ],
+      "observed": 14399.5,
+      "key_to_send_ms": 12.800000000745058,
+      "key_to_ack_ms": 31.600000001490116,
+      "key_to_step_observed_ms": 86.80000000074506,
+      "key_to_view_timeline_ms": 99.10000000149012
+    },
+    {
+      "key": "s",
+      "down": true,
+      "hold_ms": 89.59999999776483
+    },
+    {
+      "key": "s",
+      "down": false
+    },
+    {
+      "key": "t",
+      "down": true,
+      "seq": 94,
+      "keys": [
+        "t"
+      ],
+      "frame": 292,
+      "pipe_to_step_ms": 20.94196399999504,
+      "base_command": [
+        0,
+        0,
+        0
+      ],
+      "observed": 15010.199999999255,
+      "hold_ms": 90.69999999925494,
+      "key_to_send_ms": 0.8000000007450581,
+      "key_to_ack_ms": 18.199999999254942,
+      "key_to_step_observed_ms": 67.39999999850988,
+      "key_to_view_timeline_ms": 129.19999999925494
+    },
+    {
+      "key": "t",
+      "down": false,
+      "seq": 96,
+      "keys": [],
+      "frame": 295,
+      "pipe_to_step_ms": 24.8995910000005,
+      "base_command": [
+        0,
+        0,
+        0
+      ],
+      "observed": 15085.699999999255,
+      "key_to_send_ms": 0.30000000074505806,
+      "key_to_ack_ms": 44.19999999925494,
+      "key_to_step_observed_ms": 52.19999999925494,
+      "key_to_view_timeline_ms": 102.30000000074506
+    },
+    {
+      "key": "w",
+      "down": true,
+      "seq": 99,
+      "keys": [
+        "w"
+      ],
+      "frame": 303,
+      "pipe_to_step_ms": 5.4456339999973125,
+      "base_command": [
+        0.04,
+        0,
+        0
+      ],
+      "observed": 15332,
+      "hold_ms": 91.89999999850988,
+      "key_to_send_ms": 8.899999998509884,
+      "key_to_ack_ms": 34.19999999925494,
+      "key_to_step_observed_ms": 34.19999999925494,
+      "key_to_view_timeline_ms": 100.89999999850988
+    },
+    {
+      "key": "w",
+      "down": false,
+      "seq": 101,
+      "keys": [],
+      "frame": 309,
+      "pipe_to_step_ms": 32.87050200000152,
+      "base_command": [
+        0,
+        0,
+        0
+      ],
+      "observed": 15538.60000000149,
+      "key_to_send_ms": 88.10000000149012,
+      "key_to_ack_ms": 138,
+      "key_to_step_observed_ms": 148.90000000223517,
+      "key_to_view_timeline_ms": 222.40000000223517
+    },
+    {
+      "key": "g",
+      "down": true,
+      "seq": 103,
+      "keys": [
+        "g"
+      ],
+      "frame": 314,
+      "pipe_to_step_ms": 16.880622000002177,
+      "base_command": [
+        0,
+        0,
+        0
+      ],
+      "observed": 15726.800000000745,
+      "hold_ms": 91.69999999925494,
+      "key_to_send_ms": 2.199999999254942,
+      "key_to_ack_ms": 16.699999999254942,
+      "key_to_step_observed_ms": 67.69999999925494,
+      "key_to_view_timeline_ms": 136.5
+    },
+    {
+      "key": "g",
+      "down": false,
+      "seq": 105,
+      "keys": [],
+      "frame": 317,
+      "pipe_to_step_ms": 26.84398600000293,
+      "base_command": [
+        0,
+        0,
+        0
+      ],
+      "observed": 15807.39999999851,
+      "key_to_send_ms": 0.5,
+      "key_to_ack_ms": 44.899999998509884,
+      "key_to_step_observed_ms": 56.599999997764826,
+      "key_to_view_timeline_ms": 110
+    },
+    {
+      "key": "s",
+      "down": true,
+      "seq": 108,
+      "keys": [
+        "s"
+      ],
+      "frame": 325,
+      "pipe_to_step_ms": 28.565536999998642,
+      "base_command": [
+        -0.04,
+        0,
+        0
+      ],
+      "observed": 16063,
+      "hold_ms": 87,
+      "key_to_send_ms": 2.199999999254942,
+      "key_to_ack_ms": 48.30000000074506,
+      "key_to_step_observed_ms": 49.69999999925494,
+      "key_to_view_timeline_ms": 114.19999999925494
+    },
+    {
+      "key": "s",
+      "down": false,
+      "seq": 110,
+      "keys": [],
+      "frame": 330,
+      "pipe_to_step_ms": 18.360775999994416,
+      "base_command": [
+        0,
+        0,
+        0
+      ],
+      "observed": 16261.300000000745,
+      "key_to_send_ms": 92.39999999850988,
+      "key_to_ack_ms": 105.69999999925494,
+      "key_to_step_observed_ms": 161,
+      "key_to_view_timeline_ms": 160.59999999776483
+    },
+    {
+      "key": "t",
+      "down": true,
+      "hold_ms": 100.70000000298023
+    },
+    {
+      "key": "t",
+      "down": false,
+      "seq": 114,
+      "keys": [],
+      "frame": 342,
+      "pipe_to_step_ms": 22.70687700000451,
+      "base_command": [
+        0,
+        0,
+        0
+      ],
+      "observed": 16659.800000000745,
+      "key_to_send_ms": 108.69999999925494,
+      "key_to_ack_ms": 121.89999999850988,
+      "key_to_step_observed_ms": 181.19999999925494,
+      "key_to_view_timeline_ms": 185
+    },
+    {
+      "key": "w",
+      "down": true,
+      "seq": 116,
+      "keys": [
+        "w"
+      ],
+      "frame": 346,
+      "pipe_to_step_ms": 5.585806999995668,
+      "base_command": [
+        0.04,
+        0,
+        0
+      ],
+      "observed": 16801.199999999255,
+      "hold_ms": 83.40000000223517,
+      "key_to_send_ms": 0.30000000074505806,
+      "key_to_ack_ms": 9.800000000745058,
+      "key_to_step_observed_ms": 61.30000000074506,
+      "key_to_view_timeline_ms": 76.10000000149012
+    },
+    {
+      "key": "w",
+      "down": false,
+      "seq": 118,
+      "keys": [],
+      "frame": 349,
+      "pipe_to_step_ms": 23.15165699999966,
+      "base_command": [
+        0,
+        0,
+        0
+      ],
+      "observed": 16872.199999999255,
+      "key_to_send_ms": 0.19999999925494194,
+      "key_to_ack_ms": 39,
+      "key_to_step_observed_ms": 48.899999998509884,
+      "key_to_view_timeline_ms": 167.09999999776483
+    },
+    {
+      "key": "g",
+      "down": true,
+      "seq": 122,
+      "keys": [
+        "g"
+      ],
+      "frame": 357,
+      "pipe_to_step_ms": 4.2410930000045255,
+      "base_command": [
+        0,
+        0,
+        0
+      ],
+      "observed": 17150.89999999851,
+      "hold_ms": 95.89999999850988,
+      "key_to_send_ms": 11.399999998509884,
+      "key_to_ack_ms": 39.30000000074506,
+      "key_to_step_observed_ms": 54.899999998509884,
+      "key_to_view_timeline_ms": 116
+    },
+    {
+      "key": "g",
+      "down": false,
+      "seq": 124,
+      "keys": [],
+      "frame": 362,
+      "pipe_to_step_ms": 3.996999000001722,
+      "base_command": [
+        0,
+        0,
+        0
+      ],
+      "observed": 17328.5,
+      "key_to_send_ms": 80.90000000223517,
+      "key_to_ack_ms": 92.90000000223517,
+      "key_to_step_observed_ms": 136.60000000149012,
+      "key_to_view_timeline_ms": 202.90000000223517
+    },
+    {
+      "key": "s",
+      "down": true,
+      "seq": 126,
+      "keys": [
+        "s"
+      ],
+      "frame": 368,
+      "pipe_to_step_ms": 18.408559000000935,
+      "base_command": [
+        -0.04,
+        0,
+        0
+      ],
+      "observed": 17525,
+      "hold_ms": 87,
+      "key_to_send_ms": 4,
+      "key_to_ack_ms": 19,
+      "key_to_step_observed_ms": 69.60000000149012,
+      "key_to_view_timeline_ms": 95.5
+    },
+    {
+      "key": "s",
+      "down": false,
+      "seq": 128,
+      "keys": [],
+      "frame": 371,
+      "pipe_to_step_ms": 32.26568500000582,
+      "base_command": [
+        0,
+        0,
+        0
+      ],
+      "observed": 17611.199999999255,
+      "key_to_send_ms": 1.4000000022351742,
+      "key_to_ack_ms": 50.600000001490116,
+      "key_to_step_observed_ms": 68.80000000074506,
+      "key_to_view_timeline_ms": 177.5
+    },
+    {
+      "key": "t",
+      "down": true,
+      "seq": 131,
+      "keys": [
+        "t"
+      ],
+      "frame": 379,
+      "pipe_to_step_ms": 29.064298999998073,
+      "base_command": [
+        0,
+        0,
+        0
+      ],
+      "observed": 17863.199999999255,
+      "hold_ms": 81.69999999925494,
+      "key_to_send_ms": 0.30000000074505806,
+      "key_to_ack_ms": 43.599999997764826,
+      "key_to_step_observed_ms": 51.899999998509884,
+      "key_to_view_timeline_ms": 132.59999999776483
+    },
+    {
+      "key": "t",
+      "down": false,
+      "seq": 133,
+      "keys": [],
+      "frame": 384,
+      "pipe_to_step_ms": 23.00577999999831,
+      "base_command": [
+        0,
+        0,
+        0
+      ],
+      "observed": 18053,
+      "key_to_send_ms": 89.19999999925494,
+      "key_to_ack_ms": 101.39999999850988,
+      "key_to_step_observed_ms": 160,
+      "key_to_view_timeline_ms": 215.39999999850988
+    },
+    {
+      "key": "w",
+      "down": true,
+      "seq": 135,
+      "keys": [
+        "w"
+      ],
+      "frame": 389,
+      "pipe_to_step_ms": 5.849242000003585,
+      "base_command": [
+        0.04,
+        0,
+        0
+      ],
+      "observed": 18205.39999999851,
+      "hold_ms": 83.29999999701977,
+      "key_to_send_ms": 0.8999999985098839,
+      "key_to_ack_ms": 25.399999998509884,
+      "key_to_step_observed_ms": 41.29999999701977,
+      "key_to_view_timeline_ms": 102.5
+    },
+    {
+      "key": "w",
+      "down": false,
+      "seq": 136,
+      "keys": [],
+      "frame": 392,
+      "pipe_to_step_ms": 16.674131000002035,
+      "base_command": [
+        0,
+        0,
+        0
+      ],
+      "observed": 18319.699999999255,
+      "key_to_send_ms": 6,
+      "key_to_ack_ms": 27.200000002980232,
+      "key_to_step_observed_ms": 72.30000000074506,
+      "key_to_view_timeline_ms": 86.5
+    },
+    {
+      "key": "g",
+      "down": true,
+      "hold_ms": 83.60000000149012
+    },
+    {
+      "key": "g",
+      "down": false,
+      "seq": 140,
+      "keys": [],
+      "frame": 403,
+      "pipe_to_step_ms": 27.367828000002703,
+      "base_command": [
+        0,
+        0,
+        0
+      ],
+      "observed": 18664.10000000149,
+      "key_to_send_ms": 3,
+      "key_to_ack_ms": 51.399999998509884,
+      "key_to_step_observed_ms": 62.5,
+      "key_to_view_timeline_ms": 133.09999999776483
+    },
+    {
+      "key": "s",
+      "down": true,
+      "seq": 143,
+      "keys": [
+        "s"
+      ],
+      "frame": 411,
+      "pipe_to_step_ms": 24.45534299999963,
+      "base_command": [
+        -0.04,
+        0,
+        0
+      ],
+      "observed": 18938.89999999851,
+      "hold_ms": 88.19999999925494,
+      "key_to_send_ms": 3.099999997764826,
+      "key_to_ack_ms": 46.099999997764826,
+      "key_to_step_observed_ms": 70.59999999776483,
+      "key_to_view_timeline_ms": 117
+    },
+    {
+      "key": "s",
+      "down": false,
+      "seq": 144,
+      "keys": [],
+      "frame": 413,
+      "pipe_to_step_ms": 3.045262999997078,
+      "base_command": [
+        0,
+        0,
+        0
+      ],
+      "observed": 18985.89999999851,
+      "key_to_send_ms": 2.899999998509884,
+      "key_to_ack_ms": 28,
+      "key_to_step_observed_ms": 29.399999998509884,
+      "key_to_view_timeline_ms": 104
+    },
+    {
+      "key": "t",
+      "down": true,
+      "seq": 147,
+      "keys": [
+        "t"
+      ],
+      "frame": 422,
+      "pipe_to_step_ms": 27.80206199999924,
+      "base_command": [
+        0,
+        0,
+        0
+      ],
+      "observed": 19297.39999999851,
+      "hold_ms": 85.19999999925494,
+      "key_to_send_ms": 2.600000001490116,
+      "key_to_ack_ms": 15.699999999254942,
+      "key_to_step_observed_ms": 67.89999999850988,
+      "key_to_view_timeline_ms": 76.80000000074506
+    },
+    {
+      "key": "t",
+      "down": false,
+      "seq": 149,
+      "keys": [],
+      "frame": 424,
+      "pipe_to_step_ms": 9.229907000005255,
+      "base_command": [
+        0,
+        0,
+        0
+      ],
+      "observed": 19377.199999999255,
+      "key_to_send_ms": 2.600000001490116,
+      "key_to_ack_ms": 14.300000000745058,
+      "key_to_step_observed_ms": 62.5,
+      "key_to_view_timeline_ms": 67.5
+    },
+    {
+      "key": "w",
+      "down": true,
+      "seq": 152,
+      "keys": [
+        "w"
+      ],
+      "frame": 432,
+      "pipe_to_step_ms": 7.288178000003143,
+      "base_command": [
+        0.04,
+        0,
+        0
+      ],
+      "observed": 19644.699999999255,
+      "hold_ms": 84,
+      "key_to_send_ms": 1.8999999985098839,
+      "key_to_ack_ms": 16.199999999254942,
+      "key_to_step_observed_ms": 64.89999999850988,
+      "key_to_view_timeline_ms": 56.69999999925494
+    },
+    {
+      "key": "w",
+      "down": false,
+      "seq": 153,
+      "keys": [],
+      "frame": 435,
+      "pipe_to_step_ms": 22.60094500000065,
+      "base_command": [
+        0,
+        0,
+        0
+      ],
+      "observed": 19717.39999999851,
+      "key_to_send_ms": 2,
+      "key_to_ack_ms": 43,
+      "key_to_step_observed_ms": 53.599999997764826,
+      "key_to_view_timeline_ms": 119.69999999925494
+    },
+    {
+      "key": "g",
+      "down": true,
+      "seq": 156,
+      "keys": [
+        "g"
+      ],
+      "frame": 443,
+      "pipe_to_step_ms": 26.920965999998714,
+      "base_command": [
+        0,
+        0,
+        0
+      ],
+      "observed": 19980.60000000149,
+      "hold_ms": 83.70000000298023,
+      "key_to_send_ms": 0.6000000014901161,
+      "key_to_ack_ms": 43.5,
+      "key_to_step_observed_ms": 52.70000000298023,
+      "key_to_view_timeline_ms": 109.80000000074506
+    },
+    {
+      "key": "g",
+      "down": false,
+      "seq": 157,
+      "keys": [],
+      "frame": 445,
+      "pipe_to_step_ms": 5.365892999996902,
+      "base_command": [
+        0,
+        0,
+        0
+      ],
+      "observed": 20046.10000000149,
+      "key_to_send_ms": 0.7999999970197678,
+      "key_to_ack_ms": 30.199999999254942,
+      "key_to_step_observed_ms": 34.5,
+      "key_to_view_timeline_ms": 89
+    },
+    {
+      "key": "s",
+      "down": true,
+      "hold_ms": 91.69999999925494
+    },
+    {
+      "key": "s",
+      "down": false,
+      "seq": 161,
+      "keys": [],
+      "frame": 456,
+      "pipe_to_step_ms": 14.284516000003578,
+      "base_command": [
+        0,
+        0,
+        0
+      ],
+      "observed": 20451.60000000149,
+      "key_to_send_ms": 0.19999999925494194,
+      "key_to_ack_ms": 11.199999999254942,
+      "key_to_step_observed_ms": 83.40000000223517,
+      "key_to_view_timeline_ms": 138.5
+    },
+    {
+      "key": "t",
+      "down": true,
+      "seq": 164,
+      "keys": [
+        "t"
+      ],
+      "frame": 464,
+      "pipe_to_step_ms": 10.901310000001274,
+      "base_command": [
+        0,
+        0,
+        0
+      ],
+      "observed": 20695.39999999851,
+      "hold_ms": 82.70000000298023,
+      "key_to_send_ms": 0.8000000007450581,
+      "key_to_ack_ms": 11.5,
+      "key_to_step_observed_ms": 61,
+      "key_to_view_timeline_ms": 101
+    },
+    {
+      "key": "t",
+      "down": false,
+      "seq": 166,
+      "keys": [],
+      "frame": 467,
+      "pipe_to_step_ms": 28.032245999995098,
+      "base_command": [
+        0,
+        0,
+        0
+      ],
+      "observed": 20772.10000000149,
+      "key_to_send_ms": 0.3999999985098839,
+      "key_to_ack_ms": 45.69999999925494,
+      "key_to_step_observed_ms": 55,
+      "key_to_view_timeline_ms": 108.79999999701977
+    },
+    {
+      "key": "w",
+      "down": true,
+      "hold_ms": 91.10000000149012
+    },
+    {
+      "key": "w",
+      "down": false
+    },
+    {
+      "key": "g",
+      "down": true,
+      "seq": 173,
+      "keys": [
+        "g"
+      ],
+      "frame": 486,
+      "pipe_to_step_ms": 20.222278000005645,
+      "base_command": [
+        0,
+        0,
+        0
+      ],
+      "observed": 21421.300000000745,
+      "hold_ms": 91.10000000149012,
+      "key_to_send_ms": 2,
+      "key_to_ack_ms": 17.100000001490116,
+      "key_to_step_observed_ms": 71.40000000223517,
+      "key_to_view_timeline_ms": 101.40000000223517
+    },
+    {
+      "key": "g",
+      "down": false,
+      "seq": 175,
+      "keys": [],
+      "frame": 489,
+      "pipe_to_step_ms": 26.81636599999848,
+      "base_command": [
+        0,
+        0,
+        0
+      ],
+      "observed": 21511,
+      "key_to_send_ms": 3.199999999254942,
+      "key_to_ack_ms": 48.19999999925494,
+      "key_to_step_observed_ms": 70,
+      "key_to_view_timeline_ms": 176.60000000149012
+    },
+    {
+      "key": "s",
+      "down": true,
+      "seq": 178,
+      "keys": [
+        "s"
+      ],
+      "frame": 497,
+      "pipe_to_step_ms": 24.847340000000884,
+      "base_command": [
+        -0.04,
+        0,
+        0
+      ],
+      "observed": 21779.300000000745,
+      "hold_ms": 94.60000000149012,
+      "key_to_send_ms": 3,
+      "key_to_ack_ms": 48.400000002235174,
+      "key_to_step_observed_ms": 72.10000000149012,
+      "key_to_view_timeline_ms": 177.30000000074506
+    },
+    {
+      "key": "s",
+      "down": false,
+      "seq": 180,
+      "keys": [],
+      "frame": 502,
+      "pipe_to_step_ms": 22.397251000001006,
+      "base_command": [
+        0,
+        0,
+        0
+      ],
+      "observed": 21950.300000000745,
+      "key_to_send_ms": 76.19999999925494,
+      "key_to_ack_ms": 94.19999999925494,
+      "key_to_step_observed_ms": 148.5,
+      "key_to_view_timeline_ms": 146.09999999776483
+    },
+    {
+      "key": "t",
+      "down": true,
+      "seq": 182,
+      "keys": [
+        "t"
+      ],
+      "frame": 508,
+      "pipe_to_step_ms": 23.638953999999046,
+      "base_command": [
+        0,
+        0,
+        0
+      ],
+      "observed": 22150,
+      "hold_ms": 97.79999999701977,
+      "key_to_send_ms": 9.5,
+      "key_to_ack_ms": 26.099999997764826,
+      "key_to_step_observed_ms": 84.39999999850988,
+      "key_to_view_timeline_ms": 108.29999999701977
+    },
+    {
+      "key": "t",
+      "down": false,
+      "seq": 183,
+      "keys": [],
+      "frame": 511,
+      "pipe_to_step_ms": 31.67305400000231,
+      "base_command": [
+        0,
+        0,
+        0
+      ],
+      "observed": 22218.199999999255,
+      "key_to_send_ms": 2.100000001490116,
+      "key_to_ack_ms": 51.400000002235174,
+      "key_to_step_observed_ms": 54.80000000074506,
+      "key_to_view_timeline_ms": 114.80000000074506
+    },
+    {
+      "key": "w",
+      "down": true,
+      "seq": 186,
+      "keys": [
+        "w"
+      ],
+      "frame": 519,
+      "pipe_to_step_ms": 29.168460999997592,
+      "base_command": [
+        0.04,
+        0,
+        0
+      ],
+      "observed": 22486.89999999851,
+      "hold_ms": 97.5,
+      "key_to_send_ms": 3.300000000745058,
+      "key_to_ack_ms": 49.100000001490116,
+      "key_to_step_observed_ms": 57.19999999925494,
+      "key_to_view_timeline_ms": 164.69999999925494
+    },
+    {
+      "key": "w",
+      "down": false,
+      "seq": 187,
+      "keys": [],
+      "frame": 522,
+      "pipe_to_step_ms": 22.55856400000056,
+      "base_command": [
+        0,
+        0,
+        0
+      ],
+      "observed": 22610.800000000745,
+      "key_to_send_ms": 10.199999999254942,
+      "key_to_ack_ms": 23,
+      "key_to_step_observed_ms": 83.60000000149012,
+      "key_to_view_timeline_ms": 151.30000000074506
+    },
+    {
+      "key": "g",
+      "down": true,
+      "hold_ms": 88.29999999701977
+    },
+    {
+      "key": "g",
+      "down": false,
+      "seq": 192,
+      "keys": [],
+      "frame": 533,
+      "pipe_to_step_ms": 28.953929000003598,
+      "base_command": [
+        0,
+        0,
+        0
+      ],
+      "observed": 22952.199999999255,
+      "key_to_send_ms": 3.800000000745058,
+      "key_to_ack_ms": 51.900000002235174,
+      "key_to_step_observed_ms": 60.80000000074506,
+      "key_to_view_timeline_ms": 80.5
+    },
+    {
+      "key": "s",
+      "down": true,
+      "seq": 195,
+      "keys": [
+        "s"
+      ],
+      "frame": 541,
+      "pipe_to_step_ms": 26.765122999997004,
+      "base_command": [
+        -0.04,
+        0,
+        0
+      ],
+      "observed": 23222.699999999255,
+      "hold_ms": 92.10000000149012,
+      "key_to_send_ms": 4.800000000745058,
+      "key_to_ack_ms": 46.5,
+      "key_to_step_observed_ms": 65.5,
+      "key_to_view_timeline_ms": 141.80000000074506
+    },
+    {
+      "key": "s",
+      "down": false,
+      "seq": 196,
+      "keys": [],
+      "frame": 544,
+      "pipe_to_step_ms": 26.759296000001598,
+      "base_command": [
+        0,
+        0,
+        0
+      ],
+      "observed": 23341.10000000149,
+      "key_to_send_ms": 11.399999998509884,
+      "key_to_ack_ms": 32,
+      "key_to_step_observed_ms": 91.80000000074506,
+      "key_to_view_timeline_ms": 153.80000000074506
+    },
+    {
+      "key": "t",
+      "down": true,
+      "seq": 199,
+      "keys": [
+        "t"
+      ],
+      "frame": 552,
+      "pipe_to_step_ms": 18.992995000004953,
+      "base_command": [
+        0,
+        0,
+        0
+      ],
+      "observed": 23608.60000000149,
+      "hold_ms": 85.40000000223517,
+      "key_to_send_ms": 1.9000000022351742,
+      "key_to_ack_ms": 16.600000001490116,
+      "key_to_step_observed_ms": 79.70000000298023,
+      "key_to_view_timeline_ms": 98.10000000149012
+    },
+    {
+      "key": "t",
+      "down": false,
+      "seq": 201,
+      "keys": [],
+      "frame": 555,
+      "pipe_to_step_ms": 32.57554999999002,
+      "base_command": [
+        0,
+        0,
+        0
+      ],
+      "observed": 23676.10000000149,
+      "key_to_send_ms": 2.199999999254942,
+      "key_to_ack_ms": 52.80000000074506,
+      "key_to_step_observed_ms": 61.80000000074506,
+      "key_to_view_timeline_ms": 176.59999999776483
+    },
+    {
+      "key": "w",
+      "down": true,
+      "hold_ms": 85.5
+    },
+    {
+      "key": "w",
+      "down": false
+    },
+    {
+      "key": "g",
+      "down": true,
+      "hold_ms": 83.30000000074506
+    },
+    {
+      "key": "g",
+      "down": false,
+      "seq": 209,
+      "keys": [],
+      "frame": 576,
+      "pipe_to_step_ms": 12.067493999992962,
+      "base_command": [
+        0,
+        0,
+        0
+      ],
+      "observed": 24394.699999999255,
+      "key_to_send_ms": 2.400000002235174,
+      "key_to_ack_ms": 16.400000002235174,
+      "key_to_step_observed_ms": 66.5,
+      "key_to_view_timeline_ms": 82.90000000223517
+    },
+    {
+      "key": "s",
+      "down": true,
+      "hold_ms": 86.30000000074506
+    },
+    {
+      "key": "s",
+      "down": false,
+      "seq": 214,
+      "keys": [],
+      "frame": 590,
+      "pipe_to_step_ms": 23.021395000000666,
+      "base_command": [
+        0,
+        0,
+        0
+      ],
+      "observed": 24854.800000000745,
+      "key_to_send_ms": 103.39999999850988,
+      "key_to_ack_ms": 115.10000000149012,
+      "key_to_step_observed_ms": 175.30000000074506,
+      "key_to_view_timeline_ms": 231.60000000149012
+    },
+    {
+      "key": "t",
+      "down": true,
+      "seq": 216,
+      "keys": [
+        "t"
+      ],
+      "frame": 595,
+      "pipe_to_step_ms": 30.184876000006966,
+      "base_command": [
+        0,
+        0,
+        0
+      ],
+      "observed": 25004.300000000745,
+      "hold_ms": 86,
+      "key_to_send_ms": 0.8000000007450581,
+      "key_to_ack_ms": 46.100000001490116,
+      "key_to_step_observed_ms": 63.80000000074506,
+      "key_to_view_timeline_ms": 110.69999999925494
+    },
+    {
+      "key": "t",
+      "down": false,
+      "seq": 217,
+      "keys": [],
+      "frame": 598,
+      "pipe_to_step_ms": 30.87699299999258,
+      "base_command": [
+        0,
+        0,
+        0
+      ],
+      "observed": 25122.199999999255,
+      "key_to_send_ms": 12.800000000745058,
+      "key_to_ack_ms": 24.699999999254942,
+      "key_to_step_observed_ms": 95.69999999925494,
+      "key_to_view_timeline_ms": 108.89999999850988
+    },
+    {
+      "key": "w",
+      "down": true,
+      "hold_ms": 86.30000000074506
+    },
+    {
+      "key": "w",
+      "down": false,
+      "seq": 222,
+      "keys": [],
+      "frame": 609,
+      "pipe_to_step_ms": 33.77950500001248,
+      "base_command": [
+        0,
+        0,
+        0
+      ],
+      "observed": 25451.5,
+      "key_to_send_ms": 1.699999999254942,
+      "key_to_ack_ms": 50.600000001490116,
+      "key_to_step_observed_ms": 53.80000000074506,
+      "key_to_view_timeline_ms": 135.40000000223517
+    },
+    {
+      "key": "g",
+      "down": true,
+      "seq": 225,
+      "keys": [
+        "g"
+      ],
+      "frame": 617,
+      "pipe_to_step_ms": 33.91665499999874,
+      "base_command": [
+        0,
+        0,
+        0
+      ],
+      "observed": 25739.10000000149,
+      "hold_ms": 88.30000000074506,
+      "key_to_send_ms": 1.8999999985098839,
+      "key_to_ack_ms": 53,
+      "key_to_step_observed_ms": 75.10000000149012,
+      "key_to_view_timeline_ms": 126.60000000149012
+    },
+    {
+      "key": "g",
+      "down": false,
+      "seq": 226,
+      "keys": [],
+      "frame": 619,
+      "pipe_to_step_ms": 3.4688369999997803,
+      "base_command": [
+        0,
+        0,
+        0
+      ],
+      "observed": 25812.5,
+      "key_to_send_ms": 12,
+      "key_to_ack_ms": 38.399999998509884,
+      "key_to_step_observed_ms": 60.19999999925494,
+      "key_to_view_timeline_ms": 99.59999999776483
+    },
+    {
+      "key": "s",
+      "down": true,
+      "seq": 229,
+      "keys": [
+        "s"
+      ],
+      "frame": 628,
+      "pipe_to_step_ms": 21.639148999994973,
+      "base_command": [
+        -0.04,
+        0,
+        0
+      ],
+      "observed": 26119.199999999255,
+      "hold_ms": 97.69999999925494,
+      "key_to_send_ms": 8.600000001490116,
+      "key_to_ack_ms": 25.699999999254942,
+      "key_to_step_observed_ms": 82.5,
+      "key_to_view_timeline_ms": 147.80000000074506
+    },
+    {
+      "key": "s",
+      "down": false,
+      "seq": 231,
+      "keys": [],
+      "frame": 631,
+      "pipe_to_step_ms": 30.96185900000137,
+      "base_command": [
+        0,
+        0,
+        0
+      ],
+      "observed": 26187.89999999851,
+      "key_to_send_ms": 0.4000000022351742,
+      "key_to_ack_ms": 50.20000000298023,
+      "key_to_step_observed_ms": 53.5,
+      "key_to_view_timeline_ms": 127.10000000149012
+    },
+    {
+      "key": "t",
+      "down": true,
+      "seq": 234,
+      "keys": [
+        "t"
+      ],
+      "frame": 639,
+      "pipe_to_step_ms": 32.32943499999408,
+      "base_command": [
+        0,
+        0,
+        0
+      ],
+      "observed": 26457.60000000149,
+      "hold_ms": 90.5,
+      "key_to_send_ms": 4.800000000745058,
+      "key_to_ack_ms": 53.100000001490116,
+      "key_to_step_observed_ms": 61.100000001490116,
+      "key_to_view_timeline_ms": 116
+    },
+    {
+      "key": "t",
+      "down": false,
+      "seq": 236,
+      "keys": [],
+      "frame": 644,
+      "pipe_to_step_ms": 22.39996999999505,
+      "base_command": [
+        0,
+        0,
+        0
+      ],
+      "observed": 26649.60000000149,
+      "key_to_send_ms": 89.19999999925494,
+      "key_to_ack_ms": 103.5,
+      "key_to_step_observed_ms": 162.60000000149012,
+      "key_to_view_timeline_ms": 175.19999999925494
+    },
+    {
+      "key": "w",
+      "down": true,
+      "hold_ms": 93.5
+    },
+    {
+      "key": "w",
+      "down": false,
+      "seq": 239,
+      "keys": [],
+      "frame": 652,
+      "pipe_to_step_ms": 18.00052500000504,
+      "base_command": [
+        0,
+        0,
+        0
+      ],
+      "observed": 26912.5,
+      "key_to_send_ms": 1,
+      "key_to_ack_ms": 10.200000002980232,
+      "key_to_step_observed_ms": 65.10000000149012,
+      "key_to_view_timeline_ms": 65
+    },
+    {
+      "key": "g",
+      "down": true,
+      "hold_ms": 86.39999999850988
+    },
+    {
+      "key": "g",
+      "down": false,
+      "seq": 244,
+      "keys": [],
+      "frame": 665,
+      "pipe_to_step_ms": 25.468735000004017,
+      "base_command": [
+        0,
+        0,
+        0
+      ],
+      "observed": 27319,
+      "key_to_send_ms": 72.90000000223517,
+      "key_to_ack_ms": 116.19999999925494,
+      "key_to_step_observed_ms": 120.30000000074506,
+      "key_to_view_timeline_ms": 184.80000000074506
+    },
+    {
+      "key": "s",
+      "down": true,
+      "seq": 246,
+      "keys": [
+        "s"
+      ],
+      "frame": 671,
+      "pipe_to_step_ms": 32.29459499999621,
+      "base_command": [
+        -0.04,
+        0,
+        0
+      ],
+      "observed": 27527.39999999851,
+      "hold_ms": 89.10000000149012,
+      "key_to_send_ms": 3.100000001490116,
+      "key_to_ack_ms": 54,
+      "key_to_step_observed_ms": 63.69999999925494,
+      "key_to_view_timeline_ms": 162.10000000149012
+    },
+    {
+      "key": "s",
+      "down": false,
+      "seq": 247,
+      "keys": [],
+      "frame": 674,
+      "pipe_to_step_ms": 32.94277599999873,
+      "base_command": [
+        0,
+        0,
+        0
+      ],
+      "observed": 27656.699999999255,
+      "key_to_send_ms": 12.599999997764826,
+      "key_to_ack_ms": 40,
+      "key_to_step_observed_ms": 103.89999999850988,
+      "key_to_view_timeline_ms": 159.5
+    },
+    {
+      "key": "t",
+      "down": true,
+      "seq": 250,
+      "keys": [
+        "t"
+      ],
+      "frame": 682,
+      "pipe_to_step_ms": 23.128822999993304,
+      "base_command": [
+        0,
+        0,
+        0
+      ],
+      "observed": 27916,
+      "hold_ms": 94,
+      "key_to_send_ms": 7.299999997019768,
+      "key_to_ack_ms": 17.699999999254942,
+      "key_to_step_observed_ms": 81.39999999850988,
+      "key_to_view_timeline_ms": 109.5
+    },
+    {
+      "key": "t",
+      "down": false,
+      "seq": 252,
+      "keys": [],
+      "frame": 684,
+      "pipe_to_step_ms": 2.444820000008008,
+      "base_command": [
+        0,
+        0,
+        0
+      ],
+      "observed": 27985.89999999851,
+      "key_to_send_ms": 0.5,
+      "key_to_ack_ms": 6.599999997764826,
+      "key_to_step_observed_ms": 57.29999999701977,
+      "key_to_view_timeline_ms": 116.79999999701977
+    },
+    {
+      "key": "w",
+      "down": true,
+      "hold_ms": 83.79999999701977
+    },
+    {
+      "key": "w",
+      "down": false,
+      "seq": 257,
+      "keys": [],
+      "frame": 698,
+      "pipe_to_step_ms": 17.17087200000833,
+      "base_command": [
+        0,
+        0,
+        0
+      ],
+      "observed": 28450.60000000149,
+      "key_to_send_ms": 104.90000000223517,
+      "key_to_ack_ms": 118.70000000298023,
+      "key_to_step_observed_ms": 174.70000000298023,
+      "key_to_view_timeline_ms": 168
+    },
+    {
+      "key": "g",
+      "down": true,
+      "seq": 259,
+      "keys": [
+        "g"
+      ],
+      "frame": 703,
+      "pipe_to_step_ms": 17.424609999991958,
+      "base_command": [
+        0,
+        0,
+        0
+      ],
+      "observed": 28587.300000000745,
+      "hold_ms": 89,
+      "key_to_send_ms": 0.30000000074505806,
+      "key_to_ack_ms": 38.600000001490116,
+      "key_to_step_observed_ms": 41.600000001490116,
+      "key_to_view_timeline_ms": 110.60000000149012
+    },
+    {
+      "key": "g",
+      "down": false,
+      "seq": 260,
+      "keys": [],
+      "frame": 706,
+      "pipe_to_step_ms": 21.915640999992547,
+      "base_command": [
+        0,
+        0,
+        0
+      ],
+      "observed": 28716,
+      "key_to_send_ms": 8,
+      "key_to_ack_ms": 21.800000000745058,
+      "key_to_step_observed_ms": 81.30000000074506,
+      "key_to_view_timeline_ms": 104.10000000149012
+    },
+    {
+      "key": "s",
+      "down": true,
+      "hold_ms": 85.30000000074506
+    },
+    {
+      "key": "s",
+      "down": false,
+      "seq": 265,
+      "keys": [],
+      "frame": 716,
+      "pipe_to_step_ms": 2.33072400000367,
+      "base_command": [
+        0,
+        0,
+        0
+      ],
+      "observed": 29057.300000000745,
+      "key_to_send_ms": 3.300000000745058,
+      "key_to_ack_ms": 13.199999999254942,
+      "key_to_step_observed_ms": 65.80000000074506,
+      "key_to_view_timeline_ms": 66.69999999925494
+    },
+    {
+      "key": "t",
+      "down": true,
+      "seq": 268,
+      "keys": [
+        "t"
+      ],
+      "frame": 725,
+      "pipe_to_step_ms": 29.425944000010418,
+      "base_command": [
+        0,
+        0,
+        0
+      ],
+      "observed": 29332.800000000745,
+      "hold_ms": 83.19999999925494,
+      "key_to_send_ms": 0.6999999992549419,
+      "key_to_ack_ms": 47.30000000074506,
+      "key_to_step_observed_ms": 67.80000000074506,
+      "key_to_view_timeline_ms": 120
+    },
+    {
+      "key": "t",
+      "down": false,
+      "seq": 269,
+      "keys": [],
+      "frame": 727,
+      "pipe_to_step_ms": 4.641026000001602,
+      "base_command": [
+        0,
+        0,
+        0
+      ],
+      "observed": 29413.800000000745,
+      "key_to_send_ms": 10.900000002235174,
+      "key_to_ack_ms": 39.100000001490116,
+      "key_to_step_observed_ms": 65.60000000149012,
+      "key_to_view_timeline_ms": 113.30000000074506
+    }
+  ]
+}

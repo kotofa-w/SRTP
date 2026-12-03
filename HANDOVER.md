@@ -1,29 +1,31 @@
 # SRTP 项目接手
 
-更新日期：2026-12-02（Asia/Hong_Kong）
+更新日期：2026-12-03（Asia/Hong_Kong）
 
 ## 从这里接手
 
-先读 [项目目标](01_PROJECT.md) 与 [当前状态](02_STATUS.md)。当前 Windows 实验台为版本 10。单窗采集、逐回合回看、审核与批量导出已有验收，GPU 训练有既有选集的验收记录。
+当前 Windows 实验台为 **V12**。先读 [项目目标](01_PROJECT.md) 和 [当前状态](02_STATUS.md)，按 [开发说明](docs/DEVELOPMENT.md#srtp-实验台) 操作。
 
-1. 在 Windows 文件资源管理器双击 [启动SRTP实验台.cmd](scripts/启动SRTP实验台.cmd)。若旧版还在运行，先保存录制、关闭仿真并退出旧版。进入「采集」后使用画面旁固定的主操作位，红色停轮按钮独立。
-2. 「键位图」展示键盘和 Xbox One。键盘用 WASD 平移、Q/E 转向，方向键或 Y/H 升降肩部，U/J 升降肘，I/K 升降腕。Xbox One 按住 LB 使能运动，十字键左右转向或旋腕，右杆在取控后直接操作固定中心视角。取控时拦截页面滚动，Esc 释放后恢复。连接、回中与机械臂模式详见 [手柄说明](docs/DEVELOPMENT.md#xbox-one-手柄)。
-3. 「停止并保存」后可复位并录下一段，也可在最新回执标记、排除重录或直接进入回看。「结束采集并回看」会在确认并保存当前段后打开原先选中的回合。
-4. 在「审核与导出」查看计数，导出全部保留回合或自定义选集。选集可直接进入训练和「实验与结果」。独立 WSLg 试采位于「高级操作」。详细操作见 [开发说明](docs/DEVELOPMENT.md#srtp-实验台)。
+1. 在 Windows 文件资源管理器双击 [启动SRTP实验台.cmd](scripts/启动SRTP实验台.cmd)。若旧版仍在运行，先保存录制、关闭仿真并退出旧版。进入「采集」，等待画面更新后取控。
+2. 在「键位图」查看键盘和 Xbox One 操作。模拟手柄已核对 LB 使能、松开 LB 后切回键盘、右杆固定视角及断连停轮。画面停止更新或比最近的发布状态落后超过 30 个仿真步时，页面撤控。刷新会重连同一运行中的仿真，画面追上后手动取控。[手柄说明](docs/DEVELOPMENT.md#xbox-one-手柄) · [撤控与重连验收](evidence/lekiwi/live-preview-control-20261203.json)
+3. 停止并保存后，可复位录下一段、排除重录或回看。「审核与导出」汇总保留与排除，支持自定义选集。结果表显示原回合标签及训练或验证归属。[审核与训练说明](docs/DEVELOPMENT.md#回看审核与训练)
+
+## V12 已验证
+
+- Windows 网页查看器固定为 Rerun WebViewer 0.39.0，WSL 发布端与 SDK 为 Rerun 0.26.2。服务端预览缓存 16 MB，实时查看器内存限额为 600 MB。正式 V12 验证旧 RRD、模拟手柄和同一仿真刷新后恢复。持续录制 7 分 50 秒，保存并回读 14,748 帧，采样时画面最多落后 2 个仿真步。[网页与持续录制验收](evidence/lekiwi/rerun-webviewer-v12-20261203.json)
+- 全量实验目录用 10 秒缓存。本台保存立即失效，外部改动在到期后重新发现。39 条记录和 35 条轨迹的真实目录，缓存命中中位 3.1 毫秒，到期重读仍约 1.5–1.6 秒。[接口取样](evidence/lekiwi/experiment-desk-state-cache-20261203.json)
+- 已有选集 `20261202-152634-ca34b7c1` 保留两段，共 226 帧，RTX 5060 完成 200 步训练，模型重载误差为 0。68 帧为验证集，158 帧为训练集。两段均未达到暂定推物条件。原导出和原轨迹已逐项核对哈希。[训练验收](evidence/lekiwi/experiment-desk-training-20261203.json)
 
 ## 待验证与恢复入口
 
-1. 先用实体 Xbox One 接入 Windows，确认 USB／蓝牙的标准映射、回中、右杆视角和拔出停轮，再做真人试采。
-2. 若长时间混用键盘和手柄时出现无动作或超时，先保留当时页面提示与 `/api/live` 状态，再对照 `scripts/check-experiment-desk-live.cjs` 的 `SRTP_DESK_GAMEPAD=1` 分支。现有证据为长组合回归曾失效，单独键盘及手柄切回键盘的定向复测通过。[历史](03_HISTORY.md#2026-12-02--机械臂升降与取控滚动校正) · [验收](evidence/lekiwi/vertical-controls-20261202.json)
-3. 如需复验导出或结果入口，优先检查现有 226 帧选集。策略闭环与示范质量安排在真人样本复核后。
+1. 优先在临时实例对较低的网页内存限额做压力验证，观察实际发生回收后的画面、时间轴和取控。本轮持续录制未触发 600 MB 级别的回收。恢复要求和上次测试进程状态见 [续跑断点](02_STATUS.md#2026-12-03-挂机断点)。
+2. 实体 Xbox One 的 USB／蓝牙标准映射、回中、拔出停轮以及真人持续操控仍待实测。遇到无动作或画面卡顿时，保留页面提示、`/api/live` 的发布帧与页面已见帧，并参照现有测试入口。[开发验收入口](docs/DEVELOPMENT.md#srtp-实验台)
+3. 人工示范质量、策略闭环成功率、持续接触和一次转向任务仍未验收。已有 226 帧选集可用于复查结果页，原选集已评价训练。
 
-## 运行与证据
+## 运行与数据
 
-- [界面改进方案](docs/EXPERIMENT_DESK_UI_PLAN.md)两阶段均已完成。采集会话 `live-2a0301446dad` 的第 1、3 段已导出为选集 `20261202-152634-ca34b7c1`，共 226 帧且回读一致。新选集可用于检查工作流，两段均为自动验收样本。[采集验收](evidence/lekiwi/experiment-desk-ui-20261202/acceptance.json) · [审核验收](evidence/lekiwi/experiment-desk-review-ui-20261202/acceptance.json)
-- 环境为 Windows Python 3、WSL Ubuntu 24.04、MuJoCo 3.3.6、LeRobot 0.4.0 和 Rerun 0.26.2。上游与虚拟环境在 WSL 的 `~/projects/lekiwi`。项目扩展通过 `scripts/run-lekiwi.sh` 同步到 WSL；运行数据、模型和报告位于 `~/projects/srtp-lekiwi/runs/experiment-desk/`。
-- 浏览器自动按键在同一个 MuJoCo 实例录完三段，验证了松键、失焦、断线和画面冻结保护。审核选集 `20261126-014834-1c65df52` 导出第 1、3 段，共 75 帧，复用该 LeRobot 数据完成 RTX 5060 的 200 步行为克隆。两条验收轨迹均未达到暂定推物条件。 [单窗验收](evidence/lekiwi/experiment-desk-live-20261126/acceptance.json) · [导出验收](evidence/lekiwi/experiment-desk-review-20261126/acceptance.json) · [训练验收](evidence/lekiwi/experiment-desk-review-20261126/training-acceptance.json)
-- 本轮独立验收实例均已退出。私有 `main` 保存源码、操作说明、截图和小型验收记录。WSL 运行数据、模型及本地查看器缓存位于原机。异机接手先核对环境，使用同一选集时从原机迁移数据。[环境说明](docs/ENVIRONMENT.md)
-- 策略闭环成功率、持续接触、一次转向任务、人工示范质量和实物验证尚无验收结论。开发记录见 [项目历史](03_HISTORY.md)，本机工作区导航见 [文件索引](04_FILE_INDEX.md)。
+- 环境为 Windows Python 3、WSL Ubuntu 24.04、MuJoCo 3.3.6 和 LeRobot 0.4.0。WSL 上游与虚拟环境位于 `~/projects/lekiwi`，项目扩展通过 `scripts/run-lekiwi.sh` 同步。配置步骤见 [环境说明](docs/ENVIRONMENT.md)。
+- 私有 `main` 备份源码、说明和小型验收证据。运行轨迹、选集、模型及报告位于原机 WSL 的 `~/projects/srtp-lekiwi/runs/experiment-desk/`。本地专用探针、完整日志与网页资源缓存位于 `work/experiment-desk-runtime/`。异机复用现有选集需要从原机迁移对应数据。 [项目历史](03_HISTORY.md) · [文件索引](04_FILE_INDEX.md)
 
 ## 汉化专项历史交接
 

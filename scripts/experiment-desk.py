@@ -8,6 +8,7 @@ import re
 import socket
 import subprocess
 import threading
+import time
 import uuid
 import webbrowser
 from datetime import datetime
@@ -28,7 +29,8 @@ DISTRO = "Ubuntu-24.04"
 HOST = "127.0.0.1"
 PORT = 48766
 IDENTITY = str(SCRIPTS)
-DESK_VERSION = 10
+DESK_VERSION = 12
+STATE_CACHE_TTL = 10
 DEFAULTS = dict(target_distance=0.05, lateral_tolerance=0.02, seed=0,
                 trial_seconds=30)
 OUTPUT_LABELS = {
@@ -84,6 +86,7 @@ class Desk:
         self.root = self.runs / "experiment-desk"
         self.root.mkdir(exist_ok=True)
         self.lock = threading.RLock()
+        self._directory_snapshot = None
         self.active = None
         self.last_closed_live = {}
         self.closing = False
@@ -153,6 +156,7 @@ class Desk:
             temporary.write_text(json.dumps(record, ensure_ascii=False, indent=2),
                                  encoding="utf-8")
             temporary.replace(path)
+            self._directory_snapshot = None
             if record.get("review_export") or record.get("live_session_id"):
                 self.review.cached = None
 
@@ -200,19 +204,31 @@ class Desk:
     def state(self):
         """List finished trajectories and newest-first experiment records."""
         with self.lock:
-            records = []
-            for path in sorted(self.root.glob("*/record.json"), reverse=True):
-                if not RECORD_ID.fullmatch(path.parent.name):
-                    continue
-                record = load_json(path)
-                active_capture = self.live_capture and self.live_capture[0]["id"]
-                if (record["status"] == "running"
-                        and record["id"] not in (self.active, active_capture)):
-                    record.update(status="interrupted", error="上次运行中断，可继续。")
-                record["artifacts"] = list(self.artifacts(record))
-                records.append(record)
+            if self._directory_snapshot is None or time.monotonic() >= self._directory_snapshot[0]:
+                records = []
+                for path in sorted(self.root.glob("*/record.json"), reverse=True):
+                    if not RECORD_ID.fullmatch(path.parent.name):
+                        continue
+                    record = load_json(path)
+                    record["artifacts"] = list(self.artifacts(record))
+                    records.append(record)
+                trajectories = list(self.trajectories())
+                self._directory_snapshot = time.monotonic() + STATE_CACHE_TTL, records, trajectories
+
+            _, records, trajectories = self._directory_snapshot
+            live_capture = self.live_capture
+            active_capture = live_capture and live_capture[0]["id"]
+            current_records = []
+            for record in records:
+                if record["status"] == "running":
+                    if record["id"] == self.active:
+                        # A step can create its run log after saving its manifest.
+                        record = dict(record, artifacts=list(self.artifacts(record)))
+                    elif record["id"] != active_capture:
+                        record = dict(record, status="interrupted", error="上次运行中断，可继续。")
+                current_records.append(record)
             return {"busy": self.active is not None or self.live_active(), "error": None,
-                    "trajectories": list(self.trajectories()), "records": records}
+                    "trajectories": trajectories, "records": current_records}
 
     def live_active(self):
         """Prevent another CLI task from modifying the shared runtime during capture."""
@@ -644,7 +660,7 @@ class RequestHandler(BaseHTTPRequestHandler):
                     copyfileobj(data, self.wfile)
             else:
                 self.send_json({"error": "入口不存在。"}, HTTPStatus.NOT_FOUND)
-        except (BrokenPipeError, ConnectionResetError):
+        except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
             return
         except (FileNotFoundError, ValueError):
             self.send_json({"error": "记录或产物不可用。"}, HTTPStatus.NOT_FOUND)

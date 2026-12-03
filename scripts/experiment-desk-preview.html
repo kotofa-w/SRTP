@@ -24,7 +24,8 @@ try {
   }
   const viewer = new WebViewer();
   await viewer.start(source, document.body, {
-    width:'100%', height:'100%', hide_welcome_screen:true,
+    width:'100%', height:'100%', hide_welcome_screen:true, check_for_updates_on_startup:false,
+    ...(!record && {memory_limit:'600MB'}),
   });
   for(const panel of record ? ['top','blueprint','selection'] : ['top','blueprint','selection','time']){
     viewer.override_panel_state(panel, 'hidden');

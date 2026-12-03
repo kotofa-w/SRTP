@@ -1,0 +1,584 @@
+{
+  "comparison": "Headed Edge 158 and WSL MuJoCo, 120 seconds before page reload, 30 seconds after. Two otherwise identical source snapshots.",
+  "cache_64mb": {
+    "start": {
+      "event": "start",
+      "session": "live-5c2f57518029",
+      "browser": "158.0.4370.45",
+      "headless": false,
+      "warmup_seconds": 120,
+      "refresh_seconds": 30,
+      "state_poll_ms": 300,
+      "viewer_sample_ms": 50
+    },
+    "summary": {
+      "event": "summary",
+      "session": "live-5c2f57518029",
+      "steps_per_sim_second": 30,
+      "published_frames_around_reload": [
+        3922,
+        3934,
+        4890
+      ],
+      "control_after_catchup": {
+        "event": "control_after_catchup",
+        "stable_from_ms": 21325,
+        "requested_ms": 21939,
+        "acquired_at_ms": 22021,
+        "acquire_ms": 82
+      },
+      "first_viewer_sample_ms": 809.699951171875,
+      "first_near_realtime_ms": 21321.099853515625,
+      "before_reload_last_10s": {
+        "samples": 33,
+        "aligned": 33,
+        "alignment_skew_ms": {
+          "min": 1.199951171875,
+          "p50": 26.2998046875,
+          "p95": 64,
+          "max": 64.099853515625
+        },
+        "published_to_max_steps": {
+          "min": -2,
+          "p50": 0,
+          "p95": 28,
+          "max": 30
+        },
+        "max_to_current_steps": {
+          "min": 0,
+          "p50": 0,
+          "p95": 2,
+          "max": 2
+        },
+        "published_to_current_steps": {
+          "min": -2,
+          "p50": 0,
+          "p95": 28,
+          "max": 30
+        },
+        "sampled_current_update_gaps_ms": {
+          "min": 50.2998046875,
+          "p50": 64.10009765625,
+          "p95": 132.699951171875,
+          "max": 158.39990234375
+        }
+      },
+      "after_reload_first_5s": {
+        "samples": 13,
+        "aligned": 11,
+        "alignment_skew_ms": {
+          "min": 0.599853515625,
+          "p50": 39.2001953125,
+          "p95": 108.7001953125,
+          "max": 108.7001953125
+        },
+        "published_to_max_steps": {
+          "min": 2964,
+          "p50": 3204,
+          "p95": 3598,
+          "max": 3598
+        },
+        "max_to_current_steps": {
+          "min": 2,
+          "p50": 6,
+          "p95": 8,
+          "max": 8
+        },
+        "published_to_current_steps": {
+          "min": 2970,
+          "p50": 3206,
+          "p95": 3606,
+          "max": 3606
+        },
+        "sampled_current_update_gaps_ms": {
+          "min": 51.099853515625,
+          "p50": 62,
+          "p95": 75.699951171875,
+          "max": 798.10009765625
+        }
+      },
+      "after_first_near_5s": {
+        "samples": 17,
+        "aligned": 17,
+        "alignment_skew_ms": {
+          "min": 1.5,
+          "p50": 38.60009765625,
+          "p95": 58,
+          "max": 58
+        },
+        "published_to_max_steps": {
+          "min": -2,
+          "p50": 2,
+          "p95": 26,
+          "max": 26
+        },
+        "max_to_current_steps": {
+          "min": 0,
+          "p50": 0,
+          "p95": 4,
+          "max": 4
+        },
+        "published_to_current_steps": {
+          "min": -2,
+          "p50": 4,
+          "p95": 28,
+          "max": 28
+        },
+        "sampled_current_update_gaps_ms": {
+          "min": 50.099853515625,
+          "p50": 63.2998046875,
+          "p95": 138.699951171875,
+          "max": 163.699951171875
+        }
+      },
+      "after_reload_last_10s": {
+        "samples": 33,
+        "aligned": 33,
+        "alignment_skew_ms": {
+          "min": 1.2001953125,
+          "p50": 31.800048828125,
+          "p95": 58,
+          "max": 61
+        },
+        "published_to_max_steps": {
+          "min": -4,
+          "p50": 0,
+          "p95": 224,
+          "max": 288
+        },
+        "max_to_current_steps": {
+          "min": 0,
+          "p50": 0,
+          "p95": 4,
+          "max": 4
+        },
+        "published_to_current_steps": {
+          "min": -4,
+          "p50": 2,
+          "p95": 228,
+          "max": 292
+        },
+        "sampled_current_update_gaps_ms": {
+          "min": 50.099853515625,
+          "p50": 62.89990234375,
+          "p95": 130.2998046875,
+          "max": 163.699951171875
+        }
+      }
+    },
+    "clean_shutdown": {
+      "event": "clean_shutdown"
+    }
+  },
+  "cache_16mb": {
+    "start": {
+      "event": "start",
+      "session": "live-71077454d9d0",
+      "browser": "158.0.4370.45",
+      "headless": false,
+      "warmup_seconds": 120,
+      "refresh_seconds": 30,
+      "state_poll_ms": 300,
+      "viewer_sample_ms": 50
+    },
+    "summary": {
+      "event": "summary",
+      "session": "live-71077454d9d0",
+      "steps_per_sim_second": 30,
+      "published_frames_around_reload": [
+        3930,
+        3942,
+        4912
+      ],
+      "control_after_catchup": {
+        "event": "control_after_catchup",
+        "stable_from_ms": 4609,
+        "requested_ms": 5222,
+        "acquired_at_ms": 5400,
+        "acquire_ms": 178
+      },
+      "first_viewer_sample_ms": 681.5,
+      "first_near_realtime_ms": 4583.099853515625,
+      "before_reload_last_10s": {
+        "samples": 33,
+        "aligned": 33,
+        "alignment_skew_ms": {
+          "min": 0.900146484375,
+          "p50": 25.300048828125,
+          "p95": 56,
+          "max": 58.300048828125
+        },
+        "published_to_max_steps": {
+          "min": -2,
+          "p50": 0,
+          "p95": 18,
+          "max": 18
+        },
+        "max_to_current_steps": {
+          "min": 0,
+          "p50": 0,
+          "p95": 2,
+          "max": 4
+        },
+        "published_to_current_steps": {
+          "min": -2,
+          "p50": 0,
+          "p95": 18,
+          "max": 18
+        },
+        "sampled_current_update_gaps_ms": {
+          "min": 50.199951171875,
+          "p50": 64.699951171875,
+          "p95": 126.2001953125,
+          "max": 145.5
+        }
+      },
+      "after_reload_first_5s": {
+        "samples": 17,
+        "aligned": 15,
+        "alignment_skew_ms": {
+          "min": 0.800048828125,
+          "p50": 19.400146484375,
+          "p95": 46.2001953125,
+          "max": 46.2001953125
+        },
+        "published_to_max_steps": {
+          "min": 0,
+          "p50": 268,
+          "p95": 614,
+          "max": 614
+        },
+        "max_to_current_steps": {
+          "min": 0,
+          "p50": 2,
+          "p95": 8,
+          "max": 8
+        },
+        "published_to_current_steps": {
+          "min": 0,
+          "p50": 270,
+          "p95": 622,
+          "max": 622
+        },
+        "sampled_current_update_gaps_ms": {
+          "min": 50.099853515625,
+          "p50": 62.800048828125,
+          "p95": 83.800048828125,
+          "max": 288
+        }
+      },
+      "after_first_near_5s": {
+        "samples": 17,
+        "aligned": 17,
+        "alignment_skew_ms": {
+          "min": 0.2998046875,
+          "p50": 36,
+          "p95": 61.7001953125,
+          "max": 61.7001953125
+        },
+        "published_to_max_steps": {
+          "min": -2,
+          "p50": 0,
+          "p95": 8,
+          "max": 8
+        },
+        "max_to_current_steps": {
+          "min": 0,
+          "p50": 0,
+          "p95": 4,
+          "max": 4
+        },
+        "published_to_current_steps": {
+          "min": -2,
+          "p50": 0,
+          "p95": 12,
+          "max": 12
+        },
+        "sampled_current_update_gaps_ms": {
+          "min": 50,
+          "p50": 62.60009765625,
+          "p95": 126.300048828125,
+          "max": 128.60009765625
+        }
+      },
+      "after_reload_last_10s": {
+        "samples": 33,
+        "aligned": 33,
+        "alignment_skew_ms": {
+          "min": 0.10009765625,
+          "p50": 29.900146484375,
+          "p95": 63.60009765625,
+          "max": 66.2001953125
+        },
+        "published_to_max_steps": {
+          "min": -4,
+          "p50": 0,
+          "p95": 16,
+          "max": 16
+        },
+        "max_to_current_steps": {
+          "min": 0,
+          "p50": 0,
+          "p95": 2,
+          "max": 2
+        },
+        "published_to_current_steps": {
+          "min": -4,
+          "p50": 0,
+          "p95": 16,
+          "max": 18
+        },
+        "sampled_current_update_gaps_ms": {
+          "min": 50.199951171875,
+          "p50": 64.60009765625,
+          "p95": 127.39990234375,
+          "max": 150.10009765625
+        }
+      }
+    },
+    "clean_shutdown": {
+      "event": "clean_shutdown"
+    }
+  },
+  "gamepad_and_recording": {
+    "session": "live-5742ff48f972",
+    "inputs": "simulated standard Xbox gamepad against real WSL simulation",
+    "initial_neutral_guard": true,
+    "lb_required": true,
+    "base_forward_sideways_yaw": true,
+    "immediate_lb_to_keyboard_handoff": true,
+    "lb_blocks_keyboard_without_replay": true,
+    "keyboard_yaw_aliases": true,
+    "keyboard_shoulder_arrow": true,
+    "dpad_base_yaw": true,
+    "keyboard_vertical_directions": true,
+    "control_blocks_keyboard_scroll": true,
+    "control_blocks_mouse_scroll": true,
+    "scroll_restored_after_escape": true,
+    "camera_without_lb": true,
+    "camera_pitch_stick_up_positive": true,
+    "camera_fixed_pivot": true,
+    "left_stick_shoulder_y": true,
+    "camera_mode_switch_no_robot_motion": true,
+    "camera_samples": [
+      {
+        "label": "Right stick without LB must move camera right and up",
+        "before": {
+          "pivot": [
+            0.22491715850349897,
+            4.852068862042906e-07,
+            0.021000000000000005
+          ],
+          "yaw_deg": 0,
+          "pitch_deg": 0
+        },
+        "after": {
+          "pivot": [
+            0.22491715850349897,
+            4.852068862042906e-07,
+            0.021000000000000005
+          ],
+          "yaw_deg": 24.5,
+          "pitch_deg": 14.700000000000003
+        }
+      },
+      {
+        "label": "Stick down must lower camera pitch",
+        "before": {
+          "pivot": [
+            0.22491715850349897,
+            4.852068862042906e-07,
+            0.021000000000000005
+          ],
+          "yaw_deg": 24.5,
+          "pitch_deg": 14.700000000000003
+        },
+        "after": {
+          "pivot": [
+            0.22491715850349897,
+            4.852068862042906e-07,
+            0.021000000000000005
+          ],
+          "yaw_deg": 26.25,
+          "pitch_deg": 5.130000000000006
+        }
+      },
+      {
+        "label": "Camera must move in base mode without robot motion",
+        "before": {
+          "pivot": [
+            0.22491715850349897,
+            4.852068862042906e-07,
+            0.021000000000000005
+          ],
+          "yaw_deg": 26.25,
+          "pitch_deg": 1.590000000000007
+        },
+        "after": {
+          "pivot": [
+            0.22491715850349897,
+            4.852068862042906e-07,
+            0.021000000000000005
+          ],
+          "yaw_deg": 5.25,
+          "pitch_deg": 14.190000000000008
+        }
+      },
+      {
+        "label": "Changing to arm mode must preserve camera-only motion",
+        "before": {
+          "pivot": [
+            0.22491715850349897,
+            4.852068862042906e-07,
+            0.021000000000000005
+          ],
+          "yaw_deg": 5.25,
+          "pitch_deg": 14.190000000000008
+        },
+        "after": {
+          "pivot": [
+            0.22491715850349897,
+            4.852068862042906e-07,
+            0.021000000000000005
+          ],
+          "yaw_deg": 29.75,
+          "pitch_deg": -2.900000000000003
+        }
+      },
+      {
+        "label": "Changing back to base must preserve camera-only motion",
+        "before": {
+          "pivot": [
+            0.22491715850349897,
+            4.852068862042906e-07,
+            0.021000000000000005
+          ],
+          "yaw_deg": 29.75,
+          "pitch_deg": -2.900000000000003
+        },
+        "after": {
+          "pivot": [
+            0.22491715850349897,
+            4.852068862042906e-07,
+            0.021000000000000005
+          ],
+          "yaw_deg": 3.5,
+          "pitch_deg": 12.849999999999998
+        }
+      }
+    ],
+    "dpad_wrist_rotation": true,
+    "ya_elbow": true,
+    "dpad_wrist_flexion": true,
+    "mode_switch_neutral_guard": true,
+    "real_arm_motion": true,
+    "b_releases_control": true,
+    "disconnect_releases_control": true,
+    "no_automatic_reacquire": true,
+    "focus_releases_control": true,
+    "keymap_keyboard_and_xbox": true,
+    "keymap_focus_releases_control": true,
+    "keymap_narrow_view": true,
+    "records": [
+      {
+        "id": "20261203-090117-80f1b56c",
+        "source": "gamepad",
+        "trajectory": "experiment-desk/20261203-090117-80f1b56c/trial-20261203-0901-01/trajectory.npz",
+        "metadata": {
+          "scene": "push",
+          "input": "web-gamepad",
+          "termination": "stop_recording",
+          "operator_verified": false,
+          "input_event_count": 37,
+          "key_event_count": 0,
+          "gamepad_event_count": 18,
+          "initial_state": [
+            7.14114031740656e-07,
+            30.384927501404317,
+            10.76137981517512,
+            34.47744886122903,
+            -0.004597173934619654,
+            -3.5797587869587018e-06,
+            -1.2140178592667994e-07,
+            7.20558378914128e-10,
+            -1.0093115850388214e-06,
+            0.4498344407906595,
+            9.696921062146237e-07,
+            -0.06010775542021624,
+            -2.0318105822258015e-09,
+            1.6431981639331854e-12,
+            -1.4889311190810434e-05
+          ],
+          "final_base_velocity": [
+            -6.401477396134536e-10,
+            1.2019051017159112e-09,
+            -7.4577265237961165e-06
+          ],
+          "control_hz": 30,
+          "physics_timestep": 0.001,
+          "scope": "Input source only; human operation and demonstration quality require review."
+        },
+        "frames": 397
+      },
+      {
+        "id": "20261203-090130-88be0ae3",
+        "source": "keyboard-gamepad",
+        "trajectory": "experiment-desk/20261203-090130-88be0ae3/trial-20261203-0901-02/trajectory.npz",
+        "metadata": {
+          "scene": "push",
+          "input": "web-keyboard-gamepad",
+          "termination": "stop_recording",
+          "operator_verified": false,
+          "input_event_count": 24,
+          "key_event_count": 11,
+          "gamepad_event_count": 1,
+          "initial_state": [
+            0,
+            29.461823389999996,
+            10.32118446,
+            34.45842732,
+            0,
+            0,
+            -1.23783661520332e-07,
+            7.216661934308681e-10,
+            -5.668733633290453e-07,
+            0.4498344407906595,
+            9.696921062151504e-07,
+            -0.059,
+            0,
+            0,
+            0
+          ],
+          "final_base_velocity": [
+            1.661139230587525e-07,
+            -1.121530441652258e-07,
+            -8.872515321052028e-05
+          ],
+          "control_hz": 30,
+          "physics_timestep": 0.001,
+          "scope": "Input source only; human operation and demonstration quality require review."
+        },
+        "frames": 109
+      }
+    ],
+    "shutdown": true
+  },
+  "negative_observations": {
+    "synthetic_route_fulfill": "Two capture-guard attempts failed before taking control. Edge denied the synthetic iframe access to the loopback Rerun address space. Unmodified iframe gamepad test passed.",
+    "normal_http_initial_camera": "First visual attempt timed out waiting for camera motion before confirmed neutral. Second attempt rendered the default camera with no request failures, but new frames stopped reaching the viewer.",
+    "last_sample_second_visual": {
+      "elapsed_ms": 44824,
+      "published": 1572,
+      "display": {
+        "srtpRefreshSample": true,
+        "at": 1796260631478.4,
+        "max": 210,
+        "current": 206
+      },
+      "published_to_max": 1362,
+      "max_to_current": 4,
+      "published_to_current": 1366
+    },
+    "static_cache": "16 MB runs logged historical message eviction. No explicit static eviction warning was observed. Non-default camera preservation on reconnect is pending."
+  }
+}

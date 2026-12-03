@@ -303,8 +303,24 @@ async function checkGamepad(page, started, errors) {
   assert.ok(await page.locator('#live-control-zone[data-controlled=true]').count(),'Middle click released control');
   await pad([0,-.8,0,0],[4]);
   await waitFor('Gamepad path failed in mixed input segment',async()=> (await state()).base_command[0]>0);
-  await neutral();
-  await waitFor('Mixed segment LB release did not stop',async()=> zero(await state()));
+  await page.locator('#live-control-zone').evaluate(zone=>{
+    const press=(key,code,repeat=false)=>zone.dispatchEvent(new KeyboardEvent('keydown',
+      {key,code,repeat,bubbles:true,cancelable:true}));
+    if(!press('q','KeyQ')) throw new Error('Held LB did not block a fresh key');
+    const device=window.srtpTestGamepad;
+    // The release and new keydown happen before the next gamepad interval can run.
+    device.buttons[4]={pressed:false,touched:false,value:0};
+    device.axes=[0,0,0,0];
+    device.timestamp=performance.now();
+    if(!press('q','KeyQ',true)) throw new Error('Previously blocked key was replayed');
+    if(press('d','KeyD')) throw new Error('New key did not take over immediately after LB release');
+  });
+  await waitFor('Immediate LB-to-keyboard handoff did not move only sideways',async()=>{
+    const [forward,sideways,yaw]=(await state()).base_command;
+    return forward===0 && sideways<0 && yaw===0;
+  });
+  await page.locator('#live-control-zone').dispatchEvent('keyup',{key:'d',code:'KeyD'});
+  await waitFor('Handoff key release did not stop the base',async()=> zero(await state()));
   await page.keyboard.press('Escape');
   await stopped('Escape failed to release control');
   assert.notEqual(await iframe.evaluate(element=>getComputedStyle(element).pointerEvents),'none');
@@ -320,6 +336,7 @@ async function checkGamepad(page, started, errors) {
   await page.waitForFunction(()=>document.getElementById('connection').textContent.includes('已退出'));
   const evidence={session:started.id,inputs:'simulated standard Xbox gamepad against real WSL simulation',
     initial_neutral_guard:true,lb_required:true,base_forward_sideways_yaw:true,
+    immediate_lb_to_keyboard_handoff:true,lb_blocks_keyboard_without_replay:true,
     keyboard_yaw_aliases:true,keyboard_shoulder_arrow:true,dpad_base_yaw:true,keyboard_vertical_directions:true,
     control_blocks_keyboard_scroll:true,control_blocks_mouse_scroll:true,scroll_restored_after_escape:true,
     camera_without_lb:true,camera_pitch_stick_up_positive:true,camera_fixed_pivot:true,left_stick_shoulder_y:true,

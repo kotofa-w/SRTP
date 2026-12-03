@@ -1,0 +1,93 @@
+{
+  "counts": {
+    "records": 39,
+    "trajectories": 35
+  },
+  "review": {
+    "sessions": 12,
+    "records": 29,
+    "exports": 4
+  },
+  "baseline_25": {
+    "count": 25,
+    "min_ms": 1469.359,
+    "median_ms": 1517.523,
+    "p95_ms": 1655.051,
+    "max_ms": 1683.447
+  },
+  "cold_first_ms": 1629.149,
+  "hot_25": {
+    "count": 25,
+    "min_ms": 2.362,
+    "median_ms": 3.06,
+    "p95_ms": 6.084,
+    "max_ms": 8.297
+  },
+  "natural": [
+    {
+      "start_ms": 2099.9,
+      "complete_ms": 5.016,
+      "phase": "hot"
+    },
+    {
+      "start_ms": 4100.0,
+      "complete_ms": 3.366,
+      "phase": "hot"
+    },
+    {
+      "start_ms": 6101.0,
+      "complete_ms": 4.204,
+      "phase": "hot"
+    },
+    {
+      "start_ms": 8099.8,
+      "complete_ms": 3.497,
+      "phase": "hot"
+    },
+    {
+      "start_ms": 10101.3,
+      "complete_ms": 1502.045,
+      "phase": "cold"
+    },
+    {
+      "start_ms": 12099.1,
+      "complete_ms": 3.416,
+      "phase": "hot"
+    },
+    {
+      "start_ms": 14099.2,
+      "complete_ms": 4.124,
+      "phase": "hot"
+    },
+    {
+      "start_ms": 16099.7,
+      "complete_ms": 3.38,
+      "phase": "hot"
+    },
+    {
+      "start_ms": 18099.6,
+      "complete_ms": 4.238,
+      "phase": "hot"
+    },
+    {
+      "start_ms": 20100.1,
+      "complete_ms": 7.379,
+      "phase": "hot"
+    },
+    {
+      "start_ms": 22100.1,
+      "complete_ms": 1579.562,
+      "phase": "cold"
+    }
+  ],
+  "natural_11": {
+    "count": 11,
+    "min_ms": 3.366,
+    "median_ms": 4.204,
+    "p95_ms": 1579.562,
+    "max_ms": 1579.562
+  },
+  "payload_bytes": 140453,
+  "identical_current_responses": true,
+  "shutdown": true
+}

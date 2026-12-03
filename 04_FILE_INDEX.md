@@ -4,7 +4,7 @@
 根目录：D:/Agent/Chatgpt/SRTP；Git 分支 `main`；版本以 `git rev-parse HEAD` 为准。
 
 排除可再生的 __pycache__、pyc、egg-info 和 .venv，以及 CLI 隔离运行包 work/studio-zh-supervision/repair/runtime/、原始任务会话日志 work/antigravity-runs/、独立 Studio 上游源码与构建目录 work/studio-native-zh/ 和实验台查看器缓存 work/experiment-desk-runtime/。不扫描 WSL 外部源码、运行数据和模型目录。
-本项目范围共 352 个文件，以下为完整路径清单。
+本项目范围共 358 个文件，以下为完整路径清单。
 
 此索引面向本机工作区，也列出本地阶段产物。私有仓库实际检出的文件范围以 `git ls-files` 为准。
 
@@ -182,6 +182,8 @@
 | evidence/lekiwi/experiment-desk-20261125/browser-acceptance.json | .json |
 | evidence/lekiwi/experiment-desk-20261125/usage-acceptance.json | .json |
 | evidence/lekiwi/experiment-desk-live-20261126/acceptance.json | .json |
+| evidence/lekiwi/experiment-desk-state-cache-20261203.json | .json |
+| evidence/lekiwi/experiment-desk-training-20261203.json | .json |
 | evidence/lekiwi/experiment-desk-live-20261126/single-window.png | .png |
 | evidence/lekiwi/experiment-desk-review-20261126/acceptance.json | .json |
 | evidence/lekiwi/experiment-desk-review-20261126/state-replay.png | .png |
@@ -215,6 +217,10 @@
 | evidence/lekiwi/keyboard-ui.log | .log |
 | evidence/lekiwi/keyboard.json | .json |
 | evidence/lekiwi/learning-install.log | .log |
+| evidence/lekiwi/live-preview-control-20261203.json | .json |
+| evidence/lekiwi/live-preview-performance-20261203.json | .json |
+| evidence/lekiwi/live-preview-reconnect-20261203.json | .json |
+| evidence/lekiwi/rerun-webviewer-v12-20261203.json | .json |
 | evidence/lekiwi/physics-install-proxy.log | .log |
 | evidence/lekiwi/physics-install.log | .log |
 | evidence/lekiwi/push-visual.log | .log |

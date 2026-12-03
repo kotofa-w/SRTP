@@ -1,0 +1,1539 @@
+{
+  "configuration": {
+    "web_viewer": "0.39.0",
+    "wsl_sdk_and_server": "0.26.2",
+    "server_cache_mb": 16,
+    "live_viewer_limit_mb": 600
+  },
+  "isolated_six_minutes": {
+    "historical_viewer_0.26.2": {
+      "start": {
+        "event": "start",
+        "session": "live-7763326cdd6b",
+        "browser": "158.0.4370.45",
+        "headless": true,
+        "wall": "2026-12-02T16:27:43.803Z",
+        "configured_duration_s": 360
+      },
+      "server_cache_mb": 64,
+      "first_six_windows": {
+        "elapsed_s": {
+          "min": 10.036,
+          "median": 36.312,
+          "max": 62.643
+        },
+        "viewer_frame_lag": {
+          "min": -2,
+          "median": 0.0,
+          "max": 10
+        },
+        "viewer_updates_hz": {
+          "min": 15.377,
+          "median": 16.268,
+          "max": 16.367
+        },
+        "viewer_gap_p95_ms": {
+          "min": 70.4,
+          "median": 73.55,
+          "max": 120.9
+        },
+        "sim_realtime_ratio": {
+          "min": 1.079,
+          "median": 1.083,
+          "max": 1.088
+        },
+        "gaps_over_150ms_total": 2,
+        "largest_gap_ms": 165.7
+      },
+      "last_six_windows": {
+        "elapsed_s": {
+          "min": 312.416,
+          "median": 338.463,
+          "max": 364.426
+        },
+        "viewer_frame_lag": {
+          "min": 0,
+          "median": 0.0,
+          "max": 20
+        },
+        "viewer_updates_hz": {
+          "min": 14.893,
+          "median": 15.814,
+          "max": 16.277
+        },
+        "viewer_gap_p95_ms": {
+          "min": 73.9,
+          "median": 82.3,
+          "max": 125.7
+        },
+        "sim_realtime_ratio": {
+          "min": 1.077,
+          "median": 1.084,
+          "max": 1.088
+        },
+        "gaps_over_150ms_total": 4,
+        "largest_gap_ms": 280.5
+      },
+      "before_reload": {
+        "elapsed_s": {
+          "min": 10.036,
+          "median": 187.556,
+          "max": 364.426
+        },
+        "viewer_frame_lag": {
+          "min": -2,
+          "median": 0,
+          "max": 40
+        },
+        "viewer_updates_hz": {
+          "min": 14.495,
+          "median": 16.266,
+          "max": 16.966
+        },
+        "viewer_gap_p95_ms": {
+          "min": 70.4,
+          "median": 74.2,
+          "max": 128.1
+        },
+        "sim_realtime_ratio": {
+          "min": 1.074,
+          "median": 1.084,
+          "max": 1.089
+        },
+        "gaps_over_150ms_total": 16,
+        "largest_gap_ms": 280.5
+      },
+      "first_process_sample": {
+        "event": "initial",
+        "elapsed_s": 10.035957699999999,
+        "span_s": 10.0200749,
+        "sim_realtime_ratio": 1.087816219816735,
+        "control_hz": 32.6344865945064,
+        "published_hz": 16.367143123850305,
+        "viewer_updates_hz": 16.367143123850305,
+        "displayed_steps_hz": 34.13148139241954,
+        "oldest_gap_ms": 54,
+        "viewer_frame_lag": 2,
+        "viewer_gap_p50_ms": 61.29999999701977,
+        "viewer_gap_p95_ms": 73.29999999701977,
+        "viewer_gap_max_ms": 86,
+        "viewer_gaps_over_150ms": 0,
+        "js_heap_mib": 10.814655303955078,
+        "edge": {
+          "count": 8,
+          "working_set_mib": 990.90234375,
+          "private_mib": 766.67578125,
+          "cpu_s": 31.078125
+        },
+        "wsl": {
+          "sim": {
+            "pid": 1245,
+            "rss_mib": 430.07421875,
+            "cpu_time": "00:00:06"
+          },
+          "rerun": {
+            "pid": 1284,
+            "rss_mib": 142.55859375,
+            "cpu_time": "00:00:00"
+          }
+        }
+      },
+      "last_process_sample": {
+        "event": "steady",
+        "elapsed_s": 353.5043967,
+        "span_s": 10.030282799999986,
+        "sim_realtime_ratio": 1.0767393317907874,
+        "control_hz": 32.30217995448747,
+        "published_hz": 16.151089977243736,
+        "viewer_updates_hz": 15.154109114450911,
+        "displayed_steps_hz": 30.308218228901822,
+        "oldest_gap_ms": 62,
+        "viewer_frame_lag": 20,
+        "viewer_gap_p50_ms": 61.70000000298023,
+        "viewer_gap_p95_ms": 89.20000000298023,
+        "viewer_gap_max_ms": 247,
+        "viewer_gaps_over_150ms": 1,
+        "js_heap_mib": 39.35340213775635,
+        "edge": {
+          "count": 7,
+          "working_set_mib": 1701.171875,
+          "private_mib": 1445.58203125,
+          "cpu_s": 715.0625
+        },
+        "wsl": {
+          "sim": {
+            "pid": 1245,
+            "rss_mib": 424.15625,
+            "cpu_time": "00:01:04"
+          },
+          "rerun": {
+            "pid": 1284,
+            "rss_mib": 239.06640625,
+            "cpu_time": "00:00:02"
+          }
+        }
+      },
+      "edge_private_mib_peak_pre_reload": 1445.582,
+      "wasm_linear_mib_first_last_peak": null,
+      "reloaded_same_session": {
+        "event": "reloaded_same_session",
+        "elapsed_s": 376.9734895,
+        "span_s": 10.021093600000022,
+        "sim_realtime_ratio": 1.0644546818470726,
+        "control_hz": 31.932642561087274,
+        "published_hz": 15.966321280543637,
+        "viewer_updates_hz": 28.040851748954765,
+        "displayed_steps_hz": 213.34996811126436,
+        "oldest_gap_ms": 23.200000002980232,
+        "viewer_frame_lag": 1768,
+        "viewer_gap_p50_ms": 31.19999998807907,
+        "viewer_gap_p95_ms": 75.40000000596046,
+        "viewer_gap_max_ms": 91.70000000298023,
+        "viewer_gaps_over_150ms": 0,
+        "js_heap_mib": 10.414725303649902,
+        "edge": {
+          "count": 7,
+          "working_set_mib": 1603.1875,
+          "private_mib": 1189.921875,
+          "cpu_s": 756.21875
+        },
+        "wsl": {
+          "sim": {
+            "pid": 1245,
+            "rss_mib": 424.26953125,
+            "cpu_time": "00:01:07"
+          },
+          "rerun": {
+            "pid": 1284,
+            "rss_mib": 242.3515625,
+            "cpu_time": "00:00:02"
+          }
+        }
+      },
+      "clean_shutdown": true
+    },
+    "viewer_0.39.0": {
+      "start": {
+        "event": "start",
+        "session": "live-388556bdd2f3",
+        "browser": "158.0.4370.45",
+        "headless": true,
+        "wall": "2026-12-03T01:54:35.488Z",
+        "configured_duration_s": 360,
+        "viewer": "0.39.0",
+        "sdk": "0.26.2",
+        "viewer_memory_limit": "600MB",
+        "server_cache_limit": "16MB",
+        "viewport": [
+          1440,
+          1000
+        ],
+        "clear_transforms": false,
+        "activity": "idle"
+      },
+      "server_cache_mb": 16,
+      "first_six_windows": {
+        "elapsed_s": {
+          "min": 10.028,
+          "median": 36.597,
+          "max": 62.68
+        },
+        "viewer_frame_lag": {
+          "min": -2,
+          "median": -2.0,
+          "max": 0
+        },
+        "viewer_updates_hz": {
+          "min": 14.964,
+          "median": 14.99,
+          "max": 15.079
+        },
+        "viewer_gap_p95_ms": {
+          "min": 75.8,
+          "median": 77.0,
+          "max": 78.1
+        },
+        "sim_realtime_ratio": {
+          "min": 0.994,
+          "median": 0.999,
+          "max": 1.009
+        },
+        "gaps_over_150ms_total": 0,
+        "largest_gap_ms": 81.5
+      },
+      "last_six_windows": {
+        "elapsed_s": {
+          "min": 311.048,
+          "median": 336.99,
+          "max": 362.91
+        },
+        "viewer_frame_lag": {
+          "min": -2,
+          "median": 0.0,
+          "max": 0
+        },
+        "viewer_updates_hz": {
+          "min": 16.167,
+          "median": 16.263,
+          "max": 16.306
+        },
+        "viewer_gap_p95_ms": {
+          "min": 67.3,
+          "median": 68.8,
+          "max": 72.4
+        },
+        "sim_realtime_ratio": {
+          "min": 1.081,
+          "median": 1.083,
+          "max": 1.092
+        },
+        "gaps_over_150ms_total": 0,
+        "largest_gap_ms": 81.5
+      },
+      "before_reload": {
+        "elapsed_s": {
+          "min": 10.028,
+          "median": 186.981,
+          "max": 362.91
+        },
+        "viewer_frame_lag": {
+          "min": -2,
+          "median": -2,
+          "max": 0
+        },
+        "viewer_updates_hz": {
+          "min": 14.912,
+          "median": 15.186,
+          "max": 16.306
+        },
+        "viewer_gap_p95_ms": {
+          "min": 66.7,
+          "median": 74.7,
+          "max": 79.9
+        },
+        "sim_realtime_ratio": {
+          "min": 0.994,
+          "median": 1.009,
+          "max": 1.092
+        },
+        "gaps_over_150ms_total": 0,
+        "largest_gap_ms": 83.6
+      },
+      "first_process_sample": {
+        "event": "initial",
+        "elapsed_s": 10.028097200000001,
+        "span_s": 10.0151912,
+        "sim_realtime_ratio": 0.9984831842250402,
+        "control_hz": 29.954495526755395,
+        "published_hz": 14.977247763377697,
+        "viewer_updates_hz": 14.977247763377697,
+        "displayed_steps_hz": 29.954495526755395,
+        "oldest_gap_ms": 36.400000005960464,
+        "viewer_frame_lag": -2,
+        "viewer_gap_p50_ms": 65.40000000596046,
+        "viewer_gap_p95_ms": 75.80000001192093,
+        "viewer_gap_max_ms": 80.5,
+        "viewer_gaps_over_150ms": 0,
+        "js_heap_mib": 10.973877906799316,
+        "wasm_linear_mib": 39.75,
+        "edge": {
+          "count": 8,
+          "working_set_mib": 1021.484375,
+          "private_mib": 705.53125,
+          "cpu_s": 16.15625
+        },
+        "wsl": {
+          "sim": {
+            "pid": 457,
+            "rss_mib": 430.453125,
+            "cpu_time": "00:00:06",
+            "private_mib": 417.89453125
+          },
+          "rerun": {
+            "pid": 496,
+            "rss_mib": 137.1640625,
+            "cpu_time": "00:00:00",
+            "private_mib": 134.69140625
+          }
+        }
+      },
+      "last_process_sample": {
+        "event": "steady",
+        "elapsed_s": 352.012836,
+        "span_s": 10.017752399999997,
+        "sim_realtime_ratio": 1.0813802904276049,
+        "control_hz": 32.442406941501176,
+        "published_hz": 16.271114866045206,
+        "viewer_updates_hz": 16.171292075455973,
+        "displayed_steps_hz": 32.34258415091195,
+        "oldest_gap_ms": 51.29999999701977,
+        "viewer_frame_lag": 0,
+        "viewer_gap_p50_ms": 63.20000000298023,
+        "viewer_gap_p95_ms": 67.29999999701977,
+        "viewer_gap_max_ms": 76.70000000298023,
+        "viewer_gaps_over_150ms": 0,
+        "js_heap_mib": 8.24593448638916,
+        "wasm_linear_mib": 103.75,
+        "edge": {
+          "count": 7,
+          "working_set_mib": 835.3828125,
+          "private_mib": 747.2734375,
+          "cpu_s": 204.75
+        },
+        "wsl": {
+          "sim": {
+            "pid": 457,
+            "rss_mib": 423.9921875,
+            "cpu_time": "00:00:36",
+            "private_mib": 411.43359375
+          },
+          "rerun": {
+            "pid": 496,
+            "rss_mib": 148.26171875,
+            "cpu_time": "00:00:01",
+            "private_mib": 145.703125
+          }
+        }
+      },
+      "edge_private_mib_peak_pre_reload": 748.07,
+      "wasm_linear_mib_first_last_peak": [
+        39.75,
+        103.75,
+        103.75
+      ],
+      "reloaded_same_session": {
+        "event": "reloaded_same_session",
+        "elapsed_s": 374.4210957,
+        "span_s": 10.016113599999983,
+        "sim_realtime_ratio": 1.0882464431855354,
+        "control_hz": 32.647393296338066,
+        "published_hz": 16.27377708655384,
+        "viewer_updates_hz": 18.370398674392064,
+        "displayed_steps_hz": 109.42367906050924,
+        "oldest_gap_ms": 62.70000000298023,
+        "viewer_frame_lag": 0,
+        "viewer_gap_p50_ms": 61.29999999701977,
+        "viewer_gap_p95_ms": 67,
+        "viewer_gap_max_ms": 74.80000001192093,
+        "viewer_gaps_over_150ms": 0,
+        "js_heap_mib": 10.206305503845215,
+        "wasm_linear_mib": 61.1875,
+        "edge": {
+          "count": 7,
+          "working_set_mib": 1086.8203125,
+          "private_mib": 742.70703125,
+          "cpu_s": 220.625
+        },
+        "wsl": {
+          "sim": {
+            "pid": 457,
+            "rss_mib": 423.98828125,
+            "cpu_time": "00:00:38",
+            "private_mib": 411.4296875
+          },
+          "rerun": {
+            "pid": 496,
+            "rss_mib": 150.07421875,
+            "cpu_time": "00:00:02",
+            "private_mib": 147.515625
+          }
+        }
+      },
+      "clean_shutdown": true
+    },
+    "viewer_console": {
+      "total": 431,
+      "memory_limit_or_eviction_matches": [],
+      "page_errors": []
+    }
+  },
+  "matched_frame_pixels": {
+    "native_0262": {
+      "image": [
+        781,
+        501
+      ],
+      "floor": {
+        "count": 17204,
+        "percent_image": 4.3968,
+        "bbox_dimensions": [
+          315,
+          101
+        ]
+      },
+      "robot_visible_color_samples": {
+        "count": 1579,
+        "percent_image": 0.4035,
+        "bbox_dimensions": [
+          95,
+          69
+        ]
+      },
+      "red_cube_samples": {
+        "count": 242,
+        "percent_image": 0.0618,
+        "bbox_dimensions": [
+          18,
+          19
+        ]
+      },
+      "axis_colors": {
+        "count": 0,
+        "percent_image": 0.0,
+        "bbox_dimensions": null
+      }
+    },
+    "web_0390_matched_bounds": {
+      "image": [
+        780,
+        501
+      ],
+      "floor": {
+        "count": 16223,
+        "percent_image": 4.1514,
+        "bbox_dimensions": [
+          306,
+          97
+        ]
+      },
+      "robot_visible_color_samples": {
+        "count": 1702,
+        "percent_image": 0.4355,
+        "bbox_dimensions": [
+          93,
+          68
+        ]
+      },
+      "red_cube_samples": {
+        "count": 263,
+        "percent_image": 0.0673,
+        "bbox_dimensions": [
+          18,
+          18
+        ]
+      },
+      "axis_colors": {
+        "count": 0,
+        "percent_image": 0.0,
+        "bbox_dimensions": null
+      }
+    },
+    "target_checks": {
+      "floor_width_284_to_347": true,
+      "robot_width_86_to_105": true,
+      "axis_samples_zero": true
+    },
+    "live_frames": [
+      4,
+      14,
+      20,
+      38,
+      46,
+      48,
+      50,
+      52,
+      54,
+      56
+    ],
+    "viewer_uri": "rerun+http://127.0.0.1:4412/proxy"
+  },
+  "formal_v12_gamepad": {
+    "session": "live-16732e68023c",
+    "inputs": "simulated standard Xbox gamepad against real WSL simulation",
+    "initial_neutral_guard": true,
+    "lb_required": true,
+    "base_forward_sideways_yaw": true,
+    "immediate_lb_to_keyboard_handoff": true,
+    "lb_blocks_keyboard_without_replay": true,
+    "keyboard_yaw_aliases": true,
+    "keyboard_shoulder_arrow": true,
+    "dpad_base_yaw": true,
+    "keyboard_vertical_directions": true,
+    "control_blocks_keyboard_scroll": true,
+    "control_blocks_mouse_scroll": true,
+    "scroll_restored_after_escape": true,
+    "camera_without_lb": true,
+    "camera_pitch_stick_up_positive": true,
+    "camera_fixed_pivot": true,
+    "left_stick_shoulder_y": true,
+    "camera_mode_switch_no_robot_motion": true,
+    "camera_samples": [
+      {
+        "label": "Right stick without LB must move camera right and up",
+        "before": {
+          "pivot": [
+            0.22491715850349897,
+            4.852068862042906e-07,
+            0.021000000000000005
+          ],
+          "yaw_deg": 0,
+          "pitch_deg": -15.599999999999996
+        },
+        "after": {
+          "pivot": [
+            0.22491715850349897,
+            4.852068862042906e-07,
+            0.021000000000000005
+          ],
+          "yaw_deg": 22.75,
+          "pitch_deg": -1.949999999999994
+        }
+      },
+      {
+        "label": "Stick down must lower camera pitch",
+        "before": {
+          "pivot": [
+            0.22491715850349897,
+            4.852068862042906e-07,
+            0.021000000000000005
+          ],
+          "yaw_deg": 22.75,
+          "pitch_deg": -1.949999999999994
+        },
+        "after": {
+          "pivot": [
+            0.22491715850349897,
+            4.852068862042906e-07,
+            0.021000000000000005
+          ],
+          "yaw_deg": 26.25,
+          "pitch_deg": -14.894999999999992
+        }
+      },
+      {
+        "label": "Camera must move in base mode without robot motion",
+        "before": {
+          "pivot": [
+            0.22491715850349897,
+            4.852068862042906e-07,
+            0.021000000000000005
+          ],
+          "yaw_deg": 26.25,
+          "pitch_deg": -15.779999999999992
+        },
+        "after": {
+          "pivot": [
+            0.22491715850349897,
+            4.852068862042906e-07,
+            0.021000000000000005
+          ],
+          "yaw_deg": 3.5,
+          "pitch_deg": -2.12999999999999
+        }
+      },
+      {
+        "label": "Changing to arm mode must preserve camera-only motion",
+        "before": {
+          "pivot": [
+            0.22491715850349897,
+            4.852068862042906e-07,
+            0.021000000000000005
+          ],
+          "yaw_deg": 3.5,
+          "pitch_deg": -2.12999999999999
+        },
+        "after": {
+          "pivot": [
+            0.22491715850349897,
+            4.852068862042906e-07,
+            0.021000000000000005
+          ],
+          "yaw_deg": 26.25,
+          "pitch_deg": -15.779999999999994
+        }
+      },
+      {
+        "label": "Changing back to base must preserve camera-only motion",
+        "before": {
+          "pivot": [
+            0.22491715850349897,
+            4.852068862042906e-07,
+            0.021000000000000005
+          ],
+          "yaw_deg": 26.25,
+          "pitch_deg": -15.779999999999994
+        },
+        "after": {
+          "pivot": [
+            0.22491715850349897,
+            4.852068862042906e-07,
+            0.021000000000000005
+          ],
+          "yaw_deg": 1.75,
+          "pitch_deg": -1.0799999999999903
+        }
+      }
+    ],
+    "dpad_wrist_rotation": true,
+    "ya_elbow": true,
+    "dpad_wrist_flexion": true,
+    "mode_switch_neutral_guard": true,
+    "real_arm_motion": true,
+    "b_releases_control": true,
+    "disconnect_releases_control": true,
+    "no_automatic_reacquire": true,
+    "focus_releases_control": true,
+    "keymap_keyboard_and_xbox": true,
+    "keymap_focus_releases_control": true,
+    "keymap_narrow_view": true,
+    "records": [
+      {
+        "id": "20261203-100513-0d706613",
+        "source": "gamepad",
+        "trajectory": "experiment-desk/20261203-100513-0d706613/trial-20261203-1005-01/trajectory.npz",
+        "metadata": {
+          "scene": "push",
+          "input": "web-gamepad",
+          "termination": "stop_recording",
+          "operator_verified": false,
+          "input_event_count": 41,
+          "key_event_count": 0,
+          "gamepad_event_count": 18,
+          "initial_state": [
+            6.460756737477369e-07,
+            30.3910752008389,
+            10.767071255867027,
+            34.47880193635309,
+            -0.004929825588961027,
+            -3.543489823380466e-06,
+            -1.2170864135002323e-07,
+            7.208410985207696e-10,
+            -1.0696720978868147e-06,
+            0.4498344407906595,
+            9.69692106214616e-07,
+            -0.06010775542021624,
+            -1.8188866870407267e-09,
+            1.35258437160108e-12,
+            -1.4845461719849018e-05
+          ],
+          "final_base_velocity": [
+            -1.0030972332813432e-09,
+            1.402068542151789e-09,
+            -6.643995308283645e-06
+          ],
+          "control_hz": 30,
+          "physics_timestep": 0.001,
+          "scope": "Input source only; human operation and demonstration quality require review."
+        },
+        "frames": 429
+      },
+      {
+        "id": "20261203-100528-72bf5a28",
+        "source": "keyboard-gamepad",
+        "trajectory": "experiment-desk/20261203-100528-72bf5a28/trial-20261203-1005-02/trajectory.npz",
+        "metadata": {
+          "scene": "push",
+          "input": "web-keyboard-gamepad",
+          "termination": "stop_recording",
+          "operator_verified": false,
+          "input_event_count": 24,
+          "key_event_count": 11,
+          "gamepad_event_count": 1,
+          "initial_state": [
+            0,
+            29.461823389999996,
+            10.32118446,
+            34.45842732,
+            0,
+            0,
+            -1.23783661520332e-07,
+            7.216661934308681e-10,
+            -5.668733633290453e-07,
+            0.4498344407906595,
+            9.696921062151504e-07,
+            -0.059,
+            0,
+            0,
+            0
+          ],
+          "final_base_velocity": [
+            -6.387952367499955e-08,
+            -5.317338536773497e-08,
+            -4.884957497724789e-05
+          ],
+          "control_hz": 30,
+          "physics_timestep": 0.001,
+          "scope": "Input source only; human operation and demonstration quality require review."
+        },
+        "frames": 104
+      }
+    ],
+    "shutdown": true
+  },
+  "long_run_scope": "Before correcting the camera fit. The historical 0.26.2 baseline also used a larger 64 MB server cache. No viewer cap eviction was recorded.",
+  "formal_v12_read_only_replay_and_api_baseline": {
+    "api": {
+      "/api/state": {
+        "median_bytes": 140453,
+        "p95_bytes": 140453,
+        "median_ms": 1517.5232000000033,
+        "p95_ms": 1655.050800000001,
+        "first": {
+          "status": 200,
+          "bytes": 140453,
+          "ttfb_ms": 1682.1212999999998,
+          "complete_ms": 1683.4467999999997
+        },
+        "observations": [
+          {
+            "status": 200,
+            "bytes": 140453,
+            "ttfb_ms": 1682.1212999999998,
+            "complete_ms": 1683.4467999999997
+          },
+          {
+            "status": 200,
+            "bytes": 140453,
+            "ttfb_ms": 1514.7264999999998,
+            "complete_ms": 1515.9733000000006
+          },
+          {
+            "status": 200,
+            "bytes": 140453,
+            "ttfb_ms": 1588.9280000000017,
+            "complete_ms": 1589.9792000000016
+          },
+          {
+            "status": 200,
+            "bytes": 140453,
+            "ttfb_ms": 1654.2430000000004,
+            "complete_ms": 1655.050800000001
+          },
+          {
+            "status": 200,
+            "bytes": 140453,
+            "ttfb_ms": 1537.0599999999995,
+            "complete_ms": 1537.9285
+          },
+          {
+            "status": 200,
+            "bytes": 140453,
+            "ttfb_ms": 1588.0335999999988,
+            "complete_ms": 1588.6625000000004
+          },
+          {
+            "status": 200,
+            "bytes": 140453,
+            "ttfb_ms": 1553.478500000001,
+            "complete_ms": 1554.3038000000015
+          },
+          {
+            "status": 200,
+            "bytes": 140453,
+            "ttfb_ms": 1576.4405000000006,
+            "complete_ms": 1577.2149000000027
+          },
+          {
+            "status": 200,
+            "bytes": 140453,
+            "ttfb_ms": 1481.7286000000022,
+            "complete_ms": 1482.8451000000023
+          },
+          {
+            "status": 200,
+            "bytes": 140453,
+            "ttfb_ms": 1481.2619000000013,
+            "complete_ms": 1481.8859000000011
+          },
+          {
+            "status": 200,
+            "bytes": 140453,
+            "ttfb_ms": 1468.7080999999998,
+            "complete_ms": 1469.3587000000007
+          },
+          {
+            "status": 200,
+            "bytes": 140453,
+            "ttfb_ms": 1481.4074999999975,
+            "complete_ms": 1482.040299999997
+          },
+          {
+            "status": 200,
+            "bytes": 140453,
+            "ttfb_ms": 1565.6940000000031,
+            "complete_ms": 1566.4276000000027
+          },
+          {
+            "status": 200,
+            "bytes": 140453,
+            "ttfb_ms": 1594.3704999999973,
+            "complete_ms": 1595.0636999999988
+          },
+          {
+            "status": 200,
+            "bytes": 140453,
+            "ttfb_ms": 1539.936600000001,
+            "complete_ms": 1540.6556000000019
+          },
+          {
+            "status": 200,
+            "bytes": 140453,
+            "ttfb_ms": 1525.2345999999998,
+            "complete_ms": 1525.8796000000002
+          },
+          {
+            "status": 200,
+            "bytes": 140453,
+            "ttfb_ms": 1509.1167999999998,
+            "complete_ms": 1509.7013000000006
+          },
+          {
+            "status": 200,
+            "bytes": 140453,
+            "ttfb_ms": 1493.4025999999976,
+            "complete_ms": 1494.1101000000017
+          },
+          {
+            "status": 200,
+            "bytes": 140453,
+            "ttfb_ms": 1479.1168999999936,
+            "complete_ms": 1479.7793999999994
+          },
+          {
+            "status": 200,
+            "bytes": 140453,
+            "ttfb_ms": 1498.886400000003,
+            "complete_ms": 1499.5553999999975
+          },
+          {
+            "status": 200,
+            "bytes": 140453,
+            "ttfb_ms": 1516.8570000000036,
+            "complete_ms": 1517.5232000000033
+          },
+          {
+            "status": 200,
+            "bytes": 140453,
+            "ttfb_ms": 1577.1483000000007,
+            "complete_ms": 1577.7021000000022
+          },
+          {
+            "status": 200,
+            "bytes": 140453,
+            "ttfb_ms": 1496.1218000000008,
+            "complete_ms": 1496.922599999998
+          },
+          {
+            "status": 200,
+            "bytes": 140453,
+            "ttfb_ms": 1479.9513000000006,
+            "complete_ms": 1480.5564000000013
+          },
+          {
+            "status": 200,
+            "bytes": 140453,
+            "ttfb_ms": 1497.2824000000037,
+            "complete_ms": 1498.020500000006
+          }
+        ]
+      },
+      "/api/review": {
+        "median_bytes": 18501,
+        "p95_bytes": 18501,
+        "median_ms": 1.9825000000018917,
+        "p95_ms": 2.442699999999604,
+        "first": {
+          "status": 200,
+          "bytes": 18501,
+          "ttfb_ms": 561.1878000000006,
+          "complete_ms": 561.7966000000006
+        },
+        "observations": [
+          {
+            "status": 200,
+            "bytes": 18501,
+            "ttfb_ms": 561.1878000000006,
+            "complete_ms": 561.7966000000006
+          },
+          {
+            "status": 200,
+            "bytes": 18501,
+            "ttfb_ms": 2.0949000000000524,
+            "complete_ms": 2.442699999999604
+          },
+          {
+            "status": 200,
+            "bytes": 18501,
+            "ttfb_ms": 1.859599999999773,
+            "complete_ms": 2.2000000000007276
+          },
+          {
+            "status": 200,
+            "bytes": 18501,
+            "ttfb_ms": 1.571300000001429,
+            "complete_ms": 1.9372000000003027
+          },
+          {
+            "status": 200,
+            "bytes": 18501,
+            "ttfb_ms": 1.7011999999995169,
+            "complete_ms": 2.2551000000003114
+          },
+          {
+            "status": 200,
+            "bytes": 18501,
+            "ttfb_ms": 1.7890999999999622,
+            "complete_ms": 2.158800000001065
+          },
+          {
+            "status": 200,
+            "bytes": 18501,
+            "ttfb_ms": 1.5780999999988126,
+            "complete_ms": 1.883399999998801
+          },
+          {
+            "status": 200,
+            "bytes": 18501,
+            "ttfb_ms": 1.932699999997567,
+            "complete_ms": 2.2960999999995693
+          },
+          {
+            "status": 200,
+            "bytes": 18501,
+            "ttfb_ms": 1.5982000000003609,
+            "complete_ms": 1.8656000000009954
+          },
+          {
+            "status": 200,
+            "bytes": 18501,
+            "ttfb_ms": 1.3502000000007683,
+            "complete_ms": 1.7867000000005646
+          },
+          {
+            "status": 200,
+            "bytes": 18501,
+            "ttfb_ms": 1.7024000000019441,
+            "complete_ms": 2.215299999999843
+          },
+          {
+            "status": 200,
+            "bytes": 18501,
+            "ttfb_ms": 1.7004000000015367,
+            "complete_ms": 1.9825000000018917
+          },
+          {
+            "status": 200,
+            "bytes": 18501,
+            "ttfb_ms": 1.5936000000001513,
+            "complete_ms": 1.8686999999990803
+          },
+          {
+            "status": 200,
+            "bytes": 18501,
+            "ttfb_ms": 1.488099999998667,
+            "complete_ms": 1.6991999999991094
+          },
+          {
+            "status": 200,
+            "bytes": 18501,
+            "ttfb_ms": 1.550600000002305,
+            "complete_ms": 1.8035000000018044
+          },
+          {
+            "status": 200,
+            "bytes": 18501,
+            "ttfb_ms": 2.084899999998015,
+            "complete_ms": 2.3440000000009604
+          },
+          {
+            "status": 200,
+            "bytes": 18501,
+            "ttfb_ms": 1.5385999999998603,
+            "complete_ms": 1.7942000000002736
+          },
+          {
+            "status": 200,
+            "bytes": 18501,
+            "ttfb_ms": 2.0112999999983003,
+            "complete_ms": 2.28689999999915
+          },
+          {
+            "status": 200,
+            "bytes": 18501,
+            "ttfb_ms": 1.3743000000031316,
+            "complete_ms": 1.608700000004319
+          },
+          {
+            "status": 200,
+            "bytes": 18501,
+            "ttfb_ms": 1.9560999999957858,
+            "complete_ms": 2.2149999999965075
+          },
+          {
+            "status": 200,
+            "bytes": 18501,
+            "ttfb_ms": 1.470500000003085,
+            "complete_ms": 1.6996999999973923
+          },
+          {
+            "status": 200,
+            "bytes": 18501,
+            "ttfb_ms": 2.0803000000014435,
+            "complete_ms": 2.3558000000048196
+          },
+          {
+            "status": 200,
+            "bytes": 18501,
+            "ttfb_ms": 1.4038000000000466,
+            "complete_ms": 1.649199999999837
+          },
+          {
+            "status": 200,
+            "bytes": 18501,
+            "ttfb_ms": 1.8652000000001863,
+            "complete_ms": 2.113600000004226
+          },
+          {
+            "status": 200,
+            "bytes": 18501,
+            "ttfb_ms": 1.3163999999960652,
+            "complete_ms": 1.5406999999977415
+          }
+        ]
+      },
+      "/api/live": {
+        "median_bytes": 70,
+        "p95_bytes": 70,
+        "median_ms": 1.7240999999994528,
+        "p95_ms": 3.5653000000020256,
+        "first": {
+          "status": 200,
+          "bytes": 70,
+          "ttfb_ms": 4.234199999999873,
+          "complete_ms": 4.516599999999926
+        },
+        "observations": [
+          {
+            "status": 200,
+            "bytes": 70,
+            "ttfb_ms": 4.234199999999873,
+            "complete_ms": 4.516599999999926
+          },
+          {
+            "status": 200,
+            "bytes": 70,
+            "ttfb_ms": 1.4274999999997817,
+            "complete_ms": 1.787399999999252
+          },
+          {
+            "status": 200,
+            "bytes": 70,
+            "ttfb_ms": 1.7285000000010768,
+            "complete_ms": 2.1622000000006665
+          },
+          {
+            "status": 200,
+            "bytes": 70,
+            "ttfb_ms": 1.1615999999994528,
+            "complete_ms": 1.4429000000000087
+          },
+          {
+            "status": 200,
+            "bytes": 70,
+            "ttfb_ms": 1.5867999999991298,
+            "complete_ms": 2.0996999999988475
+          },
+          {
+            "status": 200,
+            "bytes": 70,
+            "ttfb_ms": 1.5913000000000466,
+            "complete_ms": 1.680000000000291
+          },
+          {
+            "status": 200,
+            "bytes": 70,
+            "ttfb_ms": 1.162000000000262,
+            "complete_ms": 1.419499999999971
+          },
+          {
+            "status": 200,
+            "bytes": 70,
+            "ttfb_ms": 1.6578000000008615,
+            "complete_ms": 1.88379999999961
+          },
+          {
+            "status": 200,
+            "bytes": 70,
+            "ttfb_ms": 1.7798000000002503,
+            "complete_ms": 1.8474000000023807
+          },
+          {
+            "status": 200,
+            "bytes": 70,
+            "ttfb_ms": 1.5167999999976018,
+            "complete_ms": 1.7240999999994528
+          },
+          {
+            "status": 200,
+            "bytes": 70,
+            "ttfb_ms": 1.5073999999985972,
+            "complete_ms": 1.7779999999984284
+          },
+          {
+            "status": 200,
+            "bytes": 70,
+            "ttfb_ms": 1.0499999999992724,
+            "complete_ms": 1.263599999998405
+          },
+          {
+            "status": 200,
+            "bytes": 70,
+            "ttfb_ms": 1.9738999999972293,
+            "complete_ms": 2.1237999999975727
+          },
+          {
+            "status": 200,
+            "bytes": 70,
+            "ttfb_ms": 1.1867999999994936,
+            "complete_ms": 1.5148000000008324
+          },
+          {
+            "status": 200,
+            "bytes": 70,
+            "ttfb_ms": 1.0597999999990861,
+            "complete_ms": 1.2461000000002969
+          },
+          {
+            "status": 200,
+            "bytes": 70,
+            "ttfb_ms": 1.4719999999979336,
+            "complete_ms": 1.9752000000007683
+          },
+          {
+            "status": 200,
+            "bytes": 70,
+            "ttfb_ms": 0.9842000000026019,
+            "complete_ms": 1.1788000000015018
+          },
+          {
+            "status": 200,
+            "bytes": 70,
+            "ttfb_ms": 1.048800000004121,
+            "complete_ms": 1.2393000000010943
+          },
+          {
+            "status": 200,
+            "bytes": 70,
+            "ttfb_ms": 3.0187999999980093,
+            "complete_ms": 3.39259999999922
+          },
+          {
+            "status": 200,
+            "bytes": 70,
+            "ttfb_ms": 2.477099999996426,
+            "complete_ms": 2.668599999997241
+          },
+          {
+            "status": 200,
+            "bytes": 70,
+            "ttfb_ms": 3.32560000000376,
+            "complete_ms": 3.5653000000020256
+          },
+          {
+            "status": 200,
+            "bytes": 70,
+            "ttfb_ms": 0.8928000000014435,
+            "complete_ms": 1.105200000005425
+          },
+          {
+            "status": 200,
+            "bytes": 70,
+            "ttfb_ms": 0.9544000000023516,
+            "complete_ms": 1.1442999999999302
+          },
+          {
+            "status": 200,
+            "bytes": 70,
+            "ttfb_ms": 0.9731000000028871,
+            "complete_ms": 1.248200000001816
+          },
+          {
+            "status": 200,
+            "bytes": 70,
+            "ttfb_ms": 0.9214999999967404,
+            "complete_ms": 1.1149999999979627
+          }
+        ]
+      }
+    },
+    "browser": {
+      "unexpected": [],
+      "pageErrors": [],
+      "remoteRequests": [],
+      "transport": [
+        {
+          "path": "/live/rerun/index.js",
+          "status": 200
+        },
+        {
+          "path": "/live/rerun/re_viewer",
+          "status": 200
+        },
+        {
+          "path": "/live/rerun/re_viewer_bg.wasm",
+          "status": 200
+        },
+        {
+          "path": "/live/replay/20261202-145503-a946e3d3.rrd",
+          "status": 200
+        }
+      ],
+      "edge": "158.0.4370.45",
+      "rrd": {
+        "bytes": 166058,
+        "sha256": "44f69db8ef000973df4404d54577dd1639d686770727b747aee3a204345c50a2",
+        "signature_hex": "52524632001a020001020000"
+      },
+      "viewer": {
+        "timelines": {
+          "frame": {
+            "min": 0,
+            "max": 88
+          },
+          "elapsed_s": {
+            "min": 0,
+            "max": 2933000000
+          }
+        },
+        "current": "elapsed_s",
+        "web_assembly_canvas": true
+      }
+    },
+    "identity": {
+      "project": "D:\\Agent\\Chatgpt\\SRTP\\scripts",
+      "version": 12
+    },
+    "counts": {
+      "records": 39,
+      "trajectories": 35,
+      "review_sessions": 12,
+      "review_records": 29,
+      "exports": 4
+    },
+    "oldRecord": {
+      "id": "20261202-145503-a946e3d3",
+      "label": "键盘采集 2026-12-02 14:55",
+      "source": "keyboard",
+      "frames": 89,
+      "seconds": 2.933333333333333,
+      "seconds_approximate": true,
+      "termination": "stop_recording",
+      "review": "exclude",
+      "replay_state": "ready",
+      "replay_url": "/live/preview?record=20261202-145503-a946e3d3",
+      "error": null
+    },
+    "shutdown": true
+  },
+  "formal_v12_recording_endurance": {
+    "start": {
+      "event": "start",
+      "session": "live-3cfe1fda6175",
+      "browser": "158.0.4370.45",
+      "headless": true,
+      "wall": "2026-12-03T02:16:55.197Z",
+      "configured_duration_s": 470
+    },
+    "record": "20261203-101655-b4d7f334",
+    "observed_frames": 14748,
+    "confirmed_sampled_seconds": 491.56699999523835,
+    "trajectory_sha256": "1fafdcb5ee2c2e638167214f73f7a8d6a2c002cf94461ed371f1ecaa56e6d31f",
+    "trajectory_sidecar": {
+      "source": "keyboard",
+      "frames": 14748,
+      "state_names": [
+        "arm_shoulder_pan.pos",
+        "arm_shoulder_lift.pos",
+        "arm_elbow_flex.pos",
+        "arm_wrist_flex.pos",
+        "arm_wrist_roll.pos",
+        "arm_gripper.pos",
+        "base.x",
+        "base.y",
+        "base.yaw",
+        "object.x",
+        "object.y",
+        "object.z",
+        "x.vel",
+        "y.vel",
+        "theta.vel"
+      ],
+      "action_names": [
+        "arm_shoulder_pan.pos",
+        "arm_shoulder_lift.pos",
+        "arm_elbow_flex.pos",
+        "arm_wrist_flex.pos",
+        "arm_wrist_roll.pos",
+        "arm_gripper.pos",
+        "x.vel",
+        "y.vel",
+        "theta.vel"
+      ],
+      "robot": "upstream LeKiwi MuJoCo",
+      "metadata": {
+        "scene": "push",
+        "input": "web-keyboard",
+        "termination": "stop_recording",
+        "operator_verified": false,
+        "input_event_count": 12,
+        "key_event_count": 6,
+        "gamepad_event_count": 0,
+        "initial_state": [
+          7.864308469094099e-07,
+          30.378106211810902,
+          10.755050711409874,
+          34.475926814792196,
+          -0.004223612705575488,
+          -3.6200971862181347e-06,
+          -1.210605597768087e-07,
+          7.20227369544471e-10,
+          -9.490220363380618e-07,
+          0.4498344407906595,
+          9.69692106214608e-07,
+          -0.06010775542021624,
+          -2.268442864596105e-09,
+          1.9737275748187793e-12,
+          -1.4938014078109111e-05
+        ],
+        "final_base_velocity": [
+          -7.86629997157448e-11,
+          -6.334801682442398e-13,
+          -1.4474856352929405e-05
+        ],
+        "control_hz": 30,
+        "physics_timestep": 0.001,
+        "scope": "Input source only; human operation and demonstration quality require review."
+      }
+    },
+    "first_full_window": {
+      "elapsed_s": 10.6578556,
+      "span_s": 10.6502606,
+      "control_hz": 29.952318725421613,
+      "published_hz": 15.023106570744382,
+      "viewer_updates_hz": 15.023106570744382,
+      "viewer_gap_p95_ms": 79.90000000596046,
+      "viewer_frame_lag": 0
+    },
+    "late_full_window": {
+      "elapsed_s": 464.1643575,
+      "span_s": 10.67901609999995,
+      "control_hz": 32.49363019501409,
+      "published_hz": 16.29363589029525,
+      "viewer_updates_hz": 16.29363589029525,
+      "viewer_gap_p95_ms": 71.6000000089407,
+      "viewer_frame_lag": 0
+    },
+    "window_count": 46,
+    "max_lag_at_a_sample": 2,
+    "worst_window_p95_ms": 79.90000000596046,
+    "weighted_control_hz": 31.315048373325226,
+    "gaps_over_150_ms": 0,
+    "windows_without_owner": [],
+    "first_and_last_resources": [
+      {
+        "elapsed_s": 10.6578556,
+        "edge": {
+          "count": 8,
+          "working_set_mib": 1054.28125,
+          "private_mib": 705.92578125,
+          "cpu_s": 14.875
+        },
+        "wsl": {
+          "sim": {
+            "pid": 470,
+            "rss_mib": 428.33203125,
+            "cpu_time": "00:00:05"
+          },
+          "rerun": {
+            "pid": 509,
+            "rss_mib": 139.09375,
+            "cpu_time": "00:00:00"
+          }
+        }
+      },
+      {
+        "elapsed_s": 470.0052723,
+        "edge": {
+          "count": 7,
+          "working_set_mib": 1114.25,
+          "private_mib": 790.375,
+          "cpu_s": 267.75
+        },
+        "wsl": {
+          "sim": {
+            "pid": 470,
+            "rss_mib": 431.01953125,
+            "cpu_time": "00:00:42"
+          },
+          "rerun": {
+            "pid": 509,
+            "rss_mib": 148.6171875,
+            "cpu_time": "00:00:01"
+          }
+        }
+      }
+    ],
+    "pulses": [
+      {
+        "group": "early",
+        "key": "w",
+        "observed_motion": true,
+        "velocity_m_s": 0.02827106731509902,
+        "shoulder_delta_deg": null,
+        "controlled_after": true,
+        "error": null
+      },
+      {
+        "group": "early",
+        "key": "s",
+        "observed_motion": true,
+        "velocity_m_s": -0.027953531155864818,
+        "shoulder_delta_deg": null,
+        "controlled_after": true,
+        "error": null
+      },
+      {
+        "group": "early",
+        "key": "ArrowUp",
+        "observed_motion": true,
+        "velocity_m_s": null,
+        "shoulder_delta_deg": -1.0492396827556405,
+        "controlled_after": true,
+        "error": null
+      },
+      {
+        "group": "late",
+        "key": "w",
+        "observed_motion": true,
+        "velocity_m_s": 0.028276309291340694,
+        "shoulder_delta_deg": null,
+        "controlled_after": true,
+        "error": null
+      },
+      {
+        "group": "late",
+        "key": "s",
+        "observed_motion": true,
+        "velocity_m_s": -0.027950350062687514,
+        "shoulder_delta_deg": null,
+        "controlled_after": true,
+        "error": null
+      },
+      {
+        "group": "late",
+        "key": "ArrowUp",
+        "observed_motion": true,
+        "velocity_m_s": null,
+        "shoulder_delta_deg": -1.7917273139743841,
+        "controlled_after": true,
+        "error": null
+      }
+    ],
+    "release_requests": [
+      "2026-12-03T02:24:46.048Z"
+    ],
+    "reloaded_same_session": true,
+    "clean_shutdown": true,
+    "errors": []
+  }
+}

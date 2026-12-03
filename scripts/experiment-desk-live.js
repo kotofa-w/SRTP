@@ -13,6 +13,7 @@ const held = new Map();
 const transitions = [];
 const inputLifetime = 150;
 const controlAckTimeout = 225;
+const maxPreviewLagFrames = 30; // One second of 30 Hz simulation steps.
 const timeoutMessages = {
   input:'按键指令确认超时。',
   heartbeat:'控制续租确认超时。',
@@ -39,20 +40,25 @@ export function liveContext(){
   return {sessionId:active() ? session.id : null, phase:session?.state?.phase,
     pending:Boolean(session?.capture_pending), changing};
 }
-function fresh(){
-  return online && lastFrame !== null &&
-    performance.now()-lastStateAt<1500 && performance.now()-lastFrameAt<1200;
+function previewHealth(){
+  const now=performance.now(), publishedFrame=session?.state?.render_frame;
+  if(!online || lastFrame===null || !Number.isFinite(publishedFrame) ||
+      now-lastStateAt>=1500 || now-lastFrameAt>=1200) return 'waiting';
+  return publishedFrame-lastFrame>maxPreviewLagFrames ? 'lagging' : 'fresh';
 }
+function fresh(){return previewHealth()==='fresh';}
 function render(){
   const state=session?.state || {}, phase=state.phase;
+  const preview=previewHealth(), previewReady=preview==='fresh';
+  const previewLabel=preview==='lagging' ? '画面正在追赶' : '正在等待画面';
   const waitingForSave=phase==='ready' && session?.capture_pending;
-  const canRecord=!changing && active() && fresh() && phase==='ready' && !waitingForSave &&
+  const canRecord=!changing && active() && previewReady && phase==='ready' && !waitingForSave &&
     (!state.controller || state.controller===owner);
   const hasPrevious=active() && Boolean(session?.record_id);
   const progress={open:'正在启动仿真…',stop_recording:'正在保存…',close:'正在关闭仿真…',
     start_and_control:'正在开录…',record_next:'正在开录…'}[changing] || (phase==='saving' ? '正在保存…' : '');
   const status=progress || (active() ? (waitingForSave ? '等待保存确认' :
-    phase==='ready' && !fresh() ? '正在等待画面' : phaseNames[phase] || '连接中') :
+    phase==='ready' && !previewReady ? previewLabel : phaseNames[phase] || '连接中') :
     savedSession ? '仿真已关闭' : '尚未启动');
   if(get('live-status').textContent!==status) get('live-status').textContent=status;
   zone.dataset.controlled=String(armed);
@@ -68,7 +74,7 @@ function render(){
   get('live-open').disabled=changing || Boolean(active());
   get('live-close').disabled=changing || !active() || phase==='saving';
   get('live-recovery').hidden=!active();
-  get('live-acquire').disabled=changing || !active() || !fresh() || armed || phase==='saving' || Boolean(state.controller && state.controller!==owner);
+  get('live-acquire').disabled=changing || !active() || !previewReady || armed || phase==='saving' || Boolean(state.controller && state.controller!==owner);
   get('live-stop').disabled=!active();
   get('live-start-recording').disabled=!canRecord;
   get('live-record-next').disabled=!hasPrevious || !canRecord;
@@ -86,7 +92,7 @@ function render(){
       `仿真 ${Number(state.sim_time || 0).toFixed(2)} s · 本段 ${Number(state.recording_seconds || 0).toFixed(1)} s · ` +
       `${armed ? '本页控制' : state.controller ? '控制已被占用' : '无控制输入'} · ` +
       `实测底盘 ${Math.hypot(vx,vy).toFixed(3)} m/s、${yaw.toFixed(1)} °/s` +
-      (!fresh() ? ' · 等待画面更新' : '');
+      (!previewReady ? ` · ${previewLabel}` : '');
   }else{
     get('live-telemetry').textContent='等待仿真状态';
   }
@@ -121,6 +127,10 @@ function release(reason='已释放控制',keepalive=false){
     // Ownership is also checked by the server: late input cannot reacquire control.
     api('release',{seq:++sequence},keepalive).catch(cause=>error(`停轮请求未确认：${cause.message}。保持释放状态，请恢复连接后手动取得控制。`));
   }
+}
+function releaseForPreview(preview){
+  const reason=preview==='lagging' ? '画面落后' : '画面停止更新';
+  release(`${reason}，控制已释放；恢复后请手动取得控制`);
 }
 function mountViewer(uri){
   if(uri===viewerURI) return;
@@ -325,8 +335,13 @@ async function input(){
   }
 }
 function controlReady(){
-  if(document.activeElement===zone && document.hasFocus() && !document.hidden && fresh()) return true;
-  release('焦点或画面更新已丢失，请手动重新取得控制');
+  if(document.activeElement!==zone || !document.hasFocus() || document.hidden){
+    release('焦点已丢失，请手动重新取得控制');
+    return false;
+  }
+  const preview=previewHealth();
+  if(preview==='fresh') return true;
+  releaseForPreview(preview);
   return false;
 }
 async function heartbeat(){
@@ -455,7 +470,10 @@ zone.addEventListener('keydown',event=>{
   if(event.target!==zone || event.isComposing || event.keyCode===229) return;
   if(event.key==='Escape' || event.code==='Space'){event.preventDefault();release('已停轮并释放控制');return;}
   const key=keyAliases[event.code] || event.key.toLowerCase();
-  if(!armed || padMode || !allowedKeys.has(key) || event.ctrlKey || event.altKey || event.metaKey || event.repeat) return;
+  if(!armed || !allowedKeys.has(key) || event.ctrlKey || event.altKey || event.metaKey || event.repeat) return;
+  // LB may have been released since the last gamepad poll.
+  if(padMode) updatePad();
+  if(!armed || padMode) return;
   event.preventDefault();
   held.set(event.code || key,{key,label:event.key.toUpperCase()});
   if(keys.has(key)) return;
@@ -515,7 +533,8 @@ async function poll(){
   setTimeout(poll,500);
 }
 setInterval(()=>{
-  if(armed && !fresh()) release('画面停止更新，控制已释放；恢复后请手动取得控制');
+  const preview=previewHealth();
+  if(armed && preview!=='fresh') releaseForPreview(preview);
   render();
   heartbeat();
 },100);

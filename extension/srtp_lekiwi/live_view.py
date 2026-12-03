@@ -22,6 +22,7 @@ import rerun_cli
 
 DEFAULT_EYE_RIGHT = np.array([3.0, -1.0, 0.0]) / math.sqrt(10)
 WORLD_UP = np.array([0.0, 0.0, 1.0])
+SNAPSHOT_INTERVAL = 2.0
 
 
 def axis_rotation(axis, angle_degrees):
@@ -40,7 +41,8 @@ class LiveView:
         self._process = None
         self._recording = None
         self._config = tempfile.TemporaryDirectory(prefix='srtp-rerun-')
-        self._geoms = []
+        self._last_body_poses = None
+        self._next_snapshot = -math.inf
         self._model = sim.model
         base = sim.data.xpos[sim.base]
         cube = sim.data.xpos[sim.object]
@@ -62,9 +64,10 @@ class LiveView:
                 'data_dir_path': str(root / 'data' / 'rerun' / 'analytics'),
             }))
             env = dict(os.environ, XDG_CONFIG_HOME=str(root / 'config'), XDG_DATA_HOME=str(root / 'data'))
+            # Keep recent preview history short; full poses are republished every two seconds.
             self._process = subprocess.Popen([
                 str(Path(rerun_cli.__file__).parent / 'rerun'), '--bind', '127.0.0.1',
-                '--port', str(grpc_port), '--serve-grpc', '--server-memory-limit', '64MB',
+                '--port', str(grpc_port), '--serve-grpc', '--server-memory-limit', '16MB',
             ], stdout=sys.stderr, stderr=sys.stderr, env=env)
             deadline = time.monotonic() + 10
             while True:
@@ -90,10 +93,14 @@ class LiveView:
                 self._pivot + (x, y, z)
                 for x in (-1.05, 1.05) for y in (-1.05, 1.05) for z in (-.70, .70)
             ]
+            # Rerun 0.39 fits robust bounds at mean ± 2σ. Center samples
+            # preserve the fit without changing the corners' exact bounds.
+            corners.extend([self._pivot] * 23)
             self._recording.log('world/view_bounds', rr.Points3D(
                 corners, colors=[0, 0, 0, 0], radii=0,
             ), static=True)
-            self._log_geometry(sim)
+            self._body_ids = self._log_geometry(sim)
+            self._body_paths = [f'world/geoms/body_{body}' for body in self._body_ids]
             self.publish(sim, 0)
             self._recording.flush(timeout_sec=3)
         except BaseException:
@@ -101,7 +108,17 @@ class LiveView:
             raise
 
     def _log_geometry(self, sim):
-        model = sim.model
+        model, data = sim.model, sim.data
+        welded_to = model.body_weldid.copy()
+        if model.nmocap:
+            # MuJoCo welds jointless mocap bodies to the world for dynamics,
+            # but their poses and those of their rigid children can move.
+            for body in range(1, model.nbody):
+                if model.body_mocapid[body] >= 0:
+                    welded_to[body] = body
+                elif model.body_jntnum[body] == 0:
+                    welded_to[body] = welded_to[model.body_parentid[body]]
+        bodies = set()
         option = mujoco.MjvOption()
         for geom in range(model.ngeom):
             if not option.geomgroup[model.geom_group[geom]]:
@@ -123,9 +140,8 @@ class LiveView:
                 mesh = model.geom_dataid[geom]
                 vertex = model.mesh_vertadr[mesh]
                 face = model.mesh_faceadr[mesh]
-                # MuJoCo has already applied mesh scale/centering; geom_xmat and
-                # geom_xpos place these compiled vertices. Do not apply mesh_pos,
-                # mesh_quat or mesh_scale a second time.
+                # MuJoCo has already applied mesh scale/centering. The compiled
+                # geom pose below places these vertices.
                 shape = rr.Mesh3D(
                     vertex_positions=model.mesh_vert[vertex:vertex + model.mesh_vertnum[mesh]],
                     triangle_indices=model.mesh_face[face:face + model.mesh_facenum[mesh]],
@@ -153,9 +169,18 @@ class LiveView:
             else:
                 raise ValueError(f'Unsupported visible MuJoCo geom type: {kind}')
             name = mujoco.mj_id2name(model, mujoco.mjtObj.mjOBJ_GEOM, geom) or 'geom'
-            path = f'world/geoms/{geom}_{name}'
+            body = welded_to[model.geom_bodyid[geom]]
+            path = f'world/geoms/body_{body}/{geom}_{name}'
             self._recording.log(path, shape, static=True)
-            self._geoms.append((geom, path))
+            # All geoms welded to a body share one dynamic transform.
+            inverse_rotation = data.xmat[body].reshape(3, 3).T
+            self._recording.log(path, rr.Transform3D(
+                translation=inverse_rotation @ (data.geom_xpos[geom] - data.xpos[body]),
+                mat3x3=inverse_rotation @ data.geom_xmat[geom].reshape(3, 3),
+                clear=False,
+            ), static=True)
+            bodies.add(body)
+        return np.array(sorted(bodies - {0}), dtype=int)
 
     def camera_state(self):
         return {'pivot': self._pivot.tolist(), 'yaw_deg': self._yaw, 'pitch_deg': self._pitch}
@@ -172,22 +197,37 @@ class LiveView:
             raise RuntimeError('LiveView requires its original active simulation')
         if self._process.poll() is not None:
             raise RuntimeError('Rerun loopback server has stopped')
+        now = time.monotonic()
+        # Refresh all temporal poses so a reconnect can recover after server eviction.
+        snapshot = now >= self._next_snapshot
         self._recording.set_time('frame', sequence=int(frame))
-        self._recording.set_time('sim_time', duration=float(sim.data.time))
-        if self._camera_changed:
+        if snapshot or self._camera_changed:
             # The pinned viewer has no camera pose setter. The inverse orbit
             # rotates just its geometry, so MuJoCo and recorded poses stay real.
             transform = (axis_rotation(WORLD_UP, -self._yaw)
                          @ axis_rotation(DEFAULT_EYE_RIGHT, self._pitch)).T
             self._recording.log('world/geoms', rr.Transform3D(
                 translation=self._pivot - transform @ self._pivot, mat3x3=transform,
+                clear=False,
             ))
             self._camera_changed = False
-        for geom, path in self._geoms:
-            self._recording.log(path, rr.Transform3D(
-                translation=sim.data.geom_xpos[geom],
-                mat3x3=sim.data.geom_xmat[geom].reshape(3, 3),
+        # Rerun stores both transform fields as float32.
+        poses = np.concatenate((sim.data.xpos[self._body_ids],
+                                sim.data.xmat[self._body_ids]), axis=1, dtype=np.float32)
+        changed = range(len(poses)) if snapshot else np.flatnonzero(
+            np.any(poses != self._last_body_poses, axis=1),
+        )
+        for index in changed:
+            pose = poses[index]
+            self._recording.log(self._body_paths[index], rr.Transform3D(
+                translation=pose[:3], mat3x3=pose[3:].reshape(3, 3),
+                clear=False,
             ))
+        self._last_body_poses = poses
+        if snapshot:
+            self._next_snapshot = now + SNAPSHOT_INTERVAL
+        # The browser uses this timeline to detect a frozen preview, even at rest.
+        self._recording.log('preview/frame', rr.Scalars(frame))
 
     def close(self):
         try:

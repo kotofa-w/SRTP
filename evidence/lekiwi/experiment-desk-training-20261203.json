@@ -1,0 +1,163 @@
+{
+  "acceptance": {
+    "batch_id": "20261202-152634-ca34b7c1",
+    "episodes": 2,
+    "frames": 226,
+    "evaluation": {
+      "protocol": "straight-push-world-x-v1",
+      "dataset": "/home/kotofa/projects/srtp-lekiwi/runs/experiment-desk/20261202-152634-ca34b7c1/export-e06be59e/selected.npz",
+      "dataset_sha256": "00918d836c229d699c38ad81723b400c176f795651a1018394d9be54eb0cea67",
+      "source": "keyboard",
+      "target_distance_m": 0.05,
+      "lateral_tolerance_m": 0.02,
+      "episodes": [
+        {
+          "episode_index": 0,
+          "frames": 68,
+          "sampled_duration_s": 2.2330000000007457,
+          "object_initial_xy_m": [
+            0.4498344361782074,
+            9.696921097201994e-07
+          ],
+          "object_final_xy_m": [
+            0.4498344361782074,
+            9.696921097201994e-07
+          ],
+          "forward_progress_m": 0,
+          "final_lateral_offset_m": 0,
+          "max_abs_lateral_offset_m": 0,
+          "horizontal_displacement_m": 0,
+          "sampled_path_length_m": 0,
+          "sampled_backward_travel_m": 0,
+          "mean_sampled_speed_m_s": 0,
+          "straightness_ratio": null,
+          "planar_target_met": false
+        },
+        {
+          "episode_index": 1,
+          "frames": 158,
+          "sampled_duration_s": 5.233000000000249,
+          "object_initial_xy_m": [
+            0.4498344361782074,
+            9.696921097201994e-07
+          ],
+          "object_final_xy_m": [
+            0.4498344361782074,
+            9.696921097201994e-07
+          ],
+          "forward_progress_m": 0,
+          "final_lateral_offset_m": 0,
+          "max_abs_lateral_offset_m": 0,
+          "horizontal_displacement_m": 0,
+          "sampled_path_length_m": 0,
+          "sampled_backward_travel_m": 0,
+          "mean_sampled_speed_m_s": 0,
+          "straightness_ratio": null,
+          "planar_target_met": false
+        }
+      ],
+      "episode_count": 2,
+      "frames": 226,
+      "planar_target_count": 0,
+      "physical_contact_verified": null,
+      "scope": "Sampled planar kinematics only; no contact, force, policy success or generalization claim."
+    },
+    "training": {
+      "dataset": "/home/kotofa/projects/srtp-lekiwi/runs/experiment-desk/20261202-152634-ca34b7c1/export-e06be59e/lerobot-roundtrip.npz",
+      "model": "/home/kotofa/projects/srtp-lekiwi/runs/experiment-desk/20261202-152634-ca34b7c1/train-7a346b46/bc/bc_model.pt",
+      "status": "holdout",
+      "device": "cuda",
+      "gpu_verified": true,
+      "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "torch_version": "2.7.1+cu128",
+      "cuda_version": "12.8",
+      "steps": 200,
+      "batch_size": 128,
+      "width": 64,
+      "seed": 0,
+      "train_frames": 158,
+      "validation_frames": 68,
+      "train_episodes": [
+        1
+      ],
+      "validation_episodes": [
+        0
+      ],
+      "initial_train_normalized_mse": 2.4847458465189876,
+      "train_normalized_mse": 0.010830212242995636,
+      "validation_normalized_mse": 0.17469770144792943,
+      "reload_max_abs_error": 0,
+      "reload_verified": true,
+      "elapsed_seconds": 4.856041526000013
+    },
+    "triggered": true,
+    "displayed": [
+      {
+        "cells": [
+          "1 · 键盘采集 2026-12-02 14:54",
+          "0.00",
+          "0.00",
+          "未达到",
+          "验证集"
+        ],
+        "id": "20261202-145452-ad59513c"
+      },
+      {
+        "cells": [
+          "2 · 键盘采集 2026-12-02 14:55 · 02",
+          "0.00",
+          "0.00",
+          "未达到",
+          "训练集"
+        ],
+        "id": "20261202-145512-5cc19aab"
+      }
+    ],
+    "pipelineRequests": [
+      {
+        "action": "pipeline",
+        "record_id": "20261202-152634-ca34b7c1"
+      }
+    ],
+    "dataset_reused": true,
+    "browser_reopened": true,
+    "model_link_verified": true,
+    "shutdown": true
+  },
+  "integrity": {
+    "status": "completed",
+    "source_labels": [
+      {
+        "id": "20261202-145452-ad59513c",
+        "label": "键盘采集 2026-12-02 14:54",
+        "sha256": "f655c165d51e8ef259288eaa6ae5887d0a855506480452f7bb172faa2acf9636"
+      },
+      {
+        "id": "20261202-145512-5cc19aab",
+        "label": "键盘采集 2026-12-02 14:55 · 02",
+        "sha256": "488e982326a12171e25fb070dc186a4aa300c1d6343139254c136e5fc65de29e"
+      }
+    ],
+    "hashes": {
+      "/home/kotofa/projects/srtp-lekiwi/runs/experiment-desk/20261202-145452-ad59513c/trial-20261202-1454-01/trajectory.npz": "f655c165d51e8ef259288eaa6ae5887d0a855506480452f7bb172faa2acf9636",
+      "/home/kotofa/projects/srtp-lekiwi/runs/experiment-desk/20261202-145512-5cc19aab/trial-20261202-1455-02/trajectory.npz": "488e982326a12171e25fb070dc186a4aa300c1d6343139254c136e5fc65de29e",
+      "/home/kotofa/projects/srtp-lekiwi/runs/experiment-desk/20261202-152634-ca34b7c1/export-e06be59e/batch.json": "16dc74555f90c4a916949de09e5478b4e31a15733e862b398cab217fa8725d90",
+      "/home/kotofa/projects/srtp-lekiwi/runs/experiment-desk/20261202-152634-ca34b7c1/export-e06be59e/lerobot/data/chunk-000/file-000.parquet": "feef9c30acd52bbeca146de0d920675a6f2b562d3e8be3b25ffc7bc79455f0b4",
+      "/home/kotofa/projects/srtp-lekiwi/runs/experiment-desk/20261202-152634-ca34b7c1/export-e06be59e/lerobot/meta/episodes/chunk-000/file-000.parquet": "0142f41aa57bf86909bfce5f981ae2013e338073f4af063a203df7716563d023",
+      "/home/kotofa/projects/srtp-lekiwi/runs/experiment-desk/20261202-152634-ca34b7c1/export-e06be59e/lerobot/meta/info.json": "4e42ef77f0e8204ae3f440312f616a8ee267ba93e9456143385149fd70f8e536",
+      "/home/kotofa/projects/srtp-lekiwi/runs/experiment-desk/20261202-152634-ca34b7c1/export-e06be59e/lerobot/meta/stats.json": "ab4c79dfb84a6e7b980ea931284d9e1c5cf52a499d8e54c90ca446ac38437179",
+      "/home/kotofa/projects/srtp-lekiwi/runs/experiment-desk/20261202-152634-ca34b7c1/export-e06be59e/lerobot/meta/tasks.parquet": "f1e1e9eea8bf6f3f2188564332a9d0e6c68c092d88c34b9af99e44f01dc6f13b",
+      "/home/kotofa/projects/srtp-lekiwi/runs/experiment-desk/20261202-152634-ca34b7c1/export-e06be59e/lerobot-roundtrip.npz": "00918d836c229d699c38ad81723b400c176f795651a1018394d9be54eb0cea67",
+      "/home/kotofa/projects/srtp-lekiwi/runs/experiment-desk/20261202-152634-ca34b7c1/export-e06be59e/lerobot.json": "4f8d912a9677456e7ef323f0355a8fdef476d87e48c9d371de98c376866d6e72",
+      "/home/kotofa/projects/srtp-lekiwi/runs/experiment-desk/20261202-152634-ca34b7c1/export-e06be59e/run.log": "2fd1315d52532a3b6b2fc65d5194464c87ad771f345a7c94cb69d7e888c1200e",
+      "/home/kotofa/projects/srtp-lekiwi/runs/experiment-desk/20261202-152634-ca34b7c1/export-e06be59e/selected.json": "986ff8fa1639e8b77c1bbfa6a03883da25d715910f735ea43540346f224759be",
+      "/home/kotofa/projects/srtp-lekiwi/runs/experiment-desk/20261202-152634-ca34b7c1/export-e06be59e/selected.npz": "00918d836c229d699c38ad81723b400c176f795651a1018394d9be54eb0cea67",
+      "/home/kotofa/projects/srtp-lekiwi/runs/experiment-desk/20261202-152634-ca34b7c1/export-e06be59e/selection.json": "8c7c88d70539ccd8d796a44b60beea8fb6c69076cf9db74daa6156b555f3a9c7"
+    },
+    "unchanged_compared_to_before": true,
+    "created_directories": [
+      "evaluate-a92a6b33",
+      "train-7a346b46"
+    ]
+  }
+}

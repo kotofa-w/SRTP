@@ -15,15 +15,15 @@ from pathlib import Path
 from urllib.request import urlopen
 
 
-VERSION = "0.26.2"
+VERSION = "0.39.0"
 TARBALL = f"rerun-io-web-viewer-{VERSION}.tgz"
 VIEWER_FILES = {
     "index.js": "text/javascript; charset=utf-8",
     "re_viewer.js": "text/javascript; charset=utf-8",
     "re_viewer_bg.wasm": "application/wasm",
 }
-INTEGRITY = ("8sYFF8ns4RNym/UI4dso1kJnspT3183pemddBeJ6zRTdCFDQ"
-             "+wiKv2kNoVb6dW0NPBCi1QymBFMvA9jHLRRgkQ==")
+INTEGRITY = ("W4olhwbUfUrKI8ZS2KbdpG6S9Mn5qh50qD9/RaFSEI0uNQRb2"
+             "S1q/MwoNeJblQyJGoq68mZDpt8KYEAHMDut1g==")
 RUNTIME = Path(__file__).resolve().parent.parent / "work" / "experiment-desk-runtime"
 ASSETS = RUNTIME / f"rerun-{VERSION}"
 
@@ -80,22 +80,24 @@ class LiveWorker:
         with socket.socket() as candidate:
             candidate.bind(("127.0.0.1", 0))
             port = candidate.getsockname()[1]
-        with (directory / "session.log").open("xb") as log:
-            self.process = subprocess.Popen(
-                [*wsl, "bash", run_script, "live-session",
-                 "--output", linux_path, "--grpc-port", str(port),
-                 *(["--preview-batch-ms", batch] if batch else []),
-                 *(["--trace"] if os.environ.get("SRTP_LIVE_TRACE") == "1" else [])],
-                stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=log,
-                encoding="utf-8", errors="replace",
-                creationflags=subprocess.CREATE_NO_WINDOW,
-            )
+        # Let WSL open its own log file. Bootstrap errors before redirection
+        # remain on the experiment desk's standard error.
+        self.process = subprocess.Popen(
+            [*wsl, "bash", "-c", 'set -o noclobber; log=$1; shift; exec bash "$@" 2>"$log"',
+             "srtp-live", f"{linux_path}/session.log", run_script, "live-session",
+             "--output", linux_path, "--grpc-port", str(port),
+             *(["--preview-batch-ms", batch] if batch else []),
+             *(["--trace"] if os.environ.get("SRTP_LIVE_TRACE") == "1" else [])],
+            stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+            encoding="utf-8", errors="replace",
+            creationflags=subprocess.CREATE_NO_WINDOW,
+        )
         threading.Thread(target=self.read, daemon=True).start()
         with self.changed:
             ready = self.changed.wait_for(lambda: self.viewer_uri or self.exited, 25)
         if not ready or not self.viewer_uri:
             self.finish()
-            raise RuntimeError(f"WSL 仿真未就绪，请查看 {directory.name}/session.log。")
+            raise RuntimeError(f"WSL 仿真未就绪，请查看实验台终端或 {directory.name}/session.log。")
         # WSL may announce its Linux listener before Windows forwards localhost.
         # Rerun's browser stream can stay disconnected after that first refusal.
         deadline = time.monotonic() + 4

@@ -594,8 +594,8 @@ details summary {
 <h3>运行结果</h3><div id="result-metrics" class="metrics"></div>
 <p id="result-empty" class="muted"></p>
 <div id="episode-results" class="episode-table" hidden>
-<table aria-label="逐段平面评价">
-<thead><tr><th scope="col">回合</th><th scope="col">前进距离（cm）</th><th scope="col">最大横向偏差（mm）</th><th scope="col">平面条件</th></tr></thead>
+<table aria-label="逐回合结果">
+<thead><tr><th scope="col">回合</th><th scope="col">前进距离（cm）</th><th scope="col">最大横向偏差（mm）</th><th scope="col">平面条件</th><th scope="col">训练归属</th></tr></thead>
 <tbody id="episodes"></tbody>
 </table>
 </div>
@@ -721,20 +721,34 @@ function metric(label,value){
 }
 function booleanLabel(value){ return value === true ? '已通过' : value === false ? '未通过' : '未记录'; }
 
-function renderEpisodes(episodes = []){
-  $('episode-results').hidden = !episodes.length;
+function renderEpisodes(record){
+  const sources = record.review_export?.records ?? [];
+  const {evaluation, training} = record.results || {};
+  const episodes = new Map((evaluation?.episodes ?? []).map(episode => [episode.episode_index, episode]));
+  const train = training?.train_episodes ?? [];
+  const validation = training?.validation_episodes ?? [];
+  const indexes = new Set([...sources.keys(), ...episodes.keys(), ...train, ...validation]);
+  $('episode-results').hidden = !indexes.size;
   $('episodes').replaceChildren();
-  for(const episode of episodes){
+  for(const index of [...indexes].sort((left,right) => left - right)){
     const row = $('episodes').insertRow();
-    const forward = episode.forward_progress_m;
-    const lateral = episode.max_abs_lateral_offset_m;
+    const episode = episodes.get(index);
+    const source = sources[index];
+    const label = source?.label || source?.id;
+    const forward = episode?.forward_progress_m;
+    const lateral = episode?.max_abs_lateral_offset_m;
+    const condition = episode?.planar_target_met;
+    const split = train.includes(index) ? '训练集'
+      : validation.includes(index) ? '验证集' : training ? '未记录' : '—';
     const values = [
-      episode.episode_index + 1,
+      label ? `${index + 1} · ${label}` : index + 1,
       Number.isFinite(forward) ? (forward * 100).toFixed(2) : '—',
       Number.isFinite(lateral) ? (lateral * 1000).toFixed(2) : '—',
-      episode.planar_target_met ? '达到' : '未达到',
+      condition === true ? '达到' : condition === false ? '未达到' : '—',
+      split,
     ];
     for(const value of values) row.insertCell().textContent = value;
+    if(source?.id) row.cells[0].title = source.id;
   }
 }
 
@@ -805,7 +819,7 @@ function renderRecord(){
   if(results.training){const t = results.training; metric('训练设备',t.gpu);metric('GPU 实测',booleanLabel(t.gpu_verified));metric('训练步数',t.steps);metric('训练 / 验证帧数',`${t.train_frames ?? '—'} / ${t.validation_frames ?? '—'}`); metric('验证集归一化均方误差',t.validation_normalized_mse?.toPrecision(6) ?? '无验证集'); metric('模型重新载入',booleanLabel(t.reload_verified));}
   $('result-empty').hidden = $('result-metrics').children.length > 0;
   $('result-empty').textContent = record.trajectory ? '已关联轨迹，尚无评价或训练结果。' : '尚无评价或训练结果。';
-  renderEpisodes(results.evaluation?.episodes);
+  renderEpisodes(record);
   renderArtifacts(record.artifacts || []);
 }
 function render(){

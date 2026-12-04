@@ -1,0 +1,1194 @@
+{
+  "configuration": "V13 with tested heartbeat catch-up; isolated native HTTP Edge/WSL; Viewer 600 MB and server 16 MB",
+  "primary_probe": {
+    "start": {
+      "event": "start",
+      "session": "live-478e4fb1fb97",
+      "browser": "158.0.4370.45",
+      "headless": true,
+      "wall": "2026-12-03T14:19:54.129Z",
+      "configured_duration_s": 1200,
+      "pid": 47988,
+      "marker": "srtp-perf-marker-47988",
+      "preview_uri": "rerun+http://127.0.0.1:18970/proxy",
+      "viewer": "0.39.0",
+      "viewer_memory_limit": "600MB",
+      "server_cache_limit": "16MB"
+    },
+    "elapsed_s": 1200.0228116,
+    "recording_windows": 116,
+    "windows_controlled": 28,
+    "viewer_window_p95_median_ms": 76.34999999403954,
+    "pulses": [
+      {
+        "group": "early",
+        "key": "w",
+        "moved": true,
+        "stopped": true,
+        "error": null
+      },
+      {
+        "group": "early",
+        "key": "s",
+        "moved": true,
+        "stopped": true,
+        "error": null
+      },
+      {
+        "group": "early",
+        "key": "ArrowUp",
+        "moved": true,
+        "stopped": true,
+        "error": null
+      },
+      {
+        "group": "middle",
+        "key": "w",
+        "moved": true,
+        "stopped": true,
+        "error": null
+      },
+      {
+        "group": "middle",
+        "key": "s",
+        "moved": true,
+        "stopped": true,
+        "error": null
+      },
+      {
+        "group": "middle",
+        "key": "ArrowUp",
+        "moved": true,
+        "stopped": true,
+        "error": null
+      },
+      {
+        "group": "late",
+        "key": "w",
+        "moved": false,
+        "stopped": true,
+        "error": "Requested movement was not observed."
+      },
+      {
+        "group": "late",
+        "key": "s",
+        "moved": true,
+        "stopped": true,
+        "error": null
+      },
+      {
+        "group": "late",
+        "key": "ArrowUp",
+        "moved": true,
+        "stopped": true,
+        "error": null
+      }
+    ],
+    "wsl_events": {
+      "slow_tick": 2,
+      "lease_stop": 1
+    },
+    "malformed_wsl_probe_lines": 0,
+    "leases": [
+      {
+        "trigger": "command",
+        "frame": 18812,
+        "wsl_monotonic_s": 640.729562012,
+        "lease_stop_ms": 675.51,
+        "commands": [
+          {
+            "action": "heartbeat",
+            "frame": 18800,
+            "wait_from_read_ms": 7.126537999965876,
+            "read_event_in_ring": true,
+            "last_input_to_read_ms": 103.41070800006946
+          },
+          {
+            "action": "heartbeat",
+            "frame": 18802,
+            "wait_from_read_ms": 2.0945009999877584,
+            "read_event_in_ring": true,
+            "last_input_to_read_ms": 97.07329699995171
+          },
+          {
+            "action": "heartbeat",
+            "frame": 18805,
+            "wait_from_read_ms": 1.10482000002321,
+            "read_event_in_ring": true,
+            "last_input_to_read_ms": 94.45797399996536
+          },
+          {
+            "action": "heartbeat",
+            "frame": 18808,
+            "wait_from_read_ms": 0.7870470000170826,
+            "read_event_in_ring": true,
+            "last_input_to_read_ms": 96.65488200005257
+          },
+          {
+            "action": "heartbeat",
+            "frame": 18811,
+            "wait_from_read_ms": 0.161487000013949,
+            "read_event_in_ring": true,
+            "last_input_to_read_ms": 111.19158899998638
+          },
+          {
+            "action": "heartbeat",
+            "frame": 18812,
+            "wait_from_read_ms": 2.189364000059868,
+            "read_event_in_ring": true,
+            "last_input_to_read_ms": 673.3111669999516
+          }
+        ],
+        "ticks": [
+          {
+            "frame": 18800,
+            "late_ms": 0.09161359093923238,
+            "duration_ms": 2.484433000063291
+          },
+          {
+            "frame": 18801,
+            "late_ms": 0.12035925772124756,
+            "duration_ms": 1.2489949999689998
+          },
+          {
+            "frame": 18802,
+            "late_ms": 0.09388592434333987,
+            "duration_ms": 2.2437060000584097
+          },
+          {
+            "frame": 18803,
+            "late_ms": 0.11247159102367732,
+            "duration_ms": 1.2348580000889342
+          },
+          {
+            "frame": 18804,
+            "late_ms": 0.09320825779468578,
+            "duration_ms": 2.3164939999560374
+          },
+          {
+            "frame": 18805,
+            "late_ms": 0.038113924460958515,
+            "duration_ms": 0.9744530000261875
+          },
+          {
+            "frame": 18806,
+            "late_ms": 0.08697759119513648,
+            "duration_ms": 2.6480349999928876
+          },
+          {
+            "frame": 18807,
+            "late_ms": 0.13662325784480345,
+            "duration_ms": 1.330820000021049
+          },
+          {
+            "frame": 18808,
+            "late_ms": 0.1199709245156555,
+            "duration_ms": 2.3161540000273817
+          },
+          {
+            "frame": 18809,
+            "late_ms": 0.2091165912361248,
+            "duration_ms": 2.2357710000733277
+          },
+          {
+            "frame": 18810,
+            "late_ms": 0.0897852579555547,
+            "duration_ms": 2.4426840000160155
+          },
+          {
+            "frame": 18811,
+            "late_ms": 0.1003769245926378,
+            "duration_ms": 1.393599000039103
+          },
+          {
+            "frame": 18812,
+            "late_ms": 0.2779935913395093,
+            "duration_ms": 674.3742009999778
+          }
+        ],
+        "browser_near_by_frame": [
+          {
+            "reason": "heartbeat_error",
+            "frame": 18810,
+            "at_ms": 631330.7000000179
+          },
+          {
+            "reason": "ui_release_or_timeout",
+            "frame": 18810,
+            "at_ms": 631331.900000006
+          }
+        ]
+      }
+    ],
+    "browser_diagnostics": {
+      "heartbeat_error": 2,
+      "ui_release_or_timeout": 6
+    },
+    "browser_heartbeat_timeouts": [
+      {
+        "dispatch_frame": 7592,
+        "failed_frame": 7600,
+        "duration_ms": 234.39999997615814,
+        "focused": true,
+        "hidden": false,
+        "error": "TimeoutError: signal timed out"
+      },
+      {
+        "dispatch_frame": 18810,
+        "failed_frame": 18810,
+        "duration_ms": 239.80000001192093,
+        "focused": true,
+        "hidden": false,
+        "error": "TimeoutError: signal timed out"
+      }
+    ],
+    "saved": {
+      "event": "saved",
+      "id": "20261203-221954-56898d11",
+      "frame_count": 35985,
+      "seconds": 1199.466999978484,
+      "source": "keyboard",
+      "trajectory": "experiment-desk/20261203-221954-56898d11/trial-20261203-2239-01/trajectory.npz",
+      "metadata": {
+        "scene": "push",
+        "input": "web-keyboard",
+        "termination": "stop_recording",
+        "operator_verified": false,
+        "input_event_count": 16,
+        "key_event_count": 8,
+        "gamepad_event_count": 0,
+        "initial_state": [
+          6.004969421330401e-07,
+          30.395049220578645,
+          10.770743281378497,
+          34.47966628473654,
+          -0.00514264099119462,
+          -3.520092404309334e-06,
+          -1.2190661464768584e-07,
+          7.210148833692827e-10,
+          -1.1123886020684092e-06,
+          0.4498344407906595,
+          9.696921062146262e-07,
+          -0.06010775542021624,
+          -1.681451407339526e-09,
+          1.1687092091838654e-12,
+          -1.4817143345967304e-05
+        ],
+        "final_base_velocity": [
+          6.8431703783425395e-12,
+          -2.1924484531033486e-13,
+          -1.4485825064978955e-05
+        ],
+        "control_hz": 30,
+        "physics_timestep": 0.001,
+        "scope": "Input source only; human operation and demonstration quality require review."
+      }
+    },
+    "reattached": true,
+    "shutdown": true,
+    "failures": []
+  },
+  "recording_readback": {
+    "start": {
+      "event": "start",
+      "session": "live-478e4fb1fb97",
+      "browser": "158.0.4370.45",
+      "headless": true,
+      "wall": "2026-12-03T14:19:54.129Z",
+      "configured_duration_s": 1200,
+      "pid": 47988,
+      "marker": "srtp-perf-marker-47988",
+      "preview_uri": "rerun+http://127.0.0.1:18970/proxy",
+      "viewer": "0.39.0",
+      "viewer_memory_limit": "600MB",
+      "server_cache_limit": "16MB"
+    },
+    "record": "20261203-221954-56898d11",
+    "observed_frames": 35985,
+    "confirmed_sampled_seconds": 1199.466999978484,
+    "trajectory_sha256": "2aa686c3685ac74d883fb4226f186c978707666cb083aea22e717146fc31ea04",
+    "trajectory_sidecar": {
+      "source": "keyboard",
+      "frames": 35985,
+      "state_names": [
+        "arm_shoulder_pan.pos",
+        "arm_shoulder_lift.pos",
+        "arm_elbow_flex.pos",
+        "arm_wrist_flex.pos",
+        "arm_wrist_roll.pos",
+        "arm_gripper.pos",
+        "base.x",
+        "base.y",
+        "base.yaw",
+        "object.x",
+        "object.y",
+        "object.z",
+        "x.vel",
+        "y.vel",
+        "theta.vel"
+      ],
+      "action_names": [
+        "arm_shoulder_pan.pos",
+        "arm_shoulder_lift.pos",
+        "arm_elbow_flex.pos",
+        "arm_wrist_flex.pos",
+        "arm_wrist_roll.pos",
+        "arm_gripper.pos",
+        "x.vel",
+        "y.vel",
+        "theta.vel"
+      ],
+      "robot": "upstream LeKiwi MuJoCo",
+      "metadata": {
+        "scene": "push",
+        "input": "web-keyboard",
+        "termination": "stop_recording",
+        "operator_verified": false,
+        "input_event_count": 16,
+        "key_event_count": 8,
+        "gamepad_event_count": 0,
+        "initial_state": [
+          6.004969421330401e-07,
+          30.395049220578645,
+          10.770743281378497,
+          34.47966628473654,
+          -0.00514264099119462,
+          -3.520092404309334e-06,
+          -1.2190661464768584e-07,
+          7.210148833692827e-10,
+          -1.1123886020684092e-06,
+          0.4498344407906595,
+          9.696921062146262e-07,
+          -0.06010775542021624,
+          -1.681451407339526e-09,
+          1.1687092091838654e-12,
+          -1.4817143345967304e-05
+        ],
+        "final_base_velocity": [
+          6.8431703783425395e-12,
+          -2.1924484531033486e-13,
+          -1.4485825064978955e-05
+        ],
+        "control_hz": 30,
+        "physics_timestep": 0.001,
+        "scope": "Input source only; human operation and demonstration quality require review."
+      }
+    },
+    "first_full_window": {
+      "elapsed_s": 10.8014229,
+      "span_s": 10.761461199999998,
+      "control_hz": 29.92158722832175,
+      "published_hz": 14.960793614160876,
+      "viewer_updates_hz": 15.053717798099763,
+      "viewer_gap_p95_ms": 78.2000000178814,
+      "viewer_frame_lag": -2
+    },
+    "late_full_window": {
+      "elapsed_s": 1193.3322967000001,
+      "span_s": 11.628984100000002,
+      "control_hz": 29.92522794832955,
+      "published_hz": 14.962613974164775,
+      "viewer_updates_hz": 14.962613974164775,
+      "viewer_gap_p95_ms": 73.40000000596046,
+      "viewer_frame_lag": 0
+    },
+    "window_count": 116,
+    "max_lag_at_a_sample": 2,
+    "worst_window_p95_ms": 82,
+    "weighted_control_hz": 29.983761853761806,
+    "gaps_over_150_ms": 1,
+    "maximum_gap_ms": 735.5999999940395,
+    "windows_without_owner": [
+      260.07938390000004,
+      271.1712042,
+      281.1800146,
+      291.2008813,
+      302.4769844,
+      312.49838889999995,
+      322.5221409,
+      333.8238226,
+      343.8351362,
+      353.8531079,
+      364.887233,
+      374.90959960000004,
+      384.92164299999996,
+      395.8133334,
+      405.8223989,
+      415.85451909999995,
+      426.922824,
+      436.941108,
+      446.9507805,
+      457.99155429999996,
+      468.0152778,
+      478.0231566,
+      489.1302877,
+      499.1449775,
+      509.1586354,
+      520.2034355,
+      530.2187492,
+      540.2276661000001,
+      551.2736715000001,
+      561.284993,
+      571.3074748000001,
+      582.2156125,
+      592.2242774,
+      602.2460124,
+      634.0197900000001,
+      644.9314203,
+      654.9545901,
+      664.9725074,
+      675.8625393000001,
+      685.8717153,
+      695.8922619,
+      706.8555823,
+      716.8677656000001,
+      726.8879079,
+      737.9696048000001,
+      747.9835874,
+      757.9986061000001,
+      769.1890604000001,
+      779.1989125000001,
+      789.2146072,
+      800.2575648000001,
+      810.266076,
+      820.2819252,
+      831.1335514,
+      841.1557419000001,
+      851.1702122,
+      862.0567935,
+      872.0655535000001,
+      882.1211986,
+      892.9628894000001,
+      902.9818439000001,
+      912.9931039,
+      923.8671146,
+      933.8833444,
+      943.9034421000001,
+      954.7943404000001,
+      964.8168826,
+      974.8295337000001,
+      985.798498,
+      995.8235268,
+      1005.8389305000001,
+      1016.8511366000001,
+      1026.8614440000001,
+      1036.8926024,
+      1047.9323189000002,
+      1057.9524857000001,
+      1067.9757027,
+      1078.9925401,
+      1089.0149351999999,
+      1099.0234431000001,
+      1109.9076875,
+      1119.9192007000001,
+      1129.9270861,
+      1140.7810551,
+      1150.7997193,
+      1160.8194204,
+      1171.6899684000002,
+      1181.7033126000001
+    ],
+    "first_and_last_resources": [
+      {
+        "elapsed_s": 10.8014229,
+        "edge": {
+          "count": 8,
+          "working_set_mib": 1202.62890625,
+          "private_mib": 722.00390625,
+          "cpu_s": 18.078125
+        },
+        "wsl": {
+          "sim": {
+            "pid": 471,
+            "rss_mib": 429.7734375,
+            "cpu_time": "00:00:07"
+          },
+          "rerun": {
+            "pid": 511,
+            "rss_mib": 138.3828125,
+            "cpu_time": "00:00:00"
+          }
+        }
+      },
+      {
+        "elapsed_s": 1193.3322967000001,
+        "edge": {
+          "count": 7,
+          "working_set_mib": 893.94140625,
+          "private_mib": 1152.14453125,
+          "cpu_s": 837.484375
+        },
+        "wsl": {
+          "sim": {
+            "pid": 471,
+            "rss_mib": 453.35546875,
+            "cpu_time": "00:02:00"
+          },
+          "rerun": {
+            "pid": 511,
+            "rss_mib": 154.03515625,
+            "cpu_time": "00:00:05"
+          }
+        }
+      }
+    ],
+    "peak_edge_private_mib": 1199.71484375,
+    "pulses": [
+      {
+        "group": "early",
+        "key": "w",
+        "observed_motion": true,
+        "velocity_m_s": 0.02827240209877971,
+        "shoulder_delta_deg": null,
+        "controlled_after": true,
+        "error": null
+      },
+      {
+        "group": "early",
+        "key": "s",
+        "observed_motion": true,
+        "velocity_m_s": -0.02819209546528381,
+        "shoulder_delta_deg": null,
+        "controlled_after": true,
+        "error": null
+      },
+      {
+        "group": "early",
+        "key": "ArrowUp",
+        "observed_motion": true,
+        "velocity_m_s": null,
+        "shoulder_delta_deg": -1.0448540993547404,
+        "controlled_after": true,
+        "error": null
+      },
+      {
+        "group": "middle",
+        "key": "w",
+        "observed_motion": true,
+        "velocity_m_s": 0.028276785222537643,
+        "shoulder_delta_deg": null,
+        "controlled_after": true,
+        "error": null
+      },
+      {
+        "group": "middle",
+        "key": "s",
+        "observed_motion": true,
+        "velocity_m_s": -0.027950200837592486,
+        "shoulder_delta_deg": null,
+        "controlled_after": true,
+        "error": null
+      },
+      {
+        "group": "middle",
+        "key": "ArrowUp",
+        "observed_motion": true,
+        "velocity_m_s": null,
+        "shoulder_delta_deg": -0.5019768901036343,
+        "controlled_after": true,
+        "error": null
+      },
+      {
+        "group": "late",
+        "key": "w",
+        "observed_motion": false,
+        "velocity_m_s": null,
+        "shoulder_delta_deg": null,
+        "controlled_after": true,
+        "error": "Requested movement was not observed."
+      },
+      {
+        "group": "late",
+        "key": "s",
+        "observed_motion": true,
+        "velocity_m_s": -0.028213442429999857,
+        "shoulder_delta_deg": null,
+        "controlled_after": true,
+        "error": null
+      },
+      {
+        "group": "late",
+        "key": "ArrowUp",
+        "observed_motion": true,
+        "velocity_m_s": null,
+        "shoulder_delta_deg": -1.0722995781959952,
+        "controlled_after": true,
+        "error": null
+      }
+    ],
+    "release_requests": [
+      "2026-12-03T14:24:05.228Z",
+      "2026-12-03T14:30:19.206Z",
+      "2026-12-03T14:39:54.168Z"
+    ],
+    "reloaded_same_session": true,
+    "clean_shutdown": true,
+    "errors": [],
+    "viewer_observations": {
+      "samples": 39,
+      "first_and_last_samples": [
+        {
+          "elapsed_s": 10.8014229,
+          "viewer": {
+            "id": "5af6ff42b803421dbf91331fc372ed90",
+            "range": {
+              "min": 0,
+              "max": 430
+            },
+            "navigation_epoch": 1796307592113.3,
+            "wasm_linear_mib": 39.375
+          },
+          "connections": 1
+        },
+        {
+          "elapsed_s": 1193.3322967000001,
+          "viewer": {
+            "id": "5af6ff42b803421dbf91331fc372ed90",
+            "range": {
+              "min": 0,
+              "max": 35876
+            },
+            "navigation_epoch": 1796307592113.3,
+            "wasm_linear_mib": 222.75
+          },
+          "connections": 1
+        }
+      ],
+      "same_recording_and_navigation": true,
+      "history_trim_samples": [],
+      "explicit_memory_events": []
+    }
+  },
+  "interpretation": "A frame-18812 simulation tick started 0.28 ms late and took 674.37 ms. The next renewal arrived in WSL 673.31 ms after the last accepted one, then took 2.189 ms to be handled. Tick subphase and upstream pipe timing were not measured in this probe.",
+  "reconnect_feature": {
+    "method": "Native Edge/WSL; the test holds back only the old iframe frame notices during one recording. Replacement uses the original HTTP endpoint.",
+    "first_attempt": "Replacement window was created but the preview did not become eligible within 18s. One targeted re-run passed.",
+    "samples": [
+      {
+        "event": "viewer_console",
+        "type": "debug",
+        "message": "DEBUG re_grpc_client::read: Loading via gRPC… uri=ProxyUri { origin: Origin { scheme: RerunHttp, host: Ipv4(127.0.0.1), port: 12643 } }\n"
+      },
+      {
+        "event": "viewer_console",
+        "type": "debug",
+        "message": "DEBUG re_grpc_client::read: Streaming messages from gRPC endpoint uri=ProxyUri { origin: Origin { scheme: RerunHttp, host: Ipv4(127.0.0.1), port: 12643 } }\n"
+      },
+      {
+        "event": "frame_replaced",
+        "session": "live-f1533449b7d1",
+        "fault": {
+          "silent_ms": 8215.200000017881,
+          "dropped": 123
+        },
+        "published": 316
+      },
+      {
+        "event": "replacement_progress",
+        "elapsed_ms": 0.113999999997759,
+        "published": 318,
+        "displayed": null,
+        "status": "仿真 10.63 s · 本段 7.9 s · 无控制输入 · 实测底盘 0.000 m/s、-0.0 °/s · 正在等待画面",
+        "error": ""
+      },
+      {
+        "event": "viewer_console",
+        "type": "debug",
+        "message": "DEBUG re_grpc_client::read: Loading via gRPC… uri=ProxyUri { origin: Origin { scheme: RerunHttp, host: Ipv4(127.0.0.1), port: 12643 } }\n"
+      },
+      {
+        "event": "viewer_console",
+        "type": "debug",
+        "message": "DEBUG re_grpc_client::read: Streaming messages from gRPC endpoint uri=ProxyUri { origin: Origin { scheme: RerunHttp, host: Ipv4(127.0.0.1), port: 12643 } }\n"
+      },
+      {
+        "event": "replacement_progress",
+        "elapsed_ms": 1000.2216999999982,
+        "published": 350,
+        "displayed": "256",
+        "status": "仿真 11.77 s · 本段 9.0 s · 无控制输入 · 实测底盘 0.000 m/s、-0.0 °/s · 画面正在追赶",
+        "error": ""
+      },
+      {
+        "event": "reconnected_while_recording",
+        "session": "live-f1533449b7d1",
+        "fault": {
+          "silent_ms": 8215.200000017881,
+          "dropped": 123
+        },
+        "frames": [
+          316,
+          352
+        ],
+        "recorded_seconds": [
+          8.299999999999514,
+          9.53399999999883
+        ],
+        "base_command": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "event": "saved_and_read",
+        "session": "live-f1533449b7d1",
+        "id": "20261203-224600-ac892cc5",
+        "velocity": 0.0282743054088719,
+        "frames": {
+          "states": 292,
+          "actions": 292
+        },
+        "bytes": 14075
+      },
+      {
+        "event": "clean_shutdown"
+      }
+    ]
+  },
+  "focused_probe_dec3": {
+    "timing": {
+      "heartbeat_timeout_samples": [
+        {
+          "tag": "1796309226866-180",
+          "browser_dispatch_to_abort_ms": 240.0,
+          "browser_dispatch_to_fetch_reply_ms": null,
+          "cdp_dispatch_to_failed_ms": 244.477,
+          "cdp_dispatch_to_response_ms": null,
+          "win_handler_to_body_ms": 0.022,
+          "win_body_to_flush_ms": 0.055,
+          "win_flush_to_reply_read_ms": 5.467,
+          "win_read_to_matched_ms": 0.052,
+          "win_reply_matched_to_send_begin_ms": 233.476,
+          "win_send_begin_to_complete_ms": 0.107,
+          "wsl_stdin_to_command_ms": 4.736,
+          "wsl_command_ms": 0.004,
+          "wsl_command_to_emit_ms": 0.125
+        }
+      ],
+      "wsl_stop_trigger": null,
+      "failures": [],
+      "shutdown": true
+    },
+    "capture": {
+      "start": {
+        "event": "start",
+        "session": "live-92ef427f160a",
+        "browser": "158.0.4370.45",
+        "headless": true,
+        "wall": "2026-12-03T14:47:11.531Z",
+        "configured_duration_s": 720,
+        "pid": 8060,
+        "marker": "srtp-perf-marker-8060",
+        "preview_uri": "rerun+http://127.0.0.1:52368/proxy",
+        "viewer": "0.39.0",
+        "viewer_memory_limit": "600MB",
+        "server_cache_limit": "16MB"
+      },
+      "record": "20261203-224711-7f60e058",
+      "observed_frames": 21604,
+      "confirmed_sampled_seconds": 720.0999999898241,
+      "trajectory_sha256": "52952d5dfe120ff5e2c7d24b3013ed659c90abfd3226b926c1eca7bb9479a7fc",
+      "trajectory_sidecar": {
+        "source": "keyboard",
+        "frames": 21604,
+        "state_names": [
+          "arm_shoulder_pan.pos",
+          "arm_shoulder_lift.pos",
+          "arm_elbow_flex.pos",
+          "arm_wrist_flex.pos",
+          "arm_wrist_roll.pos",
+          "arm_gripper.pos",
+          "base.x",
+          "base.y",
+          "base.yaw",
+          "object.x",
+          "object.y",
+          "object.z",
+          "x.vel",
+          "y.vel",
+          "theta.vel"
+        ],
+        "action_names": [
+          "arm_shoulder_pan.pos",
+          "arm_shoulder_lift.pos",
+          "arm_elbow_flex.pos",
+          "arm_wrist_flex.pos",
+          "arm_wrist_roll.pos",
+          "arm_gripper.pos",
+          "x.vel",
+          "y.vel",
+          "theta.vel"
+        ],
+        "robot": "upstream LeKiwi MuJoCo",
+        "metadata": {
+          "scene": "push",
+          "input": "web-keyboard",
+          "termination": "stop_recording",
+          "operator_verified": false,
+          "input_event_count": 18,
+          "key_event_count": 9,
+          "gamepad_event_count": 0,
+          "initial_state": [
+            6.556829843040575e-07,
+            30.39022282231284,
+            10.766282906070519,
+            34.47861545810586,
+            -0.004883945685690521,
+            -3.5485133135095686e-06,
+            -1.2166613750655317e-07,
+            7.208028662513517e-10,
+            -1.0609126814657942e-06,
+            0.4498344407906595,
+            9.696921062146157e-07,
+            -0.06010775542021624,
+            -1.8483868325916847e-09,
+            1.3924411121611917e-12,
+            -1.4851538591829878e-05
+          ],
+          "final_base_velocity": [
+            1.592629258240779e-10,
+            8.539210215799639e-13,
+            -1.44754855941439e-05
+          ],
+          "control_hz": 30,
+          "physics_timestep": 0.001,
+          "scope": "Input source only; human operation and demonstration quality require review."
+        }
+      },
+      "first_full_window": {
+        "elapsed_s": 10.891933499999999,
+        "span_s": 10.872711899999999,
+        "control_hz": 29.89134661059124,
+        "published_hz": 14.899686618202402,
+        "viewer_updates_hz": 15.083633366575272,
+        "viewer_gap_p95_ms": 77.80000001192093,
+        "viewer_frame_lag": -2
+      },
+      "late_full_window": {
+        "elapsed_s": 714.6653011000001,
+        "span_s": 10.753237700000057,
+        "control_hz": 29.944469654939212,
+        "published_hz": 14.972234827469606,
+        "viewer_updates_hz": 15.065230074845193,
+        "viewer_gap_p95_ms": 73.40000000596046,
+        "viewer_frame_lag": 0
+      },
+      "window_count": 72,
+      "max_lag_at_a_sample": 2,
+      "worst_window_p95_ms": 79.80000001192093,
+      "weighted_control_hz": 29.99777457707841,
+      "gaps_over_150_ms": 0,
+      "maximum_gap_ms": 145.90000000596046,
+      "windows_without_owner": [
+        20.918431799999997
+      ],
+      "first_and_last_resources": [],
+      "peak_edge_private_mib": null,
+      "pulses": [
+        {
+          "group": "early",
+          "key": "w",
+          "observed_motion": true,
+          "velocity_m_s": 0.02827210488993846,
+          "shoulder_delta_deg": null,
+          "controlled_after": true,
+          "error": null
+        },
+        {
+          "group": "early",
+          "key": "s",
+          "observed_motion": true,
+          "velocity_m_s": -0.027911337822220213,
+          "shoulder_delta_deg": null,
+          "controlled_after": true,
+          "error": null
+        },
+        {
+          "group": "early",
+          "key": "ArrowUp",
+          "observed_motion": true,
+          "velocity_m_s": null,
+          "shoulder_delta_deg": -1.0491767114850532,
+          "controlled_after": true,
+          "error": null
+        },
+        {
+          "group": "middle",
+          "key": "w",
+          "observed_motion": true,
+          "velocity_m_s": 0.02827631123326343,
+          "shoulder_delta_deg": null,
+          "controlled_after": true,
+          "error": null
+        },
+        {
+          "group": "middle",
+          "key": "s",
+          "observed_motion": true,
+          "velocity_m_s": -0.028189389096582126,
+          "shoulder_delta_deg": null,
+          "controlled_after": true,
+          "error": null
+        },
+        {
+          "group": "middle",
+          "key": "ArrowUp",
+          "observed_motion": true,
+          "velocity_m_s": null,
+          "shoulder_delta_deg": -1.8102447719123482,
+          "controlled_after": true,
+          "error": null
+        },
+        {
+          "group": "late",
+          "key": "w",
+          "observed_motion": true,
+          "velocity_m_s": 0.028277580510457128,
+          "shoulder_delta_deg": null,
+          "controlled_after": true,
+          "error": null
+        },
+        {
+          "group": "late",
+          "key": "s",
+          "observed_motion": true,
+          "velocity_m_s": -0.028213714201802197,
+          "shoulder_delta_deg": null,
+          "controlled_after": true,
+          "error": null
+        },
+        {
+          "group": "late",
+          "key": "ArrowUp",
+          "observed_motion": true,
+          "velocity_m_s": null,
+          "shoulder_delta_deg": -1.0705514227449875,
+          "controlled_after": true,
+          "error": null
+        }
+      ],
+      "release_requests": [
+        "2026-12-03T14:47:29.089Z",
+        "2026-12-03T14:59:11.593Z"
+      ],
+      "reloaded_same_session": false,
+      "clean_shutdown": true,
+      "errors": []
+    },
+    "archive_crc_verified": true,
+    "scope": "Separate event from the 674 ms WSL tick. Matched-to-write time includes snapshot, JSON, response headers and synchronous access logging. Agent hit workspace credit limits after the run, but the NPZ archive and graceful shutdown event were on disk."
+  },
+  "v14_split_probe_dec4": {
+    "timing": {
+      "heartbeat_timeout_samples": [],
+      "wsl_stop_trigger": null,
+      "failures": [],
+      "shutdown": true
+    },
+    "capture": {
+      "start": {
+        "event": "start",
+        "session": "live-c403d8392369",
+        "browser": "158.0.4370.45",
+        "headless": true,
+        "wall": "2026-12-03T19:17:09.432Z",
+        "configured_duration_s": 540,
+        "pid": 68976,
+        "marker": "srtp-perf-marker-68976",
+        "preview_uri": "rerun+http://127.0.0.1:18958/proxy",
+        "viewer": "0.39.0",
+        "viewer_memory_limit": "600MB",
+        "server_cache_limit": "16MB"
+      },
+      "record": "20261204-031709-21cc3f47",
+      "observed_frames": 16206,
+      "confirmed_sampled_seconds": 540.1669999940931,
+      "trajectory_sha256": "5907b91ac29cb4b703aa8fde72f12090636b620720447b09b3226753f98f8b4a",
+      "trajectory_sidecar": {
+        "source": "keyboard",
+        "frames": 16206,
+        "state_names": [
+          "arm_shoulder_pan.pos",
+          "arm_shoulder_lift.pos",
+          "arm_elbow_flex.pos",
+          "arm_wrist_flex.pos",
+          "arm_wrist_roll.pos",
+          "arm_gripper.pos",
+          "base.x",
+          "base.y",
+          "base.yaw",
+          "object.x",
+          "object.y",
+          "object.z",
+          "x.vel",
+          "y.vel",
+          "theta.vel"
+        ],
+        "action_names": [
+          "arm_shoulder_pan.pos",
+          "arm_shoulder_lift.pos",
+          "arm_elbow_flex.pos",
+          "arm_wrist_flex.pos",
+          "arm_wrist_roll.pos",
+          "arm_gripper.pos",
+          "x.vel",
+          "y.vel",
+          "theta.vel"
+        ],
+        "robot": "upstream LeKiwi MuJoCo",
+        "metadata": {
+          "scene": "push",
+          "input": "web-keyboard",
+          "termination": "stop_recording",
+          "operator_verified": false,
+          "input_event_count": 18,
+          "key_event_count": 9,
+          "gamepad_event_count": 0,
+          "initial_state": [
+            8.411626483324996e-07,
+            30.372743358124687,
+            10.750065390644345,
+            34.474716200946744,
+            -0.0039269054894441975,
+            -3.6518754546952504e-06,
+            -1.207918020294388e-07,
+            7.199558683685084e-10,
+            -9.056835276828075e-07,
+            0.4498344407906595,
+            9.696921062145939e-07,
+            -0.06010775542021624,
+            -2.454715087728643e-09,
+            2.23908421561835e-12,
+            -1.4976333191806272e-05
+          ],
+          "final_base_velocity": [
+            1.0482689489480743e-11,
+            -5.845544277851149e-13,
+            -1.4476269191666462e-05
+          ],
+          "control_hz": 30,
+          "physics_timestep": 0.001,
+          "scope": "Input source only; human operation and demonstration quality require review."
+        }
+      },
+      "first_full_window": {
+        "elapsed_s": 10.970465899999999,
+        "span_s": 10.960586800000002,
+        "control_hz": 29.834169097588823,
+        "published_hz": 14.962702544356473,
+        "viewer_updates_hz": 14.962702544356473,
+        "viewer_gap_p95_ms": 79.5,
+        "viewer_frame_lag": 0
+      },
+      "late_full_window": {
+        "elapsed_s": 534.0063438999999,
+        "span_s": 10.799966799999936,
+        "control_hz": 30.092685099735856,
+        "published_hz": 15.00004611125295,
+        "viewer_updates_hz": 15.00004611125295,
+        "viewer_gap_p95_ms": 77.7000000178814,
+        "viewer_frame_lag": 0
+      },
+      "window_count": 54,
+      "max_lag_at_a_sample": 2,
+      "worst_window_p95_ms": 80,
+      "weighted_control_hz": 29.999970383362573,
+      "gaps_over_150_ms": 0,
+      "maximum_gap_ms": 87.40000000596046,
+      "windows_without_owner": [],
+      "first_and_last_resources": [],
+      "peak_edge_private_mib": null,
+      "pulses": [
+        {
+          "group": "early",
+          "key": "w",
+          "observed_motion": true,
+          "velocity_m_s": 0.028570953102503474,
+          "shoulder_delta_deg": null,
+          "controlled_after": true,
+          "error": null
+        },
+        {
+          "group": "early",
+          "key": "s",
+          "observed_motion": true,
+          "velocity_m_s": -0.02821672389110499,
+          "shoulder_delta_deg": null,
+          "controlled_after": true,
+          "error": null
+        },
+        {
+          "group": "early",
+          "key": "ArrowUp",
+          "observed_motion": true,
+          "velocity_m_s": null,
+          "shoulder_delta_deg": -1.761252200800687,
+          "controlled_after": true,
+          "error": null
+        },
+        {
+          "group": "middle",
+          "key": "w",
+          "observed_motion": true,
+          "velocity_m_s": 0.028277154756518475,
+          "shoulder_delta_deg": null,
+          "controlled_after": true,
+          "error": null
+        },
+        {
+          "group": "middle",
+          "key": "s",
+          "observed_motion": true,
+          "velocity_m_s": -0.02795000921165084,
+          "shoulder_delta_deg": null,
+          "controlled_after": true,
+          "error": null
+        },
+        {
+          "group": "middle",
+          "key": "ArrowUp",
+          "observed_motion": true,
+          "velocity_m_s": null,
+          "shoulder_delta_deg": -1.070543848322373,
+          "controlled_after": true,
+          "error": null
+        },
+        {
+          "group": "late",
+          "key": "w",
+          "observed_motion": true,
+          "velocity_m_s": 0.02857792168910087,
+          "shoulder_delta_deg": null,
+          "controlled_after": true,
+          "error": null
+        },
+        {
+          "group": "late",
+          "key": "s",
+          "observed_motion": true,
+          "velocity_m_s": -0.02790804998167921,
+          "shoulder_delta_deg": null,
+          "controlled_after": true,
+          "error": null
+        },
+        {
+          "group": "late",
+          "key": "ArrowUp",
+          "observed_motion": true,
+          "velocity_m_s": null,
+          "shoulder_delta_deg": -1.7940749845835846,
+          "controlled_after": true,
+          "error": null
+        }
+      ],
+      "release_requests": [
+        "2026-12-03T19:26:09.515Z"
+      ],
+      "reloaded_same_session": false,
+      "clean_shutdown": true,
+      "errors": []
+    },
+    "scope": "Native 600 MB/16 MB, 9 minutes. No tagged heartbeat timeout or WSL lease in this interval. No causal inference about the historical 233.476 ms lapse."
+  }
+}

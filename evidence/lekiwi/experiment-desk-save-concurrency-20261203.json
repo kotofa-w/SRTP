@@ -1,0 +1,885 @@
+{
+  "version": "V12 baseline, V13 directory-lock fix",
+  "method": "One synthetic 1.5s cold-scan delay in the normal state endpoint per variant; real Edge, WSL MuJoCo motion, stop, and save. Scratch runs, not the live 39-record library.",
+  "baseline": {
+    "events": [
+      {
+        "kind": "request",
+        "channel": 1,
+        "action": "open",
+        "at_ms": 1796281348992
+      },
+      {
+        "kind": "response",
+        "channel": 1,
+        "status": 200,
+        "at_ms": 1796281351584
+      },
+      {
+        "kind": "request",
+        "channel": 2,
+        "action": "start_and_control",
+        "at_ms": 1796281353184
+      },
+      {
+        "kind": "response",
+        "channel": 2,
+        "status": 200,
+        "at_ms": 1796281353250
+      },
+      {
+        "kind": "request",
+        "channel": 3,
+        "action": "acquire",
+        "at_ms": 1796281353256
+      },
+      {
+        "kind": "response",
+        "channel": 3,
+        "status": 200,
+        "at_ms": 1796281353263
+      },
+      {
+        "kind": "request",
+        "channel": 4,
+        "action": "input",
+        "seq": 1,
+        "keys": [
+          "w"
+        ],
+        "at_ms": 1796281353275
+      },
+      {
+        "kind": "response",
+        "channel": 4,
+        "status": 200,
+        "at_ms": 1796281353309
+      },
+      {
+        "kind": "request",
+        "channel": 5,
+        "action": "release",
+        "seq": 2,
+        "at_ms": 1796281353329
+      },
+      {
+        "kind": "request",
+        "channel": 6,
+        "action": "release",
+        "seq": 3,
+        "at_ms": 1796281353329
+      },
+      {
+        "kind": "response",
+        "channel": 5,
+        "status": 200,
+        "at_ms": 1796281353340
+      },
+      {
+        "kind": "response",
+        "channel": 6,
+        "status": 200,
+        "at_ms": 1796281353340
+      },
+      {
+        "kind": "request",
+        "channel": 7,
+        "action": "stop_recording",
+        "at_ms": 1796281353364
+      },
+      {
+        "kind": "response",
+        "channel": 7,
+        "status": 200,
+        "at_ms": 1796281353415
+      },
+      {
+        "kind": "request",
+        "channel": 8,
+        "action": "record_next",
+        "at_ms": 1796281353445
+      },
+      {
+        "kind": "response",
+        "channel": 8,
+        "status": 200,
+        "at_ms": 1796281353492
+      },
+      {
+        "kind": "request",
+        "channel": 9,
+        "action": "acquire",
+        "at_ms": 1796281353493
+      },
+      {
+        "kind": "response",
+        "channel": 9,
+        "status": 200,
+        "at_ms": 1796281353497
+      },
+      {
+        "kind": "request",
+        "channel": 10,
+        "action": "input",
+        "seq": 4,
+        "keys": [
+          "w"
+        ],
+        "at_ms": 1796281353533
+      },
+      {
+        "kind": "response",
+        "channel": 10,
+        "status": 200,
+        "at_ms": 1796281353541
+      },
+      {
+        "kind": "request",
+        "channel": 11,
+        "action": "release",
+        "seq": 5,
+        "at_ms": 1796281353558
+      },
+      {
+        "kind": "request",
+        "channel": 12,
+        "action": "release",
+        "seq": 6,
+        "at_ms": 1796281353558
+      },
+      {
+        "kind": "response",
+        "channel": 11,
+        "status": 200,
+        "at_ms": 1796281353563
+      },
+      {
+        "kind": "response",
+        "channel": 12,
+        "status": 200,
+        "at_ms": 1796281353563
+      },
+      {
+        "kind": "request",
+        "channel": 13,
+        "action": "stop_recording",
+        "at_ms": 1796281353582
+      },
+      {
+        "kind": "response",
+        "channel": 13,
+        "status": 200,
+        "at_ms": 1796281355097
+      }
+    ],
+    "samples": [
+      {
+        "label": "warm",
+        "key_at": 1796281353270,
+        "stop_at": 1796281353321,
+        "save_at": 1796281353357,
+        "receipt_at": 1796281353416,
+        "input": {
+          "request": 1796281353275,
+          "ack": 1796281353309,
+          "latency_ms": 34
+        },
+        "release": {
+          "request": 1796281353329,
+          "ack": 1796281353340,
+          "latency_ms": 11
+        },
+        "stop": {
+          "request": 1796281353364,
+          "ack": 1796281353415,
+          "latency_ms": 51
+        },
+        "motion_at": 1796281353321,
+        "speed_m_s": 0.02827210488993846,
+        "input_trace": {
+          "seq": 1,
+          "keys": [
+            "w"
+          ],
+          "frame": 64,
+          "pipe_to_step_ms": 30.086009999990893,
+          "base_command": [
+            0.04,
+            0,
+            0
+          ]
+        },
+        "zero_at": 1796281353350,
+        "wsl_stop_ack": {
+          "event": "wsl_stop_ack",
+          "at_ms": 1796281353376,
+          "phase": "ready",
+          "frame": 65,
+          "capture_ready": true
+        },
+        "manifest_end": {
+          "event": "manifest_end",
+          "at_ms": 1796281353413,
+          "record": "20261203-150233-dba90dc5"
+        },
+        "saved": {
+          "id": "20261203-150233-dba90dc5",
+          "capture": {
+            "id": "20261203-150233-dba90dc5",
+            "label": "键盘采集 2026-12-03 15:02",
+            "saved_at": "2026-12-03T15:02:29+08:00",
+            "frames": 5,
+            "seconds": 0.13399999999998524,
+            "key_events": 1,
+            "gamepad_events": 0
+          }
+        },
+        "scan": false,
+        "key_to_motion_ms": 51,
+        "stop_to_zero_ms": 29,
+        "save_to_receipt_ms": 59,
+        "wsl_stop_to_receipt_ms": 40
+      },
+      {
+        "label": "cold",
+        "key_at": 1796281353530,
+        "stop_at": 1796281353551,
+        "save_at": 1796281353577,
+        "receipt_at": 1796281355096,
+        "input": {
+          "request": 1796281353533,
+          "ack": 1796281353541,
+          "latency_ms": 8
+        },
+        "release": {
+          "request": 1796281353558,
+          "ack": 1796281353563,
+          "latency_ms": 5
+        },
+        "stop": {
+          "request": 1796281353582,
+          "ack": 1796281355097,
+          "latency_ms": 1515
+        },
+        "motion_at": 1796281353551,
+        "speed_m_s": 0.028578881108275816,
+        "input_trace": {
+          "seq": 4,
+          "keys": [
+            "w"
+          ],
+          "frame": 71,
+          "pipe_to_step_ms": 5.773827999973946,
+          "base_command": [
+            0.04,
+            0,
+            0
+          ]
+        },
+        "zero_at": 1796281353576,
+        "wsl_stop_ack": {
+          "event": "wsl_stop_ack",
+          "at_ms": 1796281353588,
+          "phase": "ready",
+          "frame": 72,
+          "capture_ready": true
+        },
+        "manifest_end": {
+          "event": "manifest_end",
+          "at_ms": 1796281355094,
+          "record": "20261203-150233-694f6eac"
+        },
+        "saved": {
+          "id": "20261203-150233-694f6eac",
+          "capture": {
+            "id": "20261203-150233-694f6eac",
+            "label": "键盘采集 2026-12-03 15:02 · 02",
+            "saved_at": "2026-12-03T15:02:29+08:00",
+            "frames": 4,
+            "seconds": 0.10000000000000009,
+            "key_events": 1,
+            "gamepad_events": 0
+          }
+        },
+        "scan": {
+          "cold_enter": {
+            "event": "cold_enter",
+            "at_ms": 1796281353527,
+            "lock_owned": true
+          },
+          "cold_exit": {
+            "event": "cold_exit",
+            "at_ms": 1796281355028,
+            "lock_owned": true
+          }
+        },
+        "key_to_motion_ms": 21,
+        "stop_to_zero_ms": 25,
+        "save_to_receipt_ms": 1519,
+        "wsl_stop_to_receipt_ms": 1508
+      }
+    ],
+    "browser_errors": [],
+    "browser": "158.0.4370.45",
+    "finalized": [
+      {
+        "id": "20261203-150233-dba90dc5",
+        "frames": 5,
+        "seconds": 0.13399999999998524,
+        "initial_state": [
+          6.556829843040575e-07,
+          30.39022282231284,
+          10.766282906070519,
+          34.47861545810586,
+          -0.004883945685690521,
+          -3.5485133135095686e-06,
+          -1.2166613750655317e-07,
+          7.208028662513517e-10,
+          -1.0609126814657942e-06,
+          0.4498344407906595,
+          9.696921062146157e-07,
+          -0.06010775542021624,
+          -1.8483868325916847e-09,
+          1.3924411121611917e-12,
+          -1.4851538591829878e-05
+        ]
+      },
+      {
+        "id": "20261203-150233-694f6eac",
+        "frames": 4,
+        "seconds": 0.10000000000000009,
+        "initial_state": [
+          0,
+          29.461823389999996,
+          10.32118446,
+          34.45842732,
+          0,
+          0,
+          -1.23783661520332e-07,
+          7.216661934308681e-10,
+          -5.668733633290453e-07,
+          0.4498344407906595,
+          9.696921062151504e-07,
+          -0.059,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "initial_state_max_difference": 0.9283994323128439,
+    "shutdown": true,
+    "server": [
+      {
+        "event": "wsl_stop_ack",
+        "at_ms": 1796281353376,
+        "phase": "ready",
+        "frame": 65,
+        "capture_ready": true
+      },
+      {
+        "event": "manifest_begin",
+        "at_ms": 1796281353399,
+        "record": "20261203-150233-dba90dc5"
+      },
+      {
+        "event": "manifest_end",
+        "at_ms": 1796281353413,
+        "record": "20261203-150233-dba90dc5"
+      },
+      {
+        "event": "cold_enter",
+        "at_ms": 1796281353527,
+        "lock_owned": true
+      },
+      {
+        "event": "wsl_stop_ack",
+        "at_ms": 1796281353588,
+        "phase": "ready",
+        "frame": 72,
+        "capture_ready": true
+      },
+      {
+        "event": "manifest_begin",
+        "at_ms": 1796281353621,
+        "record": "20261203-150233-694f6eac"
+      },
+      {
+        "event": "cold_exit",
+        "at_ms": 1796281355028,
+        "lock_owned": true
+      },
+      {
+        "event": "manifest_end",
+        "at_ms": 1796281355094,
+        "record": "20261203-150233-694f6eac"
+      }
+    ]
+  },
+  "decoupled": {
+    "events": [
+      {
+        "kind": "request",
+        "channel": 1,
+        "action": "open",
+        "at_ms": 1796281631853
+      },
+      {
+        "kind": "response",
+        "channel": 1,
+        "status": 200,
+        "at_ms": 1796281634317
+      },
+      {
+        "kind": "request",
+        "channel": 2,
+        "action": "start_and_control",
+        "at_ms": 1796281635504
+      },
+      {
+        "kind": "response",
+        "channel": 2,
+        "status": 200,
+        "at_ms": 1796281635541
+      },
+      {
+        "kind": "request",
+        "channel": 3,
+        "action": "acquire",
+        "at_ms": 1796281635557
+      },
+      {
+        "kind": "response",
+        "channel": 3,
+        "status": 200,
+        "at_ms": 1796281635578
+      },
+      {
+        "kind": "request",
+        "channel": 4,
+        "action": "input",
+        "seq": 1,
+        "keys": [
+          "w"
+        ],
+        "at_ms": 1796281635605
+      },
+      {
+        "kind": "response",
+        "channel": 4,
+        "status": 200,
+        "at_ms": 1796281635639
+      },
+      {
+        "kind": "request",
+        "channel": 5,
+        "action": "release",
+        "seq": 2,
+        "at_ms": 1796281635678
+      },
+      {
+        "kind": "request",
+        "channel": 6,
+        "action": "release",
+        "seq": 3,
+        "at_ms": 1796281635678
+      },
+      {
+        "kind": "response",
+        "channel": 5,
+        "status": 200,
+        "at_ms": 1796281635687
+      },
+      {
+        "kind": "response",
+        "channel": 6,
+        "status": 200,
+        "at_ms": 1796281635687
+      },
+      {
+        "kind": "request",
+        "channel": 7,
+        "action": "stop_recording",
+        "at_ms": 1796281635750
+      },
+      {
+        "kind": "response",
+        "channel": 7,
+        "status": 200,
+        "at_ms": 1796281635803
+      },
+      {
+        "kind": "request",
+        "channel": 8,
+        "action": "record_next",
+        "at_ms": 1796281635911
+      },
+      {
+        "kind": "response",
+        "channel": 8,
+        "status": 200,
+        "at_ms": 1796281635958
+      },
+      {
+        "kind": "request",
+        "channel": 9,
+        "action": "acquire",
+        "at_ms": 1796281635959
+      },
+      {
+        "kind": "response",
+        "channel": 9,
+        "status": 200,
+        "at_ms": 1796281635968
+      },
+      {
+        "kind": "request",
+        "channel": 10,
+        "action": "input",
+        "seq": 4,
+        "keys": [
+          "w"
+        ],
+        "at_ms": 1796281636012
+      },
+      {
+        "kind": "response",
+        "channel": 10,
+        "status": 200,
+        "at_ms": 1796281636031
+      },
+      {
+        "kind": "request",
+        "channel": 11,
+        "action": "release",
+        "seq": 5,
+        "at_ms": 1796281636037
+      },
+      {
+        "kind": "request",
+        "channel": 12,
+        "action": "release",
+        "seq": 6,
+        "at_ms": 1796281636037
+      },
+      {
+        "kind": "response",
+        "channel": 11,
+        "status": 200,
+        "at_ms": 1796281636044
+      },
+      {
+        "kind": "response",
+        "channel": 12,
+        "status": 200,
+        "at_ms": 1796281636044
+      },
+      {
+        "kind": "request",
+        "channel": 13,
+        "action": "stop_recording",
+        "at_ms": 1796281636066
+      },
+      {
+        "kind": "response",
+        "channel": 13,
+        "status": 200,
+        "at_ms": 1796281636117
+      }
+    ],
+    "samples": [
+      {
+        "label": "warm",
+        "key_at": 1796281635597,
+        "stop_at": 1796281635637,
+        "save_at": 1796281635709,
+        "receipt_at": 1796281635818,
+        "input": {
+          "request": 1796281635605,
+          "ack": 1796281635639,
+          "latency_ms": 34
+        },
+        "release": {
+          "request": 1796281635678,
+          "ack": 1796281635687,
+          "latency_ms": 9
+        },
+        "stop": {
+          "request": 1796281635750,
+          "ack": 1796281635803,
+          "latency_ms": 53
+        },
+        "motion_at": 1796281635637,
+        "speed_m_s": 0.02827057120217556,
+        "input_trace": {
+          "seq": 1,
+          "keys": [
+            "w"
+          ],
+          "frame": 48,
+          "pipe_to_step_ms": 18.1168099999951,
+          "base_command": [
+            0.04,
+            0,
+            0
+          ]
+        },
+        "zero_at": 1796281635697,
+        "wsl_stop_ack": {
+          "event": "wsl_stop_ack",
+          "at_ms": 1796281635758,
+          "phase": "ready",
+          "frame": 51,
+          "capture_ready": true
+        },
+        "manifest_end": {
+          "event": "manifest_end",
+          "at_ms": 1796281635798,
+          "record": "20261203-150715-836fc85c"
+        },
+        "saved": {
+          "id": "20261203-150715-836fc85c",
+          "capture": {
+            "id": "20261203-150715-836fc85c",
+            "label": "键盘采集 2026-12-03 15:07",
+            "saved_at": "2026-12-03T15:07:10+08:00",
+            "frames": 7,
+            "seconds": 0.1999999999999782,
+            "key_events": 1,
+            "gamepad_events": 0
+          }
+        },
+        "scan": false,
+        "key_to_motion_ms": 40,
+        "stop_to_zero_ms": 60,
+        "save_to_receipt_ms": 109,
+        "wsl_stop_to_receipt_ms": 60
+      },
+      {
+        "label": "cold",
+        "key_at": 1796281636009,
+        "stop_at": 1796281636029,
+        "save_at": 1796281636059,
+        "receipt_at": 1796281636118,
+        "input": {
+          "request": 1796281636012,
+          "ack": 1796281636031,
+          "latency_ms": 19
+        },
+        "release": {
+          "request": 1796281636037,
+          "ack": 1796281636044,
+          "latency_ms": 7
+        },
+        "stop": {
+          "request": 1796281636066,
+          "ack": 1796281636117,
+          "latency_ms": 51
+        },
+        "motion_at": 1796281636029,
+        "speed_m_s": 0.02821974948884181,
+        "input_trace": {
+          "seq": 4,
+          "keys": [
+            "w"
+          ],
+          "frame": 60,
+          "pipe_to_step_ms": 11.770261000009441,
+          "base_command": [
+            0.04,
+            0,
+            0
+          ]
+        },
+        "zero_at": 1796281636055,
+        "wsl_stop_ack": {
+          "event": "wsl_stop_ack",
+          "at_ms": 1796281636071,
+          "phase": "ready",
+          "frame": 61,
+          "capture_ready": true
+        },
+        "manifest_end": {
+          "event": "manifest_end",
+          "at_ms": 1796281636113,
+          "record": "20261203-150715-788932ad"
+        },
+        "saved": {
+          "id": "20261203-150715-788932ad",
+          "capture": {
+            "id": "20261203-150715-788932ad",
+            "label": "键盘采集 2026-12-03 15:07 · 02",
+            "saved_at": "2026-12-03T15:07:11+08:00",
+            "frames": 5,
+            "seconds": 0.13300000000000012,
+            "key_events": 1,
+            "gamepad_events": 0
+          }
+        },
+        "scan": {
+          "cold_enter": {
+            "event": "cold_enter",
+            "at_ms": 1796281635997,
+            "lock_owned": false,
+            "version": 3
+          },
+          "cold_exit": {
+            "event": "cold_exit",
+            "at_ms": 1796281637499,
+            "lock_owned": false,
+            "version": 4
+          }
+        },
+        "key_to_motion_ms": 20,
+        "stop_to_zero_ms": 26,
+        "save_to_receipt_ms": 59,
+        "wsl_stop_to_receipt_ms": 47
+      }
+    ],
+    "browser_errors": [],
+    "browser": "158.0.4370.45",
+    "directory_visibility": {
+      "cold": {
+        "id": "20261203-150715-788932ad",
+        "status": "completed",
+        "trajectory": "experiment-desk/20261203-150715-788932ad/trial-20261203-1507-02/trajectory.npz",
+        "frames": 5
+      },
+      "hot": {
+        "id": "20261203-150715-788932ad",
+        "status": "completed",
+        "trajectory": "experiment-desk/20261203-150715-788932ad/trial-20261203-1507-02/trajectory.npz",
+        "frames": 5
+      },
+      "rescans": [
+        {
+          "event": "rescan",
+          "at_ms": 1796281637575,
+          "lock_owned": false,
+          "version": 4
+        }
+      ]
+    },
+    "finalized": [
+      {
+        "id": "20261203-150715-836fc85c",
+        "frames": 7,
+        "seconds": 0.1999999999999782,
+        "initial_state": [
+          8.1890888674927e-07,
+          30.374944922137672,
+          10.752112923517451,
+          34.47521460628716,
+          -0.004049016903822391,
+          -3.638823222762885e-06,
+          -1.2090218135642884e-07,
+          7.200684500521958e-10,
+          -9.230842086528981e-07,
+          0.4498344407906595,
+          9.6969210621461e-07,
+          -0.06010775542021624,
+          -2.3782239326382913e-09,
+          2.129589771528308e-12,
+          -1.496059963146825e-05
+        ]
+      },
+      {
+        "id": "20261203-150715-788932ad",
+        "frames": 5,
+        "seconds": 0.13300000000000012,
+        "initial_state": [
+          0,
+          29.461823389999996,
+          10.32118446,
+          34.45842732,
+          0,
+          0,
+          -1.23783661520332e-07,
+          7.216661934308681e-10,
+          -5.668733633290453e-07,
+          0.4498344407906595,
+          9.696921062151504e-07,
+          -0.059,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "initial_state_max_difference": 0.9131215321376764,
+    "shutdown": true,
+    "server": [
+      {
+        "event": "wsl_stop_ack",
+        "at_ms": 1796281635758,
+        "phase": "ready",
+        "frame": 51,
+        "capture_ready": true
+      },
+      {
+        "event": "manifest_begin",
+        "at_ms": 1796281635785,
+        "record": "20261203-150715-836fc85c"
+      },
+      {
+        "event": "manifest_end",
+        "at_ms": 1796281635798,
+        "record": "20261203-150715-836fc85c"
+      },
+      {
+        "event": "cold_enter",
+        "at_ms": 1796281635997,
+        "lock_owned": false,
+        "version": 3
+      },
+      {
+        "event": "wsl_stop_ack",
+        "at_ms": 1796281636071,
+        "phase": "ready",
+        "frame": 61,
+        "capture_ready": true
+      },
+      {
+        "event": "manifest_begin",
+        "at_ms": 1796281636100,
+        "record": "20261203-150715-788932ad"
+      },
+      {
+        "event": "manifest_end",
+        "at_ms": 1796281636113,
+        "record": "20261203-150715-788932ad"
+      },
+      {
+        "event": "cold_exit",
+        "at_ms": 1796281637499,
+        "lock_owned": false,
+        "version": 4
+      },
+      {
+        "event": "rescan",
+        "at_ms": 1796281637575,
+        "lock_owned": false,
+        "version": 4
+      }
+    ]
+  },
+  "parallel_cache_fixture": {
+    "checks": [
+      "expiration",
+      "external changes",
+      "save",
+      "busy",
+      "active logs",
+      "replay",
+      "uncached lookup",
+      "read failure",
+      "cold concurrency",
+      "save during paused scan",
+      "reject stale snapshot"
+    ],
+    "passed": true,
+    "concurrent_cold_readers": 6,
+    "save_while_scan_paused_ms": 1.28,
+    "racing_scan_calls": 2
+  }
+}

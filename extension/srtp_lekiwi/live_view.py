@@ -33,6 +33,25 @@ def axis_rotation(axis, angle_degrees):
     return matrix.reshape(3, 3)
 
 
+def mesh_outline(vertices, faces):
+    triangles = vertices[faces]
+    normals = np.cross(triangles[:, 1] - triangles[:, 0], triangles[:, 2] - triangles[:, 0])
+    lengths = np.linalg.norm(normals, axis=1)
+    valid = lengths > 0
+    faces = faces[valid]
+    normals = normals[valid] / lengths[valid, None]
+    edges = np.sort(faces[:, [[0, 1], [1, 2], [2, 0]]].reshape(-1, 2), axis=1)
+    order = np.lexsort((edges[:, 1], edges[:, 0]))
+    edges, counts = np.unique(edges[order], axis=0, return_counts=True)
+    starts = np.cumsum(counts) - counts
+    shared = starts[counts == 2]
+    first, second = normals[order[shared] // 3], normals[order[shared + 1] // 3]
+    # Keep boundaries and sharp creases, omitting flat STL triangulation edges.
+    visible = counts == 1
+    visible[counts == 2] = np.einsum('ij,ij->i', first, second) < math.cos(math.radians(45))
+    return vertices[edges[visible]]
+
+
 class LiveView:
     def __init__(self, sim, grpc_port):
         if isinstance(grpc_port, bool) or not isinstance(grpc_port, int) or not 1 <= grpc_port <= 65535:
@@ -120,6 +139,11 @@ class LiveView:
                     welded_to[body] = welded_to[model.body_parentid[body]]
         bodies = set()
         option = mujoco.MjvOption()
+        arm_root = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, 'so_arm100_link')
+        arm_bodies = {arm_root} if arm_root >= 0 else set()
+        for body in range(arm_root + 1, model.nbody):
+            if model.body_parentid[body] in arm_bodies:
+                arm_bodies.add(body)
         for geom in range(model.ngeom):
             if not option.geomgroup[model.geom_group[geom]]:
                 continue
@@ -133,6 +157,7 @@ class LiveView:
             size = model.geom_size[geom]
             kind = model.geom_type[geom]
             solid = {'colors': color, 'fill_mode': rr.components.FillMode.Solid}
+            outline = None
             if kind == mujoco.mjtGeom.mjGEOM_MESH:
                 # Leave headroom for Rerun's lighting on near-white robot parts.
                 if color[:3].min() >= 200:
@@ -142,11 +167,11 @@ class LiveView:
                 face = model.mesh_faceadr[mesh]
                 # MuJoCo has already applied mesh scale/centering. The compiled
                 # geom pose below places these vertices.
-                shape = rr.Mesh3D(
-                    vertex_positions=model.mesh_vert[vertex:vertex + model.mesh_vertnum[mesh]],
-                    triangle_indices=model.mesh_face[face:face + model.mesh_facenum[mesh]],
-                    albedo_factor=color,
-                )
+                vertices = model.mesh_vert[vertex:vertex + model.mesh_vertnum[mesh]]
+                faces = model.mesh_face[face:face + model.mesh_facenum[mesh]]
+                shape = rr.Mesh3D(vertex_positions=vertices, triangle_indices=faces, albedo_factor=color)
+                if model.geom_bodyid[geom] in arm_bodies:
+                    outline = mesh_outline(vertices, faces)
             elif kind == mujoco.mjtGeom.mjGEOM_BOX:
                 shape = rr.Boxes3D(half_sizes=size, **solid)
             elif kind == mujoco.mjtGeom.mjGEOM_PLANE:
@@ -172,6 +197,10 @@ class LiveView:
             body = welded_to[model.geom_bodyid[geom]]
             path = f'world/geoms/body_{body}/{geom}_{name}'
             self._recording.log(path, shape, static=True)
+            if outline is not None and len(outline):
+                self._recording.log(f'{path}/outline', rr.LineStrips3D(
+                    outline, colors=[44, 52, 61], radii=rr.Radius.ui_points(.6),
+                ), static=True)
             # All geoms welded to a body share one dynamic transform.
             inverse_rotation = data.xmat[body].reshape(3, 3).T
             self._recording.log(path, rr.Transform3D(

@@ -1,0 +1,390 @@
+{
+  "production_limit_mb": 600,
+  "isolated_trial_limit_mb": 45,
+  "first_pressure": {
+    "pressure": {
+      "event": "pressure_complete",
+      "same_session": true,
+      "sawTrim": false,
+      "original": {
+        "id": "7cb79d3af9e6459980d2906690870797",
+        "range": {
+          "min": 0,
+          "max": 60
+        },
+        "frame": 60,
+        "wasm_linear_mib": 40.4375,
+        "navigation_epoch": 1796280910310,
+        "canvas": true
+      },
+      "viewer": {
+        "id": "7cb79d3af9e6459980d2906690870797",
+        "range": {
+          "min": 0,
+          "max": 11634
+        },
+        "frame": 11634,
+        "wasm_linear_mib": 70.625,
+        "navigation_epoch": 1796280910310,
+        "canvas": true
+      },
+      "connections": [
+        {
+          "status": 200,
+          "url": "http://127.0.0.1:55073/rerun.sdk_comms.v1alpha1.MessageProxyService/ReadMessages"
+        }
+      ]
+    },
+    "server_log": [
+      "[2026-12-03T06:55:34Z INFO  re_grpc_server] Memory limit (15.3 MiB) exceeded. Dropping old log messages from the gRPC proxy server. Clients connecting after this will not see the full history."
+    ],
+    "manual_reacquire_verified": false
+  },
+  "targeted_after_gc": {
+    "events": [
+      {
+        "event": "warmup_started",
+        "at": "2026-12-03T07:09:13.476Z",
+        "browser": "158.0.4370.45",
+        "session": "live-270e56f6fbf9",
+        "viewer": {
+          "id": "8df239358838432f90617b950d8c6308",
+          "frame": 28,
+          "range": {
+            "min": 0,
+            "max": 28
+          },
+          "navigation_epoch": 1796281752311.4,
+          "canvas": true
+        },
+        "connections": [
+          200
+        ],
+        "maxWarmupMs": 240000
+      },
+      {
+        "event": "gc_reached",
+        "at": "2026-12-03T07:11:39.393Z",
+        "gc": {
+          "at": "2026-12-03T07:11:39.364Z",
+          "limit": "INFO re_viewer::app::logic: Reached memory limit of 42.9 MiB. Freeing up data…",
+          "result": "DEBUG re_viewer::app::logic: GC result: -22.1 MiB (-51.2%)."
+        },
+        "viewer_at_gc": {
+          "id": "8df239358838432f90617b950d8c6308",
+          "frame": 4760,
+          "range": {
+            "min": 0,
+            "max": 4760
+          },
+          "navigation_epoch": 1796281752311.4,
+          "canvas": true
+        },
+        "viewer_after": {
+          "id": "8df239358838432f90617b950d8c6308",
+          "frame": 4762,
+          "range": {
+            "min": 0,
+            "max": 4762
+          },
+          "navigation_epoch": 1796281752311.4,
+          "canvas": true
+        },
+        "connections": [
+          200
+        ]
+      },
+      {
+        "event": "motion",
+        "at": "2026-12-03T07:11:39.661Z",
+        "label": "first after GC",
+        "owner": "8e125e76-0fac-4f18-bf13-e5ab612e5d46",
+        "command": [
+          0.04,
+          0,
+          0
+        ],
+        "velocity": [
+          0.02827426169583239,
+          1.1384143812154512e-06,
+          0.0001850353273003061
+        ],
+        "frame": 4771,
+        "published": 4770,
+        "applied_input": {
+          "seq": 1,
+          "keys": [
+            "w"
+          ],
+          "frame": 4771,
+          "pipe_to_step_ms": 27.585720999979912,
+          "base_command": [
+            0.04,
+            0,
+            0
+          ]
+        },
+        "browser": {
+          "owner": "8e125e76-0fac-4f18-bf13-e5ab612e5d46",
+          "controlled": true,
+          "focused": true,
+          "pageFocused": true,
+          "hidden": false,
+          "message": "控制区已就绪，按住按键移动；松开或失焦即停轮。",
+          "error": "",
+          "frame": 4770
+        }
+      },
+      {
+        "event": "released",
+        "at": "2026-12-03T07:11:39.673Z",
+        "label": "first after GC",
+        "command": [
+          0,
+          0,
+          0
+        ],
+        "last_stop": "focus",
+        "frame": 4771,
+        "browser": {
+          "owner": "8e125e76-0fac-4f18-bf13-e5ab612e5d46",
+          "controlled": false,
+          "focused": true,
+          "pageFocused": true,
+          "hidden": false,
+          "message": "已停轮并释放控制",
+          "error": "",
+          "frame": 4770
+        }
+      },
+      {
+        "event": "motion",
+        "at": "2026-12-03T07:11:39.762Z",
+        "label": "manual reacquire",
+        "owner": "8868d8cc-d45e-44db-9b38-777f67b23374",
+        "command": [
+          0.04,
+          0,
+          0
+        ],
+        "velocity": [
+          0.029081619012340534,
+          3.0645716687687205e-06,
+          0.00033556105054971373
+        ],
+        "frame": 4774,
+        "published": 4774,
+        "applied_input": {
+          "seq": 4,
+          "keys": [
+            "w"
+          ],
+          "frame": 4774,
+          "pipe_to_step_ms": 15.358445999993364,
+          "base_command": [
+            0.04,
+            0,
+            0
+          ]
+        },
+        "browser": {
+          "owner": "8868d8cc-d45e-44db-9b38-777f67b23374",
+          "controlled": true,
+          "focused": true,
+          "pageFocused": true,
+          "hidden": false,
+          "message": "控制区已就绪，按住按键移动；松开或失焦即停轮。",
+          "error": "",
+          "frame": 4774
+        }
+      },
+      {
+        "event": "released",
+        "at": "2026-12-03T07:11:39.773Z",
+        "label": "manual reacquire",
+        "command": [
+          0,
+          0,
+          0
+        ],
+        "last_stop": "focus",
+        "frame": 4775,
+        "browser": {
+          "owner": "8868d8cc-d45e-44db-9b38-777f67b23374",
+          "controlled": false,
+          "focused": true,
+          "pageFocused": true,
+          "hidden": false,
+          "message": "已停轮并释放控制",
+          "error": "",
+          "frame": 4774
+        }
+      },
+      {
+        "event": "motion",
+        "at": "2026-12-03T07:11:39.891Z",
+        "label": "short capture",
+        "owner": "6b864eb0-4f78-4323-9e84-a4555083fe95",
+        "command": [
+          0.04,
+          0,
+          0
+        ],
+        "velocity": [
+          0.028392483590189775,
+          -6.921185454131594e-05,
+          -0.019309103954001167
+        ],
+        "frame": 4778,
+        "published": 4778,
+        "applied_input": {
+          "seq": 7,
+          "keys": [
+            "w"
+          ],
+          "frame": 4778,
+          "pipe_to_step_ms": 8.354658000030213,
+          "base_command": [
+            0.04,
+            0,
+            0
+          ]
+        },
+        "browser": {
+          "owner": "6b864eb0-4f78-4323-9e84-a4555083fe95",
+          "controlled": true,
+          "focused": true,
+          "pageFocused": true,
+          "hidden": false,
+          "message": "本段正在录制，遥操作已就绪。",
+          "error": "",
+          "frame": 4778
+        }
+      },
+      {
+        "event": "recording_readback",
+        "at": "2026-12-03T07:11:40.165Z",
+        "id": "20261203-151139-0001b2e0",
+        "bytes": 1310,
+        "sha256": "0d2352027436d326300c35d417bdfa3fa2d044e077357a7f4b37148374271181",
+        "reread": {
+          "frames": 4,
+          "fields": [
+            "states",
+            "actions",
+            "timestamps",
+            "episode_index",
+            "object_quat"
+          ],
+          "command_vx_max": 0.03999999910593033,
+          "duration_s": 0.10000000000047748
+        }
+      },
+      {
+        "event": "verified_same_viewer",
+        "at": "2026-12-03T07:11:40.170Z",
+        "viewer": {
+          "id": "8df239358838432f90617b950d8c6308",
+          "frame": 4786,
+          "range": {
+            "min": 0,
+            "max": 4786
+          },
+          "navigation_epoch": 1796281752311.4,
+          "canvas": true
+        },
+        "session": "live-270e56f6fbf9",
+        "connections": [
+          200
+        ]
+      },
+      {
+        "event": "clean_shutdown",
+        "at": "2026-12-03T07:11:40.627Z"
+      }
+    ],
+    "http_action_status": [
+      {
+        "action": "open",
+        "status": 200
+      },
+      {
+        "action": "acquire",
+        "status": 200
+      },
+      {
+        "action": "heartbeat",
+        "status": 200
+      },
+      {
+        "action": "input",
+        "status": 200
+      },
+      {
+        "action": "heartbeat",
+        "status": 200
+      },
+      {
+        "action": "release",
+        "status": 200
+      },
+      {
+        "action": "input",
+        "status": 409
+      },
+      {
+        "action": "acquire",
+        "status": 200
+      },
+      {
+        "action": "heartbeat",
+        "status": 200
+      },
+      {
+        "action": "input",
+        "status": 200
+      },
+      {
+        "action": "release",
+        "status": 200
+      },
+      {
+        "action": "input",
+        "status": 409
+      },
+      {
+        "action": "start_and_control",
+        "status": 200
+      },
+      {
+        "action": "acquire",
+        "status": 200
+      },
+      {
+        "action": "heartbeat",
+        "status": 200
+      },
+      {
+        "action": "input",
+        "status": 200
+      },
+      {
+        "action": "heartbeat",
+        "status": 200
+      },
+      {
+        "action": "release",
+        "status": 200
+      },
+      {
+        "action": "input",
+        "status": 409
+      },
+      {
+        "action": "stop_recording",
+        "status": 200
+      }
+    ]
+  },
+  "scope": "Viewer log proves pressure and recovery at 45 MB; production 600 MB threshold not reached."
+}

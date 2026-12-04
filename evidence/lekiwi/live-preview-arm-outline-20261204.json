@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-04",
+  "desk_version": 14,
+  "edge": "158.0.4370.45",
+  "rerun_web_viewer": "0.39.0",
+  "rerun_server": "0.26.2",
+  "live_frames": [
+    14,
+    26,
+    46,
+    48,
+    50,
+    52,
+    54,
+    56,
+    58,
+    60
+  ],
+  "preview_errors": [],
+  "canvas_rendered": true,
+  "visual_check": "SO-ARM100 mesh boundaries and sharp edges visible; chassis, floor and cube have no new lines.",
+  "screenshot": "live-preview-arm-outline-20261204.png",
+  "simulation_stopped": true,
+  "desk_shutdown": true
+}

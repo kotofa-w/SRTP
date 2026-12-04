@@ -392,7 +392,10 @@ details summary {
 <button id="live-stop" type="button" disabled>停轮并释放控制</button>
 <div id="live-control-zone" tabindex="0" role="group" aria-label="遥操作控制区" aria-describedby="live-shortcuts live-gamepad" data-controlled="false">控制已释放</div>
 </div>
-<div id="live-recovery" class="buttons" hidden><button id="live-acquire" class="secondary" type="button" disabled>取得控制</button></div>
+<div id="live-recovery" class="buttons" hidden>
+<button id="live-acquire" class="secondary" type="button" disabled>取得控制</button>
+<button id="live-preview-reconnect" class="secondary" type="button" hidden>重连画面</button>
+</div>
 <div class="keymap-entry">
 <p id="live-shortcuts" class="muted">WASD 平移 · Q/E 转向 · 空格停轮</p>
 <button id="live-keymap-open" class="secondary" type="button" aria-haspopup="dialog">键位图</button>

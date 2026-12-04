@@ -1,0 +1,213 @@
+{
+  "original_timing": {
+    "desk_version": 13,
+    "valid_manifests": 39,
+    "sample_ms": [
+      463.2525,
+      397.0755,
+      388.4167,
+      356.6677,
+      383.8732
+    ],
+    "median_ms": 388.4167,
+    "maximum_ms": 463.2525,
+    "virtual_mark": {
+      "id": "19000101-000000-00000000",
+      "source": "keyboard",
+      "label": "键盘采集 2026-12-02 14:55 · 03",
+      "capture_stamp": "20261202-1455",
+      "capture_sequence": 3
+    },
+    "save_reference": {
+      "source": "evidence/lekiwi/experiment-desk-save-concurrency-20261203.json",
+      "note": "Prior end-to-end save was sampled against isolated small fixture data.",
+      "samples": [
+        {
+          "label": "warm",
+          "save_to_receipt_ms": 109,
+          "wsl_stop_to_receipt_ms": 60
+        },
+        {
+          "label": "cold",
+          "save_to_receipt_ms": 59,
+          "wsl_stop_to_receipt_ms": 47
+        }
+      ]
+    }
+  },
+  "discovery_timing": {
+    "records": 39,
+    "samples_ms": {
+      "glob_only": [
+        97.6174,
+        99.5338,
+        90.2685
+      ],
+      "path_stat_after_glob": [
+        83.4696,
+        82.2509,
+        70.3062
+      ],
+      "scandir_only": [
+        85.6492,
+        78.801,
+        71.0956
+      ],
+      "scandir_with_direntry_stat": [
+        79.8863,
+        77.2548,
+        69.0971
+      ],
+      "glob_plus_separate_path_stat_estimate": [
+        181.087,
+        181.7847,
+        160.5747
+      ]
+    },
+    "median_ms": {
+      "glob_only": 97.6174,
+      "path_stat_after_glob": 82.2509,
+      "scandir_only": 78.801,
+      "scandir_with_direntry_stat": 77.2548,
+      "glob_plus_separate_path_stat_estimate": 181.087
+    }
+  },
+  "indexed_read_only_timing": {
+    "unchanged_manifest_sha256": true,
+    "valid_manifests": 39,
+    "label": {
+      "id": "19000101-000000-00000000",
+      "source": "keyboard",
+      "label": "键盘采集 2026-12-02 14:55 · 03",
+      "capture_stamp": "20261202-1455",
+      "capture_sequence": 3
+    },
+    "historical_ms": [
+      463.2525,
+      397.0755,
+      388.4167,
+      356.6677,
+      383.8732
+    ],
+    "historical_median_ms": 388.4167,
+    "cold": {
+      "elapsed_ms": 375.4068,
+      "json_reads": 39
+    },
+    "warm": [
+      {
+        "elapsed_ms": 46.8323,
+        "json_reads": 0
+      },
+      {
+        "elapsed_ms": 49.1972,
+        "json_reads": 0
+      },
+      {
+        "elapsed_ms": 49.4605,
+        "json_reads": 0
+      },
+      {
+        "elapsed_ms": 46.6061,
+        "json_reads": 0
+      },
+      {
+        "elapsed_ms": 48.3886,
+        "json_reads": 0
+      }
+    ],
+    "warm_median_ms": 48.3886
+  },
+  "fixture": {
+    "passed": true,
+    "checks": [
+      "missing legacy sequence",
+      "actual minute",
+      "current exclusion",
+      "warm hit",
+      "external add",
+      "same-size edit",
+      "external same-time-size atomic replacement",
+      "external delete",
+      "serial next number",
+      "precise save invalidation",
+      "bad JSON",
+      "permissions",
+      "saving during scan",
+      "stale cache rejection",
+      "source remains unchanged"
+    ],
+    "save_while_scan_paused_ms": 1.109,
+    "racing_versions_seen": [
+      3,
+      11
+    ]
+  },
+  "edge_wsl_acceptance": {
+    "captures": [
+      {
+        "id": "20261203-152040-b522ecd4",
+        "label": "键盘采集 2026-12-03 15:20",
+        "saved_at": "2026-12-03T15:20:35+08:00",
+        "frames": 4,
+        "seconds": 0.09999999999998899,
+        "key_events": 1,
+        "gamepad_events": 0,
+        "receipt": {
+          "id": "20261203-152040-b522ecd4",
+          "at": 1796282441418,
+          "text": "键盘采集 2026-12-03 15:20 · 0.1 秒 · 4 帧 · 1 次按键 · 待审核保留排除排除并重录回看正在读取回合审核状态…",
+          "begin": 1796282440781
+        },
+        "click_to_receipt_ms": 637,
+        "capture_stamp": "20261203-1520",
+        "sequence": 1,
+        "trajectory": "experiment-desk/20261203-152040-b522ecd4/trial-20261203-1520-01/trajectory.npz",
+        "source": "keyboard"
+      },
+      {
+        "id": "20261203-152041-3d9049ab",
+        "label": "键盘采集 2026-12-03 15:20 · 02",
+        "saved_at": "2026-12-03T15:20:36+08:00",
+        "frames": 9,
+        "seconds": 0.26700000000000024,
+        "key_events": 1,
+        "gamepad_events": 0,
+        "receipt": {
+          "id": "20261203-152041-3d9049ab",
+          "at": 1796282441826,
+          "text": "键盘采集 2026-12-03 15:20 · 02 · 0.3 秒 · 9 帧 · 1 次按键 · 待审核保留排除排除并重录回看正在读取回合审核状态…",
+          "begin": 1796282441726
+        },
+        "click_to_receipt_ms": 100,
+        "capture_stamp": "20261203-1520",
+        "sequence": 2,
+        "trajectory": "experiment-desk/20261203-152041-3d9049ab/trial-20261203-1520-02/trajectory.npz",
+        "source": "keyboard"
+      },
+      {
+        "id": "20261203-152041-4a2626b9",
+        "label": "键盘采集 2026-12-03 15:20 · 03",
+        "saved_at": "2026-12-03T15:20:37+08:00",
+        "frames": 5,
+        "seconds": 0.13300000000000012,
+        "key_events": 1,
+        "gamepad_events": 0,
+        "receipt": {
+          "id": "20261203-152041-4a2626b9",
+          "at": 1796282442092,
+          "text": "键盘采集 2026-12-03 15:20 · 03 · 0.1 秒 · 5 帧 · 1 次按键 · 待审核保留排除排除并重录回看正在读取回合审核状态…",
+          "begin": 1796282441992
+        },
+        "click_to_receipt_ms": 100,
+        "capture_stamp": "20261203-1520",
+        "sequence": 3,
+        "trajectory": "experiment-desk/20261203-152041-4a2626b9/trial-20261203-1520-03/trajectory.npz",
+        "source": "keyboard"
+      }
+    ],
+    "browser_errors": [],
+    "same_minute": true,
+    "shutdown": true
+  }
+}

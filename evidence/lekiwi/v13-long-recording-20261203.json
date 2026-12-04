@@ -1,0 +1,1351 @@
+{
+  "configuration": "V13 snapshot before heartbeat catch-up change, 600 MB Viewer, 16 MB gRPC cache, Edge headless, WSL MuJoCo real simulation",
+  "recording": {
+    "start": {
+      "event": "start",
+      "session": "live-f1378947beab",
+      "browser": "158.0.4370.45",
+      "headless": true,
+      "wall": "2026-12-03T09:11:25.814Z",
+      "configured_duration_s": 1800,
+      "pid": 39372,
+      "marker": "srtp-perf-marker-39372",
+      "preview_uri": "rerun+http://127.0.0.1:59488/proxy",
+      "viewer": "0.39.0",
+      "viewer_memory_limit": "600MB",
+      "server_cache_limit": "16MB"
+    },
+    "record": "20261203-171125-8bf2ae98",
+    "observed_frames": 57561,
+    "confirmed_sampled_seconds": 1918.6659999614644,
+    "trajectory_sha256": "8aa5f6995b39eb2726beac940ce0ad607abac6118657fe83d908ee02aeee5fbf",
+    "trajectory_sidecar": {
+      "source": "keyboard",
+      "frames": 57561,
+      "state_names": [
+        "arm_shoulder_pan.pos",
+        "arm_shoulder_lift.pos",
+        "arm_elbow_flex.pos",
+        "arm_wrist_flex.pos",
+        "arm_wrist_roll.pos",
+        "arm_gripper.pos",
+        "base.x",
+        "base.y",
+        "base.yaw",
+        "object.x",
+        "object.y",
+        "object.z",
+        "x.vel",
+        "y.vel",
+        "theta.vel"
+      ],
+      "action_names": [
+        "arm_shoulder_pan.pos",
+        "arm_shoulder_lift.pos",
+        "arm_elbow_flex.pos",
+        "arm_wrist_flex.pos",
+        "arm_wrist_roll.pos",
+        "arm_gripper.pos",
+        "x.vel",
+        "y.vel",
+        "theta.vel"
+      ],
+      "robot": "upstream LeKiwi MuJoCo",
+      "metadata": {
+        "scene": "push",
+        "input": "web-keyboard",
+        "termination": "stop_recording",
+        "operator_verified": false,
+        "input_event_count": 18,
+        "key_event_count": 9,
+        "gamepad_event_count": 0,
+        "initial_state": [
+          4.6812007451160683e-07,
+          30.40594345908208,
+          10.780776904389437,
+          34.481988511863534,
+          -0.005715889904856101,
+          -3.4561713617812573e-06,
+          -1.2244748964958214e-07,
+          7.214473862229175e-10,
+          -1.2492982808999498e-06,
+          0.4498344407906595,
+          9.696921062146188e-07,
+          -0.06010775542021624,
+          -1.305716403065398e-09,
+          6.827104233512481e-13,
+          -1.4739651618207794e-05
+        ],
+        "final_base_velocity": [
+          1.603122169266842e-10,
+          8.598743221580729e-13,
+          -1.4493226640073699e-05
+        ],
+        "control_hz": 30,
+        "physics_timestep": 0.001,
+        "scope": "Input source only; human operation and demonstration quality require review."
+      }
+    },
+    "first_full_window": {
+      "elapsed_s": 10.810386,
+      "span_s": 10.790908599999998,
+      "control_hz": 30.02527516542954,
+      "published_hz": 15.01263758271477,
+      "viewer_updates_hz": 14.919966980352333,
+      "viewer_gap_p95_ms": 76.90000000596046,
+      "viewer_frame_lag": 2
+    },
+    "late_full_window": {
+      "elapsed_s": 1800.0125768000003,
+      "span_s": 9.782001900000033,
+      "control_hz": 32.61091167851838,
+      "published_hz": 16.254341557631417,
+      "viewer_updates_hz": 16.254341557631417,
+      "viewer_gap_p95_ms": 71.30000001192093,
+      "viewer_frame_lag": 0
+    },
+    "window_count": 172,
+    "max_lag_at_a_sample": 8,
+    "worst_window_p95_ms": 81.5,
+    "weighted_control_hz": 31.95067804380495,
+    "gaps_over_150_ms": 6,
+    "maximum_gap_ms": 404.30000001192093,
+    "windows_without_owner": [
+      84.6670008,
+      94.68995139999998,
+      104.70230709999998,
+      116.193187,
+      126.2050395,
+      136.21660980000001,
+      147.5664075,
+      157.57860890000003,
+      167.60059710000002,
+      178.99397330000002,
+      189.0197527,
+      199.0333413,
+      210.41107950000003,
+      220.42340910000001,
+      230.43484980000002,
+      241.8945228,
+      251.9053514,
+      261.918718,
+      273.2328491,
+      283.2445931,
+      293.2570031,
+      304.63100810000003,
+      314.6436718,
+      324.6555099,
+      336.02396400000003,
+      346.03676540000004,
+      356.0523381,
+      367.4137783,
+      377.4292294,
+      387.4444932,
+      398.8867499,
+      408.89894690000006,
+      418.91821760000005,
+      430.250985,
+      440.2681081,
+      450.2968418,
+      461.69204490000004,
+      471.7159135,
+      481.7277833,
+      493.038891,
+      503.0551435,
+      513.0687507,
+      524.3913215999999,
+      534.4057810999999,
+      544.424553,
+      555.7901668,
+      565.8070725,
+      575.8196771999999,
+      587.1387507,
+      597.1497679999999,
+      607.1612801,
+      618.4200529,
+      628.4334267999999,
+      638.4457759000001,
+      649.7288254,
+      659.7406434,
+      669.7576253999999,
+      681.1195783,
+      691.1302507999999,
+      701.1469064999999,
+      712.5346198999999,
+      722.5489813999999,
+      732.5603927,
+      743.8051700999999,
+      753.8223515999999,
+      763.8341948,
+      775.2166943999999,
+      785.2269227999999,
+      795.2415103999999,
+      806.5764990999999,
+      816.5949674,
+      826.6204640999999,
+      838.0239321,
+      848.0358798999999,
+      858.0486516999999,
+      869.393886,
+      879.4195198,
+      889.4300423999999,
+      900.7292061999999,
+      974.4013285,
+      984.4104576,
+      995.7041191999999,
+      1005.7125609,
+      1015.7254730999999,
+      1027.152955,
+      1037.1623407,
+      1047.1749826999999,
+      1058.4592838,
+      1068.4686173,
+      1078.4928056,
+      1089.7632283,
+      1099.7787736,
+      1109.7900091000001,
+      1121.0564809,
+      1131.0693362,
+      1141.0794230000001,
+      1152.4425089000001,
+      1162.4532841,
+      1172.4681027000001,
+      1183.7697035,
+      1193.7818617,
+      1203.7964821,
+      1215.0860901,
+      1225.1030426,
+      1235.1128295,
+      1246.3551794,
+      1256.3657176000002,
+      1266.3783839,
+      1277.6574885,
+      1287.6722636000002,
+      1297.684815,
+      1309.1390715,
+      1319.1527972000001,
+      1329.1665783,
+      1340.474905,
+      1350.5000021,
+      1360.5237093,
+      1371.7617391,
+      1381.7738951000001,
+      1391.7942919,
+      1403.1346686,
+      1413.1471641000003,
+      1423.1590602,
+      1434.3729680000001,
+      1444.3833828,
+      1454.3930222,
+      1465.6496570000002,
+      1475.6661691000002,
+      1485.6801811999999,
+      1497.0328967000003,
+      1507.0538032,
+      1517.0656187,
+      1528.4403205,
+      1538.4610834,
+      1548.4794637,
+      1559.8090749,
+      1569.8279846,
+      1579.8512685,
+      1591.1552573000001,
+      1601.1733679,
+      1611.1858424,
+      1622.5393597000002,
+      1632.5501734,
+      1642.5643561,
+      1653.9214051000001,
+      1663.9385731000002,
+      1673.9508638000002,
+      1685.3203651000001,
+      1695.3351057,
+      1705.3504727,
+      1716.7404276,
+      1726.7529306000001,
+      1736.7717904,
+      1748.1208415,
+      1758.1363608000001,
+      1768.1566708,
+      1779.4909246
+    ],
+    "first_and_last_resources": [
+      {
+        "elapsed_s": 10.810386,
+        "edge": {
+          "count": 8,
+          "working_set_mib": 1140.95703125,
+          "private_mib": 712.3984375,
+          "cpu_s": 20.46875
+        },
+        "wsl": {
+          "sim": {
+            "pid": 473,
+            "rss_mib": 429.80859375,
+            "cpu_time": "00:00:07"
+          },
+          "rerun": {
+            "pid": 512,
+            "rss_mib": 137.83984375,
+            "cpu_time": "00:00:00"
+          }
+        }
+      },
+      {
+        "elapsed_s": 1800.0125768000003,
+        "edge": {
+          "count": 7,
+          "working_set_mib": 1247.39453125,
+          "private_mib": 1093.0390625,
+          "cpu_s": 1265.828125
+        },
+        "wsl": {
+          "sim": {
+            "pid": 473,
+            "rss_mib": 469.72265625,
+            "cpu_time": "00:04:15"
+          },
+          "rerun": {
+            "pid": 512,
+            "rss_mib": 150.453125,
+            "cpu_time": "00:00:11"
+          }
+        }
+      }
+    ],
+    "peak_edge_private_mib": 1135.078125,
+    "pulses": [
+      {
+        "group": "early",
+        "key": "w",
+        "observed_motion": true,
+        "velocity_m_s": 0.028272868044537502,
+        "shoulder_delta_deg": null,
+        "controlled_after": true,
+        "error": null
+      },
+      {
+        "group": "early",
+        "key": "s",
+        "observed_motion": true,
+        "velocity_m_s": -0.028191677362265032,
+        "shoulder_delta_deg": null,
+        "controlled_after": true,
+        "error": null
+      },
+      {
+        "group": "early",
+        "key": "ArrowUp",
+        "observed_motion": true,
+        "velocity_m_s": null,
+        "shoulder_delta_deg": -1.7695423201013085,
+        "controlled_after": true,
+        "error": null
+      },
+      {
+        "group": "middle",
+        "key": "w",
+        "observed_motion": true,
+        "velocity_m_s": 0.028577492729774754,
+        "shoulder_delta_deg": null,
+        "controlled_after": true,
+        "error": null
+      },
+      {
+        "group": "middle",
+        "key": "s",
+        "observed_motion": true,
+        "velocity_m_s": -0.02799672534817062,
+        "shoulder_delta_deg": null,
+        "controlled_after": true,
+        "error": null
+      },
+      {
+        "group": "middle",
+        "key": "ArrowUp",
+        "observed_motion": true,
+        "velocity_m_s": null,
+        "shoulder_delta_deg": -1.7939335321299872,
+        "controlled_after": true,
+        "error": null
+      },
+      {
+        "group": "late",
+        "key": "w",
+        "observed_motion": true,
+        "velocity_m_s": 0.028277426682807937,
+        "shoulder_delta_deg": null,
+        "controlled_after": true,
+        "error": null
+      },
+      {
+        "group": "late",
+        "key": "s",
+        "observed_motion": true,
+        "velocity_m_s": -0.028212820827787203,
+        "shoulder_delta_deg": null,
+        "controlled_after": true,
+        "error": null
+      },
+      {
+        "group": "late",
+        "key": "ArrowUp",
+        "observed_motion": true,
+        "velocity_m_s": null,
+        "shoulder_delta_deg": -1.084732714461321,
+        "controlled_after": true,
+        "error": null
+      }
+    ],
+    "release_requests": [
+      "2026-12-03T09:12:50.452Z",
+      "2026-12-03T09:27:35.630Z",
+      "2026-12-03T09:41:27.257Z"
+    ],
+    "reloaded_same_session": true,
+    "clean_shutdown": true,
+    "errors": [],
+    "viewer_observations": {
+      "samples": 58,
+      "first_and_last_samples": [
+        {
+          "elapsed_s": 10.810386,
+          "viewer": {
+            "id": "0ece2373fa3948808aff1b8a27d42934",
+            "range": {
+              "min": 0,
+              "max": 452
+            },
+            "navigation_epoch": 1796289083534.2,
+            "wasm_linear_mib": 39.375
+          },
+          "connections": 1
+        },
+        {
+          "elapsed_s": 1800.0125768000003,
+          "viewer": {
+            "id": "0ece2373fa3948808aff1b8a27d42934",
+            "range": {
+              "min": 0,
+              "max": 57640
+            },
+            "navigation_epoch": 1796289083534.2,
+            "wasm_linear_mib": 362.0625
+          },
+          "connections": 1
+        }
+      ],
+      "same_recording_and_navigation": true,
+      "history_trim_samples": [],
+      "explicit_memory_events": []
+    }
+  },
+  "unexpected_release_observations": [
+    {
+      "release_event": {
+        "event": "release_request",
+        "wall": "2026-12-03T09:12:50.452Z"
+      },
+      "relative_s": 84.638,
+      "around": [
+        {
+          "event": "steady",
+          "elapsed_s": 63.52258129999999,
+          "span_s": 10.010939999999994,
+          "sim_realtime_ratio": 0.995610801782493,
+          "control_hz": 29.867325146289975,
+          "published_hz": 14.983607932921393,
+          "viewer_updates_hz": 14.983607932921393,
+          "displayed_steps_hz": 29.967215865842785,
+          "oldest_gap_ms": 50.70000001788139,
+          "viewer_frame_lag": 0,
+          "viewer_gap_p50_ms": 65.30000001192093,
+          "viewer_gap_p95_ms": 77.30000001192093,
+          "viewer_gap_max_ms": 90.09999999403954,
+          "viewer_gaps_over_150ms": 0,
+          "js_heap_mib": 8.553771018981934,
+          "record_phase": "recording",
+          "controlled": true,
+          "recorded_seconds": 63.499999999954994
+        },
+        {
+          "event": "steady",
+          "elapsed_s": 73.5360117,
+          "span_s": 10.013430400000011,
+          "sim_realtime_ratio": 1.005249909166798,
+          "control_hz": 30.15949459238261,
+          "published_hz": 15.079747296191305,
+          "viewer_updates_hz": 14.97988142005759,
+          "displayed_steps_hz": 29.95976284011518,
+          "oldest_gap_ms": 66.5,
+          "viewer_frame_lag": 2,
+          "viewer_gap_p50_ms": 65,
+          "viewer_gap_p95_ms": 79.59999999403954,
+          "viewer_gap_max_ms": 80.90000000596046,
+          "viewer_gaps_over_150ms": 0,
+          "js_heap_mib": 8.378385543823242,
+          "record_phase": "recording",
+          "controlled": true,
+          "recorded_seconds": 73.56600000000306,
+          "edge": {
+            "count": 7,
+            "working_set_mib": 1108.703125,
+            "private_mib": 686.8828125,
+            "cpu_s": 60.890625
+          },
+          "wsl": {
+            "sim": {
+              "pid": 473,
+              "rss_mib": 431.51171875,
+              "cpu_time": "00:00:14"
+            },
+            "rerun": {
+              "pid": 512,
+              "rss_mib": 148.953125,
+              "cpu_time": "00:00:00"
+            }
+          },
+          "viewer": {
+            "id": "0ece2373fa3948808aff1b8a27d42934",
+            "range": {
+              "min": 0,
+              "max": 2320
+            },
+            "navigation_epoch": 1796289083534.2,
+            "wasm_linear_mib": 44.75
+          },
+          "connections": 1
+        },
+        {
+          "event": "steady",
+          "elapsed_s": 84.6670008,
+          "span_s": 11.130989099999992,
+          "sim_realtime_ratio": 0.9912865694974666,
+          "control_hz": 29.73680029926543,
+          "published_hz": 14.823480511718417,
+          "viewer_updates_hz": 14.553962684232628,
+          "displayed_steps_hz": 29.107925368465256,
+          "oldest_gap_ms": 0.09999999403953552,
+          "viewer_frame_lag": 8,
+          "viewer_gap_p50_ms": 65.19999998807907,
+          "viewer_gap_p95_ms": 81.5,
+          "viewer_gap_max_ms": 250.09999999403954,
+          "viewer_gaps_over_150ms": 2,
+          "js_heap_mib": 9.188764572143555,
+          "record_phase": "recording",
+          "controlled": false,
+          "recorded_seconds": 84.60000000005574
+        },
+        {
+          "event": "steady",
+          "elapsed_s": 94.68995139999998,
+          "span_s": 10.022950599999996,
+          "sim_realtime_ratio": 1.0076872971965192,
+          "control_hz": 30.23061891575123,
+          "published_hz": 15.16519496763758,
+          "viewer_updates_hz": 15.16519496763758,
+          "displayed_steps_hz": 31.128558091466612,
+          "oldest_gap_ms": 3.699999988079071,
+          "viewer_frame_lag": 0,
+          "viewer_gap_p50_ms": 65.30000001192093,
+          "viewer_gap_p95_ms": 78.40000000596046,
+          "viewer_gap_max_ms": 84.7999999821186,
+          "viewer_gaps_over_150ms": 0,
+          "js_heap_mib": 9.610230445861816,
+          "record_phase": "recording",
+          "controlled": false,
+          "recorded_seconds": 94.70000000010397
+        },
+        {
+          "event": "steady",
+          "elapsed_s": 104.70230709999998,
+          "span_s": 10.0123557,
+          "sim_realtime_ratio": 0.9987659547540593,
+          "control_hz": 29.96297864247871,
+          "published_hz": 14.981489321239355,
+          "viewer_updates_hz": 14.981489321239355,
+          "displayed_steps_hz": 29.96297864247871,
+          "oldest_gap_ms": 20.69999998807907,
+          "viewer_frame_lag": 0,
+          "viewer_gap_p50_ms": 66.19999998807907,
+          "viewer_gap_p95_ms": 77.59999999403954,
+          "viewer_gap_max_ms": 85.2000000178814,
+          "viewer_gaps_over_150ms": 0,
+          "js_heap_mib": 8.227591514587402,
+          "record_phase": "recording",
+          "controlled": false,
+          "recorded_seconds": 104.70000000015172,
+          "edge": {
+            "count": 7,
+            "working_set_mib": 948.390625,
+            "private_mib": 826.1015625,
+            "cpu_s": 81.9375
+          },
+          "wsl": {
+            "sim": {
+              "pid": 473,
+              "rss_mib": 431.875,
+              "cpu_time": "00:00:17"
+            },
+            "rerun": {
+              "pid": 512,
+              "rss_mib": 149.5234375,
+              "cpu_time": "00:00:00"
+            }
+          },
+          "viewer": {
+            "id": "0ece2373fa3948808aff1b8a27d42934",
+            "range": {
+              "min": 0,
+              "max": 3268
+            },
+            "navigation_epoch": 1796289083534.2,
+            "wasm_linear_mib": 50.25
+          },
+          "connections": 1
+        }
+      ],
+      "http_log_granularity": "one second; methods and statuses only, no action or RTT",
+      "http_logs": [
+        "127.0.0.1 - - [03/Dec/2026 17:12:47] \"GET /api/live HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:12:47] \"POST /api/live HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:12:47] \"POST /api/live HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:12:47] \"POST /api/live HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:12:47] \"POST /api/live HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:12:47] \"POST /api/live HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:12:47] \"GET /api/review HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:12:47] \"GET /api/live HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:12:47] \"POST /api/live HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:12:47] \"POST /api/live HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:12:47] \"POST /api/live HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:12:47] \"POST /api/live HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:12:47] \"POST /api/live HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:12:48] \"GET /api/live HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:12:48] \"POST /api/live HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:12:48] \"POST /api/live HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:12:48] \"POST /api/live HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:12:48] \"GET /api/review HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:12:48] \"POST /api/live HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:12:48] \"POST /api/live HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:12:48] \"GET /api/live HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:12:48] \"POST /api/live HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:12:48] \"GET /api/state HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:12:48] \"POST /api/live HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:12:48] \"POST /api/live HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:12:48] \"POST /api/live HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:12:48] \"POST /api/live HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:12:49] \"POST /api/live HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:12:49] \"GET /api/live HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:12:49] \"GET /api/review HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:12:49] \"POST /api/live HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:12:49] \"POST /api/live HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:12:49] \"POST /api/live HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:12:49] \"POST /api/live HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:12:49] \"POST /api/live HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:12:49] \"GET /api/live HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:12:49] \"POST /api/live HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:12:49] \"POST /api/live HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:12:49] \"POST /api/live HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:12:50] \"GET /api/review HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:12:50] \"POST /api/live HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:12:50] \"GET /api/live HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:12:50] \"GET /api/live HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:12:50] \"POST /api/live HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:12:50] \"GET /api/state HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:12:50] \"GET /api/live HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:12:51] \"GET /api/review HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:12:51] \"GET /api/live HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:12:52] \"GET /api/live HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:12:52] \"GET /api/review HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:12:52] \"GET /api/live HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:12:52] \"GET /api/state HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:12:52] \"GET /api/review HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:12:53] \"GET /api/live HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:12:53] \"GET /api/live HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:12:53] \"GET /api/review HTTP/1.1\" 200 -"
+      ],
+      "current_state_observed_at": "2026-12-03T17:15:25.5257576+08:00",
+      "wsl_snapshot": {
+        "phase": "recording",
+        "frame": 7274,
+        "sim_time": 242.96700000079608,
+        "controller": null,
+        "last_stop": "lease",
+        "lease_stop_ms": 252.87,
+        "error": null,
+        "base_command": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "base_velocity": [
+          7.887443563949102e-11,
+          7.122319982541692e-14,
+          -1.4470829015072131e-05
+        ],
+        "render_frame": 7274
+      },
+      "browser_hint": "Specific DOM hint at the event was not instrumented. Browser run left untouched."
+    },
+    {
+      "release_event": {
+        "event": "release_request",
+        "wall": "2026-12-03T09:27:35.630Z"
+      },
+      "relative_s": 969.816,
+      "around": [
+        {
+          "event": "steady",
+          "elapsed_s": 952.9881819,
+          "span_s": 10.01661950000003,
+          "sim_realtime_ratio": 1.084797121398394,
+          "control_hz": 32.545910324336376,
+          "published_hz": 16.272955162168188,
+          "viewer_updates_hz": 16.272955162168188,
+          "displayed_steps_hz": 32.545910324336376,
+          "oldest_gap_ms": 39.20000001788139,
+          "viewer_frame_lag": 0,
+          "viewer_gap_p50_ms": 61.89999997615814,
+          "viewer_gap_p95_ms": 68.80000001192093,
+          "viewer_gap_max_ms": 73.40000000596046,
+          "viewer_gaps_over_150ms": 0,
+          "js_heap_mib": 9.022809028625488,
+          "record_phase": "recording",
+          "controlled": true,
+          "recorded_seconds": 1000.0659999831865,
+          "edge": {
+            "count": 7,
+            "working_set_mib": 1082.73046875,
+            "private_mib": 883.22265625,
+            "cpu_s": 664.125
+          },
+          "wsl": {
+            "sim": {
+              "pid": 473,
+              "rss_mib": 446.7890625,
+              "cpu_time": "00:02:15"
+            },
+            "rerun": {
+              "pid": 512,
+              "rss_mib": 149.2578125,
+              "cpu_time": "00:00:06"
+            }
+          },
+          "viewer": {
+            "id": "0ece2373fa3948808aff1b8a27d42934",
+            "range": {
+              "min": 0,
+              "max": 30130
+            },
+            "navigation_epoch": 1796289083534.2,
+            "wasm_linear_mib": 201.9375
+          },
+          "connections": 1
+        },
+        {
+          "event": "steady",
+          "elapsed_s": 964.3928238999999,
+          "span_s": 11.404641999999992,
+          "sim_realtime_ratio": 1.0756146488166778,
+          "control_hz": 32.26756262932236,
+          "published_hz": 16.13378131466118,
+          "viewer_updates_hz": 16.221464908762602,
+          "displayed_steps_hz": 32.442929817525204,
+          "oldest_gap_ms": 63.400000005960464,
+          "viewer_frame_lag": -2,
+          "viewer_gap_p50_ms": 61.400000005960464,
+          "viewer_gap_p95_ms": 69.90000000596046,
+          "viewer_gap_max_ms": 85.69999998807907,
+          "viewer_gaps_over_150ms": 0,
+          "js_heap_mib": 13.821686744689941,
+          "record_phase": "recording",
+          "controlled": true,
+          "recorded_seconds": 1012.3329999828965
+        },
+        {
+          "event": "steady",
+          "elapsed_s": 974.4013285,
+          "span_s": 10.008504599999986,
+          "sim_realtime_ratio": 1.0623964742693506,
+          "control_hz": 31.87289337909686,
+          "published_hz": 15.98640420268181,
+          "viewer_updates_hz": 15.886489176415049,
+          "displayed_steps_hz": 31.772978352830098,
+          "oldest_gap_ms": 41.099999994039536,
+          "viewer_frame_lag": 0,
+          "viewer_gap_p50_ms": 61.599999994039536,
+          "viewer_gap_p95_ms": 68.80000001192093,
+          "viewer_gap_max_ms": 341,
+          "viewer_gaps_over_150ms": 1,
+          "js_heap_mib": 17.641634941101074,
+          "record_phase": "recording",
+          "controlled": false,
+          "recorded_seconds": 1022.965999982645
+        },
+        {
+          "event": "steady",
+          "elapsed_s": 984.4104576,
+          "span_s": 10.00912910000002,
+          "sim_realtime_ratio": 1.0824118553674953,
+          "control_hz": 32.47035748594744,
+          "published_hz": 16.18522434684149,
+          "viewer_updates_hz": 16.285133139105945,
+          "displayed_steps_hz": 32.57026627821189,
+          "oldest_gap_ms": 14.799999982118607,
+          "viewer_frame_lag": -2,
+          "viewer_gap_p50_ms": 63.19999998807907,
+          "viewer_gap_p95_ms": 68.30000001192093,
+          "viewer_gap_max_ms": 74.09999999403954,
+          "viewer_gaps_over_150ms": 0,
+          "js_heap_mib": 10.357309341430664,
+          "record_phase": "recording",
+          "controlled": false,
+          "recorded_seconds": 1033.7999999823887,
+          "edge": {
+            "count": 7,
+            "working_set_mib": 1087.359375,
+            "private_mib": 887.34375,
+            "cpu_s": 686.46875
+          },
+          "wsl": {
+            "sim": {
+              "pid": 473,
+              "rss_mib": 447.8671875,
+              "cpu_time": "00:02:19"
+            },
+            "rerun": {
+              "pid": 512,
+              "rss_mib": 148.984375,
+              "cpu_time": "00:00:06"
+            }
+          },
+          "viewer": {
+            "id": "0ece2373fa3948808aff1b8a27d42934",
+            "range": {
+              "min": 0,
+              "max": 31140
+            },
+            "navigation_epoch": 1796289083534.2,
+            "wasm_linear_mib": 205.875
+          },
+          "connections": 1
+        }
+      ],
+      "http_log_granularity": "one second; methods and statuses only, no action or RTT",
+      "http_logs": [
+        "127.0.0.1 - - [03/Dec/2026 17:27:32] \"POST /api/live HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:27:32] \"GET /api/review HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:27:32] \"POST /api/live HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:27:32] \"GET /api/state HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:27:32] \"POST /api/live HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:27:32] \"POST /api/live HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:27:32] \"GET /api/live HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:27:32] \"POST /api/live HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:27:32] \"POST /api/live HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:27:32] \"POST /api/live HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:27:32] \"POST /api/live HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:27:32] \"POST /api/live HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:27:32] \"GET /api/live HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:27:32] \"POST /api/live HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:27:33] \"GET /api/review HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:27:33] \"POST /api/live HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:27:33] \"POST /api/live HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:27:33] \"POST /api/live HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:27:33] \"POST /api/live HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:27:33] \"GET /api/live HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:27:33] \"POST /api/live HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:27:33] \"POST /api/live HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:27:33] \"POST /api/live HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:27:33] \"POST /api/live HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:27:33] \"GET /api/review HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:27:33] \"POST /api/live HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:27:33] \"GET /api/live HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:27:33] \"POST /api/live HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:27:34] \"POST /api/live HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:27:34] \"POST /api/live HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:27:34] \"POST /api/live HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:27:34] \"GET /api/state HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:27:34] \"POST /api/live HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:27:34] \"GET /api/live HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:27:34] \"POST /api/live HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:27:34] \"POST /api/live HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:27:34] \"GET /api/review HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:27:34] \"POST /api/live HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:27:34] \"POST /api/live HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:27:34] \"POST /api/live HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:27:35] \"POST /api/live HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:27:35] \"GET /api/live HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:27:35] \"POST /api/live HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:27:35] \"POST /api/live HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:27:35] \"POST /api/live HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:27:35] \"GET /api/review HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:27:35] \"GET /api/live HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:27:35] \"POST /api/live HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:27:35] \"POST /api/live HTTP/1.1\" 409 -",
+        "127.0.0.1 - - [03/Dec/2026 17:27:36] \"GET /api/live HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:27:36] \"GET /api/review HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:27:36] \"GET /api/state HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:27:36] \"GET /api/live HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:27:37] \"GET /api/live HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:27:37] \"GET /api/review HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:27:37] \"GET /api/live HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:27:37] \"GET /api/review HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:27:38] \"GET /api/live HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:27:38] \"GET /api/state HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:27:38] \"GET /api/live HTTP/1.1\" 200 -",
+        "127.0.0.1 - - [03/Dec/2026 17:27:38] \"GET /api/review HTTP/1.1\" 200 -"
+      ],
+      "current_state_observed_at": "2026-12-03T17:30:58.5290230+08:00",
+      "wsl_snapshot": {
+        "phase": "recording",
+        "frame": 37204,
+        "sim_time": 1240.6329999775749,
+        "controller": null,
+        "last_stop": "lease",
+        "lease_stop_ms": 416.02,
+        "error": null,
+        "base_command": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "base_velocity": [
+          1.605230764206756e-10,
+          8.421836736922978e-13,
+          -1.448314979511985e-05
+        ],
+        "render_frame": 37204
+      },
+      "browser_hint": "Specific DOM hint at the event was not instrumented."
+    }
+  ],
+  "raw_local_archive": "work/experiment-desk-runtime/overnight-tools/v13-capture-30m-src-48913-capture.tar.gz",
+  "separate_heartbeat_regression": {
+    "scope": "Confirmed acknowledgement delay and intentional transport failure using current code. It does not identify the causes of the two spontaneous leases in the preceding recording.",
+    "samples": [
+      {
+        "event": "slow_ack",
+        "elapsed_ms": 224.2000000178814,
+        "server_ack_ms": 7.300000011920929,
+        "skipped_ticks": 2,
+        "immediate_followup_ms": 0.09999999403953552,
+        "heartbeat_requests": [
+          {
+            "action": "heartbeat",
+            "delayed": false,
+            "sent": 4846.800000011921,
+            "dropped": false,
+            "status": 200,
+            "read": 4854.800000011921,
+            "done": 4854.800000011921,
+            "aborted": false
+          },
+          {
+            "action": "heartbeat",
+            "delayed": false,
+            "sent": 4922.0999999940395,
+            "dropped": false,
+            "status": 200,
+            "read": 4931.5,
+            "done": 4931.5,
+            "aborted": false
+          },
+          {
+            "action": "input",
+            "delayed": false,
+            "sent": 4965.700000017881,
+            "dropped": false,
+            "status": 200,
+            "read": 4994.5,
+            "done": 4994.5,
+            "aborted": false
+          },
+          {
+            "action": "heartbeat",
+            "delayed": true,
+            "sent": 5018,
+            "dropped": false,
+            "status": 200,
+            "read": 5025.300000011921,
+            "done": 5242.200000017881,
+            "aborted": false
+          },
+          {
+            "action": "heartbeat",
+            "delayed": false,
+            "sent": 5242.300000011921,
+            "dropped": false,
+            "status": 200,
+            "read": 5248.700000017881,
+            "done": 5248.700000017881,
+            "aborted": false
+          },
+          {
+            "action": "heartbeat",
+            "delayed": false,
+            "sent": 5322.0999999940395,
+            "dropped": false,
+            "status": 200,
+            "read": 5333,
+            "done": 5333,
+            "aborted": false
+          },
+          {
+            "action": "heartbeat",
+            "delayed": false,
+            "sent": 5417.700000017881,
+            "dropped": false,
+            "status": 200,
+            "read": 5425.9000000059605,
+            "done": 5425.9000000059605,
+            "aborted": false
+          },
+          {
+            "action": "heartbeat",
+            "delayed": false,
+            "sent": 5516,
+            "dropped": false,
+            "status": 200,
+            "read": 5524.200000017881,
+            "done": 5524.200000017881,
+            "aborted": false
+          },
+          {
+            "action": "heartbeat",
+            "delayed": false,
+            "sent": 5610.800000011921,
+            "dropped": false,
+            "status": 200,
+            "read": 5621.5999999940395,
+            "done": 5621.5999999940395,
+            "aborted": false
+          },
+          {
+            "action": "heartbeat",
+            "delayed": false,
+            "sent": 5721.800000011921,
+            "dropped": false,
+            "status": 200,
+            "read": 5734.700000017881,
+            "done": 5734.700000017881,
+            "aborted": false
+          }
+        ],
+        "samples": [
+          {
+            "at_ms": 2.0006000000012136,
+            "controlled": true,
+            "command": [
+              0.04,
+              0,
+              0
+            ],
+            "stop": "reset",
+            "frame": 68
+          },
+          {
+            "at_ms": 29.34439999999995,
+            "controlled": true,
+            "command": [
+              0.04,
+              0,
+              0
+            ],
+            "stop": "reset",
+            "frame": 68
+          },
+          {
+            "at_ms": 56.227600000000166,
+            "controlled": true,
+            "command": [
+              0.04,
+              0,
+              0
+            ],
+            "stop": "reset",
+            "frame": 68
+          },
+          {
+            "at_ms": 83.4393,
+            "controlled": true,
+            "command": [
+              0.04,
+              0,
+              0
+            ],
+            "stop": "reset",
+            "frame": 68
+          },
+          {
+            "at_ms": 110.28319999999985,
+            "controlled": true,
+            "command": [
+              0.04,
+              0,
+              0
+            ],
+            "stop": "reset",
+            "frame": 72
+          },
+          {
+            "at_ms": 138.95150000000103,
+            "controlled": true,
+            "command": [
+              0.04,
+              0,
+              0
+            ],
+            "stop": "reset",
+            "frame": 72
+          },
+          {
+            "at_ms": 167.20989999999983,
+            "controlled": true,
+            "command": [
+              0.04,
+              0,
+              0
+            ],
+            "stop": "reset",
+            "frame": 72
+          },
+          {
+            "at_ms": 195.52859999999964,
+            "controlled": true,
+            "command": [
+              0.04,
+              0,
+              0
+            ],
+            "stop": "reset",
+            "frame": 74
+          },
+          {
+            "at_ms": 223.01649999999972,
+            "controlled": true,
+            "command": [
+              0.04,
+              0,
+              0
+            ],
+            "stop": "reset",
+            "frame": 74
+          },
+          {
+            "at_ms": 251.96770000000106,
+            "controlled": true,
+            "command": [
+              0.04,
+              0,
+              0
+            ],
+            "stop": "reset",
+            "frame": 76
+          },
+          {
+            "at_ms": 279.7612000000008,
+            "controlled": true,
+            "command": [
+              0.04,
+              0,
+              0
+            ],
+            "stop": "reset",
+            "frame": 76
+          },
+          {
+            "at_ms": 307.1207000000013,
+            "controlled": true,
+            "command": [
+              0.04,
+              0,
+              0
+            ],
+            "stop": "reset",
+            "frame": 78
+          },
+          {
+            "at_ms": 334.39160000000084,
+            "controlled": true,
+            "command": [
+              0.04,
+              0,
+              0
+            ],
+            "stop": "reset",
+            "frame": 78
+          },
+          {
+            "at_ms": 361.78620000000046,
+            "controlled": true,
+            "command": [
+              0.04,
+              0,
+              0
+            ],
+            "stop": "reset",
+            "frame": 78
+          },
+          {
+            "at_ms": 390.6179000000011,
+            "controlled": true,
+            "command": [
+              0.04,
+              0,
+              0
+            ],
+            "stop": "reset",
+            "frame": 78
+          },
+          {
+            "at_ms": 419.65110000000095,
+            "controlled": true,
+            "command": [
+              0.04,
+              0,
+              0
+            ],
+            "stop": "reset",
+            "frame": 80
+          },
+          {
+            "at_ms": 449.23279999999977,
+            "controlled": true,
+            "command": [
+              0.04,
+              0,
+              0
+            ],
+            "stop": "reset",
+            "frame": 80
+          },
+          {
+            "at_ms": 478.8894,
+            "controlled": true,
+            "command": [
+              0.04,
+              0,
+              0
+            ],
+            "stop": "reset",
+            "frame": 80
+          },
+          {
+            "at_ms": 507.1350000000002,
+            "controlled": true,
+            "command": [
+              0.04,
+              0,
+              0
+            ],
+            "stop": "reset",
+            "frame": 84
+          },
+          {
+            "at_ms": 538.3363000000008,
+            "controlled": true,
+            "command": [
+              0.04,
+              0,
+              0
+            ],
+            "stop": "reset",
+            "frame": 84
+          },
+          {
+            "at_ms": 567.7764999999999,
+            "controlled": true,
+            "command": [
+              0.04,
+              0,
+              0
+            ],
+            "stop": "reset",
+            "frame": 84
+          },
+          {
+            "at_ms": 596.3581000000013,
+            "controlled": true,
+            "command": [
+              0.04,
+              0,
+              0
+            ],
+            "stop": "reset",
+            "frame": 84
+          },
+          {
+            "at_ms": 624.5306,
+            "controlled": true,
+            "command": [
+              0.04,
+              0,
+              0
+            ],
+            "stop": "reset",
+            "frame": 88
+          },
+          {
+            "at_ms": 653.4573,
+            "controlled": true,
+            "command": [
+              0.04,
+              0,
+              0
+            ],
+            "stop": "reset",
+            "frame": 88
+          },
+          {
+            "at_ms": 682.3460000000014,
+            "controlled": true,
+            "command": [
+              0.04,
+              0,
+              0
+            ],
+            "stop": "reset",
+            "frame": 88
+          },
+          {
+            "at_ms": 709.6810000000005,
+            "controlled": true,
+            "command": [
+              0.04,
+              0,
+              0
+            ],
+            "stop": "reset",
+            "frame": 88
+          },
+          {
+            "at_ms": 740.9350000000013,
+            "controlled": true,
+            "command": [
+              0.04,
+              0,
+              0
+            ],
+            "stop": "reset",
+            "frame": 90
+          }
+        ]
+      },
+      {
+        "event": "real_lease_stop",
+        "lease_stop_ms": 264.3,
+        "command": [
+          0,
+          0,
+          0
+        ],
+        "no_automatic_reacquire": true,
+        "session": "live-6815b4fe0874"
+      },
+      {
+        "event": "clean_shutdown"
+      }
+    ],
+    "first_attempt": "Initial preview kept the acquire button disabled, so no heartbeat was sent. One targeted re-run passed without needing a reload."
+  }
+}

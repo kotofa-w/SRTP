@@ -29,7 +29,7 @@ DISTRO = "Ubuntu-24.04"
 HOST = "127.0.0.1"
 PORT = 48766
 IDENTITY = str(SCRIPTS)
-DESK_VERSION = 12
+DESK_VERSION = 14
 STATE_CACHE_TTL = 10
 DEFAULTS = dict(target_distance=0.05, lateral_tolerance=0.02, seed=0,
                 trial_seconds=30)
@@ -86,7 +86,10 @@ class Desk:
         self.root = self.runs / "experiment-desk"
         self.root.mkdir(exist_ok=True)
         self.lock = threading.RLock()
+        self._directory_scan_lock = threading.Lock()
+        self._directory_version = 0
         self._directory_snapshot = None
+        self._capture_index = {}
         self.active = None
         self.last_closed_live = {}
         self.closing = False
@@ -107,7 +110,7 @@ class Desk:
         """Convert a local file under the WSL runs directory to a CLI path."""
         return str(self.linux_runs / path.relative_to(self.runs).as_posix())
 
-    def trajectories(self):
+    def trajectories(self, manifests=None):
         """Find finalized input trajectories with their provenance sidecars."""
         patterns = ("*/demonstrations.npz", "*/trajectory.npz",
                     "human-trials/*/trajectory.npz", "*/episode-*/trajectory.npz",
@@ -126,7 +129,10 @@ class Desk:
             label = path.parent.relative_to(self.runs).as_posix()
             if path.parent.parent.parent == self.root:
                 try:
-                    record = load_json(self.manifest(path.parent.parent.name))
+                    manifest = self.manifest(path.parent.parent.name)
+                    record = manifests.get(manifest) if manifests is not None else None
+                    if record is None:
+                        record = load_json(manifest)
                     if record.get("trajectory") == relative_path:
                         label = record["label"]
                 except (OSError, ValueError):
@@ -156,7 +162,9 @@ class Desk:
             temporary.write_text(json.dumps(record, ensure_ascii=False, indent=2),
                                  encoding="utf-8")
             temporary.replace(path)
+            self._directory_version += 1
             self._directory_snapshot = None
+            self._capture_index.pop(path, None)
             if record.get("review_export") or record.get("live_session_id"):
                 self.review.cached = None
 
@@ -171,19 +179,50 @@ class Desk:
     def mark_capture(self, record, when):
         """Persist a readable minute label, disambiguated within that minute."""
         minute = when.strftime("%Y%m%d-%H%M")
-        same_minute = (
-            load_json(path) for path in self.root.glob("*/record.json")
-            if RECORD_ID.fullmatch(path.parent.name) and path.parent.name != record["id"]
-        )
-        sequence = 1 + max((
-            item.get("capture_sequence", 1) for item in same_minute
-            if item.get("capture_stamp") == minute
-        ), default=0)
+        sequence = self._next_capture_sequence(record["id"], minute)
         source_label = {"gamepad": "手柄采集", "keyboard-gamepad": "键盘＋手柄采集"}
         label = source_label.get(record.get("source"), "键盘采集") + when.strftime(" %Y-%m-%d %H:%M")
         if sequence > 1:
             label += f" · {sequence:02d}"
         record.update(label=label, capture_stamp=minute, capture_sequence=sequence)
+
+    def _next_capture_sequence(self, record_id, minute):
+        manifest_name = os.path.normcase("record.json")
+        while True:
+            with self.lock:
+                cached = self._capture_index.copy()
+                version = self._directory_version
+
+            index = {}
+            with os.scandir(self.root) as folders:
+                for folder in folders:
+                    if (folder.name == record_id or not RECORD_ID.fullmatch(folder.name)
+                            or not folder.is_dir()):
+                        continue
+                    try:
+                        entries = os.scandir(folder.path)
+                    except FileNotFoundError:
+                        continue
+                    with entries:
+                        for entry in entries:
+                            if os.path.normcase(entry.name) != manifest_name:
+                                continue
+                            path = Path(entry.path)
+                            stat = entry.stat()
+                            fingerprint = (stat.st_mtime_ns, stat.st_size, stat.st_ctime_ns,
+                                           getattr(stat, "st_birthtime_ns", None))
+                            mark = cached.get(path)
+                            if mark is None or mark[0] != fingerprint:
+                                record = load_json(path)
+                                mark = fingerprint, record.get("capture_stamp"), record.get("capture_sequence", 1)
+                            index[path] = mark
+
+            with self.lock:
+                if version == self._directory_version:
+                    self._capture_index = index
+                    break
+
+        return 1 + max((sequence for _, stamp, sequence in index.values() if stamp == minute), default=0)
 
     def artifacts(self, record):
         """Expose paths and download links only for named job products."""
@@ -203,32 +242,43 @@ class Desk:
 
     def state(self):
         """List finished trajectories and newest-first experiment records."""
-        with self.lock:
-            if self._directory_snapshot is None or time.monotonic() >= self._directory_snapshot[0]:
-                records = []
+        with self._directory_scan_lock:
+            while True:
+                with self.lock:
+                    snapshot = self._directory_snapshot
+                    if snapshot is not None and time.monotonic() < snapshot[0]:
+                        _, records, trajectories = snapshot
+                        live_capture = self.live_capture
+                        active = self.active
+                        busy = active is not None or self.live_active()
+                        break
+                    version = self._directory_version
+
+                records = {}
                 for path in sorted(self.root.glob("*/record.json"), reverse=True):
                     if not RECORD_ID.fullmatch(path.parent.name):
                         continue
                     record = load_json(path)
                     record["artifacts"] = list(self.artifacts(record))
-                    records.append(record)
-                trajectories = list(self.trajectories())
-                self._directory_snapshot = time.monotonic() + STATE_CACHE_TTL, records, trajectories
+                    records[path] = record
+                trajectories = list(self.trajectories(records))
+                records = list(records.values())
+                with self.lock:
+                    # A manifest saved during the scan invalidates its results.
+                    if version == self._directory_version:
+                        self._directory_snapshot = time.monotonic() + STATE_CACHE_TTL, records, trajectories
 
-            _, records, trajectories = self._directory_snapshot
-            live_capture = self.live_capture
-            active_capture = live_capture and live_capture[0]["id"]
-            current_records = []
-            for record in records:
-                if record["status"] == "running":
-                    if record["id"] == self.active:
-                        # A step can create its run log after saving its manifest.
-                        record = dict(record, artifacts=list(self.artifacts(record)))
-                    elif record["id"] != active_capture:
-                        record = dict(record, status="interrupted", error="上次运行中断，可继续。")
-                current_records.append(record)
-            return {"busy": self.active is not None or self.live_active(), "error": None,
-                    "trajectories": trajectories, "records": current_records}
+        active_capture = live_capture and live_capture[0]["id"]
+        current_records = []
+        for record in records:
+            if record["status"] == "running":
+                if record["id"] == active:
+                    # A step can create its run log after saving its manifest.
+                    record = dict(record, artifacts=list(self.artifacts(record)))
+                elif record["id"] != active_capture:
+                    record = dict(record, status="interrupted", error="上次运行中断，可继续。")
+            current_records.append(record)
+        return {"busy": busy, "error": None, "trajectories": trajectories, "records": current_records}
 
     def live_active(self):
         """Prevent another CLI task from modifying the shared runtime during capture."""
@@ -582,8 +632,11 @@ class RequestHandler(BaseHTTPRequestHandler):
                 "style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; "
                 f"worker-src 'self' blob:; frame-ancestors {ancestors}",
             )
-        self.end_headers()
-        self.wfile.write(data)
+        try:
+            self.end_headers()
+            self.wfile.write(data)
+        except (BrokenPipeError, ConnectionAbortedError, ConnectionResetError):
+            self.close_connection = True
 
     def send_json(self, payload, status=HTTPStatus.OK):
         """Write JSON with human-readable Chinese error text."""

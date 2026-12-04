@@ -4,8 +4,9 @@ const phaseNames = {ready:'可采集',recording:'正在录制',saving:'正在保
 const storageKey = 'srtp.live.owner';
 let owner;
 try{owner = sessionStorage.getItem(storageKey) || crypto.randomUUID();sessionStorage.setItem(storageKey,owner);}catch{owner=crypto.randomUUID();}
-let session = null, viewer = null, viewerURI = null;
+let session = null, viewer = null, viewerURI = null, previewFailure = '';
 let armed = false, generation = 0, sequence = 0, sending = false, renewing = false, changing = null;
+let skippedHeartbeatTicks = 0;
 let focusLosses = 0;
 let online = false, lastFrame = null, lastFrameAt = 0, lastStateAt = 0, savedSession = null;
 const keys = new Set();
@@ -14,6 +15,7 @@ const transitions = [];
 const inputLifetime = 150;
 const controlAckTimeout = 225;
 const maxPreviewLagFrames = 30; // One second of 30 Hz simulation steps.
+const reconnectStallMs = 8000;
 const timeoutMessages = {
   input:'按键指令确认超时。',
   heartbeat:'控制续租确认超时。',
@@ -42,11 +44,17 @@ export function liveContext(){
 }
 function previewHealth(){
   const now=performance.now(), publishedFrame=session?.state?.render_frame;
-  if(!online || lastFrame===null || !Number.isFinite(publishedFrame) ||
+  if(!online || previewFailure || lastFrame===null || !Number.isFinite(publishedFrame) ||
       now-lastStateAt>=1500 || now-lastFrameAt>=1200) return 'waiting';
   return publishedFrame-lastFrame>maxPreviewLagFrames ? 'lagging' : 'fresh';
 }
 function fresh(){return previewHealth()==='fresh';}
+function canReconnectViewer(){
+  const phase=session?.state?.phase, now=performance.now();
+  return online && now-lastStateAt<1500 && active() && viewer && viewerURI===session.viewer_uri &&
+    !changing && phase!=='saving' && !(phase==='ready' && session.capture_pending) &&
+    (Boolean(previewFailure) || now-lastFrameAt>=reconnectStallMs);
+}
 function render(){
   const state=session?.state || {}, phase=state.phase;
   const preview=previewHealth(), previewReady=preview==='fresh';
@@ -75,6 +83,7 @@ function render(){
   get('live-close').disabled=changing || !active() || phase==='saving';
   get('live-recovery').hidden=!active();
   get('live-acquire').disabled=changing || !active() || !previewReady || armed || phase==='saving' || Boolean(state.controller && state.controller!==owner);
+  get('live-preview-reconnect').hidden=!canReconnectViewer();
   get('live-stop').disabled=!active();
   get('live-start-recording').disabled=!canRecord;
   get('live-record-next').disabled=!hasPrevious || !canRecord;
@@ -132,14 +141,22 @@ function releaseForPreview(preview){
   const reason=preview==='lagging' ? '画面落后' : '画面停止更新';
   release(`${reason}，控制已释放；恢复后请手动取得控制`);
 }
-function mountViewer(uri){
-  if(uri===viewerURI) return;
+function clearPreviewFailure(){
+  if(previewFailure && get('live-error').textContent===previewFailure) error('');
+  previewFailure='';
+}
+function mountViewer(uri,force=false){
+  if(!force && uri===viewerURI) return;
   viewerURI=uri;
-  get('live-viewer').replaceChildren();
   viewer=null;
+  const container=get('live-viewer');
+  container.replaceChildren();
+  delete container.dataset.displayedFrame;
+  lastFrame=null;lastFrameAt=performance.now();
+  clearPreviewFailure();
   if(!uri) return;
-  const port=/^rerun\+http:\/\/127\.0\.0\.1:(\d+)\/proxy$/.exec(uri)?.[1];
-  if(!port){
+  const port=/^rerun\+http:\/\/127\.0\.0\.1:([1-9]\d{0,4})\/proxy$/.exec(uri)?.[1];
+  if(!port || Number(port)>65535){
     error('预览地址无效。');
     return;
   }
@@ -147,18 +164,28 @@ function mountViewer(uri){
   viewer=document.createElement('iframe');
   viewer.title='LeKiwi 实时画面';
   viewer.src=`/live/preview?port=${port}`;
-  get('live-viewer').append(viewer);
+  container.append(viewer);
 }
+get('live-preview-reconnect').addEventListener('click',()=>{
+  if(!canReconnectViewer()) return;
+  release('重连画面，控制已释放');
+  mountViewer(viewerURI,true);
+  message('正在重连画面。画面恢复后请手动取得控制。');
+  render();
+});
 
 window.addEventListener('message',event=>{
   if(event.origin!==location.origin || event.source!==viewer?.contentWindow ||
       !event.data?.srtpPreview) return;
   const {frame,error:previewError}=event.data;
   if(previewError){
+    previewFailure=`画面无法打开：${previewError}`;
     release('画面连接失败，控制已释放');
-    error(`画面无法打开：${previewError}`);
+    error(previewFailure);
+    return;
   }
   if(Number.isFinite(frame) && (lastFrame===null || frame>lastFrame)){
+    clearPreviewFailure();
     lastFrame=frame;
     lastFrameAt=performance.now();
     get('live-viewer').dataset.displayedFrame=String(frame);
@@ -168,11 +195,8 @@ function accept(data){
   const previous=session?.id;
   session=data.session || null;online=true;lastStateAt=performance.now();
   padSupported=data.gamepad_supported===true && data.camera_supported===true;
-  if(previous!==session?.id){
-    lastFrame=null;
-    delete get('live-viewer').dataset.displayedFrame;
-    release('仿真实例已变化，请重新取得控制');
-  }
+  const sessionChanged=previous!==session?.id;
+  if(sessionChanged) release('仿真实例已变化，请重新取得控制');
   const state=session?.state || {};
   const captureSession=session?.id || data.capture_session_id;
   if(captureSession && savedSession!==captureSession){
@@ -189,7 +213,7 @@ function accept(data){
   }
   if(armed && (state.controller!==owner || !active())) release('控制已释放，请手动重新取得控制');
   if(session?.error){release('仿真报告错误，控制已释放');error(session.error);}
-  mountViewer(active() ? session.viewer_uri : null);
+  mountViewer(active() ? session.viewer_uri : null,sessionChanged);
   render();
 }
 function addSaved(capture,sessionId){
@@ -344,15 +368,24 @@ function controlReady(){
   releaseForPreview(preview);
   return false;
 }
-async function heartbeat(){
-  if(!armed || renewing || !controlReady()) return;
-  renewing=true;
-  const current=generation;
+async function heartbeat(tick=false){
+  if(!armed) return;
+  if(renewing){
+    if(tick) skippedHeartbeatTicks++;
+    return;
+  }
+  if(!controlReady()) return;
+  renewing=true;skippedHeartbeatTicks=0;
+  const currentOwner=owner, currentSession=session?.id;
+  const sameControl=()=>armed && owner===currentOwner && session?.id===currentSession;
   try{
     await api('heartbeat');
   }catch(cause){
-    if(current===generation){release('控制连接中断，请手动重新取得控制');error(cause.message);}
+    if(sameControl()){release('控制连接中断，请手动重新取得控制');error(cause.message);}
+    return;
   }finally{renewing=false;}
+  // Two occupied ticks put the next regular renewal beyond the lease window.
+  if(skippedHeartbeatTicks>=2 && sameControl()) heartbeat();
 }
 function pushKeys(){
   transitions.push({seq:++sequence,keys:[...keys],camera:cameraAxes,expires_at_ms:Date.now()+inputLifetime});
@@ -536,7 +569,7 @@ setInterval(()=>{
   const preview=previewHealth();
   if(armed && preview!=='fresh') releaseForPreview(preview);
   render();
-  heartbeat();
+  heartbeat(true);
 },100);
 render();poll();
 setInterval(updatePad,33);

@@ -28,6 +28,7 @@
 
 ## 文档入口
 
+- [README 与功能总览](README.md)
 - [当前状态](02_STATUS.md)
 - [接手文件](HANDOVER.md)
 - [历史记录](03_HISTORY.md)

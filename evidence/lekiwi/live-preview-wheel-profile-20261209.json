@@ -1,0 +1,24 @@
+{
+  "wheel_profile_radius_mm": [
+    42.29,
+    49.55
+  ],
+  "screenshots": [
+    "live-preview-wheel-profile-20261209.png",
+    "live-preview-wheel-hub-20261209.png"
+  ],
+  "hub_bore_mesh_edges": 38,
+  "desk_version": 19,
+  "preview_frames": [
+    32,
+    124
+  ],
+  "date": "2026-12-09",
+  "preview_errors": [],
+  "wheel_surface_segments_tested": [
+    283,
+    292
+  ],
+  "orbit_yaw_degrees": 35.625,
+  "hub_bore_radius_mm": 3.5
+}

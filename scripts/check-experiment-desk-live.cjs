@@ -406,9 +406,31 @@ async function main() {
     await page.goto(url);
     assert.equal(await session(), null, 'Close the existing session before testing');
     await checkLayout('before-open');
+    const sceneButton=page.locator('#live-scene');
+    if(!gamepadMode){
+      await sceneButton.click();
+      await waitFor('Scene selection did not change before opening', async () =>
+        (await get('/api/live')).scene_mode==='push');
+    }
     await page.locator('#live-open').click();
-    const started = await waitFor('WSL session did not open', session, 45000);
+    let started = await waitFor('WSL session did not open', session, 45000);
     ownedSession = started.id;
+    if(!gamepadMode){
+      assert.equal(started.state.cube_side_m,.08);
+      assert.equal(started.state.scene_mode,'push');
+      assert.ok(Math.abs(started.state.arm_degrees[5])<1,'Push scene must start with closed jaws');
+      await sceneButton.click();
+      const pushId=started.id;
+      started=await waitFor('Switching to grasp did not replace the live scene',async()=>{
+        const current=await session();
+        return current && current.id!==pushId && current;
+      },60000);
+      ownedSession=started.id;
+      assert.equal(started.state.scene_mode,'grasp');
+      assert.equal(started.state.controller,null);
+      assert.ok(started.state.arm_degrees[5]>30,'Grasp scene must start with open jaws');
+    }
+    assert.equal(started.state.cube_side_m,.03,'The live scene must use the grasp-sized cube');
     await page.frameLocator('#live-viewer iframe').locator('canvas').waitFor({timeout:45000});
     await waitFor('Rerun never enabled the controls', () => page.locator('#live-acquire').isEnabled(), 45000);
     await checkLayout('ready');
@@ -473,9 +495,16 @@ async function main() {
       if(i===2) rejectAcquire=true;
       await page.locator(['#live-start-recording','#live-record-next','#live-exclude-retry'][i]).click();
       await waitFor('Recording did not start', async () => (await session()).state.phase === 'recording');
+      assert.ok(await sceneButton.isDisabled(),'Scene switching must be unavailable during recording');
+      if(i===0){
+        const blocked=await page.request.post(url+'/api/live',{headers:{'X-SRTP-Desk':'1'},
+          data:{action:'set_scene',mode:'push',session_id:started.id}});
+        assert.equal(blocked.status(),409);
+        assert.equal((await session()).id,started.id);
+      }
       if(i>0) assert.ok((await session()).state.frame>=previous);
       if(i===2){
-        await page.getByText('本段已开始录制。请重新取得控制，或停止并保存。验收注入失败').waitFor();
+        await page.getByText('本段已开始录制。请重新取得控制，或结束并保存。验收注入失败').waitFor();
         assert.equal((await session()).state.controller,null);
         rejectAcquire=false;
         await page.reload();
@@ -496,6 +525,30 @@ async function main() {
         return state.base_command[0] > 0 && state.base_velocity[0] > .003;
       });
       if (i === 0) {
+        const pause=page.locator('#live-pause-recording');
+        await pause.click();
+        const paused=await waitFor('Pause did not freeze the current capture', async () => {
+          const current=await session();
+          return current.state.phase==='paused' && current.capture_pending && current.state;
+        });
+        assert.equal(paused.controller,null);
+        assert.deepEqual(paused.base_command,[0,0,0]);
+        assert.ok(await page.locator('#live-acquire').isDisabled());
+        await delay(1400);
+        const still=(await session()).state;
+        assert.equal(still.frame,paused.frame);
+        assert.equal(still.recording_seconds,paused.recording_seconds);
+        assert.equal(still.sim_time,paused.sim_time);
+        await page.keyboard.up('w');
+        await pause.click();
+        const resumed=await waitFor('The paused recording did not resume', async () => {
+          const current=await session();
+          return current.capture_pending && current.state.phase==='recording' && current.state.frame>paused.frame && current.state;
+        });
+        assert.equal(resumed.controller,null);
+        assert.deepEqual(resumed.base_command,[0,0,0]);
+        await page.locator('#live-acquire').click();
+        await waitForControl();
         await page.keyboard.up('w');
         await waitFor('Key release did not zero the input', async () =>
           (await session()).state.base_command.every(value => value === 0));
@@ -535,9 +588,16 @@ async function main() {
         await waitFor('Arm key did not move the real simulator', async () =>
           Math.abs((await session()).state.arm_degrees[0] - arm) > .5);
         await page.keyboard.up('g');
-        await page.evaluate(() => {
-          document.querySelector('#live-viewer iframe').contentWindow.srtpTestFreeze = true;
+        const preview = page.frameLocator('#live-viewer iframe').locator('body');
+        const ownerBeforeStall = (await session()).state.controller;
+        assert.ok(ownerBeforeStall, 'Control must be armed before the preview stall');
+        await preview.evaluate(() => {
+          const end = performance.now() + 420;
+          while (performance.now() < end) {}
         });
+        assert.equal((await session()).state.controller,ownerBeforeStall,
+          'The preview renderer stalled the control lease');
+        await preview.evaluate(() => {window.srtpTestFreeze = true;});
         try {
           await waitFor('Frozen Rerun view did not release motion', async () => {
             const state = (await session()).state;
@@ -545,17 +605,19 @@ async function main() {
               state.base_command.every(value => value === 0);
           });
         } finally {
-          await page.evaluate(() => {
-            document.querySelector('#live-viewer iframe').contentWindow.srtpTestFreeze = false;
-          });
+          await preview.evaluate(() => {window.srtpTestFreeze = false;});
         }
         await page.keyboard.up('w');
       }
       if(i===0){
+        await page.locator('#live-pause-recording').click();
+        await waitFor('The segment must be paused before the save retry', async () =>
+          (await session()).state.phase==='paused');
         rejectSave=true;
         await page.locator('#live-stop-recording').click();
         await page.locator('#live-error').getByText('验收注入失败').waitFor();
-        assert.equal((await session()).state.phase,'recording');
+        assert.equal((await session()).state.phase,'paused');
+        assert.equal(await page.locator('#live-stop-recording').innerText(),'重试保存本段');
         assert.equal((await session()).record_id,null);
         assert.ok(await page.locator('#live-record-next').isHidden());
         rejectSave=false;
@@ -601,6 +663,8 @@ async function main() {
       assert.equal(record.live_session_id, started.id);
       assert.equal(record.source, 'keyboard');
       assert.equal(record.trajectory_metadata.metadata.input, 'web-keyboard');
+      assert.equal(record.trajectory_metadata.metadata.cube_side_m,.03);
+      assert.equal(record.trajectory_metadata.metadata.scene,'grasp');
       assert.ok(record.trajectory_metadata.metadata.key_event_count > 0);
       assert.match(record.trajectory, /\/trial-\d{8}-\d{4}-\d+\/trajectory\.npz$/);
       originalHashes.push(await trajectoryHash(record));
@@ -656,8 +720,11 @@ async function main() {
       preview_published_hz:Number(rate.toFixed(2)), control_hz:Number(controlRate.toFixed(2)),
       viewer_frames:[firstViewedFrame,lastViewedFrame],
       lease_stop_ms:lastState.lease_stop_ms, key_up_and_blur_zero_command:true,
-      independent_stop_preserved_recording:true,
-      lease_expiry_and_no_resume:true, frozen_view_releases_control:true,
+      independent_stop_preserved_recording:true, pause_freezes_simulation_and_recording:true,
+      push_to_grasp_switch_preserved_capture_guard:true,
+      resume_requires_explicit_control:true, paused_save_retried:true,
+      lease_expiry_and_no_resume:true, preview_renderer_stall_preserved_control:true,
+      frozen_view_releases_control:true,
       base_settled_after_stop:true, inputs:'automated browser keys against real WSL simulation',
       records:records.map(({id,label,trajectory,trajectory_metadata}) =>
         ({id,label,trajectory,metadata:trajectory_metadata.metadata,frames:trajectory_metadata.frames})),

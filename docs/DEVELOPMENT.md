@@ -10,12 +10,18 @@
 
 ### 单窗采集
 
-1. 点击「打开单窗仿真」，等待页面显示 LeKiwi 和方块。首用准备 Rerun WebViewer 0.39.0 网页资源，校验包并保存在项目的本地运行缓存。
+1. 「夹持 30 mm → 推物 80 mm」按钮左侧显示当前场景，右侧是点击后切换到的场景。未开仿真时先选场景，再点「打开单窗仿真」。仿真已打开时，切换会释放控制并按新场景复位。夹持场景从低位开爪开始，推物场景用脚本推物初态。录制或暂停中先结束并保存，再切换。首用准备 Rerun WebViewer 0.39.0 网页资源，校验包并保存在项目的本地运行缓存。
 2. 从画面旁的主按钮点「开始录制并控制」，或先点「取得控制」试操作。WASD 平移、Q/E 转向，兼容 Z/X。↑/↓ 或 Y/H 升降肩部，U/J 升降肘部，I/K 升降腕部。G/T 控制肩部水平，O/L 旋腕，P/分号控制夹爪。松键停止对应动作。「停轮并释放控制」、空格、Esc 和离开控制区都会释放控制，回到页面可手动取控。
-3. 连续采集只需点「停止并保存」和原位出现的「复位并录下一段」。最新回执显示回合、时长、帧数、按键数和审核状态，可「排除并重录」。「其他采集操作」提供仅复位、从当前位置续录和关闭仿真。保存未确认时先处理当前回合，刷新可查看实际录制状态。
-4. 最新回执可标记「保留」或「排除」，也可用累计回合入口查看同一会话的旧回合。「回看」可直接打开已有回看。「结束采集并回看」会关闭仿真，生成并打开指定回合。若当前还在录制，确认后先保存当前回合；若保存失败，请重试。关闭浏览器标签会释放控制，会话可重连。
+3. 要中断操作时点「暂停录制」。仿真和回合计时同时冻结，控制释放，未保存的帧留在当前回合。「继续录制」接续同一回合，画面更新后点「取得控制」。也可以在暂停时直接点「结束并保存」。
+4. 「结束并保存」等待落盘回执。保存失败时可重试本段。保存成功后可在同一位置「复位并录下一段」。回执显示回合、时长、帧数、按键数和审核状态，可标记保留、排除或排除并重录。「结束采集并回看」先处理当前未保存回合，再关闭仿真并打开所选回合。关闭浏览器标签会释放控制，会话可重连。
 
-实时画面由本机 Rerun Web Viewer 绘制。SO-ARM100 可见网格的边界和明显折边使用深灰细线，随对应刚体变换。边线随初始网格发送一次。WSL 同一 MuJoCo 实例负责物理步进、动作和采样，查看器只接收几何与姿态。页面显示实测底盘速度。单窗采集由「停止并保存」结束，下方的试采时长用于独立窗口试采。[实际画面](../evidence/lekiwi/live-preview-arm-outline-20261204.png)
+暂停、继续、结束保存借鉴 rosbag2 的录制状态和 LeRobot 的回合边界。空格和 Esc 继续用于停轮并释放控制，避免焦点位置改变快捷键含义。停轮保护触发时，当前回合仍可继续记录。[rosbag2 录制服务](https://github.com/ros2/rosbag2/tree/rolling#controlling-recordings-via-services) · [LeRobot 键盘操作](https://huggingface.co/docs/lerobot/en/il_robots#4-keyboard-controls-during-recording) · [OBS 焦点问题](https://github.com/obsproject/obs-studio/issues/5445)
+
+实时画面由本机 Rerun Web Viewer 绘制。机械臂长边、轮肩和轮毂凸台外沿取实际网格截线，轮心轴孔用更细的线，其他小孔主要由网格显示。边线随初始网格发送一次，并沿用对应刚体的位姿。WSL 同一 MuJoCo 实例负责物理步进、动作和采样，查看器接收几何与姿态。页面显示实测底盘速度，下方的试采时长用于独立窗口试采。[实际画面](../evidence/lekiwi/live-preview-material-palette-20261209.png)
+
+实时预览参考 Blender Workbench 按物件或材质稳定赋色的做法。上臂用深青灰，下臂用浅砂色，关节和臂座分出明暗。底盘用深蓝灰，两排滚轮用两档冷灰，轮毂为暖棕色，推物目标保留红色和方形。配色仅用于可视几何。[Blender Workbench](https://docs.blender.org/manual/en/latest/render/workbench/color.html) · [Drake 几何角色](https://drake.mit.edu/doxygen_cxx/group__geometry__roles.html)
+
+关键部件同时靠明度、形状和细轮廓区分。用彩色与灰度实拍核对相邻部件，参考 W3C 的相邻色对比计算检查代表性平涂区域。该方法用来筛查 3D 画面中易混淆的部件，实际明度还受光照、遮挡和视角影响。[W3C 色彩使用](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html) · [W3C 非文本对比](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html) · [Crameri 等人的色彩可读性研究](https://doi.org/10.1038/s41467-020-19160-7)
 
 取控时，方向键、翻页键、鼠标滚轮和中键由实验台拦截页面滚动。按 Esc 释放控制后，页面滚动和鼠标操作预览恢复。
 
@@ -67,8 +73,8 @@
 | 写作内容 | 已有证据与适用范围 |
 | --- | --- |
 | 系统实现 | 可描述 Windows 界面、WSL MuJoCo、Rerun 实时预览、单窗遥操作、NPZ 采集、审核和 LeRobot v3 导出。用本页的数据契约列明仿真状态、目标动作、单位与回合边界。 |
-| 操作与长时性能 | 分别报告 V14 默认配置约 9 分钟的 16,206 帧回读、V13 半小时的 57,561 帧回读，以及隔离 45 MB 配置发生的查看器回收。半小时测试记录有两次续租撤控，正式 600 MB 查看器限额尚未观察到回收。[短测与时序](../evidence/lekiwi/v13-lease-diagnostics-20261203.json) · [半小时](../evidence/lekiwi/v13-long-recording-20261203.json) · [回收](../evidence/lekiwi/rerun-memory-recovery-20261203.json) |
-| 推物与学习 | 脚本推物可报告实测接触与位移，存量轨迹离线评价报告前移和横偏。226 帧选集的 200 步训练和检查点重载验证了数据至训练链路，两条源轨迹均未通过暂定推物阈值。正式材料应将学习策略闭环、可靠持续接触、转向、真人示范和实体手柄列为后续验证。[评价协议](EVALUATION.md) · [训练验收](../evidence/lekiwi/experiment-desk-training-20261203.json) |
+| 操作与长时性能 | 正式 V14 配置录制约 62 分钟，查看器实际回收 214 MiB，轨迹回读 111,849 帧。回收同窗有一次租约撤控，恢复后可手动取控。区分 Rerun 内部释放量、WASM 线性内存和 Edge 私有内存，图表标明测量口径。自动化间歇输入的成绩适用于该次测试，长时真人体验待测。[正式配置](../evidence/lekiwi/v14-600mb-viewer-gc-20261208.json) · [历史时序](../evidence/lekiwi/v13-lease-diagnostics-20261203.json) |
+| 推物与学习 | 脚本推物可报告实测接触与位移，存量轨迹离线评价报告前移和横偏。702 帧脚本数据训练的 BC 模型在固定初态闭环满足暂定平面条件，并取得逐物理步接触证据。226 帧实验台选集的两条源轨迹均未通过暂定推物阈值，其训练和重载用于核对数据链路。正式策略成功率、可靠持续接触、转向和真人示范仍待验证。[闭环与评价协议](EVALUATION.md#固定初态-bc-闭环) · [训练验收](../evidence/lekiwi/experiment-desk-training-20261203.json) |
 
 记录测试时使用的版本、输入来源、运行时长、实际回读帧数及失败现象。对照结果应给出测量区间和具体配置。最新范围以[当前状态](../02_STATUS.md)为准。
 
@@ -82,10 +88,11 @@
 | `live_session.py`、`live_view.py` | 单窗控制与录制、租约保护、Rerun 几何和姿态发布 |
 | `review_view.py`、`review_batch.py` | 轨迹 RRD 回看、校验选集、组合并导出原回合 |
 | `pushing.py` | 确定性低位手部推物，检查接触和水平位移，保存脚本轨迹 |
+| `rollout.py` | 复用训练检查点做 CPU 闭环推理，保存轨迹与逐物理步接触指标 |
 | `data.py` | 保存 NPZ、转换本地 LeRobot v3 数据并重载核对 |
 | `learning.py` | 小型 PyTorch MLP 行为克隆，按 episode 划分、保存与重载检查 |
 | `evaluation.py` | 已有轨迹的直线推物离线指标，不推断接触或策略成功 |
-| `cli.py` | `check/viewer/teleop/push/collect/dataset/train/evaluate` 命令路由，`push --show`可显示真实推进 |
+| `cli.py` | `check/viewer/teleop/push/collect/dataset/train/evaluate/rollout` 命令路由，`push --show`可显示真实推进 |
 
 `Simulation(Path(run_dir))` 生成场景；`send_action(array9)` 返回实际裁剪后的命令；`step(seconds)` 推进物理；`get_observation()` 返回状态、物体四元数和仿真时间。模型与数据保留为 `sim.model`、`sim.data`，方便必要的物理检查。
 

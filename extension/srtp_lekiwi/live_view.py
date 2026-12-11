@@ -23,6 +23,18 @@ import rerun_cli
 DEFAULT_EYE_RIGHT = np.array([3.0, -1.0, 0.0]) / math.sqrt(10)
 WORLD_UP = np.array([0.0, 0.0, 1.0])
 SNAPSHOT_INTERVAL = 2.0
+PREVIEW_MESH_COLORS = {
+    'Base': (102, 127, 143),
+    'Rotation_Pitch': (153, 176, 187),
+    'Upper_Arm': (47, 116, 116),
+    'Lower_Arm': (221, 202, 162),
+    'Wrist_Pitch_Roll': (145, 171, 183),
+    'base_plate': (48, 67, 81),
+    'sbc_case_bottom': (111, 97, 80),
+    'sbc_case_top': (158, 135, 101),
+    'wheel_hub': (106, 64, 39),
+    'wheel': (153, 172, 187),
+}
 
 
 def axis_rotation(axis, angle_degrees):
@@ -33,7 +45,7 @@ def axis_rotation(axis, angle_degrees):
     return matrix.reshape(3, 3)
 
 
-def mesh_outline(vertices, faces):
+def mesh_outline(vertices, faces, *, boundaries=True):
     triangles = vertices[faces]
     normals = np.cross(triangles[:, 1] - triangles[:, 0], triangles[:, 2] - triangles[:, 0])
     lengths = np.linalg.norm(normals, axis=1)
@@ -47,9 +59,55 @@ def mesh_outline(vertices, faces):
     shared = starts[counts == 2]
     first, second = normals[order[shared] // 3], normals[order[shared + 1] // 3]
     # Keep boundaries and sharp creases, omitting flat STL triangulation edges.
-    visible = counts == 1
+    visible = (counts == 1) & boundaries
     visible[counts == 2] = np.einsum('ij,ij->i', first, second) < math.cos(math.radians(45))
     return vertices[edges[visible]]
+
+
+def hull_outline(model, mesh, vertices):
+    address = model.mesh_graphadr[mesh]
+    if address < 0:
+        return []
+    graph = model.mesh_graph
+    vertex_count, face_count = map(int, graph[address:address + 2])
+    # MuJoCo 3.3 stores the convex hull triangles after its adjacency lists.
+    first_face = address + 2 + 3 * vertex_count + 3 * face_count
+    faces = graph[first_face:first_face + 3 * face_count].reshape(-1, 3)
+    return mesh_outline(vertices, faces, boundaries=False)
+
+
+def surface_profile(vertices, faces, *, axis=0, sections):
+    """Select the outer segments from actual cross-sections of a visible mesh."""
+    axes = [axis, *(other for other in range(3) if other != axis)]
+    points = vertices[:, axes]
+    triangles = points[faces]
+    next_vertex = triangles[:, [1, 2, 0]]
+    low, high = points.min(0), points.max(0)
+    center = (low + high) / 2
+    angle = np.linspace(0, 2 * np.pi, 1440, endpoint=False)
+    ray = np.stack((np.cos(angle), np.sin(angle)), axis=1)
+    result = []
+    for fraction in sections:
+        section = low[0] + fraction * (high[0] - low[0])
+        crosses = (triangles[..., 0] < section) != (next_vertex[..., 0] < section)
+        if not crosses.any():
+            continue
+        first, second = triangles[crosses], next_vertex[crosses]
+        weights = (section - first[:, 0]) / (second[:, 0] - first[:, 0])
+        segments = (first + weights[:, None] * (second - first)).reshape(-1, 2, 3)
+        # Select the largest radius from the actual surface intersections.
+        # Keeping only these surface segments avoids bridging recesses.
+        start, finish = (segments[..., 1:] - center[1:]).transpose(1, 0, 2)
+        delta = finish - start
+        with np.errstate(divide='ignore', invalid='ignore'):
+            cross = delta[:, 0, None] * ray[:, 1] - delta[:, 1, None] * ray[:, 0]
+            along = (start[:, 1, None] * ray[:, 0] - start[:, 0, None] * ray[:, 1]) / cross
+            radius = (start[:, 1] * delta[:, 0] - start[:, 0] * delta[:, 1])[:, None] / cross
+        radius = np.where((along >= 0) & (along <= 1) & (radius > 0), radius, -np.inf)
+        winner = radius.argmax(axis=0)
+        visible = np.isfinite(radius[winner, np.arange(len(angle))])
+        result.append(segments[np.unique(winner[visible])])
+    return np.concatenate(result)[..., np.argsort(axes)] if result else np.empty((0, 2, 3))
 
 
 class LiveView:
@@ -102,7 +160,7 @@ class LiveView:
             self._recording = rr.RecordingStream('srtp-lekiwi-live')
             self._recording.connect_grpc(self.uri)
             self._recording.send_blueprint(rrb.Spatial3DView(
-                origin='world', name='LeKiwi', background=rrb.Background(color=[143, 158, 171]),
+                origin='world', name='LeKiwi', background=rrb.Background(color=[186, 197, 202]),
                 line_grid=False,
             ))
             self._recording.log('world', rr.ViewCoordinates.RIGHT_HAND_Z_UP, static=True)
@@ -144,6 +202,7 @@ class LiveView:
         for body in range(arm_root + 1, model.nbody):
             if model.body_parentid[body] in arm_bodies:
                 arm_bodies.add(body)
+        wheel_edges = {}
         for geom in range(model.ngeom):
             if not option.geomgroup[model.geom_group[geom]]:
                 continue
@@ -157,12 +216,16 @@ class LiveView:
             size = model.geom_size[geom]
             kind = model.geom_type[geom]
             solid = {'colors': color, 'fill_mode': rr.components.FillMode.Solid}
-            outline = None
+            outline, details, boss_rim = [], [], []
+            outline_radius = .68
             if kind == mujoco.mjtGeom.mjGEOM_MESH:
-                # Leave headroom for Rerun's lighting on near-white robot parts.
-                if color[:3].min() >= 200:
-                    color[:3] = np.rint(color[:3] * [.76, .79, .82])
                 mesh = model.geom_dataid[geom]
+                mesh_name = model.mesh(mesh).name
+                # Leave headroom for Rerun's lighting on near-white robot parts.
+                if mesh_name in PREVIEW_MESH_COLORS:
+                    color[:3] = PREVIEW_MESH_COLORS[mesh_name]
+                elif color[:3].min() >= 200:
+                    color[:3] = np.rint(color[:3] * [.76, .79, .82])
                 vertex = model.mesh_vertadr[mesh]
                 face = model.mesh_faceadr[mesh]
                 # MuJoCo has already applied mesh scale/centering. The compiled
@@ -171,7 +234,29 @@ class LiveView:
                 faces = model.mesh_face[face:face + model.mesh_facenum[mesh]]
                 shape = rr.Mesh3D(vertex_positions=vertices, triangle_indices=faces, albedo_factor=color)
                 if model.geom_bodyid[geom] in arm_bodies:
-                    outline = mesh_outline(vertices, faces)
+                    # Let the material and geometry show small holes and seams.
+                    details = mesh_outline(vertices, faces, boundaries=False)
+                    details = details[np.linalg.norm(details[:, 1] - details[:, 0], axis=1) >= .0035]
+                    if mesh_name in ('Upper_Arm', 'Lower_Arm'):
+                        thin_axis = int(np.argmin(np.ptp(vertices, axis=0)))
+                        outline = surface_profile(vertices, faces, axis=thin_axis, sections=(.16, .84))
+                    elif mesh_name in ('Base', 'Rotation_Pitch', 'Wrist_Pitch_Roll'):
+                        outline = hull_outline(model, mesh, vertices)
+                elif mesh_name == 'wheel':
+                    if mesh not in wheel_edges:
+                        # X is the axle in the compiled wheel and hub meshes.
+                        wheel_edges[mesh] = surface_profile(vertices, faces, sections=(.13, .87))
+                    outline = wheel_edges[mesh]
+                elif mesh_name == 'wheel_hub':
+                    boss_rim = surface_profile(vertices, faces, sections=(.99,))
+                    creases = mesh_outline(vertices, faces, boundaries=False)
+                    # The outboard cap has a 7 mm center bore and separate fastener holes.
+                    on_cap = creases[..., 0].min(axis=1) >= vertices[:, 0].max() - .0003
+                    bore = np.linalg.norm(creases[..., 1:], axis=2).max(axis=1) < .0045
+                    outline = creases[on_cap & bore]
+                    outline_radius = .46
+                elif mesh_name in ('base_plate', 'sbc_case_bottom', 'sbc_case_top'):
+                    outline = hull_outline(model, mesh, vertices)
             elif kind == mujoco.mjtGeom.mjGEOM_BOX:
                 shape = rr.Boxes3D(half_sizes=size, **solid)
             elif kind == mujoco.mjtGeom.mjGEOM_PLANE:
@@ -179,7 +264,7 @@ class LiveView:
                 # object while preserving the actual plane height.
                 x = min(float(size[0]), .70) if size[0] > 0 else .70
                 y = min(float(size[1]), .50) if size[1] > 0 else .50
-                color[:3] = [100, 120, 136]
+                color[:3] = [86, 108, 123]
                 shape = rr.Mesh3D(vertex_positions=[[-x, -y, 0], [x, -y, 0], [x, y, 0], [-x, y, 0]],
                                   triangle_indices=[[0, 1, 2], [0, 2, 3]], albedo_factor=color)
             elif kind == mujoco.mjtGeom.mjGEOM_SPHERE:
@@ -197,9 +282,18 @@ class LiveView:
             body = welded_to[model.geom_bodyid[geom]]
             path = f'world/geoms/body_{body}/{geom}_{name}'
             self._recording.log(path, shape, static=True)
-            if outline is not None and len(outline):
+            if len(outline):
+                outline_color = np.rint(.25 * color[:3] + [52, 58, 64]).astype(np.uint8)
                 self._recording.log(f'{path}/outline', rr.LineStrips3D(
-                    outline, colors=[44, 52, 61], radii=rr.Radius.ui_points(.6),
+                    outline, colors=outline_color, radii=rr.Radius.ui_points(outline_radius),
+                ), static=True)
+            if len(boss_rim):
+                self._recording.log(f'{path}/boss_rim', rr.LineStrips3D(
+                    boss_rim, colors=[75, 57, 45], radii=rr.Radius.ui_points(.88),
+                ), static=True)
+            if len(details):
+                self._recording.log(f'{path}/details', rr.LineStrips3D(
+                    details, colors=[112, 124, 135], radii=rr.Radius.ui_points(.26),
                 ), static=True)
             # All geoms welded to a body share one dynamic transform.
             inverse_rotation = data.xmat[body].reshape(3, 3).T

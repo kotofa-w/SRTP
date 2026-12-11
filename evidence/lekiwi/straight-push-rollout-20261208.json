@@ -1,0 +1,410 @@
+{
+  "environment": {
+    "mujoco": "3.3.6",
+    "pytorch": "2.7.1+cu128"
+  },
+  "protocol": "straight-push-world-x-v1",
+  "fixed_initial_state": "prepare_push_scene",
+  "training_source": "702 scripted frames, same SHA-256 across both checkpoints",
+  "report_files": [
+    "trajectory.npz",
+    "trajectory.json",
+    "evaluation.json",
+    "rollout.json",
+    "scene.xml"
+  ],
+  "output_overwrite_rejected": true,
+  "original_model_hashes_unchanged": true,
+  "offline_contact_remains_null": true,
+  "script_parity_with_existing_push_demo": true,
+  "existing_offline_evaluation_check_passed": true,
+  "isolated_output_cleaned": true,
+  "outcomes": {
+    "bc": {
+      "source": "bc-rollout",
+      "metadata": {
+        "checkpoint": "training-verified/bc/bc_model.pt",
+        "checkpoint_sha256": "3c7f57471c9d34b2b9d285dd546d5b5f8950e29d5b09e5c82750e3696b1c8b36",
+        "device": "cpu",
+        "identical_checkpoint": "experiment-desk/20261125-141504-ba834095/train-1518c5c0/bc/bc_model.pt"
+      },
+      "frames": 234,
+      "physics_steps": 7722,
+      "physics_timestep_s": 0.001,
+      "simulation_duration_s": 7.722000000000882,
+      "control_loop_wall_s": 1.0416004190000194,
+      "planar_criteria": {
+        "target_distance_m": 0.05,
+        "lateral_tolerance_m": 0.02
+      },
+      "planar": {
+        "episode_index": 0,
+        "frames": 234,
+        "sampled_duration_s": 7.689000000000901,
+        "object_initial_xy_m": [
+          0.4498344361782074,
+          9.696921097201994e-7
+        ],
+        "object_final_xy_m": [
+          0.5383718013763428,
+          -0.00018894989625550807
+        ],
+        "forward_progress_m": 0.08853736519813538,
+        "final_lateral_offset_m": -0.00018991958836522826,
+        "max_abs_lateral_offset_m": 0.00019103184945379326,
+        "horizontal_displacement_m": 0.08853756889410301,
+        "sampled_path_length_m": 0.0885397465933001,
+        "sampled_backward_travel_m": 0,
+        "mean_sampled_speed_m_s": 0.011515118558107652,
+        "straightness_ratio": 0.9999754042756966,
+        "planar_target_met": true
+      },
+      "physics": {
+        "object_initial_xyz_m": [
+          0.4498344407906595,
+          9.696921062151504e-7,
+          -0.059
+        ],
+        "object_final_xyz_m": [
+          0.5389246918807136,
+          -0.00019430831498596892,
+          -0.049198841475922225
+        ],
+        "initial_robot_contacts": [],
+        "hand_contact_steps": 4183,
+        "first_hand_contact_s": 3.54,
+        "hand_contact_fraction_in_span": 1,
+        "longest_hand_contact_gap_in_span_s": 0,
+        "nonhand_robot_contact_steps": 0,
+        "object_contact_steps_by_robot_body": {
+          "Moving_Jaw": 4183
+        },
+        "final_horizontal_displacement_m": 0.08909046510591881,
+        "minimum_displacement_m": 0.02,
+        "physical_push_verified": true,
+        "object_qpos_changes_after_initialization": 0,
+        "external_forces_applied": false
+      }
+    },
+    "scripted": {
+      "source": "scripted",
+      "metadata": {},
+      "frames": 234,
+      "physics_steps": 7722,
+      "physics_timestep_s": 0.001,
+      "simulation_duration_s": 7.722000000000882,
+      "control_loop_wall_s": 1.0254585179999935,
+      "planar_criteria": {
+        "target_distance_m": 0.05,
+        "lateral_tolerance_m": 0.02
+      },
+      "planar": {
+        "episode_index": 0,
+        "frames": 234,
+        "sampled_duration_s": 7.689000000000901,
+        "object_initial_xy_m": [
+          0.4498344361782074,
+          9.696921097201994e-7
+        ],
+        "object_final_xy_m": [
+          0.5153504014015198,
+          -0.0001601068943273276
+        ],
+        "forward_progress_m": 0.06551596522331238,
+        "final_lateral_offset_m": -0.0001610765864370478,
+        "max_abs_lateral_offset_m": 0.00016176893745978305,
+        "horizontal_displacement_m": 0.06551616323327378,
+        "sampled_path_length_m": 0.06551816866869459,
+        "sampled_backward_travel_m": 0,
+        "mean_sampled_speed_m_s": 0.00852102596809558,
+        "straightness_ratio": 0.9999693911557426,
+        "planar_target_met": true
+      },
+      "physics": {
+        "object_initial_xyz_m": [
+          0.4498344407906595,
+          9.696921062151504e-7,
+          -0.059
+        ],
+        "object_final_xyz_m": [
+          0.5153707895758953,
+          -0.00016018631290321797,
+          -0.05317178606168272
+        ],
+        "initial_robot_contacts": [],
+        "hand_contact_steps": 3931,
+        "first_hand_contact_s": 3.7920000000000003,
+        "hand_contact_fraction_in_span": 1,
+        "longest_hand_contact_gap_in_span_s": 0,
+        "nonhand_robot_contact_steps": 0,
+        "object_contact_steps_by_robot_body": {
+          "Moving_Jaw": 3931
+        },
+        "final_horizontal_displacement_m": 0.06553654692885516,
+        "minimum_displacement_m": 0.02,
+        "physical_push_verified": true,
+        "object_qpos_changes_after_initialization": 0,
+        "external_forces_applied": false
+      }
+    },
+    "zero": {
+      "source": "zero",
+      "metadata": {},
+      "frames": 234,
+      "physics_steps": 7722,
+      "physics_timestep_s": 0.001,
+      "simulation_duration_s": 7.722000000000882,
+      "control_loop_wall_s": 0.9369888709999827,
+      "planar_criteria": {
+        "target_distance_m": 0.05,
+        "lateral_tolerance_m": 0.02
+      },
+      "planar": {
+        "episode_index": 0,
+        "frames": 234,
+        "sampled_duration_s": 7.689000000000901,
+        "object_initial_xy_m": [
+          0.4498344361782074,
+          9.696921097201994e-7
+        ],
+        "object_final_xy_m": [
+          0.4498344361782074,
+          9.696921097201994e-7
+        ],
+        "forward_progress_m": 0,
+        "final_lateral_offset_m": 0,
+        "max_abs_lateral_offset_m": 0,
+        "horizontal_displacement_m": 0,
+        "sampled_path_length_m": 0,
+        "sampled_backward_travel_m": 0,
+        "mean_sampled_speed_m_s": 0,
+        "straightness_ratio": null,
+        "planar_target_met": false
+      },
+      "physics": {
+        "object_initial_xyz_m": [
+          0.4498344407906595,
+          9.696921062151504e-7,
+          -0.059
+        ],
+        "object_final_xyz_m": [
+          0.4498344407906595,
+          9.69692106214621e-7,
+          -0.06010775542021624
+        ],
+        "initial_robot_contacts": [],
+        "hand_contact_steps": 0,
+        "first_hand_contact_s": null,
+        "hand_contact_fraction_in_span": null,
+        "longest_hand_contact_gap_in_span_s": null,
+        "nonhand_robot_contact_steps": 0,
+        "object_contact_steps_by_robot_body": {},
+        "final_horizontal_displacement_m": 5.293955920339377e-19,
+        "minimum_displacement_m": 0.02,
+        "physical_push_verified": false,
+        "object_qpos_changes_after_initialization": 0,
+        "external_forces_applied": false
+      }
+    }
+  },
+  "scope": "Fixed-initial-state simulation smoke check and exploratory lateral-offset comparison.",
+  "training_provenance": [
+    "evidence/lekiwi/experiment-desk-20261125/browser-acceptance.json",
+    "evidence/lekiwi/training_metrics.json"
+  ],
+  "contact_timing": "First contact is the elapsed time at the end of the first contact step. Contact fraction and longest interruption cover the inclusive first-to-last contact span.",
+  "lateral_offset_probe": {
+    "scope": "Exploratory grid, one episode per signed Y offset; initialization only, not a robustness threshold.",
+    "initial_change": "Translate object world Y after prepare_push_scene; assert no robot overlap; hold all other initial values fixed.",
+    "samples": [
+      {
+        "initial_object_y_offset_mm": -50,
+        "target_origin_xy_m": [
+          0.4498344361782074,
+          -0.04999903216958046
+        ],
+        "forward_progress_m": 0,
+        "max_abs_lateral_offset_m": 0,
+        "hand_contact_steps": 0,
+        "nonhand_robot_contact_steps": 0,
+        "planar_target_met": false,
+        "physical_push_verified": false
+      },
+      {
+        "initial_object_y_offset_mm": -40,
+        "target_origin_xy_m": [
+          0.4498344361782074,
+          -0.03999903053045273
+        ],
+        "forward_progress_m": 0,
+        "max_abs_lateral_offset_m": 0,
+        "hand_contact_steps": 0,
+        "nonhand_robot_contact_steps": 0,
+        "planar_target_met": false,
+        "physical_push_verified": false
+      },
+      {
+        "initial_object_y_offset_mm": -30,
+        "target_origin_xy_m": [
+          0.4498344361782074,
+          -0.029999030753970146
+        ],
+        "forward_progress_m": 0,
+        "max_abs_lateral_offset_m": 0,
+        "hand_contact_steps": 0,
+        "nonhand_robot_contact_steps": 0,
+        "planar_target_met": false,
+        "physical_push_verified": false
+      },
+      {
+        "initial_object_y_offset_mm": -20,
+        "target_origin_xy_m": [
+          0.4498344361782074,
+          -0.019999030977487564
+        ],
+        "forward_progress_m": 0,
+        "max_abs_lateral_offset_m": 0,
+        "hand_contact_steps": 0,
+        "nonhand_robot_contact_steps": 0,
+        "planar_target_met": false,
+        "physical_push_verified": false
+      },
+      {
+        "initial_object_y_offset_mm": -10,
+        "target_origin_xy_m": [
+          0.4498344361782074,
+          -0.009999030269682407
+        ],
+        "forward_progress_m": 0,
+        "max_abs_lateral_offset_m": 0,
+        "hand_contact_steps": 0,
+        "nonhand_robot_contact_steps": 0,
+        "planar_target_met": false,
+        "physical_push_verified": false
+      },
+      {
+        "initial_object_y_offset_mm": 10,
+        "target_origin_xy_m": [
+          0.4498344361782074,
+          0.010000969283282757
+        ],
+        "forward_progress_m": 0.25049665570259094,
+        "max_abs_lateral_offset_m": 0.029074584133923054,
+        "hand_contact_steps": 5748,
+        "nonhand_robot_contact_steps": 0,
+        "planar_target_met": false,
+        "physical_push_verified": true
+      },
+      {
+        "initial_object_y_offset_mm": 20,
+        "target_origin_xy_m": [
+          0.4498344361782074,
+          0.020000969991087914
+        ],
+        "forward_progress_m": 0.1681683361530304,
+        "max_abs_lateral_offset_m": 0.014189986512064934,
+        "hand_contact_steps": 4182,
+        "nonhand_robot_contact_steps": 169,
+        "planar_target_met": true,
+        "physical_push_verified": false
+      },
+      {
+        "initial_object_y_offset_mm": 30,
+        "target_origin_xy_m": [
+          0.4498344361782074,
+          0.030000969767570496
+        ],
+        "forward_progress_m": 0.1707001030445099,
+        "max_abs_lateral_offset_m": 0.01441153883934021,
+        "hand_contact_steps": 2874,
+        "nonhand_robot_contact_steps": 1179,
+        "planar_target_met": true,
+        "physical_push_verified": false
+      },
+      {
+        "initial_object_y_offset_mm": 40,
+        "target_origin_xy_m": [
+          0.4498344361782074,
+          0.04000097140669823
+        ],
+        "forward_progress_m": 0.16635242104530334,
+        "max_abs_lateral_offset_m": 0.01023215800523758,
+        "hand_contact_steps": 2489,
+        "nonhand_robot_contact_steps": 1421,
+        "planar_target_met": true,
+        "physical_push_verified": false
+      },
+      {
+        "initial_object_y_offset_mm": 50,
+        "target_origin_xy_m": [
+          0.4498344361782074,
+          0.05000096932053566
+        ],
+        "forward_progress_m": 0.15590307116508484,
+        "max_abs_lateral_offset_m": 0.005926847457885742,
+        "hand_contact_steps": 180,
+        "nonhand_robot_contact_steps": 2866,
+        "planar_target_met": true,
+        "physical_push_verified": false
+      }
+    ]
+  },
+  "model_free_prealignment_probe": {
+    "scope": "One local simulation per offset using MuJoCo state, with no formal success-rate claim.",
+    "prealignment": "Align the fixed-jaw pad to the object's initial world Y with lateral P gain 8/s, velocity cap 0.08 m/s, tolerance 2 mm, and minimum hold of 9 frames. Then command world +X at 0.04 m/s through frame 218, followed by a stop through frame 233. Convert world velocity to the base frame using observed yaw.",
+    "samples": [
+      {
+        "initial_object_y_offset_mm": -10,
+        "alignment": {
+          "frame": 12,
+          "residual_mm": -1.8058724634584904
+        },
+        "simulation_duration_s": 7.722000000000882,
+        "forward_progress_m": 0.06359085440635681,
+        "max_abs_lateral_offset_m": 0.0001367274671792984,
+        "hand_contact_steps": 3831,
+        "first_hand_contact_s": 3.892,
+        "hand_contact_fraction_in_span": 1,
+        "longest_hand_contact_gap_in_span_s": 0,
+        "nonhand_robot_contact_steps": 0,
+        "planar_target_met": true,
+        "physical_push_verified": true
+      },
+      {
+        "initial_object_y_offset_mm": 0,
+        "alignment": {
+          "frame": 9,
+          "residual_mm": -0.000125395393441128
+        },
+        "simulation_duration_s": 7.722000000000882,
+        "forward_progress_m": 0.06552299857139587,
+        "max_abs_lateral_offset_m": 0.0000777311759065924,
+        "hand_contact_steps": 3931,
+        "first_hand_contact_s": 3.7920000000000003,
+        "hand_contact_fraction_in_span": 1,
+        "longest_hand_contact_gap_in_span_s": 0,
+        "nonhand_robot_contact_steps": 0,
+        "planar_target_met": true,
+        "physical_push_verified": true
+      },
+      {
+        "initial_object_y_offset_mm": 10,
+        "alignment": {
+          "frame": 12,
+          "residual_mm": 1.8091099610700392
+        },
+        "simulation_duration_s": 7.722000000000882,
+        "forward_progress_m": 0.06358274817466736,
+        "max_abs_lateral_offset_m": 0.00008829962462186813,
+        "hand_contact_steps": 3829,
+        "first_hand_contact_s": 3.894,
+        "hand_contact_fraction_in_span": 1,
+        "longest_hand_contact_gap_in_span_s": 0,
+        "nonhand_robot_contact_steps": 0,
+        "planar_target_met": true,
+        "physical_push_verified": true
+      }
+    ]
+  },
+  "verification_recovery": "WSL enumeration returned E_ACCESSDENIED in the filesystem sandbox. The named Ubuntu 24.04 runtime succeeded outside the sandbox for the task-specific local commands."
+}

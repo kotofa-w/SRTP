@@ -195,7 +195,7 @@ class ReviewDesk:
         record = {
             "id": record_id, "created_at": now.isoformat(timespec="seconds"),
             "label": now.strftime("回合选集 %Y-%m-%d %H:%M"),
-            "source": sources[0]["source"], "scene": "push",
+            "source": sources[0]["source"], "scene": captures[0].get("scene") or "push",
             "params": captures[0]["params"], "trajectory": None,
             "status": "running", "files": {}, "results": {}, "error": None,
             "review_export": {"records": sources, "session_id": session_id},

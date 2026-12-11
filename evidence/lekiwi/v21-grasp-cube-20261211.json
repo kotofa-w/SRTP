@@ -1,0 +1,29 @@
+{
+  "desk_version": 21,
+  "test_date": "2026-12-11",
+  "live_cube_side_m": 0.03,
+  "wheel_tread_albedo_rgb": [
+    153,
+    172,
+    187
+  ],
+  "isolated_grasp": {
+    "measured_open_clearance_m": 0.046645582811515963,
+    "two_jaw_contact_samples": 72,
+    "raised_two_jaw_samples": 145,
+    "lift_sample_period_s": 0.004,
+    "final_lift_m": 0.03980979749926234,
+    "initial_alignment": "cube placed on floor between open jaws during setup"
+  },
+  "browser_capture_readback_frames": [
+    18,
+    25,
+    105
+  ],
+  "browser_pause_retry_and_replay_passed": true,
+  "legacy_80_mm_rollout": {
+    "scripted_hand_contact_steps": 3931,
+    "scripted_final_horizontal_displacement_m": 0.06553654692885516,
+    "zero_control_no_hand_contact": true
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "scope": {
+    "baseline": "4cc25b483305db49dc92678d1a12281df5d26830",
+    "viewer": "0.39.0",
+    "runtime": "isolated headless Edge + WSL",
+    "test_viewer_memory": "45MB",
+    "server_cache": "16MB",
+    "injection": "one synchronous 420 ms block in the control page"
+  },
+  "original_600mb_reanalysis": {
+    "viewer_limit_log_hkt": "14:04:09.671",
+    "gc_result_log_hkt": "14:04:10.058",
+    "browser_release_request_hkt": "14:04:10.166",
+    "post_live_status_counts_hkt": {
+      "14:04:07": {
+        "200": 10
+      },
+      "14:04:08": {
+        "200": 10
+      },
+      "14:04:09": {
+        "200": 7
+      },
+      "14:04:10": {
+        "409": 1,
+        "200": 1
+      },
+      "14:04:11": {}
+    },
+    "total_live_posts": 37179,
+    "lease_stop_ms": 263.84,
+    "preview_gap_ms": 464.5,
+    "limitation": "The access log has one-second precision and no action or request tag. The origin of the renewal delay remains unconfirmed."
+  },
+  "injected_browser_stall": {
+    "stalled_ms": 420.0,
+    "next_send_after_last_successful_ack_ms": 452.8,
+    "late_heartbeat_tag": "1796717865279-46",
+    "wsl_ticks_advanced": 12,
+    "lease_trigger": "tick",
+    "lease_stop_ms": 274.97,
+    "http_status": 409,
+    "http_error": "Acquire control before sending input",
+    "pipe_roundtrip_ms": 5.62,
+    "wsl_read_to_handler_ms": 4.8,
+    "wsl_stop_to_late_heartbeat_read_ms": 183.26,
+    "command_at_stop": [
+      0,
+      0,
+      0
+    ]
+  },
+  "natural_low_budget_gc": {
+    "viewer_logs": [
+      {
+        "event": "viewer_memory_log",
+        "wall": "2026-12-08T08:20:26.746Z",
+        "text": " INFO re_viewer::app::logic: Reached memory limit of 42.9 MiB. Freeing up data\u2026\n"
+      },
+      {
+        "event": "viewer_memory_log",
+        "wall": "2026-12-08T08:20:26.753Z",
+        "text": "DEBUG re_viewer::app::logic: GC result: -6.4 MiB (-14.2%).\n"
+      }
+    ],
+    "windows": [
+      {
+        "gc_elapsed_s": 157.133,
+        "window_end_s": 166.224,
+        "preview_gap_max_ms": 93.4,
+        "controlled_at_sample": true
+      }
+    ],
+    "lease_stops_other_than_injection": [],
+    "other_tagged_errors": [],
+    "all_wsl_lease_stops": [
+      {
+        "frame": 173,
+        "lease_stop_ms": 274.97
+      }
+    ]
+  },
+  "capture_readback": {
+    "frames": 6153,
+    "seconds": 205.066,
+    "motion_pulses_passed": 12,
+    "sha256": "8a1a6997c2997286adaa608777244bef04b8e43041e7f19304282389fcf7ca64"
+  },
+  "local_raw": "work/experiment-desk-runtime/overnight-tools/v14-lease-gc-20261208.jsonl"
+}

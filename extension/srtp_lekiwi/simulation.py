@@ -17,10 +17,12 @@ ACTION_NAMES = ('arm_shoulder_pan.pos', 'arm_shoulder_lift.pos', 'arm_elbow_flex
                 'x.vel', 'y.vel', 'theta.vel')
 STATE_NAMES = ACTION_NAMES[:6] + ('base.x', 'base.y', 'base.yaw',
                'object.x', 'object.y', 'object.z') + ACTION_NAMES[6:]
+GRASP_CUBE_SIDE_M = .03
+PUSH_CUBE_SIDE_M = .08
 
 
 class Simulation:
-    def __init__(self, run_dir: Path):
+    def __init__(self, run_dir: Path, *, cube_side_m=PUSH_CUBE_SIDE_M):
         run_dir.mkdir(parents=True, exist_ok=True)
         original = Path(get_scene_path())
         root = ET.parse(original).getroot()
@@ -30,10 +32,13 @@ class Simulation:
             world.remove(world.find(f"body[@name='{name}']"))
         cube = world.find("body[@name='red_cube']")
         cube.set('name', 'object')
-        cube.set('pos', '0.35 0 -0.059')
+        half_side = cube_side_m / 2
+        floor_z = float(world.find("geom[@name='floor']").get('pos').split()[2])
+        self.object_start_z = round(floor_z + half_side + .001, 9)
+        cube.set('pos', f'0.35 0 {self.object_start_z}')
         geom = cube.find('geom')
         geom.set('name', 'object')
-        geom.set('size', '0.04 0.04 0.04')
+        geom.set('size', ' '.join([str(half_side)] * 3))
         geom.set('mass', '0.08')
         geom.set('friction', '0.5 0.005 0.0001')
         scene = run_dir / 'scene.xml'

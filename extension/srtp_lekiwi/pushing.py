@@ -13,28 +13,31 @@ PUSH_POSE = np.array([0., 29.46182339, 10.32118446, 34.45842732, 0., 0.])
 HAND_BODIES = {"Fixed_Jaw", "Moving_Jaw", "Wrist_Pitch_Roll"}
 
 
-def prepare_push_scene(sim):
+def prepare_push_scene(sim, *, pose=PUSH_POSE):
     """Initialize the shared scripted/manual straight-push starting state."""
     model, data = sim.model, sim.data
     sim.step(.5)
-    data.qpos[sim.arm_qpos] = np.radians(PUSH_POSE)
+    data.qpos[sim.arm_qpos] = np.radians(pose)
     data.qvel[:] = 0
     mujoco.mj_forward(model, data)
     tip = data.geom_xpos[model.geom("fixed_jaw_pad_1").id].copy()
     object_qpos = model.jnt_qposadr[model.body_jntadr[sim.object]]
-    data.qpos[object_qpos:object_qpos + 7] = [tip[0] + .13, tip[1], -.059, 1., 0., 0., 0.]
+    data.qpos[object_qpos:object_qpos + 7] = [tip[0] + .13, tip[1], sim.object_start_z, 1., 0., 0., 0.]
     mujoco.mj_forward(model, data)
-    initial_robot_contacts = []
-    for contact in data.contact:
-        if sim.object_geom in (contact.geom1, contact.geom2):
-            other = contact.geom2 if contact.geom1 == sim.object_geom else contact.geom1
-            body = model.geom_bodyid[other]
-            if body != 0:
-                initial_robot_contacts.append(model.body(body).name)
+    initial_robot_contacts = [name for geom, name in object_contacts(sim)
+                              if model.geom_bodyid[geom] != 0]
     if initial_robot_contacts:
         raise RuntimeError(f"Initial object overlaps robot: {initial_robot_contacts}")
-    sim.send_action(np.r_[PUSH_POSE, 0., 0., 0.])
+    sim.send_action(np.r_[pose, 0., 0., 0.])
     return initial_robot_contacts
+
+
+def object_contacts(sim):
+    """Yield the geometry ID and body name for each contact with the object."""
+    for contact in sim.data.contact:
+        if sim.object_geom in (contact.geom1, contact.geom2):
+            other = contact.geom2 if contact.geom1 == sim.object_geom else contact.geom1
+            yield other, sim.model.body(sim.model.geom_bodyid[other]).name
 
 
 def push_demo(run_dir, *, seed=0, duration=7., speed=.04, fps=30, on_frame=None):
@@ -51,14 +54,6 @@ def push_demo(run_dir, *, seed=0, duration=7., speed=.04, fps=30, on_frame=None)
     sim = Simulation(run_dir)
     model, data = sim.model, sim.data
     initial_robot_contacts = prepare_push_scene(sim)
-
-    def object_contacts():
-        others = []
-        for contact in data.contact:
-            if sim.object_geom in (contact.geom1, contact.geom2):
-                other = contact.geom2 if contact.geom1 == sim.object_geom else contact.geom1
-                others.append((other, model.body(model.geom_bodyid[other]).name))
-        return others
 
     initial = data.xpos[sim.object].copy()
     initial_time = data.time
@@ -79,7 +74,7 @@ def push_demo(run_dir, *, seed=0, duration=7., speed=.04, fps=30, on_frame=None)
             for _ in range(max(1, round(1 / fps / model.opt.timestep))):
                 sim.step(model.opt.timestep)
                 physics_steps += 1
-                contacts = object_contacts()
+                contacts = list(object_contacts(sim))
                 if any(name in HAND_BODIES for _, name in contacts):
                     hand_contact_steps += 1
                 for geom, name in contacts:

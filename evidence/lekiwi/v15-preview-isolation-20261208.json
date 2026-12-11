@@ -1,0 +1,28 @@
+{
+  "version": 15,
+  "scope": "isolated Edge and WSL, 600 MB viewer setting, spot checks with automated keyboard",
+  "live_preview_origin_separate": true,
+  "injected_preview_stall_ms": 420,
+  "owner_retained_after_stall": true,
+  "physics_lease_setting_ms": 250,
+  "connection_loss_stop_ms": 254.81,
+  "checks": {
+    "preview_renderer_stall_preserved_control": true,
+    "lease_expiry_and_no_resume": true,
+    "frozen_view_releases_control": true,
+    "key_up_and_blur_zero_command": true,
+    "independent_stop_preserved_recording": true,
+    "reopened_recording_without_control": true,
+    "excluded_episode_replayed": true,
+    "ready_replay_reused": true,
+    "shutdown": true
+  },
+  "replay_handoff_focus_preserved": true,
+  "preview_origin_control_and_saved_replay_routes_denied": true,
+  "capture_frames_with_crc_verified": [
+    15,
+    24,
+    113
+  ],
+  "long_duration_memory_reclamation_rerun": false
+}

@@ -4,7 +4,7 @@ const byId = id => document.getElementById(id);
 const reviewLabels = {pending:'待审核',keep:'保留',exclude:'排除'};
 const sourceLabels = {scripted:'脚本轨迹',keyboard:'键盘采集',keyboard_browser:'网页键盘采集',browser_keyboard:'网页键盘采集',
   gamepad:'手柄采集','keyboard-gamepad':'键盘＋手柄采集'};
-const terminationLabels = {manual:'手动停止',stop_recording:'停止并保存',closed:'关闭仿真',timeout:'达到时限',disconnect:'连接断开',error:'运行错误'};
+const terminationLabels = {manual:'手动停止',stop_recording:'结束并保存',closed:'关闭仿真',timeout:'达到时限',disconnect:'连接断开',error:'运行错误'};
 const replayLabels = {idle:'尚未生成回看',running:'正在生成回看…',failed:'回看生成失败',ready:'回看已就绪'};
 const exportLabels = {running:'正在导出',completed:'已完成',failed:'失败',pending:'等待导出',interrupted:'已中断'};
 const maxSelection = 100;

@@ -1,10 +1,10 @@
 # 文件索引
 
-盘点日期：2026-12-02（Asia/Hong_Kong），2026-12-04 增量更新。
+盘点日期：2026-12-02（Asia/Hong_Kong），2026-12-08 增量更新。
 根目录：D:/Agent/Chatgpt/SRTP；Git 分支 `main`；版本以 `git rev-parse HEAD` 为准。
 
 排除可再生的 __pycache__、pyc、egg-info 和 .venv，以及 CLI 隔离运行包 work/studio-zh-supervision/repair/runtime/、原始任务会话日志 work/antigravity-runs/、独立 Studio 上游源码与构建目录 work/studio-native-zh/ 和实验台查看器缓存 work/experiment-desk-runtime/。不扫描 WSL 外部源码、运行数据和模型目录。
-本项目范围共 368 个文件，以下为路径清单。
+本项目范围共 392 个文件，以下为路径清单。
 
 此索引面向本机工作区，也列出本地阶段产物。私有仓库实际检出的文件范围以 `git ls-files` 为准。
 
@@ -227,9 +227,29 @@
 | evidence/lekiwi/rerun-memory-recovery-20261203.json | .json |
 | evidence/lekiwi/live-preview-arm-outline-20261204.json | .json |
 | evidence/lekiwi/live-preview-arm-outline-20261204.png | .png |
+| evidence/lekiwi/live-preview-outer-contour-20261209.json | .json |
+| evidence/lekiwi/live-preview-outer-contour-20261209.png | .png |
+| evidence/lekiwi/live-preview-outer-contour-orbit-20261209.png | .png |
+| evidence/lekiwi/live-preview-material-palette-20261209.json | .json |
+| evidence/lekiwi/live-preview-material-palette-20261209.png | .png |
+| evidence/lekiwi/live-preview-material-palette-gray-20261209.png | .png |
+| evidence/lekiwi/live-preview-material-palette-hub-20261209.png | .png |
+| evidence/lekiwi/live-preview-soft-contour-20261209.png | .png |
+| evidence/lekiwi/live-preview-wheel-hub-20261209.png | .png |
+| evidence/lekiwi/live-preview-wheel-profile-20261209.json | .json |
+| evidence/lekiwi/live-preview-wheel-profile-20261209.png | .png |
 | evidence/lekiwi/rerun-webviewer-v12-20261203.json | .json |
 | evidence/lekiwi/v13-lease-diagnostics-20261203.json | .json |
 | evidence/lekiwi/v13-long-recording-20261203.json | .json |
+| evidence/lekiwi/v14-600mb-viewer-gc-20261208.json | .json |
+| evidence/lekiwi/v14-lease-browser-stall-20261208.json | .json |
+| evidence/lekiwi/v15-600mb-viewer-gc-20261208.json | .json |
+| evidence/lekiwi/v15-preview-isolation-20261208.json | .json |
+| evidence/lekiwi/v16-pause-save-20261208.json | .json |
+| evidence/lekiwi/v21-grasp-cube-20261211.json | .json |
+| evidence/lekiwi/v21-grasp-cube-20261211.png | .png |
+| evidence/lekiwi/v22-scene-switch-20261211.json | .json |
+| evidence/lekiwi/v22-scene-switch-20261211.png | .png |
 | evidence/lekiwi/physics-install-proxy.log | .log |
 | evidence/lekiwi/physics-install.log | .log |
 | evidence/lekiwi/push-visual.log | .log |
@@ -239,6 +259,7 @@
 | evidence/lekiwi/ros-listener.log | .log |
 | evidence/lekiwi/ros-talker.log | .log |
 | evidence/lekiwi/setup.log | .log |
+| evidence/lekiwi/straight-push-rollout-20261208.json | .json |
 | evidence/lekiwi/training.log | .log |
 | evidence/lekiwi/training_metrics.json | .json |
 | evidence/lekiwi/trial-entry-20261117/cli-smoke.log | .log |
@@ -302,6 +323,7 @@
 | extension/srtp_lekiwi/pushing.py | .py |
 | extension/srtp_lekiwi/review_batch.py | .py |
 | extension/srtp_lekiwi/review_view.py | .py |
+| extension/srtp_lekiwi/rollout.py | .py |
 | extension/srtp_lekiwi/simulation.py | .py |
 | extension/srtp_lekiwi/teleoperation.py | .py |
 | patches/mujoco-studio-native-4.0.1-zh/NotoSansSC-OFL.txt | .txt |
@@ -313,6 +335,8 @@
 | scripts/check-experiment-desk-review.cjs | .cjs |
 | scripts/check-experiment-desk.cjs | .cjs |
 | scripts/check-lekiwi-evaluation.py | .py |
+| scripts/check-lekiwi-grasp.py | .py |
+| scripts/check-lekiwi-rollout.py | .py |
 | scripts/check-lekiwi-trial.py | .py |
 | scripts/check-ros2-communication.sh | .sh |
 | scripts/collect-lekiwi-evidence.py | .py |

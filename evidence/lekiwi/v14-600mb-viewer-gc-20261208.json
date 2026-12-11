@@ -1,0 +1,244 @@
+{
+  "source_commit": "4cc25b483305db49dc92678d1a12281df5d26830",
+  "scope": "Isolated Windows Edge Playwright with WSL simulation and synthetic keyboard input",
+  "session": {
+    "event": "start",
+    "session": "live-3da930126f1f",
+    "browser": "158.0.4370.61",
+    "headless": true,
+    "wall": "2026-12-08T05:02:08.606Z",
+    "configured_duration_s": 6300,
+    "pid": 35028,
+    "marker": "srtp-perf-marker-35028",
+    "preview_uri": "rerun+http://127.0.0.1:31528/proxy",
+    "viewer": "0.39.0",
+    "viewer_memory_limit": "600MB",
+    "server_cache_limit": "16MB"
+  },
+  "isolated_source_verified": true,
+  "viewer_gc": {
+    "event": "gc_reached",
+    "elapsed_s": 3727.3361593,
+    "gc": {
+      "wall": "2026-12-08T06:04:10.058Z",
+      "limit": " INFO re_viewer::app::logic: Reached memory limit of 572 MiB. Freeing up data\u2026\n",
+      "result": "DEBUG re_viewer::app::logic: GC result: -214 MiB (-37.4%).\n"
+    },
+    "viewer_at_gc": {
+      "id": "d4552263b2ce4297ba1b9ff0d05dbffa",
+      "range": {
+        "min": 0,
+        "max": 111860
+      },
+      "navigation_epoch": 1796706127424.9,
+      "wasm_linear_mib": 655.125
+    },
+    "viewer_after": {
+      "id": "d4552263b2ce4297ba1b9ff0d05dbffa",
+      "range": {
+        "min": 0,
+        "max": 111862
+      },
+      "navigation_epoch": 1796706127424.9,
+      "wasm_linear_mib": 655.125
+    },
+    "displayed_at_check": 111860,
+    "displayed_after": 111862,
+    "connections": [
+      {
+        "status": 200,
+        "wall": "2026-12-08T05:02:07.861Z"
+      }
+    ]
+  },
+  "input": {
+    "early_middle_and_after_gc_accepted": true,
+    "motion": [
+      {
+        "group": "early",
+        "key": "w",
+        "observed_motion": true,
+        "velocity_m_s": 0.028570953102503474,
+        "shoulder_delta_deg": null,
+        "controlled_after": true,
+        "error": null
+      },
+      {
+        "group": "early",
+        "key": "s",
+        "observed_motion": true,
+        "velocity_m_s": -0.028122700042366954,
+        "shoulder_delta_deg": null,
+        "controlled_after": true,
+        "error": null
+      },
+      {
+        "group": "early",
+        "key": "ArrowUp",
+        "observed_motion": true,
+        "velocity_m_s": null,
+        "shoulder_delta_deg": -1.0465188346688556,
+        "controlled_after": true,
+        "error": null
+      },
+      {
+        "group": "middle",
+        "key": "w",
+        "observed_motion": true,
+        "velocity_m_s": 0.028276783227473255,
+        "shoulder_delta_deg": null,
+        "controlled_after": true,
+        "error": null
+      },
+      {
+        "group": "middle",
+        "key": "s",
+        "observed_motion": true,
+        "velocity_m_s": -0.027996959033310082,
+        "shoulder_delta_deg": null,
+        "controlled_after": true,
+        "error": null
+      },
+      {
+        "group": "middle",
+        "key": "ArrowUp",
+        "observed_motion": true,
+        "velocity_m_s": null,
+        "shoulder_delta_deg": -1.0643294698530603,
+        "controlled_after": true,
+        "error": null
+      },
+      {
+        "group": "after_gc",
+        "key": "w",
+        "observed_motion": true,
+        "velocity_m_s": 0.02857791945078904,
+        "shoulder_delta_deg": null,
+        "controlled_after": true,
+        "error": null
+      },
+      {
+        "group": "after_gc",
+        "key": "s",
+        "observed_motion": true,
+        "velocity_m_s": -0.028244534146894904,
+        "shoulder_delta_deg": null,
+        "controlled_after": true,
+        "error": null
+      },
+      {
+        "group": "after_gc",
+        "key": "ArrowUp",
+        "observed_motion": true,
+        "velocity_m_s": null,
+        "shoulder_delta_deg": -2.6256485546078885,
+        "controlled_after": true,
+        "error": null
+      }
+    ],
+    "lease_expired_in_gc_window": true,
+    "window_of_lease_stop": {
+      "elapsed_s": 3726.5433666000004,
+      "span_s": 10.02062910000002,
+      "control_hz": 29.838445971421034,
+      "viewer_updates_hz": 14.669737651501311,
+      "viewer_gap_p95_ms": 97.39999999850988,
+      "viewer_gap_max_ms": 464.5,
+      "viewer_frame_lag": -2,
+      "displayed_frame": 111838,
+      "controlled": false
+    },
+    "lease_stop_from_last_renewal_ms": 263.84,
+    "lease_expiry_cause": "Timing coincides with viewer GC. No per-heartbeat correlation was collected.",
+    "manual_acquisition_after_gc": true,
+    "explicit_escape_stop_after_gc": {
+      "event": "post_gc_stop",
+      "frame": 111890,
+      "command": [
+        0,
+        0,
+        0
+      ],
+      "controller": null
+    },
+    "release_request_during_gc_window_utc": "2026-12-08T06:04:10.166Z",
+    "explicit_escape_release_request_utc": "2026-12-08T06:04:16.844Z"
+  },
+  "performance": {
+    "samples": 367,
+    "first_window": {
+      "elapsed_s": 10.7917596,
+      "span_s": 10.7864392,
+      "control_hz": 29.7595892442429,
+      "viewer_updates_hz": 15.018858123262772,
+      "viewer_gap_p95_ms": 78.40000000037253,
+      "viewer_gap_max_ms": 81.09999999962747,
+      "viewer_frame_lag": -2,
+      "displayed_frame": 366,
+      "controlled": true
+    },
+    "last_full_window_before_gc": {
+      "elapsed_s": 3716.5227375000004,
+      "span_s": 10.010669100000058,
+      "control_hz": 29.968026812513287,
+      "viewer_updates_hz": 14.984013406256643,
+      "viewer_gap_p95_ms": 89.30000000074506,
+      "viewer_gap_max_ms": 113.60000000149012,
+      "viewer_frame_lag": 0,
+      "displayed_frame": 111536,
+      "controlled": true
+    },
+    "gc_window": {
+      "elapsed_s": 3726.5433666000004,
+      "span_s": 10.02062910000002,
+      "control_hz": 29.838445971421034,
+      "viewer_updates_hz": 14.669737651501311,
+      "viewer_gap_p95_ms": 97.39999999850988,
+      "viewer_gap_max_ms": 464.5,
+      "viewer_frame_lag": -2,
+      "displayed_frame": 111838,
+      "controlled": false
+    },
+    "largest_sampled_lag_frames": 2,
+    "worst_window_p95_ms": 111.90000000037253,
+    "longest_observed_frame_gap_ms": 464.5,
+    "gaps_over_150_ms": 6,
+    "weighted_control_hz": 29.998888677386716,
+    "initial_peak_final_edge_private_mib": {
+      "initial": 718.80078125,
+      "peak": 1881.078125,
+      "last_sample": 1812.6484375
+    }
+  },
+  "capture": {
+    "record": "20261208-130208-9dad232c",
+    "frame_count": 111849,
+    "seconds": 3728.267000301192,
+    "sha256": "9242c23d848855939a0b66058240cd1379cd1be700aea3a6bc216810c44b4076",
+    "integrity": {
+      "crc_pass": true,
+      "fields": [
+        "states.npy",
+        "actions.npy",
+        "timestamps.npy",
+        "episode_index.npy",
+        "object_quat.npy"
+      ],
+      "forward_max": 0.03999999910593033,
+      "reverse_min": -0.03999999910593033,
+      "last_command": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "cleanup": {
+    "at": "2026-12-08T14:06:06.9121501+08:00",
+    "windows_listeners": 0,
+    "windows_helper_processes": [],
+    "isolated_edge_processes": 0,
+    "wsl_runtime_pids_and_port_removed": true
+  },
+  "raw_local_evidence": "work/experiment-desk-runtime/overnight-tools/v14-600mb-20261208/"
+}

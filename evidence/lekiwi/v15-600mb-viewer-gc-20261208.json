@@ -1,0 +1,134 @@
+{
+  "desk_version": 15,
+  "runtime": "isolated default headless Edge and WSL, automated keyboard",
+  "viewer": "0.39.0",
+  "viewer_memory_limit": "600MB",
+  "server_cache_limit": "16MB",
+  "source_probe_sha256": {
+    "scripts/experiment-desk-live.js": "d3cc6cbb4f1be763ff330b3ac782d6f6cc57384939c0dd101549befa97b96c19",
+    "scripts/experiment-desk-preview.html": "16ce4f6c6239fe3a944fec4aed68d64e7bee31de7a98aadbcd3aab677041fad4",
+    "scripts/experiment-desk.py": "8f11d2f01d9bf50c88a94bbcfca3d58481919038423b5d8717a17215d6187c58",
+    "extension/srtp_lekiwi/live_session.py": "8de04a7bc5d24512d23e6664b912f7ec57fca21bd966a347dbfb32aacff54d96"
+  },
+  "initial_run": {
+    "stop_reason": "requested_safe_save",
+    "recording_frames": 10998,
+    "released_before_gc": true,
+    "largest_browser_heartbeat_gap_ms": 758.92
+  },
+  "recheck": {
+    "stop_reason": "confirmed_viewer_gc",
+    "runtime_s": 3758.649,
+    "sampling_windows": 370,
+    "max_preview_lag_in_steps": 2,
+    "worst_window_preview_gap_p95_ms": 99,
+    "unowned_samples": [],
+    "explicit_reacquisitions": [],
+    "test_actions": [
+      {
+        "group": "early",
+        "key": "w",
+        "moved": true,
+        "still_controlled": true,
+        "error": null
+      },
+      {
+        "group": "early",
+        "key": "s",
+        "moved": true,
+        "still_controlled": true,
+        "error": null
+      },
+      {
+        "group": "early",
+        "key": "ArrowUp",
+        "moved": true,
+        "still_controlled": true,
+        "error": null
+      },
+      {
+        "group": "middle",
+        "key": "w",
+        "moved": true,
+        "still_controlled": true,
+        "error": null
+      },
+      {
+        "group": "middle",
+        "key": "s",
+        "moved": true,
+        "still_controlled": true,
+        "error": null
+      },
+      {
+        "group": "middle",
+        "key": "ArrowUp",
+        "moved": true,
+        "still_controlled": true,
+        "error": null
+      },
+      {
+        "group": "after_gc",
+        "key": "w",
+        "moved": true,
+        "still_controlled": true,
+        "error": null
+      },
+      {
+        "group": "after_gc",
+        "key": "s",
+        "moved": true,
+        "still_controlled": true,
+        "error": null
+      },
+      {
+        "group": "after_gc",
+        "key": "ArrowUp",
+        "moved": true,
+        "still_controlled": true,
+        "error": null
+      }
+    ]
+  },
+  "natural_gc": {
+    "limit_log": " INFO re_viewer::app::logic: Reached memory limit of 572 MiB. Freeing up data…\n",
+    "gc_log": "DEBUG re_viewer::app::logic: GC result: -215 MiB (-37.7%).\n",
+    "reported_utc": "2026-12-08T10:14:41.473Z",
+    "elapsed_s_at_checkpoint": 3757.637,
+    "preview_frames_after_gc": [
+      112760,
+      112762
+    ],
+    "viewer_instance_unchanged": true,
+    "same_grpc_connection": true,
+    "had_owner_at_checkpoint": true,
+    "last_stop_at_checkpoint": "reset",
+    "lease_stop_ms_at_checkpoint": null,
+    "earlier_control_sample": {
+      "elapsed_s": 3747.5434946,
+      "controlled": true
+    },
+    "heartbeat_dispatch_gaps_within_5s": [],
+    "rejected_heartbeats_within_5s": [],
+    "browser_release_requests_within_5s": [],
+    "post_gc_zero_and_released": true,
+    "sampling_window_with_gc": {
+      "elapsed_s": 3757.5640138,
+      "controlled": true,
+      "viewer_gap_max_ms": 552.4000000022352,
+      "viewer_gap_p95_ms": 84.39999999850988,
+      "viewer_frame_lag": 2
+    }
+  },
+  "capture_readback": {
+    "frames": 112760,
+    "recorded_simulation_seconds": 3758.633,
+    "array_crc_passed": true,
+    "timestamps_strictly_increasing": true,
+    "final_base_command_zero": true,
+    "sha256": "91f694ecc5ef66c007e3360321da9b2f116070d90a2ae5310968eb17856cbb36"
+  },
+  "browser_and_wsl_runner_closed": true,
+  "temporary_keep_awake_released": true,
+  "local_raw": "work/experiment-desk-runtime/overnight-tools/v15-600mb-20261208/recheck.jsonl"
+}

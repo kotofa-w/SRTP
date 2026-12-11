@@ -17,7 +17,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path, PurePosixPath
 from shutil import copyfileobj
 from urllib.error import URLError
-from urllib.parse import urlsplit
+from urllib.parse import parse_qs
 from urllib.request import ProxyHandler, build_opener
 
 from experiment_desk_live import ASSETS, VIEWER_FILES, LiveWorker, ensure_viewer
@@ -29,7 +29,7 @@ DISTRO = "Ubuntu-24.04"
 HOST = "127.0.0.1"
 PORT = 48766
 IDENTITY = str(SCRIPTS)
-DESK_VERSION = 14
+DESK_VERSION = 22
 STATE_CACHE_TTL = 10
 DEFAULTS = dict(target_distance=0.05, lateral_tolerance=0.02, seed=0,
                 trial_seconds=30)
@@ -94,6 +94,7 @@ class Desk:
         self.last_closed_live = {}
         self.closing = False
         self.live = None
+        self.live_mode = "grasp"
         self.live_capture = None
         self.live_opening = False
         self.live_lock = threading.Lock()
@@ -290,7 +291,8 @@ class Desk:
         session = worker.snapshot() if worker else None
         if session:
             session["capture_pending"] = self.live_capture is not None
-        return {"session": session, "gamepad_supported": True, "camera_supported": True,
+        return {"session": session, "scene_mode": self.live_mode,
+                "gamepad_supported": True, "camera_supported": True,
                 **(self.last_closed_live if not worker else {})}
 
     def live_action(self, request):
@@ -312,6 +314,9 @@ class Desk:
         with self.live_lock:
             if action == "open":
                 self.open_live()
+                return self.live_state()
+            if action == "set_scene":
+                self.set_live_scene(request)
                 return self.live_state()
             worker = self.live
             if not worker:
@@ -338,6 +343,8 @@ class Desk:
                         self.review.action(dict(action="mark", record_id=previous, review="exclude"))
                 self.start_live_capture(worker, DEFAULTS.copy(), reset=action == "record_next",
                                         owner=owner, take_control=True)
+            elif action in ("pause_recording", "resume_recording"):
+                worker.call(action, owner=request.get("owner"))
             elif action == "stop_recording":
                 if not self.live_capture:
                     raise RuntimeError("当前没有正在录制的回合。")
@@ -349,6 +356,35 @@ class Desk:
             else:
                 raise ValueError("未知的仿真操作。")
             return self.live_state()
+
+    def set_live_scene(self, request):
+        """Select the next scene or rebuild an idle scene with a new cube."""
+        mode = request.get("mode")
+        if mode not in ("push", "grasp"):
+            raise ValueError("请选择推物或夹持场景。")
+        worker = self.live
+        if request.get("session_id") != (worker.id if worker else None):
+            raise ValueError("仿真实例已变化，请刷新后重试。")
+        if mode == self.live_mode:
+            return
+        if not worker:
+            self.live_mode = mode
+            return
+        state = worker.snapshot()["state"]
+        if self.live_capture or state.get("phase") not in ("ready", "closed"):
+            raise RuntimeError("请先结束并保存当前回合。")
+        if state.get("controller") not in (None, request.get("owner")):
+            raise RuntimeError("另一个页面正在控制仿真。")
+        with self.lock:
+            if self.active or self.closing:
+                raise RuntimeError("请等当前实验任务完成再切换仿真。")
+            self.live_opening = True
+        try:
+            self.close_live()
+            self.live_mode = mode
+            self.open_live()
+        finally:
+            self.live_opening = False
 
     def open_live(self):
         """Start one persistent WSL session without opening its own window."""
@@ -365,20 +401,20 @@ class Desk:
             directory = self.root / f"live-{uuid.uuid4().hex[:12]}"
             directory.mkdir()
             self.live = LiveWorker(self.wsl, self.run_script, directory,
-                                   self.linux_path(directory))
+                                   self.linux_path(directory), mode=self.live_mode)
         finally:
             self.live_opening = False
 
     def start_live_capture(self, worker, params, **options):
         """Allocate a new record and its own output before the worker records."""
         if self.live_capture:
-            raise RuntimeError("请先停止并保存当前回合。")
+            raise RuntimeError("请先结束并保存当前回合。")
         now = datetime.now().astimezone()
         record_id = now.strftime("%Y%m%d-%H%M%S-") + uuid.uuid4().hex[:8]
         self.manifest(record_id).parent.mkdir()
         record = {
             "id": record_id, "created_at": now.isoformat(timespec="seconds"),
-            "label": "键盘采集（未保存）", "source": "keyboard", "scene": "push",
+            "label": "键盘采集（未保存）", "source": "keyboard", "scene": self.live_mode,
             "trajectory": None, "trajectory_metadata": None, "params": params,
             "status": "running", "stage": "trial", "last_action": "trial",
             "live_session_id": worker.id, "results": {}, "files": {}, "error": None,
@@ -615,22 +651,26 @@ class Desk:
 class RequestHandler(BaseHTTPRequestHandler):
     """Serve the one local page and its small JSON API."""
 
-    def send_bytes(self, data, content_type, status=HTTPStatus.OK, *, embeddable=False):
+    def send_bytes(self, data, content_type, status=HTTPStatus.OK, *, embeddable=False,
+                   isolated_preview=False):
         """Send a non-cacheable response."""
         self.send_response(status)
         self.send_header("Content-Type", content_type)
         self.send_header("Content-Length", str(len(data)))
         self.send_header("Cache-Control", "no-store")
         self.send_header("X-Content-Type-Options", "nosniff")
-        self.send_header("X-Frame-Options", "SAMEORIGIN" if embeddable else "DENY")
+        if not isolated_preview:
+            self.send_header("X-Frame-Options", "SAMEORIGIN" if embeddable else "DENY")
         if content_type.startswith("text/html"):
-            ancestors = "'self'" if embeddable else "'none'"
+            ancestors = self.server.url if isolated_preview else "'self'" if embeddable else "'none'"
+            # Chromium puts the preview's different loopback site in a separate renderer.
             self.send_header(
                 "Content-Security-Policy",
                 "default-src 'self'; connect-src 'self' http://127.0.0.1:*; "
                 "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; "
                 "style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; "
-                f"worker-src 'self' blob:; frame-ancestors {ancestors}",
+                f"worker-src 'self' blob:; frame-src 'self' http://{self.server.preview_authority}; "
+                f"frame-ancestors {ancestors}",
             )
         try:
             self.end_headers()
@@ -645,7 +685,15 @@ class RequestHandler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         """Serve only the known page, API routes and named artifacts."""
-        if self.headers.get("Host") != self.server.authority:
+        host = self.headers.get("Host")
+        isolated_preview = host == self.server.preview_authority
+        path, _, query = self.path.partition("?")
+        preview_route = path == "/live/preview"
+        viewer_asset = self.path.startswith("/live/rerun/")
+        # The second loopback name serves only the live player and its static assets.
+        if host != self.server.authority and not (isolated_preview and (
+            viewer_asset or (preview_route and "record" not in parse_qs(query, keep_blank_values=True))
+        )):
             self.send_json({"error": "无效访问地址。"}, HTTPStatus.FORBIDDEN)
             return
         desk = self.server.desk
@@ -667,14 +715,15 @@ class RequestHandler(BaseHTTPRequestHandler):
             elif self.path == "/experiment-desk-live.js":
                 self.send_bytes((SCRIPTS / "experiment-desk-live.js").read_bytes(),
                                 "text/javascript; charset=utf-8")
-            elif urlsplit(self.path).path == "/live/preview":
+            elif preview_route:
                 self.send_bytes((SCRIPTS / "experiment-desk-preview.html").read_bytes(),
-                                "text/html; charset=utf-8", embeddable=True)
+                                "text/html; charset=utf-8", embeddable=True,
+                                isolated_preview=isolated_preview)
             elif replay := re.fullmatch(r"/live/replay/([^/]+)\.rrd", self.path):
                 with desk.lock:
                     path = desk.review.replay_file(replay[1])
                 self.send_bytes(path.read_bytes(), "application/octet-stream")
-            elif self.path.startswith("/live/rerun/"):
+            elif viewer_asset:
                 name = self.path.removeprefix("/live/rerun/")
                 # The pinned npm module uses an extensionless ESM import.
                 if name == "re_viewer":
@@ -798,6 +847,7 @@ def main():
         return
     with server:
         server.authority, server.url = authority, url
+        server.preview_authority = f"localhost:{PORT}"
         try:
             server.desk = Desk()
         except (OSError, RuntimeError, subprocess.SubprocessError) as exc:

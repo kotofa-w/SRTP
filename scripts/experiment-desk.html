@@ -385,11 +385,12 @@ details summary {
 <div id="live-primary">
 <button id="live-open" type="button">打开单窗仿真</button>
 <button id="live-start-recording" type="button" hidden disabled>开始录制并控制</button>
-<button id="live-stop-recording" type="button" hidden disabled>停止并保存</button>
+<button id="live-stop-recording" type="button" hidden disabled>结束并保存</button>
 <button id="live-record-next" type="button" hidden disabled>复位并录下一段</button>
 <button id="live-progress" type="button" hidden disabled></button>
 </div>
 <button id="live-stop" type="button" disabled>停轮并释放控制</button>
+<button id="live-pause-recording" class="secondary" type="button" hidden disabled>暂停录制</button>
 <div id="live-control-zone" tabindex="0" role="group" aria-label="遥操作控制区" aria-describedby="live-shortcuts live-gamepad" data-controlled="false">控制已释放</div>
 </div>
 <div id="live-recovery" class="buttons" hidden>
@@ -400,6 +401,7 @@ details summary {
 <p id="live-shortcuts" class="muted">WASD 平移 · Q/E 转向 · 空格停轮</p>
 <button id="live-keymap-open" class="secondary" type="button" aria-haspopup="dialog">键位图</button>
 </div>
+<button id="live-scene" class="secondary" type="button" disabled>夹持 30 mm → 推物 80 mm</button>
 <p id="live-gamepad" class="muted"></p>
 <p id="live-message" class="muted" role="status" aria-live="polite"></p>
 <p id="live-error" class="error" role="alert" hidden></p>
@@ -810,7 +812,7 @@ function renderRecord(){
   detailRow('创建时间',timeLabel(record.created_at));
   if(record.saved_at) detailRow('采集保存时间',timeLabel(record.saved_at));
   detailRow('来源',sourceName(record.source));
-  detailRow('场景',record.scene === 'push' ? '推物' : record.scene);
+  detailRow('场景',{push:'推物',grasp:'夹持'}[record.scene] || record.scene);
   const keyEvents = record.trajectory_metadata?.metadata?.key_event_count;
   if(keyEvents === 0 && !record.trajectory_metadata?.metadata?.gamepad_event_count) detailRow('试采复核','未记录到操作输入');
   if(record.params) detailRow('参数',`目标 ${record.params.target_distance} m / 横向容差 ${record.params.lateral_tolerance} m / 种子 ${record.params.seed} / 试采 ${record.params.trial_seconds} s`);

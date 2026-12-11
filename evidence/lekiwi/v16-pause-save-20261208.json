@@ -1,0 +1,37 @@
+{
+  "desk_version": 16,
+  "scope": "Isolated Edge and WSL, automatic keyboard, 3 viewports, bulk export skipped",
+  "checks": {
+    "pause_freezes_simulation_and_recording": true,
+    "resume_requires_explicit_control": true,
+    "paused_save_retried": true,
+    "independent_stop_preserved_recording": true,
+    "reopened_recording_without_control": true,
+    "excluded_episode_replayed": true,
+    "lease_expiry_and_no_resume": true,
+    "frozen_view_releases_control": true,
+    "preview_renderer_stall_preserved_control": true,
+    "shutdown": true
+  },
+  "stop_button_same_position_ready_and_recording": true,
+  "wsl_write_failure_kept_paused_rows_and_retried": true,
+  "longest_pause_observation_s": 1.4,
+  "disconnect_stop_ms": 274.67,
+  "capture_readback": [
+    {
+      "frames": 24,
+      "duration_s": 0.767,
+      "max_sample_interval_s": 0.034
+    },
+    {
+      "frames": 27,
+      "duration_s": 0.867,
+      "max_sample_interval_s": 0.034
+    },
+    {
+      "frames": 145,
+      "duration_s": 4.8,
+      "max_sample_interval_s": 0.034
+    }
+  ]
+}

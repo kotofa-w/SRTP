@@ -6,7 +6,7 @@
 
 ## 任务与判定
 
-场景沿用 `simulation.py`：平面、LeKiwi、边长 8 cm、质量 0.08 kg 的方块，摩擦参数为 `0.5 0.005 0.0001`。脚本初始臂姿态和物体位置由 `pushing.py` 定义，三段数据只有指令速度不同，不能视作随机初始条件的独立成功率实验。
+本节脚本推物与既有闭环基准沿用 `simulation.py` 的 8 cm 方块，质量 0.08 kg，摩擦参数为 `0.5 0.005 0.0001`。网页实验台可切换推物 80 毫米和夹持 30 毫米场景，录制元数据记下尺寸与场景。脚本初始臂姿态和物体位置由 `pushing.py` 定义，三段数据只有指令速度不同。
 
 期望物体沿**世界坐标 +X** 前进。每个 episode 以第一帧物体 XY 为相对起点，默认要求末帧 X 进度至少 0.05 m，且所有采样帧的绝对 Y 偏移均不超过 0.02 m。`planar_target_met` 只表示满足这两项条件，允许超出最小前进距离，不判断精确到点、物体朝向、接触、安全性或物理有效性。参数应在实验前固定，不能为了已有结果通过而调整。
 
@@ -57,4 +57,18 @@ wsl.exe -d Ubuntu-24.04 --exec /home/kotofa/projects/lekiwi/.venv/bin/python /mn
 
 每段 234 帧，首末采样时间差 7.689 秒。这是确定初态下脚本轨迹的描述统计，不能用作人工专家质量、学习策略成功率或泛化证据。
 
-人工遥操现在可通过 `scripts/start-lekiwi-trial.ps1` 和 `teleop --scene push` 使用相同初态，详见 [人工试采入口](DEVELOPMENT.md#人工推物试采入口)。用户选择稍后亲自采集，当前只有自动接口检查，尚无新增人工示范。实际采集后先复核来源与本协议指标，之后再固定训练/评测任务及随机初态、开展策略闭环。
+## 固定初态 BC 闭环
+
+`rollout` 使用现有训练检查点，在无界面的 MuJoCo 实例中从共享推物初态启动。每个控制周期读取刚生成的仿真状态，用训练时保存的归一化参数做 CPU 推理，并经现有动作限幅推进物理。指定尚不存在的输出目录：
+
+```bash
+bash /mnt/d/Agent/Chatgpt/SRTP/scripts/run-lekiwi.sh rollout \
+  --checkpoint ~/projects/srtp-lekiwi/runs/training-verified/bc/bc_model.pt \
+  --output ~/projects/srtp-lekiwi/runs/rollout-new
+```
+
+默认执行 234 个控制周期，每周期 33 个 1 ms 物理步。`trajectory.npz` 保留采样状态和实际限幅后的命令，`evaluation.json` 使用原离线口径。`rollout.json` 记录检查点哈希、物理终态、手部与非手部接触步数，以及首次手部接触时间、首次至末次手部接触之间的占比与最长中断。无手部接触时，三项时序指标为空。平面达标与物理接触分别核对，连续接触的正式阈值和独立评测初态集合仍待确认。
+
+无需检查点的脚本正例和零动作负例回归，可在现有 LeKiwi 虚拟环境中运行 `scripts/check-lekiwi-rollout.py`。它还核对原脚本推物终态、轨迹回读和输出防覆盖。
+
+人工遥操可通过 `scripts/start-lekiwi-trial.ps1` 和 `teleop --scene push` 使用相同初态。实际采集后先复核示范来源及本协议指标，再用约定的独立初态集合评测闭环。[人工试采入口](DEVELOPMENT.md#人工推物试采入口)

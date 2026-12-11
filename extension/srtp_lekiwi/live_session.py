@@ -2,6 +2,7 @@
 import argparse
 from contextlib import redirect_stdout
 import json
+import math
 import os
 from pathlib import Path
 import queue
@@ -13,8 +14,8 @@ import time
 import mujoco
 
 from .data import append_final_frame, check_trajectory_path, save_trajectory
-from .pushing import prepare_push_scene
-from .simulation import Simulation
+from .pushing import PUSH_POSE, prepare_push_scene
+from .simulation import GRASP_CUBE_SIDE_M, PUSH_CUBE_SIDE_M, Simulation
 from .teleoperation import KeyboardController
 
 
@@ -24,6 +25,8 @@ KEYS = frozenset('wasdzxgtyhujikolp;rf ')
 ARM_FIELDS = ('shoulder_pan', 'shoulder_lift', 'elbow_flex',
               'wrist_flex', 'wrist_roll', 'gripper')
 GAMEPAD_ARM_RATE = 60.0
+GRASP_START_ARM_DEGREES = (0., 40.46, 12.32, 21.46, 0.)
+LIVE_CUBE_SIDES = {'push': PUSH_CUBE_SIDE_M, 'grasp': GRASP_CUBE_SIDE_M}
 
 
 def valid_axes(values, count):
@@ -34,13 +37,15 @@ def valid_axes(values, count):
 class LiveSession:
     """All simulation, input and capture transitions run on the calling thread."""
 
-    def __init__(self, output, grpc_port, trace=False):
+    def __init__(self, output, grpc_port, trace=False, *, mode='grasp'):
         from .live_view import LiveView
 
         self.output = Path(output).resolve(strict=True)
         if not self.output.is_dir():
             raise ValueError('Session output must be an existing directory')
-        self.sim = Simulation(self.output / 'scene')
+        self.mode = mode
+        self.cube_side_m = LIVE_CUBE_SIDES[mode]
+        self.sim = Simulation(self.output / 'scene', cube_side_m=self.cube_side_m)
         self.phase = 'ready'
         self.frame = self.render_frame = 0
         self.controller = None
@@ -71,6 +76,7 @@ class LiveSession:
         observation = self.sim.get_observation()
         state = {
             'phase': self.phase, 'frame': self.frame,
+            'scene_mode': self.mode, 'cube_side_m': self.cube_side_m,
             'sim_time': observation['timestamp'],
             'recording_seconds': (max(0., observation['timestamp'] - self.recording_origin)
                                   if self.recording_origin is not None else 0.),
@@ -110,7 +116,11 @@ class LiveSession:
         self.stop_motion('reset')
         mujoco.mj_resetData(self.sim.model, self.sim.data)
         self.sim.action[:] = 0.
-        prepare_push_scene(self.sim)
+        pose = PUSH_POSE
+        if self.mode == 'grasp':
+            jaw_open = math.degrees(self.sim.model.jnt_range[self.sim.arm_joint_ids[-1], 1])
+            pose = (*GRASP_START_ARM_DEGREES, jaw_open)
+        prepare_push_scene(self.sim, pose=pose)
         self.keyboard = KeyboardController(initial_arm=self.sim.action[:6])
         self.keyboard.speed = .04
         self.step_index = 0
@@ -147,7 +157,8 @@ class LiveSession:
         self.phase = 'recording'
 
     def stop_recording(self, reason='stop_recording'):
-        if self.phase != 'recording':
+        phase = self.phase
+        if phase not in ('recording', 'paused'):
             raise ValueError('No recording is in progress')
         self.stop_motion(reason)
         self.phase = 'saving'
@@ -157,7 +168,8 @@ class LiveSession:
         try:
             source = ('keyboard-gamepad' if self.key_events else 'gamepad') if self.gamepad_events else 'keyboard'
             metadata = {
-                'scene': 'push', 'input': f'web-{source}', 'termination': reason,
+                'scene': self.mode, 'cube_side_m': self.cube_side_m,
+                'input': f'web-{source}', 'termination': reason,
                 'operator_verified': False, 'input_event_count': self.input_events,
                 'key_event_count': self.key_events, 'gamepad_event_count': self.gamepad_events,
                 'initial_state': self.initial_state,
@@ -174,7 +186,7 @@ class LiveSession:
                 staged.rename(self.capture_path.parent)
         except Exception:
             # Keep rows available for diagnosis; never overwrite a partial product.
-            self.phase = 'recording'
+            self.phase = phase
             raise
         self.capture = {
             'trajectory': str(self.capture_path),
@@ -193,6 +205,8 @@ class LiveSession:
         action = request.get('action')
         owner = request.get('owner')
         if action == 'acquire':
+            if self.phase == 'paused':
+                raise ValueError('Resume recording before acquiring control')
             if not isinstance(owner, str) or not 1 <= len(owner) <= 128:
                 raise ValueError('A non-empty controller owner is required')
             if owner in self.retired_owners:
@@ -263,6 +277,20 @@ class LiveSession:
             if request.get('take_control') and self.controller not in (None, owner):
                 raise ValueError('Another page already controls this session')
             self.start_recording(request.get('output'), reset=request.get('reset') is True)
+        elif action == 'pause_recording':
+            if self.phase not in ('recording', 'paused'):
+                raise ValueError('No recording is in progress')
+            if self.controller not in (None, owner):
+                raise ValueError('Another page already controls this session')
+            if self.phase == 'recording':
+                self.stop_motion('pause_recording')
+                self.phase = 'paused'
+                if self.render_frame < self.frame:
+                    self.publish()
+        elif action == 'resume_recording':
+            if self.phase not in ('paused', 'recording'):
+                raise ValueError('No recording is in progress')
+            self.phase = 'recording'
         elif action == 'stop_recording':
             return {'capture_saved': self.stop_recording()}
         elif action == 'close':
@@ -273,6 +301,8 @@ class LiveSession:
         return {}
 
     def tick(self):
+        if self.phase == 'paused':
+            return
         now = time.monotonic()
         if self.controller and now - self.last_input > LEASE_SECONDS:
             self.stop_motion('lease')
@@ -321,7 +351,7 @@ class LiveSession:
             return False
         self.stop_motion(reason)
         try:
-            saved = self.stop_recording(reason) if self.phase == 'recording' else False
+            saved = self.stop_recording(reason) if self.phase in ('recording', 'paused') else False
         finally:
             try:
                 self.view.close()
@@ -353,6 +383,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--grpc-port', type=int, required=True)
+    parser.add_argument('--mode', choices=LIVE_CUBE_SIDES, default='grasp')
     parser.add_argument('--trace', action='store_true')
     parser.add_argument('--preview-batch-ms', type=int, choices=(10, 200))
     args = parser.parse_args()
@@ -370,7 +401,7 @@ def main():
     # Library diagnostics belong on stderr, leaving stdout a strict JSON-lines pipe.
     with redirect_stdout(sys.stderr):
         try:
-            session = LiveSession(args.output, args.grpc_port, args.trace)
+            session = LiveSession(args.output, args.grpc_port, args.trace, mode=args.mode)
             session.notify = lambda: emit({'type': 'state', 'state': session.state()})
             emit({'type': 'ready', 'state': session.state(), 'viewer_uri': session.view.uri})
             commands = queue.Queue(maxsize=128)
@@ -399,7 +430,8 @@ def main():
                             emit({'type': 'reply', 'id': request['id'], 'ok': True,
                                   'state': session.state(), **result})
                     except (ValueError, OSError, RuntimeError) as exc:
-                        if request.get('action') not in ('acquire', 'input', 'heartbeat', 'release'):
+                        if request.get('action') not in ('acquire', 'input', 'heartbeat', 'release',
+                                                        'pause_recording', 'resume_recording'):
                             session.error = str(exc)
                         emit({'type': 'reply', 'id': request['id'], 'ok': False,
                               'state': session.state(), 'error': str(exc)})

@@ -1,17 +1,22 @@
 # SRTP 项目接手
 
-更新日期：2026-12-04（Asia/Hong_Kong）
+更新日期：2026-12-11（Asia/Hong_Kong）
 
 ## 从这里接手
 
-当前交付为 Windows 实验台 **V14**，上一版私有 `main` 基线为 V12 `4c4d4fc`。先看 [README](README.md) 的功能表，再按 [开发说明](docs/DEVELOPMENT.md#srtp-实验台) 操作。研究材料口径见[项目材料撰写说明](docs/DEVELOPMENT.md#项目材料撰写说明)，持续更新的结果见[当前状态](02_STATUS.md)。
+当前交付为 Windows 实验台 **V22**，上一发布基线为 V14 `4cc25b4`。本次交付包含 V15–V22 的控制与采集改进、预览调整和固定初态直线推物闭环。[私有 main](https://github.com/kotofa-w/SRTP/tree/main) · [当前状态](02_STATUS.md) · [功能总览](README.md) · [项目材料撰写说明](docs/DEVELOPMENT.md#项目材料撰写说明)
 
-1. 在 Windows 文件资源管理器双击 [启动SRTP实验台.cmd](scripts/启动SRTP实验台.cmd)。若旧版仍在运行，先保存录制、关闭仿真并退出旧版。进入「采集」，等待画面更新后取控。
+1. 在 Windows 文件资源管理器双击 [启动SRTP实验台.cmd](scripts/启动SRTP实验台.cmd)。若旧版仍在运行，先保存录制、关闭仿真并退出旧版。进入「采集」，用场景按钮选推物（80 毫米）或夹持（30 毫米），再开仿真，等待画面更新后取控。仿真空闲时切换会释放控制并复位场景。录制中或暂停时，先结束并保存本段。[按钮位置](evidence/lekiwi/v22-scene-switch-20261211.png) · [操作说明](docs/DEVELOPMENT.md#srtp-实验台)
 2. 在「键位图」查看键盘和 Xbox One 操作。模拟手柄已核对 LB 使能、松开 LB 后切回键盘、右杆固定视角及断连停轮。画面停止更新或比最近的发布状态落后超过 30 个仿真步时，页面撤控。仿真在线而预览连续 8 秒无新帧或明确报错时，可点「重连画面」。它保留仿真和当前录制，画面追上后手动取控。整页刷新仍可重连同一仿真。[手柄说明](docs/DEVELOPMENT.md#xbox-one-手柄) · [撤控与重连验收](evidence/lekiwi/live-preview-control-20261203.json)
-3. 停止并保存后，可复位录下一段、排除重录或回看。「审核与导出」汇总保留与排除，支持自定义选集。结果表显示原回合标签及训练或验证归属。[审核与训练说明](docs/DEVELOPMENT.md#回看审核与训练)
+3. 「暂停录制」冻结同一回合并释放控制，「继续录制」后需要手动取控。也可从暂停状态直接「结束并保存」。保存后可复位录下一段、排除重录或回看。「审核与导出」支持自定义选集。[暂停与保存](docs/DEVELOPMENT.md#srtp-实验台) · [审核与训练](docs/DEVELOPMENT.md#回看审核与训练)
 
 ## 已验证
 
+- V22 在 Edge＋WSL 核对启动前选场景、运行中切换、录制保护、暂停保存重试和回看。两个场景的实际方块边长为 80 和 30 毫米。[验收证据](evidence/lekiwi/v22-scene-switch-20261211.json)
+- V21 统一两层滚轮颜色，网页单窗使用 30 毫米方块和低位开爪初态。隔离 MuJoCo 已验证对位后双爪夹持并抬升约 40 毫米。[当前状态](02_STATUS.md)
+- V20 使用有明度差的部件配色，并补齐轮毂凸台及贴合网格的机械臂描边。[实际画面](evidence/lekiwi/live-preview-material-palette-20261209.png)
+- V19 的轮缘来自实际滚轮轮肩，轮心取实际轴孔边。整车只强调主要轮廓与必要交界。[轮心实测近景](evidence/lekiwi/live-preview-wheel-hub-20261209.png)
+- V17 的机械臂长边、底盘外缘和车轮轮缘加深，孔边减弱。Edge＋WSL 的实际预览已在初始及转动视角核对。[近景](evidence/lekiwi/live-preview-outer-contour-20261209.png) · [转动视角](evidence/lekiwi/live-preview-outer-contour-orbit-20261209.png)
 - Windows 网页查看器固定为 Rerun WebViewer 0.39.0，WSL 发布端与 SDK 为 Rerun 0.26.2。服务端预览缓存 16 MB，实时查看器内存限额为 600 MB。正式 V12 验证旧 RRD、模拟手柄和同一仿真刷新后恢复。持续录制 7 分 50 秒，保存并回读 14,748 帧，采样时画面最多落后 2 个仿真步。[网页与持续录制验收](evidence/lekiwi/rerun-webviewer-v12-20261203.json)
 - V13 将目录冷扫移出保存锁。注入约 1.5 秒后台扫描时，WSL 落盘到浏览器回执由 1508 毫秒降至 47 毫秒，保存期间构建的旧快照不会回填。[保存并发验收](evidence/lekiwi/experiment-desk-save-concurrency-20261203.json)
 - 同分钟编号保留原有顺序和唯一性。含 39 份清单的隔离实测连续回执为 01／02／03。首次编号仍读旧清单，随后复用未变文件的元数据。[同分钟保存验收](evidence/lekiwi/experiment-desk-capture-index-20261203.json)
@@ -20,14 +25,15 @@
 
 - V14 的原生 Edge＋WSL 回归在录制中冻结旧帧通知，撤控后原地重建预览，继续同一录制，手动取控后再运动，最终只保存一次并回读 292 帧。首轮重连在 18 秒内未恢复，定向复验通过。[实测](evidence/lekiwi/v13-lease-diagnostics-20261203.json)
 - V14 给实时预览的 SO-ARM100 网格边界和明显折边加深灰细线。Edge＋WSL 截图确认关节与夹爪边缘可辨，预览帧继续前进。[描边截图](evidence/lekiwi/live-preview-arm-outline-20261204.png)
+- 正式 600 MB 配置实测约 62 分钟，查看器实际回收 214 MiB。同窗有一次租约撤控，原预览连接继续推进。手动取控后，前后移动、肩部动作与 Esc 停轮均通过，保存并回读 111,849 帧。[正式限额验收](evidence/lekiwi/v14-600mb-viewer-gc-20261208.json)
 
 ## 待验证与恢复入口
 
 当前优先做实验台性能和操作优化。按预览与取控、真人操作、目录查询尾延迟的顺序推进，具体见 [优化建议与验收](docs/LEKIWI_NEXT_STEPS.md)。
 
-1. 隔离 45 MB 已确认实质回收，画面仍推进，Esc 后可手动重取控并保存短录。正式 600 MB 配置已完成半小时自动化实录，网页未触发回收。两次租约撤控后录制继续，可手动恢复。慢确认补发已做独立实机验收。默认配置的新版窄诊断 9 分钟未复现确认超时，已保存并回读 16,206 帧。自然租约撤控的完整归因和长时间真人操作仍待验证。下一次出现异常时优先保存页面提示、两端帧号和同标签时序。自动续跑已结束。[新版窄诊断](evidence/lekiwi/v13-lease-diagnostics-20261203.json) · [正式配置实测](evidence/lekiwi/v13-long-recording-20261203.json) · [回收证据](evidence/lekiwi/rerun-memory-recovery-20261203.json) · [诊断断点](02_STATUS.md#2026-12-03-挂机断点)
+1. V15 正式 600 MB 配置已验证自然回收时继续持控及正常保存。首轮发生在回收前的一次撤控仍待定位。后续有异常时保留页面提示、两端帧号、Rerun 回收日志与浏览器、Windows、WSL 的同请求标记。[V15 短回归](evidence/lekiwi/v15-preview-isolation-20261208.json) · [V15 正式限额验收](evidence/lekiwi/v15-600mb-viewer-gc-20261208.json)
 2. 实体 Xbox One 的 USB／蓝牙标准映射、回中、拔出停轮以及真人持续操控仍待实测。遇到无动作或画面卡顿时，保留页面提示、`/api/live` 的发布帧与页面已见帧，并参照现有测试入口。[开发验收入口](docs/DEVELOPMENT.md#srtp-实验台)
-3. 人工示范质量、策略闭环成功率、持续接触和一次转向任务仍未验收。已有 226 帧选集可用于复查结果页，原选集已评价训练。
+3. 本地已有 `rollout`。702 帧脚本检查点通过固定初态闭环，已有手部接触时序证据。探索样本对 ±10 mm 初始偏移敏感。正式接触标准、不同初态的成功率、人工示范质量和一次转向仍待验证。已有 226 帧选集可用于复查结果页。[闭环入口](docs/EVALUATION.md#固定初态-bc-闭环) · [结果](evidence/lekiwi/straight-push-rollout-20261208.json)
 
 ## 运行与数据
 

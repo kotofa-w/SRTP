@@ -1,0 +1,20 @@
+{
+  "desk_version": 22,
+  "test_date": "2026-12-11",
+  "test": "Edge and WSL through the experiment desk button",
+  "cube_edges_m": {
+    "push": 0.08,
+    "grasp": 0.03
+  },
+  "selected_push_before_opening": true,
+  "switched_live_push_to_grasp": true,
+  "controller_released_after_switch": true,
+  "recording_switch_disabled_and_http_409": true,
+  "grasp_capture_frames": [
+    17,
+    25,
+    102
+  ],
+  "paused_save_retried": true,
+  "replay_passed": true
+}

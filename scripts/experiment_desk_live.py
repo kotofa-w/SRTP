@@ -64,7 +64,7 @@ def ensure_viewer():
 class LiveWorker:
     """Request/reply channel to the single WSL physics owner."""
 
-    def __init__(self, wsl, run_script, directory, linux_path):
+    def __init__(self, wsl, run_script, directory, linux_path, *, mode="grasp"):
         self.id = directory.name
         self.state = None
         self.viewer_uri = None
@@ -85,7 +85,7 @@ class LiveWorker:
         self.process = subprocess.Popen(
             [*wsl, "bash", "-c", 'set -o noclobber; log=$1; shift; exec bash "$@" 2>"$log"',
              "srtp-live", f"{linux_path}/session.log", run_script, "live-session",
-             "--output", linux_path, "--grpc-port", str(port),
+             "--output", linux_path, "--grpc-port", str(port), "--mode", mode,
              *(["--preview-batch-ms", batch] if batch else []),
              *(["--trace"] if os.environ.get("SRTP_LIVE_TRACE") == "1" else [])],
             stdin=subprocess.PIPE, stdout=subprocess.PIPE,

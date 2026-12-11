@@ -1,0 +1,17 @@
+{
+  "screenshots": [
+    "live-preview-outer-contour-20261209.png",
+    "live-preview-outer-contour-orbit-20261209.png"
+  ],
+  "date": "2026-12-09",
+  "main_radius_ui_points": 0.85,
+  "visual_check": "Real Edge and WSL frames show dark arm profiles, chassis outlines and wheel rims with lighter perforation details.",
+  "desk_version": 17,
+  "detail_radius_ui_points": 0.3,
+  "orbit_yaw_degrees": 39.52499999999981,
+  "preview_errors": [],
+  "preview_frames": [
+    30,
+    97
+  ]
+}

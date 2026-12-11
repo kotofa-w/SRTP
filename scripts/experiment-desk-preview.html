@@ -9,7 +9,9 @@ html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background:
 <script type="module">
 import {WebViewer} from '/live/rerun/index.js';
 
-const report = payload => parent.postMessage({srtpPreview:true,...payload}, location.origin);
+const deskOrigin = new URL(location.origin);
+deskOrigin.hostname = '127.0.0.1';
+const report = payload => parent.postMessage({srtpPreview:true,...payload}, deskOrigin.origin);
 try {
   const query = new URL(location.href).searchParams;
   const record = query.get('record');
@@ -22,6 +24,9 @@ try {
     if(!/^[1-9][0-9]{0,4}$/.test(port) || Number(port)>65535) throw new Error('预览端口无效');
     source = `rerun+http://127.0.0.1:${port}/proxy`;
   }
+  // Rerun focuses its canvas during startup. The desk keeps keyboard focus
+  // until the viewer is ready, including when reconnecting to a recording.
+  document.body.inert = true;
   const viewer = new WebViewer();
   await viewer.start(source, document.body, {
     width:'100%', height:'100%', hide_welcome_screen:true, check_for_updates_on_startup:false,
@@ -36,6 +41,7 @@ try {
     const recording = viewer.get_active_recording_id();
     if(!recording) return;
     if(record){
+      document.body.inert = false;
       document.body.dataset.replayReady = 'true';
       clearInterval(observe);
       return;
@@ -43,6 +49,7 @@ try {
     if(viewer.get_active_timeline(recording) !== 'frame') viewer.set_active_timeline(recording, 'frame');
     const visible = viewer.get_current_time(recording, 'frame');
     if(visible > frame){
+      if(frame === 0) document.body.inert = false;
       frame = visible;
       report({frame});
     }

@@ -1,0 +1,67 @@
+{
+  "desk_version": 20,
+  "browser_test": "real Edge and WSL",
+  "rendered_rgb_samples": {
+    "upper_arm": [
+      47,
+      116,
+      116
+    ],
+    "lower_arm": [
+      221,
+      202,
+      162
+    ],
+    "hub": [
+      106,
+      64,
+      39
+    ],
+    "wheel_tread": [
+      136,
+      157,
+      174
+    ],
+    "chassis": [
+      48,
+      67,
+      81
+    ],
+    "floor": [
+      86,
+      108,
+      123
+    ]
+  },
+  "sample_luminance_ratios": {
+    "upper_arm/lower_arm": 3.37,
+    "hub/wheel_tread": 3.15,
+    "chassis/floor": 1.87
+  },
+  "grayscale_render_checked": true,
+  "preview": {
+    "initialFrame": 30,
+    "finalFrame": 132,
+    "cameraYaw": 31.875,
+    "movedArm": [
+      3.0721193013755856e-05,
+      19.065627619027318,
+      10.814262410768832,
+      34.49037254003502,
+      -0.007037816178656826,
+      -2.5629434028598745e-05
+    ],
+    "errors": []
+  },
+  "verified_original_mesh_surface_segments": {
+    "hub_boss": 150,
+    "upper_arm": 144,
+    "lower_arm": 123
+  },
+  "surface_membership_tolerance_m": 1e-06,
+  "screenshots": [
+    "live-preview-material-palette-20261209.png",
+    "live-preview-material-palette-hub-20261209.png",
+    "live-preview-material-palette-gray-20261209.png"
+  ]
+}

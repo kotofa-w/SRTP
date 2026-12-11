@@ -1,6 +1,9 @@
 const get = id => document.getElementById(id);
 const zone = get('live-control-zone');
-const phaseNames = {ready:'可采集',recording:'正在录制',saving:'正在保存',closed:'已关闭'};
+const phaseNames = {ready:'可采集',recording:'正在录制',paused:'录制已暂停',saving:'正在保存',closed:'已关闭'};
+const sceneNames = {grasp:'夹持 30 mm',push:'推物 80 mm'};
+const otherScene = {grasp:'push',push:'grasp'};
+let sceneMode = 'grasp';
 const storageKey = 'srtp.live.owner';
 let owner;
 try{owner = sessionStorage.getItem(storageKey) || crypto.randomUUID();sessionStorage.setItem(storageKey,owner);}catch{owner=crypto.randomUUID();}
@@ -16,6 +19,7 @@ const inputLifetime = 150;
 const controlAckTimeout = 225;
 const maxPreviewLagFrames = 30; // One second of 30 Hz simulation steps.
 const reconnectStallMs = 8000;
+const previewOrigin = `http://localhost:${location.port}`;
 const timeoutMessages = {
   input:'按键指令确认超时。',
   heartbeat:'控制续租确认超时。',
@@ -32,7 +36,7 @@ const keyAliases = {
 const pageScrollKeys = new Set(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','PageUp','PageDown','Home','End',' ']);
 let padKey = null, padSupported = null, padReady = false, padMode = null, padCentered = false, padCommand = null;
 let cameraReady = false, cameraAxes = [0,0];
-let saved = null, savedCount = 0, liveSignature = '';
+let saved = null, savedCount = 0, liveSignature = '', saveFailed = false;
 let review = {states:new Map(), replayActions:new Map(), connected:false, marking:new Set()};
 
 function message(text){get('live-message').textContent=text;}
@@ -52,18 +56,20 @@ function fresh(){return previewHealth()==='fresh';}
 function canReconnectViewer(){
   const phase=session?.state?.phase, now=performance.now();
   return online && now-lastStateAt<1500 && active() && viewer && viewerURI===session.viewer_uri &&
-    !changing && phase!=='saving' && !(phase==='ready' && session.capture_pending) &&
+    !changing && phase!=='saving' && phase!=='paused' && !(phase==='ready' && session.capture_pending) &&
     (Boolean(previewFailure) || now-lastFrameAt>=reconnectStallMs);
 }
 function render(){
   const state=session?.state || {}, phase=state.phase;
+  const paused=phase==='paused', hasRecording=paused || phase==='recording';
   const preview=previewHealth(), previewReady=preview==='fresh';
   const previewLabel=preview==='lagging' ? '画面正在追赶' : '正在等待画面';
   const waitingForSave=phase==='ready' && session?.capture_pending;
   const canRecord=!changing && active() && previewReady && phase==='ready' && !waitingForSave &&
     (!state.controller || state.controller===owner);
   const hasPrevious=active() && Boolean(session?.record_id);
-  const progress={open:'正在启动仿真…',stop_recording:'正在保存…',close:'正在关闭仿真…',
+  const progress={open:'正在启动仿真…',set_scene:'正在切换场景…',stop_recording:'正在保存…',close:'正在关闭仿真…',
+    pause_recording:'正在暂停…',resume_recording:'正在继续录制…',
     start_and_control:'正在开录…',record_next:'正在开录…'}[changing] || (phase==='saving' ? '正在保存…' : '');
   const status=progress || (active() ? (waitingForSave ? '等待保存确认' :
     phase==='ready' && !previewReady ? previewLabel : phaseNames[phase] || '连接中') :
@@ -75,15 +81,20 @@ function render(){
     held.size ? [...held.values()].map(({label})=>label).join(' + ') : '等待输入'} · 失焦即停轮` : '控制已释放';
   if(zone.textContent!==focusText) zone.textContent=focusText;
   const main=progress ? 'live-progress' : !active() ? 'live-open' :
-    phase==='recording' || waitingForSave ? 'live-stop-recording' :
+    hasRecording || waitingForSave ? 'live-stop-recording' :
     hasPrevious ? 'live-record-next' : 'live-start-recording';
   if(progress && get('live-progress').textContent!==progress) get('live-progress').textContent=progress;
   for(const control of get('live-primary').children) control.hidden=control.id!==main;
   get('live-open').disabled=changing || Boolean(active());
   get('live-close').disabled=changing || !active() || phase==='saving';
   get('live-recovery').hidden=!active();
-  get('live-acquire').disabled=changing || !active() || !previewReady || armed || phase==='saving' || Boolean(state.controller && state.controller!==owner);
+  get('live-acquire').disabled=changing || !active() || !previewReady || armed || paused || phase==='saving' || Boolean(state.controller && state.controller!==owner);
   get('live-preview-reconnect').hidden=!canReconnectViewer();
+  const sceneButton=get('live-scene');
+  const sceneLabel=`${sceneNames[sceneMode]} → ${sceneNames[otherScene[sceneMode]]}`;
+  if(sceneButton.textContent!==sceneLabel) sceneButton.textContent=sceneLabel;
+  sceneButton.disabled=Boolean(!online || changing || session?.capture_pending ||
+    (active() && phase!=='ready') || (state.controller && state.controller!==owner));
   get('live-stop').disabled=!active();
   get('live-start-recording').disabled=!canRecord;
   get('live-record-next').disabled=!hasPrevious || !canRecord;
@@ -92,16 +103,20 @@ function render(){
     saved.buttons.retry.hidden=!hasPrevious;
     saved.buttons.retry.disabled=!canRecord;
   }
-  get('live-stop-recording').disabled=changing || !active() || (phase!=='recording' && !waitingForSave);
-  get('live-stop-recording').textContent=waitingForSave ? '重试保存确认' : '停止并保存';
+  const pauseButton=get('live-pause-recording');
+  pauseButton.hidden=!hasRecording;
+  pauseButton.disabled=Boolean(changing || (state.controller && state.controller!==owner));
+  pauseButton.textContent=paused ? '继续录制' : '暂停录制';
+  get('live-stop-recording').disabled=changing || !active() || (!hasRecording && !waitingForSave);
+  get('live-stop-recording').textContent=waitingForSave ? '重试保存确认' : saveFailed ? '重试保存本段' : '结束并保存';
   get('live-reset').disabled=!canRecord;
   if(active()){
     const [vx,vy,yaw] = state.base_velocity ?? [0,0,0];
     get('live-telemetry').textContent =
       `仿真 ${Number(state.sim_time || 0).toFixed(2)} s · 本段 ${Number(state.recording_seconds || 0).toFixed(1)} s · ` +
       `${armed ? '本页控制' : state.controller ? '控制已被占用' : '无控制输入'} · ` +
-      `实测底盘 ${Math.hypot(vx,vy).toFixed(3)} m/s、${yaw.toFixed(1)} °/s` +
-      (!previewReady ? ` · ${previewLabel}` : '');
+      `${paused ? '暂停前底盘' : '实测底盘'} ${Math.hypot(vx,vy).toFixed(3)} m/s、${yaw.toFixed(1)} °/s` +
+      (paused ? ' · 仿真已暂停' : !previewReady ? ` · ${previewLabel}` : '');
   }else{
     get('live-telemetry').textContent='等待仿真状态';
   }
@@ -115,7 +130,7 @@ async function api(action,extra={},keepalive=false){
   // The server still rejects keys past expires_at_ms. A valid command may
   // already have taken effect while its HTTP acknowledgement is on the way.
   const timeout = action === 'input' || action === 'heartbeat' ? controlAckTimeout :
-    action === 'open' ? 60000 : 24000;
+    action === 'open' || action === 'set_scene' ? 60000 : 24000;
   try{
     const response=await fetch('/api/live',{method:'POST',headers:{'Content-Type':'application/json','X-SRTP-Desk':'1'},body:JSON.stringify({action,owner,session_id:session?.id,...extra}),keepalive,signal:keepalive ? undefined : AbortSignal.timeout(timeout)});
     const data=await response.json();
@@ -163,7 +178,7 @@ function mountViewer(uri,force=false){
   // Removing this frame also discards the pinned viewer's WASM callbacks.
   viewer=document.createElement('iframe');
   viewer.title='LeKiwi 实时画面';
-  viewer.src=`/live/preview?port=${port}`;
+  viewer.src=`${previewOrigin}/live/preview?port=${port}`;
   container.append(viewer);
 }
 get('live-preview-reconnect').addEventListener('click',()=>{
@@ -175,7 +190,7 @@ get('live-preview-reconnect').addEventListener('click',()=>{
 });
 
 window.addEventListener('message',event=>{
-  if(event.origin!==location.origin || event.source!==viewer?.contentWindow ||
+  if(event.origin!==previewOrigin || event.source!==viewer?.contentWindow ||
       !event.data?.srtpPreview) return;
   const {frame,error:previewError}=event.data;
   if(previewError){
@@ -194,9 +209,13 @@ window.addEventListener('message',event=>{
 function accept(data){
   const previous=session?.id;
   session=data.session || null;online=true;lastStateAt=performance.now();
+  if(data.scene_mode==='grasp' || data.scene_mode==='push') sceneMode=data.scene_mode;
   padSupported=data.gamepad_supported===true && data.camera_supported===true;
   const sessionChanged=previous!==session?.id;
-  if(sessionChanged) release('仿真实例已变化，请重新取得控制');
+  if(sessionChanged){
+    saveFailed=false;
+    release('仿真实例已变化，请重新取得控制');
+  }
   const state=session?.state || {};
   const captureSession=session?.id || data.capture_session_id;
   if(captureSession && savedSession!==captureSession){
@@ -210,6 +229,8 @@ function accept(data){
   if(latest && latest.id!==saved?.id){
     savedCount=captures.length;
     addSaved(latest,captureSession);
+    if(saveFailed) message('本段已保存，可复位录下一段。');
+    saveFailed=false;
   }
   if(armed && (state.controller!==owner || !active())) release('控制已释放，请手动重新取得控制');
   if(session?.error){release('仿真报告错误，控制已释放');error(session.error);}
@@ -293,40 +314,56 @@ async function acquireControl(expectedFocusLosses){
 async function action(name,extra={}){
   if(changing) return false;
   const primary=get('live-primary');
+  const focused=document.activeElement;
+  const restoreControl=focused===get('live-pause-recording') || focused===get('live-scene');
   const restoreFocus=primary.contains(document.activeElement);
   changing=name;error('');render();
   const initialFocusLosses=focusLosses;
   const startsRecording=['start_and_control','record_next'].includes(name);
   try{
     generation++;
-    if(startsRecording || ['close','reset','stop_recording'].includes(name)) release('控制已释放');
+    if(startsRecording || ['close','reset','pause_recording','stop_recording','set_scene'].includes(name)) release('控制已释放');
     if(name==='stop_recording') message('正在保存本段，请稍候。');
     if(name==='acquire' || startsRecording){
       if(!fresh() || !active()) throw new Error('等待画面恢复更新后再取得控制。');
     }
     if(name!=='acquire') accept(await api(name,extra));
     if(startsRecording){
+      saveFailed=false;
       const acquired=await acquireControl(initialFocusLosses);
-      message(acquired ? '本段正在录制，遥操作已就绪。' : '本段正在录制。回到页面后请取得控制，或停止并保存。');
+      message(acquired ? '本段正在录制，遥操作已就绪。' : '本段正在录制。回到页面后请取得控制，或结束并保存。');
     }else if(name==='acquire'){
       if(await acquireControl(initialFocusLosses)) message('控制区已就绪，按住按键移动；松开或失焦即停轮。');
+    }else if(name==='pause_recording'){
+      message('本段已暂停。可以继续录制，也可以结束并保存。');
+    }else if(name==='resume_recording'){
+      message('已继续录制同一回合。画面恢复更新后可手动取得控制。');
     }else if(name==='stop_recording'){
       if(session?.capture_pending || !session?.record_id) throw new Error('尚未收到保存回执。');
+      saveFailed=false;
       message('本段已保存，可复位录下一段。');
     }else if(name==='close'){
       message('仿真已关闭，已保存的回合可继续审核。');
+    }else if(name==='set_scene'){
+      message(active() ? `已投放${sceneNames[sceneMode]}方块，画面更新后可取控。` :
+        `下一次打开仿真时投放${sceneNames[sceneMode]}方块。`);
     }else if(name==='open') message('仿真已打开。可以先试操作，也可以开始本段录制。');
     else if(name==='reset') message('场景已复位，可继续录制下一段。');
     return true;
   }catch(cause){
     release('请求未完成，控制已释放');
-    if(name==='stop_recording') message('本段保存未确认，请检查下方状态后重试。');
+    if(name==='stop_recording'){
+      saveFailed=true;
+      message('保存未确认。可重试保存本段。');
+    }
     const recording=session?.state?.phase==='recording';
-    error((startsRecording && recording ? '本段已开始录制。请重新取得控制，或停止并保存。' : '')+cause.message);
+    error((startsRecording && recording ? '本段已开始录制。请重新取得控制，或结束并保存。' : '')+cause.message);
     return false;
   }
   finally{
     generation++;changing=null;render();
+    if(restoreControl && document.activeElement===document.body && document.hasFocus() &&
+        !focused.hidden && !focused.disabled) focused.focus({preventScroll:true});
     if(restoreFocus && document.activeElement===document.body && document.hasFocus()){
       primary.querySelector('button:not([hidden]):not(:disabled)')?.focus({preventScroll:true});
     }
@@ -335,8 +372,8 @@ async function action(name,extra={}){
 export async function closeForReplay(sessionId){
   if(!active()) return 'closed';
   if(changing || session.id!==sessionId) return 'cancelled';
-  if(session.capture_pending || session.state?.phase==='recording'){
-    if(!window.confirm('当前回合仍待保存。停止并保存当前回合后，关闭仿真并回看原先选中的回合？')) return 'cancelled';
+  if(session.capture_pending || ['recording','paused'].includes(session.state?.phase)){
+    if(!window.confirm('当前回合仍待保存。结束并保存当前回合后，关闭仿真并回看原先选中的回合？')) return 'cancelled';
     if(!await action('stop_recording',{session_id:sessionId})) return 'save-failed';
   }
   return await action('close',{session_id:sessionId,require_saved:true}) ? 'closed' : 'close-failed';
@@ -530,6 +567,9 @@ window.addEventListener('blur',()=>{focusLosses++;release('窗口已失焦，控
 document.addEventListener('visibilitychange',()=>{if(document.hidden){focusLosses++;release('页面已隐藏，控制已释放',true);}});
 window.addEventListener('pagehide',()=>release('页面已离开，控制已释放',true));
 for(const name of ['open','close','acquire','reset','stop_recording']) get('live-'+name.replaceAll('_','-')).addEventListener('click',()=>action(name));
+get('live-pause-recording').addEventListener('click',()=>
+  action(session?.state?.phase==='paused' ? 'resume_recording' : 'pause_recording'));
+get('live-scene').addEventListener('click',()=>action('set_scene',{mode:otherScene[sceneMode]}));
 get('live-start-recording').addEventListener('click',()=>action('start_and_control'));
 get('live-continue').addEventListener('click',()=>action('start_and_control'));
 get('live-record-next').addEventListener('click',()=>action('record_next',{previous_record:session?.record_id}));

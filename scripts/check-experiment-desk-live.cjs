@@ -257,9 +257,16 @@ async function checkGamepad(page, started, errors) {
   await remainsStopped('Focus restoration must not reacquire control',true);
   await save('gamepad','web-gamepad');
 
+  const previewBox=await page.locator('#live-viewer').boundingBox();
+  await page.mouse.move(previewBox.x+previewBox.width/2,previewBox.y+previewBox.height/2);
+  const oldViewer=await page.locator('#live-viewer iframe').elementHandle();
+  await page.mouse.wheel(0,-180);
+  await delay(250);
   // A separate segment proves source attribution when both paths are used.
   await page.locator('#live-record-next').click();
-  await waitFor('Mixed input recording did not start',async()=> (await state()).phase==='recording');
+  await waitFor('Mixed input recording did not start',async()=> (await state()).phase==='recording',30000);
+  assert.equal(await oldViewer.evaluate(frame=>frame.isConnected),false,'Native zoom must reset before recording');
+  assert.deepEqual((await state()).camera,cameraStart.camera);
   await controlled();
   await neutral();
   await page.keyboard.down('w');
@@ -303,12 +310,22 @@ async function checkGamepad(page, started, errors) {
   await page.mouse.move(mouseX,mouseY);
   await page.mouse.wheel(0,480);
   await page.mouse.down({button:'middle'});
-  await page.mouse.move(mouseX,mouseY+55,{steps:4});
+  await page.mouse.move(mouseX+105,mouseY+55,{steps:8});
   await page.mouse.up({button:'middle'});
+  const dragged=await waitFor('Middle drag did not orbit about the plate',async()=>{
+    const current=await state();
+    return current.camera.yaw_deg>10 && current.camera.pitch_deg<-5 && current;
+  });
+  assert.ok(zero(dragged));
+  assert.ok(Math.abs(dragged.camera.pivot[0])<.05 && Math.abs(dragged.camera.pivot[1])<.05);
   await page.keyboard.press('PageDown');
   await delay(200);
   assert.equal(await page.evaluate(()=>window.scrollY),scrollY,'Scroll controls moved the page while driving');
   assert.ok(await page.locator('#live-control-zone[data-controlled=true]').count(),'Middle click released control');
+  const settledCamera=(await state()).camera;
+  await page.mouse.move(mouseX,mouseY);
+  await delay(150);
+  assert.deepEqual((await state()).camera,settledCamera,'Mouse release must end orbit');
   await pad([0,-.8,0,0],[4]);
   await waitFor('Gamepad path failed in mixed input segment',async()=> (await state()).base_command[0]>0);
   await page.locator('#live-control-zone').evaluate(zone=>{
@@ -339,6 +356,11 @@ async function checkGamepad(page, started, errors) {
   assert.deepEqual(errors,[]);
   assert.ok(await page.locator('#live-continue').isVisible());
   assert.ok(await page.locator('#live-close').isVisible());
+  assert.deepEqual((await state()).camera,settledCamera,'Saving should preserve the view');
+  await page.locator('#live-reset').click();
+  await waitFor('Reset did not restore the default orbit',async()=> (await state()).camera.yaw_deg===0);
+  assert.deepEqual((await state()).camera,cameraStart.camera);
+  await remainsStopped('Reset',true);
   await page.locator('#live-close').click();
   await waitFor('Gamepad session did not close',async()=> await session()===null);
   await page.locator('#shutdown').click();
@@ -348,6 +370,7 @@ async function checkGamepad(page, started, errors) {
     immediate_lb_to_keyboard_handoff:true,lb_blocks_keyboard_without_replay:true,
     keyboard_yaw_aliases:true,keyboard_shoulder_arrow:true,dpad_base_yaw:true,keyboard_vertical_directions:true,
     control_blocks_keyboard_scroll:true,control_blocks_mouse_scroll:true,scroll_restored_after_escape:true,
+    middle_drag:settledCamera, reset_camera:cameraStart.camera, native_zoom_reset:true,
     camera_without_lb:true,camera_pitch_stick_up_positive:true,camera_fixed_pivot:true,left_stick_shoulder_y:true,
     camera_mode_switch_no_robot_motion:true,camera_samples:cameraSamples,
     dpad_wrist_rotation:true,ya_elbow:true,dpad_wrist_flexion:true,
@@ -462,11 +485,11 @@ async function main() {
     await delay(2000);
     const lastFrame = (await session()).state;
     const seconds = (Date.now() - begin) / 1000;
-    const rate = (lastFrame.render_frame - firstFrame.render_frame) / 2 / seconds;
+    const rate = (lastFrame.preview_publications - firstFrame.preview_publications) / seconds;
     const controlRate = (lastFrame.frame - firstFrame.frame) / seconds;
     const lastViewedFrame = Number(await page.locator('#live-viewer').getAttribute('data-displayed-frame'));
     assert.ok(lastViewedFrame - firstViewedFrame >= 30, 'Browser timeline did not advance');
-    assert.ok(rate >= 13, `Rerun publication rate only ${rate}`);
+    assert.ok(rate >= 26, `Rerun publication rate only ${rate}`);
     assert.ok(controlRate >= 26, `Physics control rate only ${controlRate}`);
 
     const records = [];
@@ -517,7 +540,10 @@ async function main() {
         assert.equal(blocked.status(),409);
         assert.equal((await session()).id,started.id);
       }
-      if(i>0) assert.ok((await session()).state.frame>=previous);
+      if(i>0){
+        assert.ok((await session()).state.frame>=previous);
+        assert.deepEqual((await session()).state.camera,started.state.camera,'Reset recording must restore the view');
+      }
       if(i===2){
         await page.getByText('本段已开始录制。请重新取得控制，或结束并保存。验收注入失败').waitFor();
         assert.equal((await session()).state.controller,null);
@@ -540,6 +566,20 @@ async function main() {
         return state.base_command[0] > 0 && state.base_velocity[0] > .003;
       });
       if (i === 0) {
+        const box=await page.locator('#live-viewer').boundingBox();
+        const x=box.x+box.width/2,y=box.y+box.height/2;
+        await page.mouse.move(x,y);
+        await page.mouse.down({button:'middle'});
+        await page.mouse.move(x+120,y+60,{steps:12});
+        await page.mouse.up({button:'middle'});
+        await waitFor('W must stay held through the full orbit',async()=>{
+          const current=(await session()).state;
+          return current.base_command[0]>0 && current.camera.yaw_deg>115*180/box.width;
+        });
+        if(process.env.SRTP_DESK_SCREENSHOT_DIR){
+          await delay(180);
+          await page.locator('#live-viewer').screenshot({path:path.join(process.env.SRTP_DESK_SCREENSHOT_DIR,'orbit.png')});
+        }
         const pause=page.locator('#live-pause-recording');
         await pause.click();
         const paused=await waitFor('Pause did not freeze the current capture', async () => {
@@ -560,6 +600,7 @@ async function main() {
           const current=await session();
           return current.capture_pending && current.state.phase==='recording' && current.state.frame>paused.frame && current.state;
         });
+        assert.deepEqual(resumed.camera,paused.camera,'Pause and resume must preserve the orbit');
         assert.equal(resumed.controller,null);
         assert.deepEqual(resumed.base_command,[0,0,0]);
         await page.locator('#live-acquire').click();
@@ -747,6 +788,7 @@ async function main() {
       base_settled_after_stop:true, inputs:'automated browser keys against real WSL simulation',
       records:records.map(({id,label,trajectory,trajectory_metadata}) =>
         ({id,label,trajectory,metadata:trajectory_metadata.metadata,frames:trajectory_metadata.frames})),
+      keyboard_drag_while_moving:true, pause_preserved_camera:true, reset_restored_camera:true,
       same_reset_initial_state:true, save_failure_kept_recording:true, reopened_recording_without_control:true,
       excluded_episode_replayed:true, export_id:exported?.id || null,
       excluded_trajectory_sha256:originalHashes[1], dataset:exported?.results.dataset || null,

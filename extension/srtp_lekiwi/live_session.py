@@ -50,7 +50,7 @@ class LiveSession:
         self.cube_side_m = LIVE_CUBE_SIDES[mode]
         self.sim = Simulation(self.output / 'scene', cube_side_m=self.cube_side_m)
         self.phase = 'ready'
-        self.frame = self.render_frame = 0
+        self.frame = self.render_frame = self.preview_publications = 0
         self.controller = None
         self.retired_owners = set()
         self.keys = set()
@@ -71,6 +71,7 @@ class LiveSession:
         self.trace = trace
         self.pending_trace = None
         self.applied_input = None
+        self.view = None
         self.reset()
         self.view = LiveView(self.sim, grpc_port)
         self.publish()
@@ -89,6 +90,7 @@ class LiveSession:
             'arm_degrees': observation['state'][:6].tolist(),
             'last_stop': self.last_stop, 'lease_stop_ms': self.lease_stop_ms,
             'render_frame': self.render_frame,
+            'preview_publications': self.preview_publications,
             'capture': self.capture, 'error': self.error,
             'camera': self.view.camera_state(),
         }
@@ -127,10 +129,14 @@ class LiveSession:
         self.keyboard = KeyboardController(initial_arm=self.sim.action[:6])
         self.keyboard.speed = BASE_SPEED
         self.step_index = 0
+        if self.view is not None:
+            self.view.reset_camera()
+            self.publish()
 
     def publish(self):
         self.view.publish(self.sim, self.frame)
         self.render_frame = self.frame
+        self.preview_publications += 1
 
     def observation(self):
         observation = self.sim.get_observation()
@@ -252,6 +258,9 @@ class LiveSession:
             camera = request.get('camera')
             if camera is not None and not valid_axes(camera, 2):
                 raise ValueError('Invalid camera axes')
+            drag = request.get('drag')
+            if drag is not None and (gamepad is not None or not valid_axes(drag, 2)):
+                raise ValueError('Invalid mouse drag')
             if self.trace and (keys != self.keys or gamepad != self.gamepad):
                 self.pending_trace = (seq, sorted(keys), received)
             self.seq, self.input_deadline = seq, deadline
@@ -267,6 +276,8 @@ class LiveSession:
                     self.keyboard.on_key(ord(key.upper()))
                 self.keys = keys
                 self.gamepad = gamepad
+                if drag is not None:
+                    self.view.drag(self.sim, *drag)
                 self.camera_input = tuple(camera) if camera is not None else (0.0, 0.0)
         elif action == 'release':
             if self.controller is not None and owner != self.controller:
@@ -275,7 +286,6 @@ class LiveSession:
                 self.stop_motion('focus')
         elif action == 'reset':
             self.reset()
-            self.publish()
         elif action == 'start_recording':
             if request.get('take_control') and self.controller not in (None, owner):
                 raise ValueError('Another page already controls this session')
@@ -346,8 +356,7 @@ class LiveSession:
             self.view.orbit(*self.camera_input, PERIOD)
         self.frame += 1
         stepped_at = time.monotonic() if self.pending_trace else None
-        if self.frame % 2 == 0:
-            self.publish()
+        self.publish()
         if self.pending_trace:
             seq, keys, received = self.pending_trace
             self.pending_trace = None

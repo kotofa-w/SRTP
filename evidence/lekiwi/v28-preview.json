@@ -1,0 +1,189 @@
+{
+  "method": "Headless Edge 1320x910 + WSL, alternating W/S, 10 presses per baseline, 40 for v28, 18 per 60 Hz experiment. updates = displayedFrame changes/s, viewer = [WebGPU getCurrentTexture calls/s, iframe animation callbacks/s]. Neither measures monitor presentation. gaps and input = median/p95/max ms, input measured to first matching base command via HTTP. lagFrames rounded control frames. startup ms.",
+  "runs": {
+    "v27": {
+      "startup": 3761,
+      "sim": 30.06152125279642,
+      "updates": 14.960850111856823,
+      "gaps": [
+        65,
+        77,
+        234
+      ],
+      "input": [
+        21,
+        35,
+        35
+      ],
+      "lagFrames": [
+        0,
+        1,
+        1
+      ],
+      "controlled": true
+    },
+    "v26_mesh_variant": {
+      "startup": 3571,
+      "sim": 29.831387808041505,
+      "updates": 14.987750396310707,
+      "gaps": [
+        66,
+        74,
+        78
+      ],
+      "input": [
+        27,
+        34,
+        34
+      ],
+      "lagFrames": [
+        0,
+        1,
+        1
+      ],
+      "controlled": true
+    },
+    "v27_every_tick": {
+      "startup": 3547,
+      "sim": 29.769572062401604,
+      "updates": 30.055817947617,
+      "gaps": [
+        33,
+        45,
+        48
+      ],
+      "input": [
+        31,
+        34,
+        34
+      ],
+      "lagFrames": [
+        0,
+        1,
+        1
+      ],
+      "controlled": true
+    },
+    "v28": {
+      "published": 30.00178794922224,
+      "startup": 3656,
+      "sim": 30.00178794922224,
+      "updates": 30.037546933667084,
+      "gaps": [
+        33,
+        41,
+        47
+      ],
+      "input": [
+        30,
+        38,
+        42
+      ],
+      "lagFrames": [
+        0,
+        1,
+        1
+      ],
+      "controlled": true
+    },
+    "60hz": {
+      "published": 59.79299363057324,
+      "startup": 3550,
+      "sim": 29.936305732484076,
+      "updates": 39.888535031847134,
+      "gaps": [
+        25,
+        30,
+        43
+      ],
+      "input": [
+        33,
+        40,
+        40
+      ],
+      "lagFrames": [
+        1,
+        1,
+        1
+      ],
+      "controlled": true
+    },
+    "60hz_2ms_flush": {
+      "raf": 180.13801856111684,
+      "published": 59.966685174902835,
+      "startup": 3923,
+      "sim": 29.983342587451418,
+      "updates": 39.105258983104626,
+      "gaps": [
+        25,
+        32,
+        46
+      ],
+      "input": [
+        34,
+        41,
+        41
+      ],
+      "lagFrames": [
+        0,
+        1,
+        1
+      ],
+      "controlled": true
+    },
+    "60hz_canvas_probe": {
+      "viewer": [
+        39.562893834250616,
+        162.71835367312752
+      ],
+      "raf": 180.50570311876842,
+      "published": 60.06221584111031,
+      "startup": 3579,
+      "sim": 29.991225971125466,
+      "updates": 39.08431044109436,
+      "gaps": [
+        25,
+        32,
+        173
+      ],
+      "input": [
+        33,
+        40,
+        40
+      ],
+      "lagFrames": [
+        0,
+        1,
+        1
+      ],
+      "controlled": true
+    },
+    "60hz_pointer_motion": {
+      "viewer": [
+        39.62444302991725,
+        159.69127943984725
+      ],
+      "raf": 180.29917250159136,
+      "published": 59.83450031826862,
+      "startup": 3729,
+      "sim": 29.91725015913431,
+      "updates": 38.66963717377467,
+      "gaps": [
+        26,
+        32,
+        49
+      ],
+      "input": [
+        33,
+        42,
+        42
+      ],
+      "lagFrames": [
+        0,
+        2,
+        2
+      ],
+      "controlled": true
+    }
+  }
+}

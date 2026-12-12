@@ -29,7 +29,7 @@ DISTRO = "Ubuntu-24.04"
 HOST = "127.0.0.1"
 PORT = 48766
 IDENTITY = str(SCRIPTS)
-DESK_VERSION = 25
+DESK_VERSION = 28
 STATE_CACHE_TTL = 10
 DEFAULTS = dict(target_distance=0.05, lateral_tolerance=0.02, seed=0,
                 trial_seconds=30)
@@ -308,7 +308,7 @@ class Desk:
             if action == "input":
                 arguments.update(seq=request.get("seq"), keys=request.get("keys"),
                                  expires_at_ms=request.get("expires_at_ms"), gamepad=request.get("gamepad"),
-                                 camera=request.get("camera"))
+                                 camera=request.get("camera"), drag=request.get("drag"))
             worker.call(action, **arguments)
             return self.live_state()
         with self.live_lock:

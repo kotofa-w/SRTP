@@ -125,8 +125,8 @@ class LiveView:
         cube = sim.data.xpos[sim.object]
         self._pivot = (base + cube) / 2
         self._pivot[2] = max(base[2], cube[2]) + .08
-        self._yaw = self._pitch = 0.0
-        self._camera_changed = False
+        self._plate = sim.model.body('base_plate_layer_2_link').id
+        self.reset_camera()
         try:
             # Refuse an occupied port rather than attaching to another experiment.
             with socket.socket() as check:
@@ -229,13 +229,22 @@ class LiveView:
                     color[:3] = PREVIEW_MESH_COLORS[mesh_name]
                 elif color[:3].min() >= 200:
                     color[:3] = np.rint(color[:3] * [.76, .79, .82])
+                elif color[:3].max() < 85:
+                    # Keep dark brackets readable against the navy background.
+                    color[:3] = np.maximum(color[:3], [72, 83, 96])
                 vertex = model.mesh_vertadr[mesh]
                 face = model.mesh_faceadr[mesh]
                 # MuJoCo has already applied mesh scale/centering. The compiled
                 # geom pose below places these vertices.
                 vertices = model.mesh_vert[vertex:vertex + model.mesh_vertnum[mesh]]
                 faces = model.mesh_face[face:face + model.mesh_facenum[mesh]]
-                shape = rr.Mesh3D(vertex_positions=vertices, triangle_indices=faces, albedo_factor=color)
+                # Keep flat panels and sharp recesses distinct without smoothing across seams.
+                triangles = vertices[faces]
+                normals = np.cross(triangles[:, 1] - triangles[:, 0], triangles[:, 2] - triangles[:, 0])
+                normals /= np.maximum(np.linalg.norm(normals, axis=1, keepdims=True), 1e-12)
+                shape = rr.Mesh3D(vertex_positions=triangles.reshape(-1, 3),
+                                  vertex_normals=np.repeat(normals, 3, axis=0),
+                                  albedo_factor=color)
                 if model.geom_bodyid[geom] in arm_bodies:
                     # Let the material and geometry show small holes and seams.
                     details = mesh_outline(vertices, faces, boundaries=False)
@@ -312,7 +321,8 @@ class LiveView:
                 ), static=True)
             if len(details):
                 self._recording.log(f'{path}/details', rr.LineStrips3D(
-                    details, colors=[173, 221, 232] if jaw else [112, 124, 135], radii=rr.Radius.ui_points(.26),
+                    details, colors=[56, 78, 94] if jaw else [112, 124, 135],
+                    radii=rr.Radius.ui_points(.68 if jaw else .26),
                 ), static=True)
             # All geoms welded to a body share one dynamic transform.
             inverse_rotation = data.xmat[body].reshape(3, 3).T
@@ -324,13 +334,33 @@ class LiveView:
             bodies.add(body)
         return np.array(sorted(bodies - {0}), dtype=int)
 
+    def reset_camera(self):
+        self._yaw = self._pitch = 0.0
+        self._rotation = np.eye(3)
+        self._translation = np.zeros(3)
+        self._orbit_center = self._pivot.copy()
+        self._camera_changed = True
+
     def camera_state(self):
-        return {'pivot': self._pivot.tolist(), 'yaw_deg': self._yaw, 'pitch_deg': self._pitch}
+        return {'pivot': self._orbit_center.tolist(), 'yaw_deg': self._yaw, 'pitch_deg': self._pitch}
 
     def orbit(self, right, up, seconds):
-        yaw = (self._yaw + right * 75 * seconds + 180) % 360 - 180
-        pitch = max(-35.0, min(16.0, self._pitch + up * 45 * seconds))
+        self._rotate(right * 75 * seconds, up * 45 * seconds, self._pivot)
+
+    def drag(self, sim, dx, dy):
+        # The upper circular plate moves with the chassis. Read its world center at each drag step.
+        self._rotate(dx * 180, -dy * 180, sim.data.xpos[self._plate])
+
+    def _rotate(self, delta_yaw, delta_pitch, center):
+        yaw = (self._yaw + delta_yaw + 180) % 360 - 180
+        pitch = max(-35.0, min(16.0, self._pitch + delta_pitch))
         if (yaw, pitch) != (self._yaw, self._pitch):
+            rotation = (axis_rotation(WORLD_UP, -yaw)
+                        @ axis_rotation(DEFAULT_EYE_RIGHT, pitch)).T
+            # Preserve the center's displayed position even when switching pivots.
+            self._translation += (self._rotation - rotation) @ center
+            self._rotation = rotation
+            self._orbit_center = center.copy()
             self._yaw, self._pitch = yaw, pitch
             self._camera_changed = True
 
@@ -346,10 +376,8 @@ class LiveView:
         if snapshot or self._camera_changed:
             # The pinned viewer has no camera pose setter. The inverse orbit
             # rotates just its geometry, so MuJoCo and recorded poses stay real.
-            transform = (axis_rotation(WORLD_UP, -self._yaw)
-                         @ axis_rotation(DEFAULT_EYE_RIGHT, self._pitch)).T
             self._recording.log('world/geoms', rr.Transform3D(
-                translation=self._pivot - transform @ self._pivot, mat3x3=transform,
+                translation=self._translation, mat3x3=self._rotation,
                 clear=False,
             ))
             self._camera_changed = False

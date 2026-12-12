@@ -115,7 +115,7 @@ async function main() {
     const evidence = {label, browser:browser.version(),
       headless:process.env.SRTP_DESK_HEADED !== '1', session:(await (await fetch(url + '/api/live')).json()).session.id,
       control_hz:(end.frame - begin.frame) / duration,
-      published_hz:(end.render_frame - begin.render_frame) / 2 / duration,
+      published_hz:(end.preview_publications - begin.preview_publications) / duration,
       timeline_max_gap_ms:Math.max(...frameGaps), timeline_gaps_over_150_ms:frameGaps.filter(ms => ms > 150).length,
       samples};
     if (label === 'fixed-10ms') evidence.regressions = await verifyInput(page);

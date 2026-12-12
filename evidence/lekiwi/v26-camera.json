@@ -1,0 +1,93 @@
+{
+  "scope": "Edge + WSL simulation, automated keyboard, mouse and simulated Xbox",
+  "keyboard": {
+    "session": "live-0793042215fb",
+    "viewer": "rerun+http://127.0.0.1:8750/proxy",
+    "preview_published_hz": 14.93,
+    "control_hz": 29.35,
+    "lease_stop_ms": 265.9,
+    "key_up_and_blur_zero_command": true,
+    "independent_stop_preserved_recording": true,
+    "pause_freezes_simulation_and_recording": true,
+    "push_to_grasp_switch_preserved_capture_guard": true,
+    "resume_requires_explicit_control": true,
+    "paused_save_retried": true,
+    "lease_expiry_and_no_resume": true,
+    "preview_renderer_stall_preserved_control": true,
+    "frozen_view_releases_control": true,
+    "base_settled_after_stop": true,
+    "inputs": "automated browser keys against real WSL simulation",
+    "keyboard_drag_while_moving": true,
+    "pause_preserved_camera": true,
+    "reset_restored_camera": true,
+    "same_reset_initial_state": true,
+    "save_failure_kept_recording": true,
+    "reopened_recording_without_control": true,
+    "excluded_episode_replayed": true,
+    "excluded_trajectory_sha256": "116b9a9d189c807613dbc127c1594a9212b4c2a711c3c17c51a4b82650420d39",
+    "latest_receipt_only": true,
+    "replay_cancel_preserved_recording": true,
+    "replay_save_failure_recoverable": true,
+    "replay_close_failure_recoverable": true,
+    "replay_target_preserved": "20261212-193620-03be3844",
+    "ready_replay_reused": true,
+    "shutdown": true
+  },
+  "mixed": {
+    "session": "live-58af1979bb14",
+    "inputs": "simulated standard Xbox gamepad against real WSL simulation",
+    "keyboard_and_pad_speed_m_s": [
+      0.06,
+      0.0198
+    ],
+    "initial_neutral_guard": true,
+    "lb_required": true,
+    "base_forward_sideways_yaw": true,
+    "immediate_lb_to_keyboard_handoff": true,
+    "lb_blocks_keyboard_without_replay": true,
+    "keyboard_yaw_aliases": true,
+    "keyboard_shoulder_arrow": true,
+    "dpad_base_yaw": true,
+    "keyboard_vertical_directions": true,
+    "control_blocks_keyboard_scroll": true,
+    "control_blocks_mouse_scroll": true,
+    "scroll_restored_after_escape": true,
+    "middle_drag": {
+      "pivot": [
+        0.000892367485573811,
+        -0.0002350839117543697,
+        -0.008361117469027943
+      ],
+      "yaw_deg": 24.015247776365925,
+      "pitch_deg": -12.579415501905972
+    },
+    "reset_camera": {
+      "pivot": [
+        0.22159455681830847,
+        4.7492415394379794e-07,
+        0.014639844164848217
+      ],
+      "yaw_deg": 0,
+      "pitch_deg": 0
+    },
+    "native_zoom_reset": true,
+    "camera_without_lb": true,
+    "camera_pitch_stick_up_positive": true,
+    "camera_fixed_pivot": true,
+    "left_stick_shoulder_y": true,
+    "camera_mode_switch_no_robot_motion": true,
+    "dpad_wrist_rotation": true,
+    "ya_elbow": true,
+    "dpad_wrist_flexion": true,
+    "mode_switch_neutral_guard": true,
+    "real_arm_motion": true,
+    "b_releases_control": true,
+    "disconnect_releases_control": true,
+    "no_automatic_reacquire": true,
+    "focus_releases_control": true,
+    "keymap_keyboard_and_xbox": true,
+    "keymap_focus_releases_control": true,
+    "keymap_narrow_view": true,
+    "shutdown": true
+  }
+}

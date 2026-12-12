@@ -1,5 +1,7 @@
 const get = id => document.getElementById(id);
 const zone = get('live-control-zone');
+const viewport = get('live-viewer');
+let drag = null, localCamera = false;
 const phaseNames = {ready:'可采集',recording:'正在录制',paused:'录制已暂停',saving:'正在保存',closed:'已关闭'};
 const sceneNames = {grasp:'夹持 30 mm',push:'推物 80 mm'};
 const otherScene = {grasp:'push',push:'grasp'};
@@ -147,6 +149,7 @@ async function api(action,extra={},keepalive=false){
 function release(reason='已释放控制',keepalive=false){
   const wasArmed=armed;
   armed=false;generation++;keys.clear();held.clear();transitions.length=0;
+  endDrag();
   clearPad();
   render();
   if(wasArmed){
@@ -166,6 +169,7 @@ function clearPreviewFailure(){
 function mountViewer(uri,force=false){
   if(!force && uri===viewerURI) return;
   viewerURI=uri;
+  localCamera=false;
   viewer=null;
   const container=get('live-viewer');
   container.replaceChildren();
@@ -195,6 +199,7 @@ get('live-preview-reconnect').addEventListener('click',()=>{
 window.addEventListener('message',event=>{
   if(event.origin!==previewOrigin || event.source!==viewer?.contentWindow ||
       !event.data?.srtpPreview) return;
+  if(event.data.localCamera){localCamera=true;return;}
   const {frame,error:previewError}=event.data;
   if(previewError){
     previewFailure=`画面无法打开：${previewError}`;
@@ -314,6 +319,22 @@ async function acquireControl(expectedFocusLosses){
   generation++;armed=true;zone.focus();heartbeat();
   return true;
 }
+async function restoreNativeView(){
+  // Remount only after direct interaction with Rerun. Do not record startup frames.
+  const id=session.id, current=generation, until=performance.now()+24000;
+  message('正在恢复初始视角…');
+  mountViewer(session.viewer_uri,true);
+  while(performance.now()<until && current===generation && !previewFailure){
+    await new Promise(resolve=>setTimeout(resolve,150));
+    if(lastFrame===null) continue;
+    const response=await fetch('/api/live',{cache:'no-store',signal:AbortSignal.timeout(2000)});
+    const data=await response.json();
+    if(!response.ok || data.session?.id!==id || current!==generation) throw new Error('复位已中断，请检查当前仿真。');
+    accept(data);
+    if(fresh()) return;
+  }
+  throw new Error('初始视角未就绪，请等待画面恢复后重试。');
+}
 async function action(name,extra={}){
   if(changing) return false;
   const primary=get('live-primary');
@@ -330,7 +351,12 @@ async function action(name,extra={}){
     if(name==='acquire' || startsRecording){
       if(!fresh() || !active()) throw new Error('等待画面恢复更新后再取得控制。');
     }
+    if(name==='record_next' && localCamera){
+      await restoreNativeView();
+      if(!fresh() || focusLosses!==initialFocusLosses) throw new Error('画面或焦点已变化，请重新开始录制。');
+    }
     if(name!=='acquire') accept(await api(name,extra));
+    if(name==='reset' && localCamera) mountViewer(session.viewer_uri,true);
     if(startsRecording){
       saveFailed=false;
       const acquired=await acquireControl(initialFocusLosses);
@@ -351,7 +377,7 @@ async function action(name,extra={}){
       message(active() ? `已投放${sceneNames[sceneMode]}方块，画面更新后可取控。` :
         `下一次打开仿真时投放${sceneNames[sceneMode]}方块。`);
     }else if(name==='open') message('仿真已打开。可以先试操作，也可以开始本段录制。');
-    else if(name==='reset') message('场景已复位，可继续录制下一段。');
+    else if(name==='reset') message('场景与视角已复位，画面更新后可继续录制。');
     return true;
   }catch(cause){
     release('请求未完成，控制已释放');
@@ -510,6 +536,7 @@ function updatePad(){
   }
   const mode=pad.buttons[5].pressed ? 'arm' : 'base';
   if(padMode!==mode){
+    endDrag();
     padCentered=padMode===null || centered;
     keys.clear();held.clear();transitions.length=0;
     padMode=mode;padCommand=null;
@@ -535,6 +562,39 @@ window.addEventListener('keydown',event=>{
 window.addEventListener('wheel',event=>{
   if(armed && !event.ctrlKey && !event.metaKey) event.preventDefault();
 },{capture:true,passive:false});
+function endDrag(){
+  if(!drag) return;
+  const {id}=drag;
+  drag=null;
+  delete viewport.dataset.orbiting;
+  if(viewport.hasPointerCapture(id)) viewport.releasePointerCapture(id);
+}
+viewport.addEventListener('pointerdown',event=>{
+  if(!armed || padMode || event.button!==1 || event.pointerType!=='mouse' || !controlReady()) return;
+  event.preventDefault();
+  viewport.setPointerCapture(event.pointerId);
+  drag={id:event.pointerId,x:event.clientX,y:event.clientY};
+  viewport.dataset.orbiting='true';
+});
+viewport.addEventListener('pointermove',event=>{
+  if(!drag || drag.id!==event.pointerId) return;
+  if(!(event.buttons&4) || !armed || padMode) return endDrag();
+  const dx=event.clientX-drag.x, dy=event.clientY-drag.y;
+  drag.x=event.clientX;drag.y=event.clientY;
+  if(!dx && !dy) return;
+  // Coalesce unsent mouse movement without dropping or reordering keyboard edges.
+  let change=transitions.at(-1);
+  if(!change?.drag){
+    change={seq:++sequence,keys:[...keys],camera:cameraAxes,drag:[0,0],expires_at_ms:Date.now()+inputLifetime};
+    transitions.push(change);
+  }
+  const width=Math.max(1,viewport.clientWidth);
+  change.drag=[dx,dy].map((delta,i)=>Math.max(-1,Math.min(1,change.drag[i]+delta/width)));
+  input();
+});
+for(const type of ['pointerup','pointercancel','lostpointercapture']){
+  viewport.addEventListener(type,event=>{if(drag?.id===event.pointerId) endDrag();});
+}
 for(const type of ['pointerdown','mousedown','auxclick']){
   window.addEventListener(type,event=>{
     if(armed && event.button===1) event.preventDefault();

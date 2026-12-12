@@ -15,6 +15,8 @@
 3. 要中断操作时点「暂停录制」。仿真和回合计时同时冻结，控制释放，未保存的帧留在当前回合。「继续录制」接续同一回合，画面更新后点「取得控制」。也可以在暂停时直接点「结束并保存」。
 4. 「结束并保存」等待落盘回执。保存失败时可重试本段。保存成功后可并排选择「复位并录下一段」或「从当前位置续录」。空闲时下方可直接「仅复位」或「关闭仿真」。回执显示回合、时长、帧数、按键数和审核状态，可标记保留、排除或排除并重录。「结束采集并回看」先处理当前未保存回合，再关闭仿真并打开所选回合。关闭浏览器标签会释放控制，会话可重连。
 
+键盘持控时，在实时画面内按住鼠标中键拖动，水平环绕、垂直俯仰。旋转中心取底盘上层圆盘的当前中心。松开中键即停止环绕，可同时按移动键。按住手柄 LB 时使用右杆。「仅复位」「复位并录下一段」「排除并重录」恢复默认视角。原位续录和暂停继续保留视角。若在未取控时直接拖动或缩放查看器，复位时会重新加载预览，复位开录会先等待画面追上。
+
 单窗默认平移 60 mm/s、转向 26°/s。关节目标变化率为键盘 42°/s、手柄满幅 72°/s，均受仿真限幅。按住键盘 Shift 或手柄 X 将运动指令降至约三分之一，松开恢复，视角速度不变。手柄仍需 LB 使能。手柄轮询间隔 16 ms，物理控制与采样仍为 30 Hz。独立终端键位和速度不变。
 
 暂停、继续、结束保存借鉴 rosbag2 的录制状态和 LeRobot 的回合边界。空格和 Esc 继续用于停轮并释放控制，避免焦点位置改变快捷键含义。停轮保护触发时，当前回合仍可继续记录。[rosbag2 录制服务](https://github.com/ros2/rosbag2/tree/rolling#controlling-recordings-via-services) · [LeRobot 键盘操作](https://huggingface.co/docs/lerobot/en/il_robots#4-keyboard-controls-during-recording) · [OBS 焦点问题](https://github.com/obsproject/obs-studio/issues/5445)
@@ -42,7 +44,7 @@
 | 右摇杆 | 左右环绕，上推抬高视线、下推增加俯视 |
 | B | 停轮并释放控制 |
 
-视角围绕底盘与方块初始位置的中点，中心略高于底盘。它在开启单窗时计算一次。实验台通过预览几何的逆变换实现环绕，轨迹仍取 MuJoCo 物理坐标。
+手柄右杆视角围绕底盘与方块初始位置的中点，中心略高于底盘。它在开启单窗时计算一次。实验台通过预览几何的逆变换实现环绕，轨迹仍取 MuJoCo 物理坐标。
 
 双摇杆沿用游戏常见布局，按住使能沿用 ROS 2 遥操作做法。网页读取标准 Gamepad 映射，以 XInput 圆形死区作为起点。保存时区分键盘、手柄和混合来源，原独立 WSLg 试采继续采用原键位。 [Halo 控制说明](https://support.halowaypoint.com/hc/en-us/articles/4407649252116-Guide-to-Halo-Infinite-Game-Settings) · [ROS 2 teleop_twist_joy](https://github.com/ros2/teleop_twist_joy) · [W3C Gamepad](https://w3c.github.io/gamepad/#remapping) · [Microsoft XInput](https://learn.microsoft.com/en-us/windows/win32/xinput/getting-started-with-xinput#dead-zone)
 

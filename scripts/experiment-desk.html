@@ -332,6 +332,7 @@ details summary {
   background-size:40px 40px;background-position:center}
 #live-viewer:empty::before{content:"打开仿真后，实时画面将在这里显示";color:var(--muted);font-size:14px;padding:12px;text-align:center}
 #live-viewer iframe{display:block;border:0;width:100%;height:100%}
+#live-viewer[data-orbiting]{cursor:grabbing;user-select:none}
 #live-viewer[data-control-capture] iframe{pointer-events:none}
 .live-setup{display:flex;align-items:center;gap:10px;margin-right:auto;font-size:14px}
 #live-scene{font-size:14px;padding:3px 10px}
@@ -591,7 +592,7 @@ main>section{scroll-margin-top:28px}
 </div>
 
 <div class="keymap-entry">
-<p id="live-shortcuts" class="muted">WASD 平移 · Q/E 转向<br>Shift 微调 · 空格停轮</p>
+<p id="live-shortcuts" class="muted">WASD 平移 · Q/E 转向<br>Shift 微调 · 空格停轮<br>中键拖动 · 环绕圆盘</p>
 <button id="live-keymap-open" class="secondary" type="button" aria-haspopup="dialog">键位图</button>
 </div>
 <p id="live-gamepad" class="muted"></p>
@@ -650,7 +651,7 @@ main>section{scroll-margin-top:28px}
 </ul>
 </section>
 </div>
-<p class="keymap-note">按住 <kbd>Shift</kbd> 微调。<kbd class="key-stop">空格</kbd> 或 <kbd class="key-stop">Esc</kbd> <span class="keymap-stop">停轮并释放控制</span></p>
+<p class="keymap-note">键盘控制时在画面中按住鼠标中键拖动，围绕机械臂底座圆盘旋转视角。按住 <kbd>Shift</kbd> 微调。<kbd class="key-stop">空格</kbd> 或 <kbd class="key-stop">Esc</kbd> <span class="keymap-stop">停轮并释放控制</span></p>
 </div>
 <div id="keymap-xbox" hidden>
 <div class="keymap-pad-figure">

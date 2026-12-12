@@ -36,6 +36,17 @@ try {
     viewer.override_panel_state(panel, 'hidden');
   }
   viewer.toggle_panel_overrides(true);
+  if(!record){
+    // Native viewer pan, orbit and zoom are local to this frame.
+    let changed=false;
+    function markChanged(){
+      if(!changed) report({localCamera:true});
+      changed=true;
+    }
+    window.addEventListener('wheel',markChanged,{capture:true,passive:true});
+    window.addEventListener('pointermove',event=>{if(event.buttons) markChanged();},true);
+    window.addEventListener('dblclick',markChanged,true);
+  }
   let frame = 0;
   const observe = setInterval(() => {
     const recording = viewer.get_active_recording_id();

@@ -1,0 +1,5160 @@
+{
+  "method": "Windows perf_counter_ns at Playwright key dispatch, corresponding WSL applied_input arrival, and matching viewer frame notification arrival",
+  "display_limitation": "Viewer timeline proxy only; no GPU presentation or monitor measurement. Command arrival includes WSL-to-Windows status transport. Display time includes binding transport.",
+  "viewport": [
+    1320,
+    910
+  ],
+  "headless": true,
+  "warmup_s": 10,
+  "sequence": [
+    {
+      "index": 0,
+      "key": "w",
+      "code": "KeyW",
+      "hold_ms": 180,
+      "release_ms": 220
+    },
+    {
+      "index": 1,
+      "key": "s",
+      "code": "KeyS",
+      "hold_ms": 180,
+      "release_ms": 220
+    },
+    {
+      "index": 2,
+      "key": "w",
+      "code": "KeyW",
+      "hold_ms": 180,
+      "release_ms": 220
+    },
+    {
+      "index": 3,
+      "key": "s",
+      "code": "KeyS",
+      "hold_ms": 180,
+      "release_ms": 220
+    },
+    {
+      "index": 4,
+      "key": "w",
+      "code": "KeyW",
+      "hold_ms": 180,
+      "release_ms": 220
+    },
+    {
+      "index": 5,
+      "key": "s",
+      "code": "KeyS",
+      "hold_ms": 180,
+      "release_ms": 220
+    },
+    {
+      "index": 6,
+      "key": "w",
+      "code": "KeyW",
+      "hold_ms": 180,
+      "release_ms": 220
+    },
+    {
+      "index": 7,
+      "key": "s",
+      "code": "KeyS",
+      "hold_ms": 180,
+      "release_ms": 220
+    },
+    {
+      "index": 8,
+      "key": "w",
+      "code": "KeyW",
+      "hold_ms": 180,
+      "release_ms": 220
+    },
+    {
+      "index": 9,
+      "key": "s",
+      "code": "KeyS",
+      "hold_ms": 180,
+      "release_ms": 220
+    },
+    {
+      "index": 10,
+      "key": "w",
+      "code": "KeyW",
+      "hold_ms": 180,
+      "release_ms": 220
+    },
+    {
+      "index": 11,
+      "key": "s",
+      "code": "KeyS",
+      "hold_ms": 180,
+      "release_ms": 220
+    },
+    {
+      "index": 12,
+      "key": "w",
+      "code": "KeyW",
+      "hold_ms": 180,
+      "release_ms": 220
+    },
+    {
+      "index": 13,
+      "key": "s",
+      "code": "KeyS",
+      "hold_ms": 180,
+      "release_ms": 220
+    },
+    {
+      "index": 14,
+      "key": "w",
+      "code": "KeyW",
+      "hold_ms": 180,
+      "release_ms": 220
+    },
+    {
+      "index": 15,
+      "key": "s",
+      "code": "KeyS",
+      "hold_ms": 180,
+      "release_ms": 220
+    },
+    {
+      "index": 16,
+      "key": "w",
+      "code": "KeyW",
+      "hold_ms": 180,
+      "release_ms": 220
+    },
+    {
+      "index": 17,
+      "key": "s",
+      "code": "KeyS",
+      "hold_ms": 180,
+      "release_ms": 220
+    },
+    {
+      "index": 18,
+      "key": "w",
+      "code": "KeyW",
+      "hold_ms": 180,
+      "release_ms": 220
+    },
+    {
+      "index": 19,
+      "key": "s",
+      "code": "KeyS",
+      "hold_ms": 180,
+      "release_ms": 220
+    },
+    {
+      "index": 20,
+      "key": "w",
+      "code": "KeyW",
+      "hold_ms": 180,
+      "release_ms": 220
+    },
+    {
+      "index": 21,
+      "key": "s",
+      "code": "KeyS",
+      "hold_ms": 180,
+      "release_ms": 220
+    },
+    {
+      "index": 22,
+      "key": "w",
+      "code": "KeyW",
+      "hold_ms": 180,
+      "release_ms": 220
+    },
+    {
+      "index": 23,
+      "key": "s",
+      "code": "KeyS",
+      "hold_ms": 180,
+      "release_ms": 220
+    },
+    {
+      "index": 24,
+      "key": "w",
+      "code": "KeyW",
+      "hold_ms": 180,
+      "release_ms": 220
+    },
+    {
+      "index": 25,
+      "key": "s",
+      "code": "KeyS",
+      "hold_ms": 180,
+      "release_ms": 220
+    },
+    {
+      "index": 26,
+      "key": "w",
+      "code": "KeyW",
+      "hold_ms": 180,
+      "release_ms": 220
+    },
+    {
+      "index": 27,
+      "key": "s",
+      "code": "KeyS",
+      "hold_ms": 180,
+      "release_ms": 220
+    },
+    {
+      "index": 28,
+      "key": "w",
+      "code": "KeyW",
+      "hold_ms": 180,
+      "release_ms": 220
+    },
+    {
+      "index": 29,
+      "key": "s",
+      "code": "KeyS",
+      "hold_ms": 180,
+      "release_ms": 220
+    },
+    {
+      "index": 30,
+      "key": "w",
+      "code": "KeyW",
+      "hold_ms": 180,
+      "release_ms": 220
+    },
+    {
+      "index": 31,
+      "key": "s",
+      "code": "KeyS",
+      "hold_ms": 180,
+      "release_ms": 220
+    },
+    {
+      "index": 32,
+      "key": "w",
+      "code": "KeyW",
+      "hold_ms": 180,
+      "release_ms": 220
+    },
+    {
+      "index": 33,
+      "key": "s",
+      "code": "KeyS",
+      "hold_ms": 180,
+      "release_ms": 220
+    },
+    {
+      "index": 34,
+      "key": "w",
+      "code": "KeyW",
+      "hold_ms": 180,
+      "release_ms": 220
+    },
+    {
+      "index": 35,
+      "key": "s",
+      "code": "KeyS",
+      "hold_ms": 180,
+      "release_ms": 220
+    },
+    {
+      "index": 36,
+      "key": "w",
+      "code": "KeyW",
+      "hold_ms": 180,
+      "release_ms": 220
+    },
+    {
+      "index": 37,
+      "key": "s",
+      "code": "KeyS",
+      "hold_ms": 180,
+      "release_ms": 220
+    },
+    {
+      "index": 38,
+      "key": "w",
+      "code": "KeyW",
+      "hold_ms": 180,
+      "release_ms": 220
+    },
+    {
+      "index": 39,
+      "key": "s",
+      "code": "KeyS",
+      "hold_ms": 180,
+      "release_ms": 220
+    }
+  ],
+  "clock": "Windows time.perf_counter_ns",
+  "started": "2026-12-12T23:13:36+0800",
+  "source_commit": "fd13db77d779af3acdedac921be43097d38eabff",
+  "source_hashes": {
+    "scripts\\experiment-desk.py": "f4329f09d7aba89afaf5b1b038f733dcdf4de198402e89e5556b2d80e4bf04fc",
+    "scripts\\experiment-desk-live.js": "fec965fdcbb498c337c717bfb1d73c778e5be9b3e6a40acebff1dcadbb90d5ec",
+    "extension\\srtp_lekiwi\\live_session.py": "438764759d5f7fc6f3489ad7208fd830c711b8f9d381fc57d78fe0e6c0e27d65"
+  },
+  "session_id": "live-53cd8455612e",
+  "samples": [
+    {
+      "index": 0,
+      "key": "w",
+      "code": "KeyW",
+      "hold_ms": 180,
+      "release_ms": 220,
+      "input_ns": 52026762935200,
+      "input_dispatch_done_ns": 52026772426900,
+      "release_ns": 52026948999100,
+      "command": {
+        "at_ns": 52026795681000,
+        "seq": 1,
+        "keys": [
+          "w"
+        ],
+        "frame": 368,
+        "pipe_to_step_ms": 20.14106200000043,
+        "base_command": [
+          0.06,
+          0.0,
+          0.0
+        ]
+      },
+      "display_proxy": {
+        "at_ns": 52026824420200,
+        "frame": 368,
+        "browser_ms": 17731.20000000298
+      },
+      "input_to_command_ms": 32.7458,
+      "input_to_display_proxy_ms": 61.485
+    },
+    {
+      "index": 1,
+      "key": "s",
+      "code": "KeyS",
+      "hold_ms": 180,
+      "release_ms": 220,
+      "input_ns": 52027178238700,
+      "input_dispatch_done_ns": 52027180937500,
+      "release_ns": 52027360606300,
+      "command": {
+        "at_ns": 52027195822300,
+        "seq": 3,
+        "keys": [
+          "s"
+        ],
+        "frame": 380,
+        "pipe_to_step_ms": 11.436614000004397,
+        "base_command": [
+          -0.06,
+          0.0,
+          0.0
+        ]
+      },
+      "display_proxy": {
+        "at_ns": 52027222005600,
+        "frame": 380,
+        "browser_ms": 18129.80000000447
+      },
+      "input_to_command_ms": 17.5836,
+      "input_to_display_proxy_ms": 43.7669
+    },
+    {
+      "index": 2,
+      "key": "w",
+      "code": "KeyW",
+      "hold_ms": 180,
+      "release_ms": 220,
+      "input_ns": 52027581130400,
+      "input_dispatch_done_ns": 52027583974700,
+      "release_ns": 52027767120200,
+      "command": {
+        "at_ns": 52027595595100,
+        "seq": 5,
+        "keys": [
+          "w"
+        ],
+        "frame": 392,
+        "pipe_to_step_ms": 8.494460999997955,
+        "base_command": [
+          0.06,
+          0.0,
+          0.0
+        ]
+      },
+      "display_proxy": {
+        "at_ns": 52027626516500,
+        "frame": 392,
+        "browser_ms": 18534.20000000298
+      },
+      "input_to_command_ms": 14.4647,
+      "input_to_display_proxy_ms": 45.3861
+    },
+    {
+      "index": 3,
+      "key": "s",
+      "code": "KeyS",
+      "hold_ms": 180,
+      "release_ms": 220,
+      "input_ns": 52027994565100,
+      "input_dispatch_done_ns": 52027998165500,
+      "release_ns": 52028183966200,
+      "command": {
+        "at_ns": 52028029881100,
+        "seq": 7,
+        "keys": [
+          "s"
+        ],
+        "frame": 405,
+        "pipe_to_step_ms": 28.002440000001627,
+        "base_command": [
+          -0.06,
+          0.0,
+          0.0
+        ]
+      },
+      "display_proxy": {
+        "at_ns": 52028057840000,
+        "frame": 405,
+        "browser_ms": 18965
+      },
+      "input_to_command_ms": 35.316,
+      "input_to_display_proxy_ms": 63.2749
+    },
+    {
+      "index": 4,
+      "key": "w",
+      "code": "KeyW",
+      "hold_ms": 180,
+      "release_ms": 220,
+      "input_ns": 52028412891000,
+      "input_dispatch_done_ns": 52028415374000,
+      "release_ns": 52028604048300,
+      "command": {
+        "at_ns": 52028429724500,
+        "seq": 9,
+        "keys": [
+          "w"
+        ],
+        "frame": 417,
+        "pipe_to_step_ms": 10.615942000001155,
+        "base_command": [
+          0.06,
+          0.0,
+          0.0
+        ]
+      },
+      "display_proxy": {
+        "at_ns": 52028458415400,
+        "frame": 417,
+        "browser_ms": 19365.60000000149
+      },
+      "input_to_command_ms": 16.8335,
+      "input_to_display_proxy_ms": 45.5244
+    },
+    {
+      "index": 5,
+      "key": "s",
+      "code": "KeyS",
+      "hold_ms": 180,
+      "release_ms": 220,
+      "input_ns": 52028825065600,
+      "input_dispatch_done_ns": 52028827535300,
+      "release_ns": 52029025177800,
+      "command": {
+        "at_ns": 52028862213600,
+        "seq": 11,
+        "keys": [
+          "s"
+        ],
+        "frame": 430,
+        "pipe_to_step_ms": 31.790272999998592,
+        "base_command": [
+          -0.06,
+          0.0,
+          0.0
+        ]
+      },
+      "display_proxy": {
+        "at_ns": 52028889482200,
+        "frame": 430,
+        "browser_ms": 19797.30000000447
+      },
+      "input_to_command_ms": 37.148,
+      "input_to_display_proxy_ms": 64.4166
+    },
+    {
+      "index": 6,
+      "key": "w",
+      "code": "KeyW",
+      "hold_ms": 180,
+      "release_ms": 220,
+      "input_ns": 52029250217600,
+      "input_dispatch_done_ns": 52029253963500,
+      "release_ns": 52029436202000,
+      "command": {
+        "at_ns": 52029263613600,
+        "seq": 13,
+        "keys": [
+          "w"
+        ],
+        "frame": 442,
+        "pipe_to_step_ms": 5.944376999998724,
+        "base_command": [
+          0.06,
+          0.0,
+          0.0
+        ]
+      },
+      "display_proxy": {
+        "at_ns": 52029297352500,
+        "frame": 442,
+        "browser_ms": 20203.80000000447
+      },
+      "input_to_command_ms": 13.396,
+      "input_to_display_proxy_ms": 47.1349
+    },
+    {
+      "index": 7,
+      "key": "s",
+      "code": "KeyS",
+      "hold_ms": 180,
+      "release_ms": 220,
+      "input_ns": 52029664975600,
+      "input_dispatch_done_ns": 52029667578000,
+      "release_ns": 52029853417700,
+      "command": {
+        "at_ns": 52029698956500,
+        "seq": 15,
+        "keys": [
+          "s"
+        ],
+        "frame": 455,
+        "pipe_to_step_ms": 24.97500700000188,
+        "base_command": [
+          -0.06,
+          0.0,
+          0.0
+        ]
+      },
+      "display_proxy": {
+        "at_ns": 52029725507800,
+        "frame": 455,
+        "browser_ms": 20633
+      },
+      "input_to_command_ms": 33.9809,
+      "input_to_display_proxy_ms": 60.5322
+    },
+    {
+      "index": 8,
+      "key": "w",
+      "code": "KeyW",
+      "hold_ms": 180,
+      "release_ms": 220,
+      "input_ns": 52030084055900,
+      "input_dispatch_done_ns": 52030086649500,
+      "release_ns": 52030272837800,
+      "command": {
+        "at_ns": 52030095709000,
+        "seq": 17,
+        "keys": [
+          "w"
+        ],
+        "frame": 467,
+        "pipe_to_step_ms": 6.2482380000048465,
+        "base_command": [
+          0.06,
+          0.0,
+          0.0
+        ]
+      },
+      "display_proxy": {
+        "at_ns": 52030125091500,
+        "frame": 467,
+        "browser_ms": 21033
+      },
+      "input_to_command_ms": 11.6531,
+      "input_to_display_proxy_ms": 41.0356
+    },
+    {
+      "index": 9,
+      "key": "s",
+      "code": "KeyS",
+      "hold_ms": 180,
+      "release_ms": 220,
+      "input_ns": 52030504680300,
+      "input_dispatch_done_ns": 52030507762600,
+      "release_ns": 52030693033500,
+      "command": {
+        "at_ns": 52030531024200,
+        "seq": 19,
+        "keys": [
+          "s"
+        ],
+        "frame": 480,
+        "pipe_to_step_ms": 19.726489999996488,
+        "base_command": [
+          -0.06,
+          0.0,
+          0.0
+        ]
+      },
+      "display_proxy": {
+        "at_ns": 52030565782200,
+        "frame": 480,
+        "browser_ms": 21473.40000000596
+      },
+      "input_to_command_ms": 26.3439,
+      "input_to_display_proxy_ms": 61.1019
+    },
+    {
+      "index": 10,
+      "key": "w",
+      "code": "KeyW",
+      "hold_ms": 180,
+      "release_ms": 220,
+      "input_ns": 52030923324100,
+      "input_dispatch_done_ns": 52030929498800,
+      "release_ns": 52031111955500,
+      "command": {
+        "at_ns": 52030963058800,
+        "seq": 21,
+        "keys": [
+          "w"
+        ],
+        "frame": 493,
+        "pipe_to_step_ms": 29.924131000001353,
+        "base_command": [
+          0.06,
+          0.0,
+          0.0
+        ]
+      },
+      "display_proxy": {
+        "at_ns": 52030991804300,
+        "frame": 493,
+        "browser_ms": 21898.80000000447
+      },
+      "input_to_command_ms": 39.7347,
+      "input_to_display_proxy_ms": 68.4802
+    },
+    {
+      "index": 11,
+      "key": "s",
+      "code": "KeyS",
+      "hold_ms": 180,
+      "release_ms": 220,
+      "input_ns": 52031340448500,
+      "input_dispatch_done_ns": 52031343394900,
+      "release_ns": 52031531801900,
+      "command": {
+        "at_ns": 52031363833400,
+        "seq": 23,
+        "keys": [
+          "s"
+        ],
+        "frame": 505,
+        "pipe_to_step_ms": 16.035891000001357,
+        "base_command": [
+          -0.06,
+          0.0,
+          0.0
+        ]
+      },
+      "display_proxy": {
+        "at_ns": 52031392249200,
+        "frame": 505,
+        "browser_ms": 22299.90000000596
+      },
+      "input_to_command_ms": 23.3849,
+      "input_to_display_proxy_ms": 51.8007
+    },
+    {
+      "index": 12,
+      "key": "w",
+      "code": "KeyW",
+      "hold_ms": 180,
+      "release_ms": 220,
+      "input_ns": 52031756821400,
+      "input_dispatch_done_ns": 52031760315900,
+      "release_ns": 52031946940200,
+      "command": {
+        "at_ns": 52031799267800,
+        "seq": 25,
+        "keys": [
+          "w"
+        ],
+        "frame": 518,
+        "pipe_to_step_ms": 33.54838500000312,
+        "base_command": [
+          0.06,
+          0.0,
+          0.0
+        ]
+      },
+      "display_proxy": {
+        "at_ns": 52031831014000,
+        "frame": 518,
+        "browser_ms": 22738
+      },
+      "input_to_command_ms": 42.4464,
+      "input_to_display_proxy_ms": 74.1926
+    },
+    {
+      "index": 13,
+      "key": "s",
+      "code": "KeyS",
+      "hold_ms": 180,
+      "release_ms": 220,
+      "input_ns": 52032167162600,
+      "input_dispatch_done_ns": 52032169629400,
+      "release_ns": 52032351768000,
+      "command": {
+        "at_ns": 52032195925300,
+        "seq": 27,
+        "keys": [
+          "s"
+        ],
+        "frame": 530,
+        "pipe_to_step_ms": 23.240084999997634,
+        "base_command": [
+          -0.06,
+          0.0,
+          0.0
+        ]
+      },
+      "display_proxy": {
+        "at_ns": 52032223787400,
+        "frame": 530,
+        "browser_ms": 23130.40000000596
+      },
+      "input_to_command_ms": 28.7627,
+      "input_to_display_proxy_ms": 56.6248
+    },
+    {
+      "index": 14,
+      "key": "w",
+      "code": "KeyW",
+      "hold_ms": 180,
+      "release_ms": 220,
+      "input_ns": 52032579365400,
+      "input_dispatch_done_ns": 52032581871100,
+      "release_ns": 52032764724500,
+      "command": {
+        "at_ns": 52032595544200,
+        "seq": 29,
+        "keys": [
+          "w"
+        ],
+        "frame": 542,
+        "pipe_to_step_ms": 10.552670000002706,
+        "base_command": [
+          0.06,
+          0.0,
+          0.0
+        ]
+      },
+      "display_proxy": {
+        "at_ns": 52032623606700,
+        "frame": 542,
+        "browser_ms": 23530.5
+      },
+      "input_to_command_ms": 16.1788,
+      "input_to_display_proxy_ms": 44.2413
+    },
+    {
+      "index": 15,
+      "key": "s",
+      "code": "KeyS",
+      "hold_ms": 180,
+      "release_ms": 220,
+      "input_ns": 52032990113300,
+      "input_dispatch_done_ns": 52032992249300,
+      "release_ns": 52033190352400,
+      "command": {
+        "at_ns": 52033030013400,
+        "seq": 31,
+        "keys": [
+          "s"
+        ],
+        "frame": 555,
+        "pipe_to_step_ms": 33.70507399999667,
+        "base_command": [
+          -0.06,
+          0.0,
+          0.0
+        ]
+      },
+      "display_proxy": {
+        "at_ns": 52033062352900,
+        "frame": 555,
+        "browser_ms": 23969.70000000298
+      },
+      "input_to_command_ms": 39.9001,
+      "input_to_display_proxy_ms": 72.2396
+    },
+    {
+      "index": 16,
+      "key": "w",
+      "code": "KeyW",
+      "hold_ms": 180,
+      "release_ms": 220,
+      "input_ns": 52033418949900,
+      "input_dispatch_done_ns": 52033421705200,
+      "release_ns": 52033608400800,
+      "command": {
+        "at_ns": 52033431644300,
+        "seq": 33,
+        "keys": [
+          "w"
+        ],
+        "frame": 567,
+        "pipe_to_step_ms": 6.622704000001534,
+        "base_command": [
+          0.06,
+          0.0,
+          0.0
+        ]
+      },
+      "display_proxy": {
+        "at_ns": 52033462750000,
+        "frame": 567,
+        "browser_ms": 24370.10000000149
+      },
+      "input_to_command_ms": 12.6944,
+      "input_to_display_proxy_ms": 43.8001
+    },
+    {
+      "index": 17,
+      "key": "s",
+      "code": "KeyS",
+      "hold_ms": 180,
+      "release_ms": 220,
+      "input_ns": 52033840022300,
+      "input_dispatch_done_ns": 52033842399300,
+      "release_ns": 52034024280900,
+      "command": {
+        "at_ns": 52033862722000,
+        "seq": 35,
+        "keys": [
+          "s"
+        ],
+        "frame": 580,
+        "pipe_to_step_ms": 16.77864099999482,
+        "base_command": [
+          -0.06,
+          0.0,
+          0.0
+        ]
+      },
+      "display_proxy": {
+        "at_ns": 52033893944100,
+        "frame": 580,
+        "browser_ms": 24801.80000000447
+      },
+      "input_to_command_ms": 22.6997,
+      "input_to_display_proxy_ms": 53.9218
+    },
+    {
+      "index": 18,
+      "key": "w",
+      "code": "KeyW",
+      "hold_ms": 180,
+      "release_ms": 220,
+      "input_ns": 52034245234100,
+      "input_dispatch_done_ns": 52034247994500,
+      "release_ns": 52034428412100,
+      "command": {
+        "at_ns": 52034262221100,
+        "seq": 37,
+        "keys": [
+          "w"
+        ],
+        "frame": 592,
+        "pipe_to_step_ms": 10.710754999998073,
+        "base_command": [
+          0.06,
+          0.0,
+          0.0
+        ]
+      },
+      "display_proxy": {
+        "at_ns": 52034293924200,
+        "frame": 592,
+        "browser_ms": 25201.70000000298
+      },
+      "input_to_command_ms": 16.987,
+      "input_to_display_proxy_ms": 48.6901
+    },
+    {
+      "index": 19,
+      "key": "s",
+      "code": "KeyS",
+      "hold_ms": 180,
+      "release_ms": 220,
+      "input_ns": 52034662847500,
+      "input_dispatch_done_ns": 52034665514900,
+      "release_ns": 52034851952000,
+      "command": {
+        "at_ns": 52034695629700,
+        "seq": 39,
+        "keys": [
+          "s"
+        ],
+        "frame": 605,
+        "pipe_to_step_ms": 26.491534000001593,
+        "base_command": [
+          -0.06,
+          0.0,
+          0.0
+        ]
+      },
+      "display_proxy": {
+        "at_ns": 52034725408400,
+        "frame": 605,
+        "browser_ms": 25633.10000000149
+      },
+      "input_to_command_ms": 32.7822,
+      "input_to_display_proxy_ms": 62.5609
+    },
+    {
+      "index": 20,
+      "key": "w",
+      "code": "KeyW",
+      "hold_ms": 180,
+      "release_ms": 220,
+      "input_ns": 52035081310300,
+      "input_dispatch_done_ns": 52035084158500,
+      "release_ns": 52035267357300,
+      "command": {
+        "at_ns": 52035095639100,
+        "seq": 41,
+        "keys": [
+          "w"
+        ],
+        "frame": 617,
+        "pipe_to_step_ms": 8.10264900000135,
+        "base_command": [
+          0.06,
+          0.0,
+          0.0
+        ]
+      },
+      "display_proxy": {
+        "at_ns": 52035125231800,
+        "frame": 617,
+        "browser_ms": 26033.10000000149
+      },
+      "input_to_command_ms": 14.3288,
+      "input_to_display_proxy_ms": 43.9215
+    },
+    {
+      "index": 21,
+      "key": "s",
+      "code": "KeyS",
+      "hold_ms": 180,
+      "release_ms": 220,
+      "input_ns": 52035493161900,
+      "input_dispatch_done_ns": 52035496532900,
+      "release_ns": 52035685590700,
+      "command": {
+        "at_ns": 52035529124400,
+        "seq": 43,
+        "keys": [
+          "s"
+        ],
+        "frame": 630,
+        "pipe_to_step_ms": 28.68566900000502,
+        "base_command": [
+          -0.06,
+          0.0,
+          0.0
+        ]
+      },
+      "display_proxy": {
+        "at_ns": 52035557660000,
+        "frame": 630,
+        "browser_ms": 26465.5
+      },
+      "input_to_command_ms": 35.9625,
+      "input_to_display_proxy_ms": 64.4981
+    },
+    {
+      "index": 22,
+      "key": "w",
+      "code": "KeyW",
+      "hold_ms": 180,
+      "release_ms": 220,
+      "input_ns": 52035914759500,
+      "input_dispatch_done_ns": 52035919186400,
+      "release_ns": 52036102714700,
+      "command": {
+        "at_ns": 52035929254500,
+        "seq": 45,
+        "keys": [
+          "w"
+        ],
+        "frame": 642,
+        "pipe_to_step_ms": 6.6526539999998135,
+        "base_command": [
+          0.06,
+          0.0,
+          0.0
+        ]
+      },
+      "display_proxy": {
+        "at_ns": 52035952864600,
+        "frame": 642,
+        "browser_ms": 26859.80000000447
+      },
+      "input_to_command_ms": 14.495,
+      "input_to_display_proxy_ms": 38.1051
+    },
+    {
+      "index": 23,
+      "key": "s",
+      "code": "KeyS",
+      "hold_ms": 180,
+      "release_ms": 220,
+      "input_ns": 52036330527400,
+      "input_dispatch_done_ns": 52036332588400,
+      "release_ns": 52036522788300,
+      "command": {
+        "at_ns": 52036362327600,
+        "seq": 47,
+        "keys": [
+          "s"
+        ],
+        "frame": 655,
+        "pipe_to_step_ms": 26.79133099999831,
+        "base_command": [
+          -0.06,
+          0.0,
+          0.0
+        ]
+      },
+      "display_proxy": {
+        "at_ns": 52036390857400,
+        "frame": 655,
+        "browser_ms": 27298
+      },
+      "input_to_command_ms": 31.8002,
+      "input_to_display_proxy_ms": 60.33
+    },
+    {
+      "index": 24,
+      "key": "w",
+      "code": "KeyW",
+      "hold_ms": 180,
+      "release_ms": 220,
+      "input_ns": 52036751598500,
+      "input_dispatch_done_ns": 52036754559400,
+      "release_ns": 52036934823100,
+      "command": {
+        "at_ns": 52036762551400,
+        "seq": 49,
+        "keys": [
+          "w"
+        ],
+        "frame": 667,
+        "pipe_to_step_ms": 3.170434999994143,
+        "base_command": [
+          0.06,
+          0.0,
+          0.0
+        ]
+      },
+      "display_proxy": {
+        "at_ns": 52036793217700,
+        "frame": 667,
+        "browser_ms": 27700
+      },
+      "input_to_command_ms": 10.9529,
+      "input_to_display_proxy_ms": 41.6192
+    },
+    {
+      "index": 25,
+      "key": "s",
+      "code": "KeyS",
+      "hold_ms": 180,
+      "release_ms": 220,
+      "input_ns": 52037159216900,
+      "input_dispatch_done_ns": 52037161501500,
+      "release_ns": 52037343258800,
+      "command": {
+        "at_ns": 52037195574700,
+        "seq": 51,
+        "keys": [
+          "s"
+        ],
+        "frame": 680,
+        "pipe_to_step_ms": 30.972076000004733,
+        "base_command": [
+          -0.06,
+          0.0,
+          0.0
+        ]
+      },
+      "display_proxy": {
+        "at_ns": 52037230637600,
+        "frame": 680,
+        "browser_ms": 28138.40000000596
+      },
+      "input_to_command_ms": 36.3578,
+      "input_to_display_proxy_ms": 71.4207
+    },
+    {
+      "index": 26,
+      "key": "w",
+      "code": "KeyW",
+      "hold_ms": 180,
+      "release_ms": 220,
+      "input_ns": 52037563880200,
+      "input_dispatch_done_ns": 52037565522500,
+      "release_ns": 52037758667500,
+      "command": {
+        "at_ns": 52037597697600,
+        "seq": 53,
+        "keys": [
+          "w"
+        ],
+        "frame": 692,
+        "pipe_to_step_ms": 26.715306999996358,
+        "base_command": [
+          0.06,
+          0.0,
+          0.0
+        ]
+      },
+      "display_proxy": {
+        "at_ns": 52037623374700,
+        "frame": 692,
+        "browser_ms": 28530.10000000149
+      },
+      "input_to_command_ms": 33.8174,
+      "input_to_display_proxy_ms": 59.4945
+    },
+    {
+      "index": 27,
+      "key": "s",
+      "code": "KeyS",
+      "hold_ms": 180,
+      "release_ms": 220,
+      "input_ns": 52037988538300,
+      "input_dispatch_done_ns": 52037991743700,
+      "release_ns": 52038175362500,
+      "command": {
+        "at_ns": 52038029078100,
+        "seq": 55,
+        "keys": [
+          "s"
+        ],
+        "frame": 705,
+        "pipe_to_step_ms": 34.33651999999654,
+        "base_command": [
+          -0.06,
+          0.0,
+          0.0
+        ]
+      },
+      "display_proxy": {
+        "at_ns": 52038053988100,
+        "frame": 705,
+        "browser_ms": 28961.80000000447
+      },
+      "input_to_command_ms": 40.5398,
+      "input_to_display_proxy_ms": 65.4498
+    },
+    {
+      "index": 28,
+      "key": "w",
+      "code": "KeyW",
+      "hold_ms": 180,
+      "release_ms": 220,
+      "input_ns": 52038404794300,
+      "input_dispatch_done_ns": 52038407420500,
+      "release_ns": 52038591897200,
+      "command": {
+        "at_ns": 52038429395300,
+        "seq": 57,
+        "keys": [
+          "w"
+        ],
+        "frame": 717,
+        "pipe_to_step_ms": 18.510378000001992,
+        "base_command": [
+          0.06,
+          0.0,
+          0.0
+        ]
+      },
+      "display_proxy": {
+        "at_ns": 52038458561900,
+        "frame": 717,
+        "browser_ms": 29365.80000000447
+      },
+      "input_to_command_ms": 24.601,
+      "input_to_display_proxy_ms": 53.7676
+    },
+    {
+      "index": 29,
+      "key": "s",
+      "code": "KeyS",
+      "hold_ms": 180,
+      "release_ms": 220,
+      "input_ns": 52038822863700,
+      "input_dispatch_done_ns": 52038826221900,
+      "release_ns": 52039009054500,
+      "command": {
+        "at_ns": 52038862246200,
+        "seq": 59,
+        "keys": [
+          "s"
+        ],
+        "frame": 730,
+        "pipe_to_step_ms": 32.96931499999545,
+        "base_command": [
+          -0.06,
+          0.0,
+          0.0
+        ]
+      },
+      "display_proxy": {
+        "at_ns": 52038892289900,
+        "frame": 730,
+        "browser_ms": 29799.10000000149
+      },
+      "input_to_command_ms": 39.3825,
+      "input_to_display_proxy_ms": 69.4262
+    },
+    {
+      "index": 30,
+      "key": "w",
+      "code": "KeyW",
+      "hold_ms": 180,
+      "release_ms": 220,
+      "input_ns": 52039237243200,
+      "input_dispatch_done_ns": 52039239333500,
+      "release_ns": 52039424829800,
+      "command": {
+        "at_ns": 52039262481000,
+        "seq": 61,
+        "keys": [
+          "w"
+        ],
+        "frame": 742,
+        "pipe_to_step_ms": 19.511872000002484,
+        "base_command": [
+          0.06,
+          0.0,
+          0.0
+        ]
+      },
+      "display_proxy": {
+        "at_ns": 52039292941300,
+        "frame": 742,
+        "browser_ms": 30199.80000000447
+      },
+      "input_to_command_ms": 25.2378,
+      "input_to_display_proxy_ms": 55.6981
+    },
+    {
+      "index": 31,
+      "key": "s",
+      "code": "KeyS",
+      "hold_ms": 180,
+      "release_ms": 220,
+      "input_ns": 52039655277300,
+      "input_dispatch_done_ns": 52039659846700,
+      "release_ns": 52039846325400,
+      "command": {
+        "at_ns": 52039695552200,
+        "seq": 63,
+        "keys": [
+          "s"
+        ],
+        "frame": 755,
+        "pipe_to_step_ms": 32.383183000000315,
+        "base_command": [
+          -0.06,
+          0.0,
+          0.0
+        ]
+      },
+      "display_proxy": {
+        "at_ns": 52039732890100,
+        "frame": 755,
+        "browser_ms": 30640.90000000596
+      },
+      "input_to_command_ms": 40.2749,
+      "input_to_display_proxy_ms": 77.6128
+    },
+    {
+      "index": 32,
+      "key": "w",
+      "code": "KeyW",
+      "hold_ms": 180,
+      "release_ms": 220,
+      "input_ns": 52040077849600,
+      "input_dispatch_done_ns": 52040080452800,
+      "release_ns": 52040263155200,
+      "command": {
+        "at_ns": 52040098159400,
+        "seq": 65,
+        "keys": [
+          "w"
+        ],
+        "frame": 767,
+        "pipe_to_step_ms": 12.38418600000557,
+        "base_command": [
+          0.06,
+          0.0,
+          0.0
+        ]
+      },
+      "display_proxy": {
+        "at_ns": 52040124387600,
+        "frame": 767,
+        "browser_ms": 31031.30000000447
+      },
+      "input_to_command_ms": 20.3098,
+      "input_to_display_proxy_ms": 46.538
+    },
+    {
+      "index": 33,
+      "key": "s",
+      "code": "KeyS",
+      "hold_ms": 180,
+      "release_ms": 220,
+      "input_ns": 52040492741500,
+      "input_dispatch_done_ns": 52040495440600,
+      "release_ns": 52040687227500,
+      "command": {
+        "at_ns": 52040529431100,
+        "seq": 67,
+        "keys": [
+          "s"
+        ],
+        "frame": 780,
+        "pipe_to_step_ms": 30.007518000005007,
+        "base_command": [
+          -0.06,
+          0.0,
+          0.0
+        ]
+      },
+      "display_proxy": {
+        "at_ns": 52040558175300,
+        "frame": 780,
+        "browser_ms": 31465
+      },
+      "input_to_command_ms": 36.6896,
+      "input_to_display_proxy_ms": 65.4338
+    },
+    {
+      "index": 34,
+      "key": "w",
+      "code": "KeyW",
+      "hold_ms": 180,
+      "release_ms": 220,
+      "input_ns": 52040917080800,
+      "input_dispatch_done_ns": 52040921608400,
+      "release_ns": 52041102056600,
+      "command": {
+        "at_ns": 52040929116400,
+        "seq": 69,
+        "keys": [
+          "w"
+        ],
+        "frame": 792,
+        "pipe_to_step_ms": 4.193227999998328,
+        "base_command": [
+          0.06,
+          0.0,
+          0.0
+        ]
+      },
+      "display_proxy": {
+        "at_ns": 52040956261400,
+        "frame": 792,
+        "browser_ms": 31863.90000000596
+      },
+      "input_to_command_ms": 12.0356,
+      "input_to_display_proxy_ms": 39.1806
+    },
+    {
+      "index": 35,
+      "key": "s",
+      "code": "KeyS",
+      "hold_ms": 180,
+      "release_ms": 220,
+      "input_ns": 52041330989500,
+      "input_dispatch_done_ns": 52041334384900,
+      "release_ns": 52041517336900,
+      "command": {
+        "at_ns": 52041362351100,
+        "seq": 71,
+        "keys": [
+          "s"
+        ],
+        "frame": 805,
+        "pipe_to_step_ms": 25.88781899999759,
+        "base_command": [
+          -0.06,
+          0.0,
+          0.0
+        ]
+      },
+      "display_proxy": {
+        "at_ns": 52041392552500,
+        "frame": 805,
+        "browser_ms": 32299.5
+      },
+      "input_to_command_ms": 31.3616,
+      "input_to_display_proxy_ms": 61.563
+    },
+    {
+      "index": 36,
+      "key": "w",
+      "code": "KeyW",
+      "hold_ms": 180,
+      "release_ms": 220,
+      "input_ns": 52041750393100,
+      "input_dispatch_done_ns": 52041752874000,
+      "release_ns": 52041936922400,
+      "command": {
+        "at_ns": 52041762135400,
+        "seq": 73,
+        "keys": [
+          "w"
+        ],
+        "frame": 817,
+        "pipe_to_step_ms": 6.263117999999679,
+        "base_command": [
+          0.06,
+          0.0,
+          0.0
+        ]
+      },
+      "display_proxy": {
+        "at_ns": 52041792926900,
+        "frame": 817,
+        "browser_ms": 32700.60000000149
+      },
+      "input_to_command_ms": 11.7423,
+      "input_to_display_proxy_ms": 42.5338
+    },
+    {
+      "index": 37,
+      "key": "s",
+      "code": "KeyS",
+      "hold_ms": 180,
+      "release_ms": 220,
+      "input_ns": 52042158678600,
+      "input_dispatch_done_ns": 52042161326600,
+      "release_ns": 52042353029000,
+      "command": {
+        "at_ns": 52042195927100,
+        "seq": 75,
+        "keys": [
+          "s"
+        ],
+        "frame": 830,
+        "pipe_to_step_ms": 31.19279899999583,
+        "base_command": [
+          -0.06,
+          0.0,
+          0.0
+        ]
+      },
+      "display_proxy": {
+        "at_ns": 52042231586300,
+        "frame": 830,
+        "browser_ms": 33139.10000000149
+      },
+      "input_to_command_ms": 37.2485,
+      "input_to_display_proxy_ms": 72.9077
+    },
+    {
+      "index": 38,
+      "key": "w",
+      "code": "KeyW",
+      "hold_ms": 180,
+      "release_ms": 220,
+      "input_ns": 52042582612300,
+      "input_dispatch_done_ns": 52042584881700,
+      "release_ns": 52042769090200,
+      "command": {
+        "at_ns": 52042598366500,
+        "seq": 77,
+        "keys": [
+          "w"
+        ],
+        "frame": 842,
+        "pipe_to_step_ms": 7.734473999995828,
+        "base_command": [
+          0.06,
+          0.0,
+          0.0
+        ]
+      },
+      "display_proxy": {
+        "at_ns": 52042629991700,
+        "frame": 842,
+        "browser_ms": 33537.80000000447
+      },
+      "input_to_command_ms": 15.7542,
+      "input_to_display_proxy_ms": 47.3794
+    },
+    {
+      "index": 39,
+      "key": "s",
+      "code": "KeyS",
+      "hold_ms": 180,
+      "release_ms": 220,
+      "input_ns": 52042993743800,
+      "input_dispatch_done_ns": 52042996682200,
+      "release_ns": 52043188621900,
+      "command": {
+        "at_ns": 52043029929600,
+        "seq": 79,
+        "keys": [
+          "s"
+        ],
+        "frame": 855,
+        "pipe_to_step_ms": 29.044382000002145,
+        "base_command": [
+          -0.06,
+          0.0,
+          0.0
+        ]
+      },
+      "display_proxy": {
+        "at_ns": 52043061620800,
+        "frame": 855,
+        "browser_ms": 33969.40000000596
+      },
+      "input_to_command_ms": 36.1858,
+      "input_to_display_proxy_ms": 67.877
+    }
+  ],
+  "command_latency": {
+    "count": 40,
+    "median_ms": 28.7627,
+    "p95_ms": 40.2749,
+    "max_ms": 42.4464
+  },
+  "display_proxy_latency": {
+    "count": 40,
+    "median_ms": 59.4945,
+    "p95_ms": 72.9077,
+    "max_ms": 77.6128
+  },
+  "timeline": [
+    {
+      "at_ns": 52026790622300,
+      "frame": 367,
+      "browser_ms": 17697.40000000596
+    },
+    {
+      "at_ns": 52026824420200,
+      "frame": 368,
+      "browser_ms": 17731.20000000298
+    },
+    {
+      "at_ns": 52026858185600,
+      "frame": 369,
+      "browser_ms": 17765.5
+    },
+    {
+      "at_ns": 52026890165200,
+      "frame": 370,
+      "browser_ms": 17797.60000000149
+    },
+    {
+      "at_ns": 52026918081800,
+      "frame": 371,
+      "browser_ms": 17825.20000000298
+    },
+    {
+      "at_ns": 52026965181700,
+      "frame": 372,
+      "browser_ms": 17873
+    },
+    {
+      "at_ns": 52026997438300,
+      "frame": 373,
+      "browser_ms": 17905.30000000447
+    },
+    {
+      "at_ns": 52027024246000,
+      "frame": 374,
+      "browser_ms": 17931.10000000149
+    },
+    {
+      "at_ns": 52027062414300,
+      "frame": 375,
+      "browser_ms": 17970.10000000149
+    },
+    {
+      "at_ns": 52027093677800,
+      "frame": 376,
+      "browser_ms": 18001.5
+    },
+    {
+      "at_ns": 52027125605500,
+      "frame": 377,
+      "browser_ms": 18033.5
+    },
+    {
+      "at_ns": 52027157630700,
+      "frame": 378,
+      "browser_ms": 18065.20000000298
+    },
+    {
+      "at_ns": 52027191139100,
+      "frame": 379,
+      "browser_ms": 18099.10000000149
+    },
+    {
+      "at_ns": 52027222005600,
+      "frame": 380,
+      "browser_ms": 18129.80000000447
+    },
+    {
+      "at_ns": 52027263322000,
+      "frame": 381,
+      "browser_ms": 18170.5
+    },
+    {
+      "at_ns": 52027296685100,
+      "frame": 382,
+      "browser_ms": 18204.10000000149
+    },
+    {
+      "at_ns": 52027322862100,
+      "frame": 383,
+      "browser_ms": 18230.40000000596
+    },
+    {
+      "at_ns": 52027357753100,
+      "frame": 384,
+      "browser_ms": 18264.5
+    },
+    {
+      "at_ns": 52027392068000,
+      "frame": 385,
+      "browser_ms": 18299.80000000447
+    },
+    {
+      "at_ns": 52027424335500,
+      "frame": 386,
+      "browser_ms": 18332.10000000149
+    },
+    {
+      "at_ns": 52027461609100,
+      "frame": 387,
+      "browser_ms": 18369.5
+    },
+    {
+      "at_ns": 52027493438400,
+      "frame": 388,
+      "browser_ms": 18401
+    },
+    {
+      "at_ns": 52027528510700,
+      "frame": 389,
+      "browser_ms": 18436.20000000298
+    },
+    {
+      "at_ns": 52027563493500,
+      "frame": 390,
+      "browser_ms": 18471.30000000447
+    },
+    {
+      "at_ns": 52027591446700,
+      "frame": 391,
+      "browser_ms": 18499.30000000447
+    },
+    {
+      "at_ns": 52027626516500,
+      "frame": 392,
+      "browser_ms": 18534.20000000298
+    },
+    {
+      "at_ns": 52027658580200,
+      "frame": 393,
+      "browser_ms": 18565.5
+    },
+    {
+      "at_ns": 52027692356000,
+      "frame": 394,
+      "browser_ms": 18599.10000000149
+    },
+    {
+      "at_ns": 52027724872200,
+      "frame": 395,
+      "browser_ms": 18632
+    },
+    {
+      "at_ns": 52027756869600,
+      "frame": 396,
+      "browser_ms": 18664.20000000298
+    },
+    {
+      "at_ns": 52027784635900,
+      "frame": 397,
+      "browser_ms": 18692.40000000596
+    },
+    {
+      "at_ns": 52027831624900,
+      "frame": 398,
+      "browser_ms": 18739.10000000149
+    },
+    {
+      "at_ns": 52027863502700,
+      "frame": 399,
+      "browser_ms": 18770.5
+    },
+    {
+      "at_ns": 52027894027700,
+      "frame": 400,
+      "browser_ms": 18802
+    },
+    {
+      "at_ns": 52027924928700,
+      "frame": 401,
+      "browser_ms": 18832.80000000447
+    },
+    {
+      "at_ns": 52027958917000,
+      "frame": 402,
+      "browser_ms": 18865.60000000149
+    },
+    {
+      "at_ns": 52027995711600,
+      "frame": 403,
+      "browser_ms": 18901.60000000149
+    },
+    {
+      "at_ns": 52028025519300,
+      "frame": 404,
+      "browser_ms": 18933.40000000596
+    },
+    {
+      "at_ns": 52028057840000,
+      "frame": 405,
+      "browser_ms": 18965
+    },
+    {
+      "at_ns": 52028086092500,
+      "frame": 406,
+      "browser_ms": 18993.5
+    },
+    {
+      "at_ns": 52028133668900,
+      "frame": 407,
+      "browser_ms": 19041.60000000149
+    },
+    {
+      "at_ns": 52028165152500,
+      "frame": 408,
+      "browser_ms": 19072.80000000447
+    },
+    {
+      "at_ns": 52028192045300,
+      "frame": 409,
+      "browser_ms": 19099.80000000447
+    },
+    {
+      "at_ns": 52028225870500,
+      "frame": 410,
+      "browser_ms": 19132.60000000149
+    },
+    {
+      "at_ns": 52028262651900,
+      "frame": 411,
+      "browser_ms": 19170.20000000298
+    },
+    {
+      "at_ns": 52028293718000,
+      "frame": 412,
+      "browser_ms": 19201.5
+    },
+    {
+      "at_ns": 52028325584900,
+      "frame": 413,
+      "browser_ms": 19233.5
+    },
+    {
+      "at_ns": 52028357266200,
+      "frame": 414,
+      "browser_ms": 19265.10000000149
+    },
+    {
+      "at_ns": 52028385309100,
+      "frame": 415,
+      "browser_ms": 19292.5
+    },
+    {
+      "at_ns": 52028430600500,
+      "frame": 416,
+      "browser_ms": 19338
+    },
+    {
+      "at_ns": 52028458415400,
+      "frame": 417,
+      "browser_ms": 19365.60000000149
+    },
+    {
+      "at_ns": 52028490914300,
+      "frame": 418,
+      "browser_ms": 19398.10000000149
+    },
+    {
+      "at_ns": 52028524004000,
+      "frame": 419,
+      "browser_ms": 19430.20000000298
+    },
+    {
+      "at_ns": 52028557265000,
+      "frame": 420,
+      "browser_ms": 19464.30000000447
+    },
+    {
+      "at_ns": 52028590796200,
+      "frame": 421,
+      "browser_ms": 19498.20000000298
+    },
+    {
+      "at_ns": 52028625645700,
+      "frame": 422,
+      "browser_ms": 19533.20000000298
+    },
+    {
+      "at_ns": 52028662410800,
+      "frame": 423,
+      "browser_ms": 19569.80000000447
+    },
+    {
+      "at_ns": 52028694447700,
+      "frame": 424,
+      "browser_ms": 19602.10000000149
+    },
+    {
+      "at_ns": 52028729177900,
+      "frame": 425,
+      "browser_ms": 19636.40000000596
+    },
+    {
+      "at_ns": 52028762213500,
+      "frame": 426,
+      "browser_ms": 19669
+    },
+    {
+      "at_ns": 52028790202800,
+      "frame": 427,
+      "browser_ms": 19697.70000000298
+    },
+    {
+      "at_ns": 52028825934500,
+      "frame": 428,
+      "browser_ms": 19732.80000000447
+    },
+    {
+      "at_ns": 52028857785100,
+      "frame": 429,
+      "browser_ms": 19765.5
+    },
+    {
+      "at_ns": 52028889482200,
+      "frame": 430,
+      "browser_ms": 19797.30000000447
+    },
+    {
+      "at_ns": 52028925132600,
+      "frame": 431,
+      "browser_ms": 19832.10000000149
+    },
+    {
+      "at_ns": 52028957064800,
+      "frame": 432,
+      "browser_ms": 19863.5
+    },
+    {
+      "at_ns": 52028988733200,
+      "frame": 433,
+      "browser_ms": 19894.90000000596
+    },
+    {
+      "at_ns": 52029033077600,
+      "frame": 434,
+      "browser_ms": 19939.90000000596
+    },
+    {
+      "at_ns": 52029066344300,
+      "frame": 435,
+      "browser_ms": 19972.90000000596
+    },
+    {
+      "at_ns": 52029094612300,
+      "frame": 436,
+      "browser_ms": 20001.60000000149
+    },
+    {
+      "at_ns": 52029131348900,
+      "frame": 437,
+      "browser_ms": 20038.5
+    },
+    {
+      "at_ns": 52029160585700,
+      "frame": 438,
+      "browser_ms": 20067.70000000298
+    },
+    {
+      "at_ns": 52029191700400,
+      "frame": 439,
+      "browser_ms": 20099.20000000298
+    },
+    {
+      "at_ns": 52029225651200,
+      "frame": 440,
+      "browser_ms": 20132.80000000447
+    },
+    {
+      "at_ns": 52029260469600,
+      "frame": 441,
+      "browser_ms": 20166.60000000149
+    },
+    {
+      "at_ns": 52029297352500,
+      "frame": 442,
+      "browser_ms": 20203.80000000447
+    },
+    {
+      "at_ns": 52029335224000,
+      "frame": 443,
+      "browser_ms": 20242.90000000596
+    },
+    {
+      "at_ns": 52029367091000,
+      "frame": 444,
+      "browser_ms": 20273.90000000596
+    },
+    {
+      "at_ns": 52029391971700,
+      "frame": 445,
+      "browser_ms": 20298.40000000596
+    },
+    {
+      "at_ns": 52029425584400,
+      "frame": 446,
+      "browser_ms": 20332.90000000596
+    },
+    {
+      "at_ns": 52029462878200,
+      "frame": 447,
+      "browser_ms": 20370.40000000596
+    },
+    {
+      "at_ns": 52029493354400,
+      "frame": 448,
+      "browser_ms": 20401
+    },
+    {
+      "at_ns": 52029525972500,
+      "frame": 449,
+      "browser_ms": 20433.60000000149
+    },
+    {
+      "at_ns": 52029557781100,
+      "frame": 450,
+      "browser_ms": 20465.30000000447
+    },
+    {
+      "at_ns": 52029589537000,
+      "frame": 451,
+      "browser_ms": 20497.20000000298
+    },
+    {
+      "at_ns": 52029631013100,
+      "frame": 452,
+      "browser_ms": 20538.80000000447
+    },
+    {
+      "at_ns": 52029665792100,
+      "frame": 453,
+      "browser_ms": 20572.5
+    },
+    {
+      "at_ns": 52029698386500,
+      "frame": 454,
+      "browser_ms": 20604.20000000298
+    },
+    {
+      "at_ns": 52029725507800,
+      "frame": 455,
+      "browser_ms": 20633
+    },
+    {
+      "at_ns": 52029756995000,
+      "frame": 456,
+      "browser_ms": 20663.80000000447
+    },
+    {
+      "at_ns": 52029793748700,
+      "frame": 457,
+      "browser_ms": 20700.60000000149
+    },
+    {
+      "at_ns": 52029826752600,
+      "frame": 458,
+      "browser_ms": 20733.80000000447
+    },
+    {
+      "at_ns": 52029861669300,
+      "frame": 459,
+      "browser_ms": 20769.40000000596
+    },
+    {
+      "at_ns": 52029885209500,
+      "frame": 460,
+      "browser_ms": 20792.20000000298
+    },
+    {
+      "at_ns": 52029930714800,
+      "frame": 461,
+      "browser_ms": 20836.80000000447
+    },
+    {
+      "at_ns": 52029958298600,
+      "frame": 462,
+      "browser_ms": 20865.90000000596
+    },
+    {
+      "at_ns": 52029990885300,
+      "frame": 463,
+      "browser_ms": 20897.5
+    },
+    {
+      "at_ns": 52030025881100,
+      "frame": 464,
+      "browser_ms": 20933.30000000447
+    },
+    {
+      "at_ns": 52030058301600,
+      "frame": 465,
+      "browser_ms": 20965.90000000596
+    },
+    {
+      "at_ns": 52030091117100,
+      "frame": 466,
+      "browser_ms": 20997.90000000596
+    },
+    {
+      "at_ns": 52030125091500,
+      "frame": 467,
+      "browser_ms": 21033
+    },
+    {
+      "at_ns": 52030151466300,
+      "frame": 468,
+      "browser_ms": 21058.5
+    },
+    {
+      "at_ns": 52030184785700,
+      "frame": 469,
+      "browser_ms": 21091.70000000298
+    },
+    {
+      "at_ns": 52030229773100,
+      "frame": 470,
+      "browser_ms": 21137.80000000447
+    },
+    {
+      "at_ns": 52030262673900,
+      "frame": 471,
+      "browser_ms": 21170.60000000149
+    },
+    {
+      "at_ns": 52030293154200,
+      "frame": 472,
+      "browser_ms": 21201
+    },
+    {
+      "at_ns": 52030326841300,
+      "frame": 473,
+      "browser_ms": 21234.20000000298
+    },
+    {
+      "at_ns": 52030359109600,
+      "frame": 474,
+      "browser_ms": 21266.90000000596
+    },
+    {
+      "at_ns": 52030391132000,
+      "frame": 475,
+      "browser_ms": 21298.10000000149
+    },
+    {
+      "at_ns": 52030432167600,
+      "frame": 476,
+      "browser_ms": 21338.80000000447
+    },
+    {
+      "at_ns": 52030464085300,
+      "frame": 477,
+      "browser_ms": 21371.70000000298
+    },
+    {
+      "at_ns": 52030489934300,
+      "frame": 478,
+      "browser_ms": 21397.20000000298
+    },
+    {
+      "at_ns": 52030533767400,
+      "frame": 479,
+      "browser_ms": 21441.70000000298
+    },
+    {
+      "at_ns": 52030565782200,
+      "frame": 480,
+      "browser_ms": 21473.40000000596
+    },
+    {
+      "at_ns": 52030590138400,
+      "frame": 481,
+      "browser_ms": 21496.20000000298
+    },
+    {
+      "at_ns": 52030626027700,
+      "frame": 482,
+      "browser_ms": 21533.30000000447
+    },
+    {
+      "at_ns": 52030661604600,
+      "frame": 483,
+      "browser_ms": 21569.40000000596
+    },
+    {
+      "at_ns": 52030694243600,
+      "frame": 484,
+      "browser_ms": 21602.20000000298
+    },
+    {
+      "at_ns": 52030725090600,
+      "frame": 485,
+      "browser_ms": 21632.80000000447
+    },
+    {
+      "at_ns": 52030758114400,
+      "frame": 486,
+      "browser_ms": 21665.5
+    },
+    {
+      "at_ns": 52030791407400,
+      "frame": 487,
+      "browser_ms": 21698.20000000298
+    },
+    {
+      "at_ns": 52030831626500,
+      "frame": 488,
+      "browser_ms": 21738.90000000596
+    },
+    {
+      "at_ns": 52030862881700,
+      "frame": 489,
+      "browser_ms": 21769.10000000149
+    },
+    {
+      "at_ns": 52030901748600,
+      "frame": 490,
+      "browser_ms": 21809.40000000596
+    },
+    {
+      "at_ns": 52030928066300,
+      "frame": 491,
+      "browser_ms": 21835.30000000447
+    },
+    {
+      "at_ns": 52030958283600,
+      "frame": 492,
+      "browser_ms": 21865.5
+    },
+    {
+      "at_ns": 52030991804300,
+      "frame": 493,
+      "browser_ms": 21898.80000000447
+    },
+    {
+      "at_ns": 52031025638000,
+      "frame": 494,
+      "browser_ms": 21932.40000000596
+    },
+    {
+      "at_ns": 52031061426100,
+      "frame": 495,
+      "browser_ms": 21968.90000000596
+    },
+    {
+      "at_ns": 52031085906600,
+      "frame": 496,
+      "browser_ms": 21993.10000000149
+    },
+    {
+      "at_ns": 52031129329300,
+      "frame": 497,
+      "browser_ms": 22036.40000000596
+    },
+    {
+      "at_ns": 52031163016100,
+      "frame": 498,
+      "browser_ms": 22070.30000000447
+    },
+    {
+      "at_ns": 52031197213200,
+      "frame": 499,
+      "browser_ms": 22103.90000000596
+    },
+    {
+      "at_ns": 52031226811200,
+      "frame": 500,
+      "browser_ms": 22134.10000000149
+    },
+    {
+      "at_ns": 52031262227300,
+      "frame": 501,
+      "browser_ms": 22169.5
+    },
+    {
+      "at_ns": 52031291423200,
+      "frame": 502,
+      "browser_ms": 22199.10000000149
+    },
+    {
+      "at_ns": 52031325667300,
+      "frame": 503,
+      "browser_ms": 22232.5
+    },
+    {
+      "at_ns": 52031359166500,
+      "frame": 504,
+      "browser_ms": 22265.60000000149
+    },
+    {
+      "at_ns": 52031392249200,
+      "frame": 505,
+      "browser_ms": 22299.90000000596
+    },
+    {
+      "at_ns": 52031424953900,
+      "frame": 506,
+      "browser_ms": 22332.60000000149
+    },
+    {
+      "at_ns": 52031463926000,
+      "frame": 507,
+      "browser_ms": 22371.20000000298
+    },
+    {
+      "at_ns": 52031495908400,
+      "frame": 508,
+      "browser_ms": 22403.30000000447
+    },
+    {
+      "at_ns": 52031531021000,
+      "frame": 509,
+      "browser_ms": 22436.60000000149
+    },
+    {
+      "at_ns": 52031558098600,
+      "frame": 510,
+      "browser_ms": 22465.80000000447
+    },
+    {
+      "at_ns": 52031592092900,
+      "frame": 511,
+      "browser_ms": 22498.90000000596
+    },
+    {
+      "at_ns": 52031625858300,
+      "frame": 512,
+      "browser_ms": 22532.60000000149
+    },
+    {
+      "at_ns": 52031657132000,
+      "frame": 513,
+      "browser_ms": 22564.40000000596
+    },
+    {
+      "at_ns": 52031691399800,
+      "frame": 514,
+      "browser_ms": 22598.20000000298
+    },
+    {
+      "at_ns": 52031721937200,
+      "frame": 515,
+      "browser_ms": 22630.10000000149
+    },
+    {
+      "at_ns": 52031758138600,
+      "frame": 516,
+      "browser_ms": 22664.10000000149
+    },
+    {
+      "at_ns": 52031797591200,
+      "frame": 517,
+      "browser_ms": 22705
+    },
+    {
+      "at_ns": 52031831014000,
+      "frame": 518,
+      "browser_ms": 22738
+    },
+    {
+      "at_ns": 52031862981000,
+      "frame": 519,
+      "browser_ms": 22769.90000000596
+    },
+    {
+      "at_ns": 52031893287700,
+      "frame": 520,
+      "browser_ms": 22801
+    },
+    {
+      "at_ns": 52031926531900,
+      "frame": 521,
+      "browser_ms": 22833.90000000596
+    },
+    {
+      "at_ns": 52031957638500,
+      "frame": 522,
+      "browser_ms": 22865.30000000447
+    },
+    {
+      "at_ns": 52031990295400,
+      "frame": 523,
+      "browser_ms": 22897.70000000298
+    },
+    {
+      "at_ns": 52032026639800,
+      "frame": 524,
+      "browser_ms": 22933.20000000298
+    },
+    {
+      "at_ns": 52032056636900,
+      "frame": 525,
+      "browser_ms": 22963.30000000447
+    },
+    {
+      "at_ns": 52032086484600,
+      "frame": 526,
+      "browser_ms": 22993.90000000596
+    },
+    {
+      "at_ns": 52032134860900,
+      "frame": 527,
+      "browser_ms": 23042.10000000149
+    },
+    {
+      "at_ns": 52032165557000,
+      "frame": 528,
+      "browser_ms": 23073.30000000447
+    },
+    {
+      "at_ns": 52032188710700,
+      "frame": 529,
+      "browser_ms": 23096
+    },
+    {
+      "at_ns": 52032223787400,
+      "frame": 530,
+      "browser_ms": 23130.40000000596
+    },
+    {
+      "at_ns": 52032262266100,
+      "frame": 531,
+      "browser_ms": 23169.60000000149
+    },
+    {
+      "at_ns": 52032293392900,
+      "frame": 532,
+      "browser_ms": 23200.90000000596
+    },
+    {
+      "at_ns": 52032326072100,
+      "frame": 533,
+      "browser_ms": 23233.10000000149
+    },
+    {
+      "at_ns": 52032362725500,
+      "frame": 534,
+      "browser_ms": 23270
+    },
+    {
+      "at_ns": 52032395598500,
+      "frame": 535,
+      "browser_ms": 23303
+    },
+    {
+      "at_ns": 52032429488300,
+      "frame": 536,
+      "browser_ms": 23336.90000000596
+    },
+    {
+      "at_ns": 52032462740400,
+      "frame": 537,
+      "browser_ms": 23370.10000000149
+    },
+    {
+      "at_ns": 52032489344700,
+      "frame": 538,
+      "browser_ms": 23396.80000000447
+    },
+    {
+      "at_ns": 52032522462100,
+      "frame": 539,
+      "browser_ms": 23429.20000000298
+    },
+    {
+      "at_ns": 52032556456100,
+      "frame": 540,
+      "browser_ms": 23463.80000000447
+    },
+    {
+      "at_ns": 52032590026000,
+      "frame": 541,
+      "browser_ms": 23497.60000000149
+    },
+    {
+      "at_ns": 52032623606700,
+      "frame": 542,
+      "browser_ms": 23530.5
+    },
+    {
+      "at_ns": 52032662309100,
+      "frame": 543,
+      "browser_ms": 23570
+    },
+    {
+      "at_ns": 52032694379200,
+      "frame": 544,
+      "browser_ms": 23602.10000000149
+    },
+    {
+      "at_ns": 52032725650200,
+      "frame": 545,
+      "browser_ms": 23633.5
+    },
+    {
+      "at_ns": 52032763116500,
+      "frame": 546,
+      "browser_ms": 23669.90000000596
+    },
+    {
+      "at_ns": 52032798868400,
+      "frame": 547,
+      "browser_ms": 23706.70000000298
+    },
+    {
+      "at_ns": 52032824666100,
+      "frame": 548,
+      "browser_ms": 23732
+    },
+    {
+      "at_ns": 52032856634900,
+      "frame": 549,
+      "browser_ms": 23764.10000000149
+    },
+    {
+      "at_ns": 52032890768100,
+      "frame": 550,
+      "browser_ms": 23798
+    },
+    {
+      "at_ns": 52032923949700,
+      "frame": 551,
+      "browser_ms": 23830.70000000298
+    },
+    {
+      "at_ns": 52032957038600,
+      "frame": 552,
+      "browser_ms": 23864.5
+    },
+    {
+      "at_ns": 52032991073000,
+      "frame": 553,
+      "browser_ms": 23897.80000000447
+    },
+    {
+      "at_ns": 52033018908500,
+      "frame": 554,
+      "browser_ms": 23926.60000000149
+    },
+    {
+      "at_ns": 52033062352900,
+      "frame": 555,
+      "browser_ms": 23969.70000000298
+    },
+    {
+      "at_ns": 52033095016100,
+      "frame": 556,
+      "browser_ms": 24002.80000000447
+    },
+    {
+      "at_ns": 52033125916000,
+      "frame": 557,
+      "browser_ms": 24033.60000000149
+    },
+    {
+      "at_ns": 52033158537700,
+      "frame": 558,
+      "browser_ms": 24065.90000000596
+    },
+    {
+      "at_ns": 52033192031200,
+      "frame": 559,
+      "browser_ms": 24099.5
+    },
+    {
+      "at_ns": 52033227325700,
+      "frame": 560,
+      "browser_ms": 24134.20000000298
+    },
+    {
+      "at_ns": 52033257569200,
+      "frame": 561,
+      "browser_ms": 24164.80000000447
+    },
+    {
+      "at_ns": 52033289435600,
+      "frame": 562,
+      "browser_ms": 24196.60000000149
+    },
+    {
+      "at_ns": 52033323300500,
+      "frame": 563,
+      "browser_ms": 24230.30000000447
+    },
+    {
+      "at_ns": 52033352513200,
+      "frame": 564,
+      "browser_ms": 24259.90000000596
+    },
+    {
+      "at_ns": 52033385376900,
+      "frame": 565,
+      "browser_ms": 24292.60000000149
+    },
+    {
+      "at_ns": 52033429946000,
+      "frame": 566,
+      "browser_ms": 24337.5
+    },
+    {
+      "at_ns": 52033462750000,
+      "frame": 567,
+      "browser_ms": 24370.10000000149
+    },
+    {
+      "at_ns": 52033494030100,
+      "frame": 568,
+      "browser_ms": 24402
+    },
+    {
+      "at_ns": 52033525285400,
+      "frame": 569,
+      "browser_ms": 24433.20000000298
+    },
+    {
+      "at_ns": 52033558164800,
+      "frame": 570,
+      "browser_ms": 24465.60000000149
+    },
+    {
+      "at_ns": 52033590644100,
+      "frame": 571,
+      "browser_ms": 24498.5
+    },
+    {
+      "at_ns": 52033623512300,
+      "frame": 572,
+      "browser_ms": 24530.90000000596
+    },
+    {
+      "at_ns": 52033657692200,
+      "frame": 573,
+      "browser_ms": 24564.70000000298
+    },
+    {
+      "at_ns": 52033690611600,
+      "frame": 574,
+      "browser_ms": 24597.80000000447
+    },
+    {
+      "at_ns": 52033717461400,
+      "frame": 575,
+      "browser_ms": 24625.40000000596
+    },
+    {
+      "at_ns": 52033765030400,
+      "frame": 576,
+      "browser_ms": 24672.90000000596
+    },
+    {
+      "at_ns": 52033797158200,
+      "frame": 577,
+      "browser_ms": 24704.90000000596
+    },
+    {
+      "at_ns": 52033823949300,
+      "frame": 578,
+      "browser_ms": 24731.30000000447
+    },
+    {
+      "at_ns": 52033861857300,
+      "frame": 579,
+      "browser_ms": 24769.5
+    },
+    {
+      "at_ns": 52033893944100,
+      "frame": 580,
+      "browser_ms": 24801.80000000447
+    },
+    {
+      "at_ns": 52033925174900,
+      "frame": 581,
+      "browser_ms": 24833.10000000149
+    },
+    {
+      "at_ns": 52033957682800,
+      "frame": 582,
+      "browser_ms": 24865.40000000596
+    },
+    {
+      "at_ns": 52033991450400,
+      "frame": 583,
+      "browser_ms": 24898
+    },
+    {
+      "at_ns": 52034023216800,
+      "frame": 584,
+      "browser_ms": 24929.60000000149
+    },
+    {
+      "at_ns": 52034062713200,
+      "frame": 585,
+      "browser_ms": 24970.20000000298
+    },
+    {
+      "at_ns": 52034101279500,
+      "frame": 586,
+      "browser_ms": 25009.10000000149
+    },
+    {
+      "at_ns": 52034123312200,
+      "frame": 587,
+      "browser_ms": 25031.10000000149
+    },
+    {
+      "at_ns": 52034156320000,
+      "frame": 588,
+      "browser_ms": 25063.90000000596
+    },
+    {
+      "at_ns": 52034189642800,
+      "frame": 589,
+      "browser_ms": 25097.30000000447
+    },
+    {
+      "at_ns": 52034229624900,
+      "frame": 590,
+      "browser_ms": 25137.5
+    },
+    {
+      "at_ns": 52034262989600,
+      "frame": 591,
+      "browser_ms": 25170.40000000596
+    },
+    {
+      "at_ns": 52034293924200,
+      "frame": 592,
+      "browser_ms": 25201.70000000298
+    },
+    {
+      "at_ns": 52034320419300,
+      "frame": 593,
+      "browser_ms": 25227.80000000447
+    },
+    {
+      "at_ns": 52034363658600,
+      "frame": 594,
+      "browser_ms": 25270.70000000298
+    },
+    {
+      "at_ns": 52034397543000,
+      "frame": 595,
+      "browser_ms": 25304.60000000149
+    },
+    {
+      "at_ns": 52034426975200,
+      "frame": 596,
+      "browser_ms": 25333.90000000596
+    },
+    {
+      "at_ns": 52034457579000,
+      "frame": 597,
+      "browser_ms": 25364.90000000596
+    },
+    {
+      "at_ns": 52034489884800,
+      "frame": 598,
+      "browser_ms": 25397.20000000298
+    },
+    {
+      "at_ns": 52034526368600,
+      "frame": 599,
+      "browser_ms": 25434.20000000298
+    },
+    {
+      "at_ns": 52034555968000,
+      "frame": 600,
+      "browser_ms": 25463.5
+    },
+    {
+      "at_ns": 52034589669600,
+      "frame": 601,
+      "browser_ms": 25496.80000000447
+    },
+    {
+      "at_ns": 52034618026900,
+      "frame": 602,
+      "browser_ms": 25525.90000000596
+    },
+    {
+      "at_ns": 52034664211200,
+      "frame": 603,
+      "browser_ms": 25569.70000000298
+    },
+    {
+      "at_ns": 52034692916400,
+      "frame": 604,
+      "browser_ms": 25600.70000000298
+    },
+    {
+      "at_ns": 52034725408400,
+      "frame": 605,
+      "browser_ms": 25633.10000000149
+    },
+    {
+      "at_ns": 52034757832600,
+      "frame": 606,
+      "browser_ms": 25665.5
+    },
+    {
+      "at_ns": 52034790132600,
+      "frame": 607,
+      "browser_ms": 25697.90000000596
+    },
+    {
+      "at_ns": 52034825300900,
+      "frame": 608,
+      "browser_ms": 25732.40000000596
+    },
+    {
+      "at_ns": 52034860809800,
+      "frame": 609,
+      "browser_ms": 25767.30000000447
+    },
+    {
+      "at_ns": 52034889875800,
+      "frame": 610,
+      "browser_ms": 25797.40000000596
+    },
+    {
+      "at_ns": 52034918699500,
+      "frame": 611,
+      "browser_ms": 25825.5
+    },
+    {
+      "at_ns": 52034952527200,
+      "frame": 612,
+      "browser_ms": 25859.70000000298
+    },
+    {
+      "at_ns": 52034997259400,
+      "frame": 613,
+      "browser_ms": 25905
+    },
+    {
+      "at_ns": 52035025381700,
+      "frame": 614,
+      "browser_ms": 25933.40000000596
+    },
+    {
+      "at_ns": 52035065243400,
+      "frame": 615,
+      "browser_ms": 25972.5
+    },
+    {
+      "at_ns": 52035092818700,
+      "frame": 616,
+      "browser_ms": 26000.80000000447
+    },
+    {
+      "at_ns": 52035125231800,
+      "frame": 617,
+      "browser_ms": 26033.10000000149
+    },
+    {
+      "at_ns": 52035158056300,
+      "frame": 618,
+      "browser_ms": 26065.5
+    },
+    {
+      "at_ns": 52035190726700,
+      "frame": 619,
+      "browser_ms": 26097.90000000596
+    },
+    {
+      "at_ns": 52035223211600,
+      "frame": 620,
+      "browser_ms": 26130.70000000298
+    },
+    {
+      "at_ns": 52035258503200,
+      "frame": 621,
+      "browser_ms": 26165.30000000447
+    },
+    {
+      "at_ns": 52035286330900,
+      "frame": 622,
+      "browser_ms": 26193.60000000149
+    },
+    {
+      "at_ns": 52035317995400,
+      "frame": 623,
+      "browser_ms": 26225.60000000149
+    },
+    {
+      "at_ns": 52035366389300,
+      "frame": 624,
+      "browser_ms": 26274.10000000149
+    },
+    {
+      "at_ns": 52035400824400,
+      "frame": 625,
+      "browser_ms": 26308.10000000149
+    },
+    {
+      "at_ns": 52035424425600,
+      "frame": 626,
+      "browser_ms": 26331.5
+    },
+    {
+      "at_ns": 52035461298100,
+      "frame": 627,
+      "browser_ms": 26369.20000000298
+    },
+    {
+      "at_ns": 52035494301800,
+      "frame": 628,
+      "browser_ms": 26401
+    },
+    {
+      "at_ns": 52035524862100,
+      "frame": 629,
+      "browser_ms": 26432.70000000298
+    },
+    {
+      "at_ns": 52035557660000,
+      "frame": 630,
+      "browser_ms": 26465.5
+    },
+    {
+      "at_ns": 52035590471000,
+      "frame": 631,
+      "browser_ms": 26497.5
+    },
+    {
+      "at_ns": 52035622205100,
+      "frame": 632,
+      "browser_ms": 26529.90000000596
+    },
+    {
+      "at_ns": 52035664448900,
+      "frame": 633,
+      "browser_ms": 26571
+    },
+    {
+      "at_ns": 52035701317800,
+      "frame": 634,
+      "browser_ms": 26609.30000000447
+    },
+    {
+      "at_ns": 52035728626900,
+      "frame": 635,
+      "browser_ms": 26635.80000000447
+    },
+    {
+      "at_ns": 52035758699800,
+      "frame": 636,
+      "browser_ms": 26665.70000000298
+    },
+    {
+      "at_ns": 52035791104100,
+      "frame": 637,
+      "browser_ms": 26698
+    },
+    {
+      "at_ns": 52035825955800,
+      "frame": 638,
+      "browser_ms": 26732.40000000596
+    },
+    {
+      "at_ns": 52035861322500,
+      "frame": 639,
+      "browser_ms": 26769.20000000298
+    },
+    {
+      "at_ns": 52035893062300,
+      "frame": 640,
+      "browser_ms": 26801
+    },
+    {
+      "at_ns": 52035918442500,
+      "frame": 641,
+      "browser_ms": 26825.5
+    },
+    {
+      "at_ns": 52035952864600,
+      "frame": 642,
+      "browser_ms": 26859.80000000447
+    },
+    {
+      "at_ns": 52035996019000,
+      "frame": 643,
+      "browser_ms": 26903.40000000596
+    },
+    {
+      "at_ns": 52036024768500,
+      "frame": 644,
+      "browser_ms": 26932.70000000298
+    },
+    {
+      "at_ns": 52036059625500,
+      "frame": 645,
+      "browser_ms": 26966.40000000596
+    },
+    {
+      "at_ns": 52036091354600,
+      "frame": 646,
+      "browser_ms": 26998.30000000447
+    },
+    {
+      "at_ns": 52036124119800,
+      "frame": 647,
+      "browser_ms": 27031.30000000447
+    },
+    {
+      "at_ns": 52036157943200,
+      "frame": 648,
+      "browser_ms": 27064.40000000596
+    },
+    {
+      "at_ns": 52036191406500,
+      "frame": 649,
+      "browser_ms": 27098.40000000596
+    },
+    {
+      "at_ns": 52036230204800,
+      "frame": 650,
+      "browser_ms": 27138.10000000149
+    },
+    {
+      "at_ns": 52036251797500,
+      "frame": 651,
+      "browser_ms": 27158.60000000149
+    },
+    {
+      "at_ns": 52036298351900,
+      "frame": 652,
+      "browser_ms": 27204.70000000298
+    },
+    {
+      "at_ns": 52036331394700,
+      "frame": 653,
+      "browser_ms": 27237.90000000596
+    },
+    {
+      "at_ns": 52036358364500,
+      "frame": 654,
+      "browser_ms": 27265.40000000596
+    },
+    {
+      "at_ns": 52036390857400,
+      "frame": 655,
+      "browser_ms": 27298
+    },
+    {
+      "at_ns": 52036425724300,
+      "frame": 656,
+      "browser_ms": 27333.5
+    },
+    {
+      "at_ns": 52036457328200,
+      "frame": 657,
+      "browser_ms": 27364.30000000447
+    },
+    {
+      "at_ns": 52036493230000,
+      "frame": 658,
+      "browser_ms": 27400.5
+    },
+    {
+      "at_ns": 52036524596700,
+      "frame": 659,
+      "browser_ms": 27432
+    },
+    {
+      "at_ns": 52036558791300,
+      "frame": 660,
+      "browser_ms": 27465.60000000149
+    },
+    {
+      "at_ns": 52036599517100,
+      "frame": 661,
+      "browser_ms": 27506.60000000149
+    },
+    {
+      "at_ns": 52036630944200,
+      "frame": 662,
+      "browser_ms": 27538.60000000149
+    },
+    {
+      "at_ns": 52036662001900,
+      "frame": 663,
+      "browser_ms": 27569.60000000149
+    },
+    {
+      "at_ns": 52036694455200,
+      "frame": 664,
+      "browser_ms": 27602
+    },
+    {
+      "at_ns": 52036725435500,
+      "frame": 665,
+      "browser_ms": 27633
+    },
+    {
+      "at_ns": 52036757962100,
+      "frame": 666,
+      "browser_ms": 27665.40000000596
+    },
+    {
+      "at_ns": 52036793217700,
+      "frame": 667,
+      "browser_ms": 27700
+    },
+    {
+      "at_ns": 52036826096100,
+      "frame": 668,
+      "browser_ms": 27733.90000000596
+    },
+    {
+      "at_ns": 52036853964000,
+      "frame": 669,
+      "browser_ms": 27761.90000000596
+    },
+    {
+      "at_ns": 52036885623000,
+      "frame": 670,
+      "browser_ms": 27793.30000000447
+    },
+    {
+      "at_ns": 52036933609600,
+      "frame": 671,
+      "browser_ms": 27840.80000000447
+    },
+    {
+      "at_ns": 52036957610200,
+      "frame": 672,
+      "browser_ms": 27865.20000000298
+    },
+    {
+      "at_ns": 52036990633100,
+      "frame": 673,
+      "browser_ms": 27897.90000000596
+    },
+    {
+      "at_ns": 52037023471400,
+      "frame": 674,
+      "browser_ms": 27930.90000000596
+    },
+    {
+      "at_ns": 52037061801300,
+      "frame": 675,
+      "browser_ms": 27969.40000000596
+    },
+    {
+      "at_ns": 52037094415000,
+      "frame": 676,
+      "browser_ms": 28002.40000000596
+    },
+    {
+      "at_ns": 52037125214900,
+      "frame": 677,
+      "browser_ms": 28033.10000000149
+    },
+    {
+      "at_ns": 52037160023200,
+      "frame": 678,
+      "browser_ms": 28066.70000000298
+    },
+    {
+      "at_ns": 52037189550800,
+      "frame": 679,
+      "browser_ms": 28097.40000000596
+    },
+    {
+      "at_ns": 52037230637600,
+      "frame": 680,
+      "browser_ms": 28138.40000000596
+    },
+    {
+      "at_ns": 52037259102400,
+      "frame": 681,
+      "browser_ms": 28166
+    },
+    {
+      "at_ns": 52037290995700,
+      "frame": 682,
+      "browser_ms": 28198.30000000447
+    },
+    {
+      "at_ns": 52037324585400,
+      "frame": 683,
+      "browser_ms": 28231.80000000447
+    },
+    {
+      "at_ns": 52037358290100,
+      "frame": 684,
+      "browser_ms": 28265.10000000149
+    },
+    {
+      "at_ns": 52037390674600,
+      "frame": 685,
+      "browser_ms": 28297.40000000596
+    },
+    {
+      "at_ns": 52037425055500,
+      "frame": 686,
+      "browser_ms": 28331.90000000596
+    },
+    {
+      "at_ns": 52037461723500,
+      "frame": 687,
+      "browser_ms": 28369.5
+    },
+    {
+      "at_ns": 52037494025900,
+      "frame": 688,
+      "browser_ms": 28401.90000000596
+    },
+    {
+      "at_ns": 52037529733600,
+      "frame": 689,
+      "browser_ms": 28436.60000000149
+    },
+    {
+      "at_ns": 52037562998400,
+      "frame": 690,
+      "browser_ms": 28470.40000000596
+    },
+    {
+      "at_ns": 52037596973200,
+      "frame": 691,
+      "browser_ms": 28504.40000000596
+    },
+    {
+      "at_ns": 52037623374700,
+      "frame": 692,
+      "browser_ms": 28530.10000000149
+    },
+    {
+      "at_ns": 52037657541100,
+      "frame": 693,
+      "browser_ms": 28564.90000000596
+    },
+    {
+      "at_ns": 52037690931700,
+      "frame": 694,
+      "browser_ms": 28598.10000000149
+    },
+    {
+      "at_ns": 52037724042000,
+      "frame": 695,
+      "browser_ms": 28631.30000000447
+    },
+    {
+      "at_ns": 52037757676300,
+      "frame": 696,
+      "browser_ms": 28665.5
+    },
+    {
+      "at_ns": 52037786190800,
+      "frame": 697,
+      "browser_ms": 28692.80000000447
+    },
+    {
+      "at_ns": 52037830340100,
+      "frame": 698,
+      "browser_ms": 28737.40000000596
+    },
+    {
+      "at_ns": 52037863309000,
+      "frame": 699,
+      "browser_ms": 28770.40000000596
+    },
+    {
+      "at_ns": 52037894034300,
+      "frame": 700,
+      "browser_ms": 28801.30000000447
+    },
+    {
+      "at_ns": 52037924966300,
+      "frame": 701,
+      "browser_ms": 28832.90000000596
+    },
+    {
+      "at_ns": 52037958702100,
+      "frame": 702,
+      "browser_ms": 28865.90000000596
+    },
+    {
+      "at_ns": 52037990459300,
+      "frame": 703,
+      "browser_ms": 28897.60000000149
+    },
+    {
+      "at_ns": 52038025119000,
+      "frame": 704,
+      "browser_ms": 28932.70000000298
+    },
+    {
+      "at_ns": 52038053988100,
+      "frame": 705,
+      "browser_ms": 28961.80000000447
+    },
+    {
+      "at_ns": 52038086147600,
+      "frame": 706,
+      "browser_ms": 28994
+    },
+    {
+      "at_ns": 52038121271800,
+      "frame": 707,
+      "browser_ms": 29029
+    },
+    {
+      "at_ns": 52038165465200,
+      "frame": 708,
+      "browser_ms": 29073.20000000298
+    },
+    {
+      "at_ns": 52038197616600,
+      "frame": 709,
+      "browser_ms": 29105.40000000596
+    },
+    {
+      "at_ns": 52038231209700,
+      "frame": 710,
+      "browser_ms": 29139.10000000149
+    },
+    {
+      "at_ns": 52038261658400,
+      "frame": 711,
+      "browser_ms": 29169.5
+    },
+    {
+      "at_ns": 52038294070000,
+      "frame": 712,
+      "browser_ms": 29201.90000000596
+    },
+    {
+      "at_ns": 52038325987400,
+      "frame": 713,
+      "browser_ms": 29233.60000000149
+    },
+    {
+      "at_ns": 52038358309000,
+      "frame": 714,
+      "browser_ms": 29265.40000000596
+    },
+    {
+      "at_ns": 52038391184400,
+      "frame": 715,
+      "browser_ms": 29298.10000000149
+    },
+    {
+      "at_ns": 52038425299600,
+      "frame": 716,
+      "browser_ms": 29332.80000000447
+    },
+    {
+      "at_ns": 52038458561900,
+      "frame": 717,
+      "browser_ms": 29365.80000000447
+    },
+    {
+      "at_ns": 52038502007100,
+      "frame": 718,
+      "browser_ms": 29409.60000000149
+    },
+    {
+      "at_ns": 52038524670300,
+      "frame": 719,
+      "browser_ms": 29431.70000000298
+    },
+    {
+      "at_ns": 52038558848100,
+      "frame": 720,
+      "browser_ms": 29465.60000000149
+    },
+    {
+      "at_ns": 52038590927700,
+      "frame": 721,
+      "browser_ms": 29498.10000000149
+    },
+    {
+      "at_ns": 52038624662000,
+      "frame": 722,
+      "browser_ms": 29531.80000000447
+    },
+    {
+      "at_ns": 52038661833000,
+      "frame": 723,
+      "browser_ms": 29569.60000000149
+    },
+    {
+      "at_ns": 52038693594100,
+      "frame": 724,
+      "browser_ms": 29601.30000000447
+    },
+    {
+      "at_ns": 52038725343700,
+      "frame": 725,
+      "browser_ms": 29633.10000000149
+    },
+    {
+      "at_ns": 52038758158400,
+      "frame": 726,
+      "browser_ms": 29665.70000000298
+    },
+    {
+      "at_ns": 52038797538100,
+      "frame": 727,
+      "browser_ms": 29704.70000000298
+    },
+    {
+      "at_ns": 52038832325000,
+      "frame": 728,
+      "browser_ms": 29739.10000000149
+    },
+    {
+      "at_ns": 52038858996300,
+      "frame": 729,
+      "browser_ms": 29766.10000000149
+    },
+    {
+      "at_ns": 52038892289900,
+      "frame": 730,
+      "browser_ms": 29799.10000000149
+    },
+    {
+      "at_ns": 52038924935200,
+      "frame": 731,
+      "browser_ms": 29832
+    },
+    {
+      "at_ns": 52038958723300,
+      "frame": 732,
+      "browser_ms": 29865.70000000298
+    },
+    {
+      "at_ns": 52038994386900,
+      "frame": 733,
+      "browser_ms": 29902.10000000149
+    },
+    {
+      "at_ns": 52039024977400,
+      "frame": 734,
+      "browser_ms": 29931.90000000596
+    },
+    {
+      "at_ns": 52039052291800,
+      "frame": 735,
+      "browser_ms": 29959.60000000149
+    },
+    {
+      "at_ns": 52039102863300,
+      "frame": 736,
+      "browser_ms": 30009.40000000596
+    },
+    {
+      "at_ns": 52039130859800,
+      "frame": 737,
+      "browser_ms": 30037.70000000298
+    },
+    {
+      "at_ns": 52039158557600,
+      "frame": 738,
+      "browser_ms": 30065.40000000596
+    },
+    {
+      "at_ns": 52039191982800,
+      "frame": 739,
+      "browser_ms": 30098.80000000447
+    },
+    {
+      "at_ns": 52039226176300,
+      "frame": 740,
+      "browser_ms": 30133.80000000447
+    },
+    {
+      "at_ns": 52039258721800,
+      "frame": 741,
+      "browser_ms": 30165.90000000596
+    },
+    {
+      "at_ns": 52039292941300,
+      "frame": 742,
+      "browser_ms": 30199.80000000447
+    },
+    {
+      "at_ns": 52039328690000,
+      "frame": 743,
+      "browser_ms": 30235.70000000298
+    },
+    {
+      "at_ns": 52039362907000,
+      "frame": 744,
+      "browser_ms": 30270.5
+    },
+    {
+      "at_ns": 52039385784400,
+      "frame": 745,
+      "browser_ms": 30293.10000000149
+    },
+    {
+      "at_ns": 52039430726500,
+      "frame": 746,
+      "browser_ms": 30338.20000000298
+    },
+    {
+      "at_ns": 52039461524200,
+      "frame": 747,
+      "browser_ms": 30369.40000000596
+    },
+    {
+      "at_ns": 52039494917700,
+      "frame": 748,
+      "browser_ms": 30402.80000000447
+    },
+    {
+      "at_ns": 52039526844600,
+      "frame": 749,
+      "browser_ms": 30434
+    },
+    {
+      "at_ns": 52039558763300,
+      "frame": 750,
+      "browser_ms": 30466.10000000149
+    },
+    {
+      "at_ns": 52039591670600,
+      "frame": 751,
+      "browser_ms": 30498.80000000447
+    },
+    {
+      "at_ns": 52039625848400,
+      "frame": 752,
+      "browser_ms": 30533.30000000447
+    },
+    {
+      "at_ns": 52039661395100,
+      "frame": 753,
+      "browser_ms": 30569.30000000447
+    },
+    {
+      "at_ns": 52039691522900,
+      "frame": 754,
+      "browser_ms": 30598.5
+    },
+    {
+      "at_ns": 52039732890100,
+      "frame": 755,
+      "browser_ms": 30640.90000000596
+    },
+    {
+      "at_ns": 52039765163600,
+      "frame": 756,
+      "browser_ms": 30672.90000000596
+    },
+    {
+      "at_ns": 52039798522200,
+      "frame": 757,
+      "browser_ms": 30705.80000000447
+    },
+    {
+      "at_ns": 52039830457200,
+      "frame": 758,
+      "browser_ms": 30738.10000000149
+    },
+    {
+      "at_ns": 52039861864500,
+      "frame": 759,
+      "browser_ms": 30769.70000000298
+    },
+    {
+      "at_ns": 52039894202300,
+      "frame": 760,
+      "browser_ms": 30802.10000000149
+    },
+    {
+      "at_ns": 52039925870000,
+      "frame": 761,
+      "browser_ms": 30833.70000000298
+    },
+    {
+      "at_ns": 52039958709400,
+      "frame": 762,
+      "browser_ms": 30865.5
+    },
+    {
+      "at_ns": 52039991635400,
+      "frame": 763,
+      "browser_ms": 30898.90000000596
+    },
+    {
+      "at_ns": 52040031062800,
+      "frame": 764,
+      "browser_ms": 30938.10000000149
+    },
+    {
+      "at_ns": 52040064147700,
+      "frame": 765,
+      "browser_ms": 30971.10000000149
+    },
+    {
+      "at_ns": 52040101056500,
+      "frame": 766,
+      "browser_ms": 31009.20000000298
+    },
+    {
+      "at_ns": 52040124387600,
+      "frame": 767,
+      "browser_ms": 31031.30000000447
+    },
+    {
+      "at_ns": 52040158629300,
+      "frame": 768,
+      "browser_ms": 31065.80000000447
+    },
+    {
+      "at_ns": 52040193002900,
+      "frame": 769,
+      "browser_ms": 31100.10000000149
+    },
+    {
+      "at_ns": 52040230261300,
+      "frame": 770,
+      "browser_ms": 31138.20000000298
+    },
+    {
+      "at_ns": 52040261619800,
+      "frame": 771,
+      "browser_ms": 31168.80000000447
+    },
+    {
+      "at_ns": 52040295136100,
+      "frame": 772,
+      "browser_ms": 31202.10000000149
+    },
+    {
+      "at_ns": 52040330625500,
+      "frame": 773,
+      "browser_ms": 31237.70000000298
+    },
+    {
+      "at_ns": 52040363915800,
+      "frame": 774,
+      "browser_ms": 31271
+    },
+    {
+      "at_ns": 52040400745800,
+      "frame": 775,
+      "browser_ms": 31306.80000000447
+    },
+    {
+      "at_ns": 52040431349900,
+      "frame": 776,
+      "browser_ms": 31338.60000000149
+    },
+    {
+      "at_ns": 52040458826300,
+      "frame": 777,
+      "browser_ms": 31365.40000000596
+    },
+    {
+      "at_ns": 52040493811400,
+      "frame": 778,
+      "browser_ms": 31399.40000000596
+    },
+    {
+      "at_ns": 52040525504200,
+      "frame": 779,
+      "browser_ms": 31432.70000000298
+    },
+    {
+      "at_ns": 52040558175300,
+      "frame": 780,
+      "browser_ms": 31465
+    },
+    {
+      "at_ns": 52040591160300,
+      "frame": 781,
+      "browser_ms": 31497.80000000447
+    },
+    {
+      "at_ns": 52040627471900,
+      "frame": 782,
+      "browser_ms": 31534.80000000447
+    },
+    {
+      "at_ns": 52040663880100,
+      "frame": 783,
+      "browser_ms": 31571.30000000447
+    },
+    {
+      "at_ns": 52040697455800,
+      "frame": 784,
+      "browser_ms": 31604.40000000596
+    },
+    {
+      "at_ns": 52040726308100,
+      "frame": 785,
+      "browser_ms": 31633.5
+    },
+    {
+      "at_ns": 52040758270100,
+      "frame": 786,
+      "browser_ms": 31665.90000000596
+    },
+    {
+      "at_ns": 52040791167000,
+      "frame": 787,
+      "browser_ms": 31697.80000000447
+    },
+    {
+      "at_ns": 52040826059100,
+      "frame": 788,
+      "browser_ms": 31733.70000000298
+    },
+    {
+      "at_ns": 52040857812300,
+      "frame": 789,
+      "browser_ms": 31764.60000000149
+    },
+    {
+      "at_ns": 52040891856300,
+      "frame": 790,
+      "browser_ms": 31799
+    },
+    {
+      "at_ns": 52040920987900,
+      "frame": 791,
+      "browser_ms": 31828.80000000447
+    },
+    {
+      "at_ns": 52040956261400,
+      "frame": 792,
+      "browser_ms": 31863.90000000596
+    },
+    {
+      "at_ns": 52040998250400,
+      "frame": 793,
+      "browser_ms": 31905.30000000447
+    },
+    {
+      "at_ns": 52041031319900,
+      "frame": 794,
+      "browser_ms": 31938.60000000149
+    },
+    {
+      "at_ns": 52041061611300,
+      "frame": 795,
+      "browser_ms": 31969.40000000596
+    },
+    {
+      "at_ns": 52041093858600,
+      "frame": 796,
+      "browser_ms": 32001.60000000149
+    },
+    {
+      "at_ns": 52041126540400,
+      "frame": 797,
+      "browser_ms": 32033.90000000596
+    },
+    {
+      "at_ns": 52041159021800,
+      "frame": 798,
+      "browser_ms": 32065.5
+    },
+    {
+      "at_ns": 52041197283300,
+      "frame": 799,
+      "browser_ms": 32104.30000000447
+    },
+    {
+      "at_ns": 52041226812600,
+      "frame": 800,
+      "browser_ms": 32134.30000000447
+    },
+    {
+      "at_ns": 52041253288900,
+      "frame": 801,
+      "browser_ms": 32161.10000000149
+    },
+    {
+      "at_ns": 52041287382000,
+      "frame": 802,
+      "browser_ms": 32194.40000000596
+    },
+    {
+      "at_ns": 52041333034800,
+      "frame": 803,
+      "browser_ms": 32240.90000000596
+    },
+    {
+      "at_ns": 52041358538500,
+      "frame": 804,
+      "browser_ms": 32265.40000000596
+    },
+    {
+      "at_ns": 52041392552500,
+      "frame": 805,
+      "browser_ms": 32299.5
+    },
+    {
+      "at_ns": 52041429816000,
+      "frame": 806,
+      "browser_ms": 32337.5
+    },
+    {
+      "at_ns": 52041461411200,
+      "frame": 807,
+      "browser_ms": 32369.40000000596
+    },
+    {
+      "at_ns": 52041494059500,
+      "frame": 808,
+      "browser_ms": 32401.80000000447
+    },
+    {
+      "at_ns": 52041525907100,
+      "frame": 809,
+      "browser_ms": 32433.70000000298
+    },
+    {
+      "at_ns": 52041558608700,
+      "frame": 810,
+      "browser_ms": 32465.5
+    },
+    {
+      "at_ns": 52041590261700,
+      "frame": 811,
+      "browser_ms": 32498
+    },
+    {
+      "at_ns": 52041630553400,
+      "frame": 812,
+      "browser_ms": 32538.10000000149
+    },
+    {
+      "at_ns": 52041658647500,
+      "frame": 813,
+      "browser_ms": 32566.30000000447
+    },
+    {
+      "at_ns": 52041691906400,
+      "frame": 814,
+      "browser_ms": 32598.80000000447
+    },
+    {
+      "at_ns": 52041726158100,
+      "frame": 815,
+      "browser_ms": 32633.90000000596
+    },
+    {
+      "at_ns": 52041758584700,
+      "frame": 816,
+      "browser_ms": 32665.90000000596
+    },
+    {
+      "at_ns": 52041792926900,
+      "frame": 817,
+      "browser_ms": 32700.60000000149
+    },
+    {
+      "at_ns": 52041829728700,
+      "frame": 818,
+      "browser_ms": 32737.10000000149
+    },
+    {
+      "at_ns": 52041861827300,
+      "frame": 819,
+      "browser_ms": 32769.60000000149
+    },
+    {
+      "at_ns": 52041886489600,
+      "frame": 820,
+      "browser_ms": 32793.40000000596
+    },
+    {
+      "at_ns": 52041935553600,
+      "frame": 821,
+      "browser_ms": 32842.40000000596
+    },
+    {
+      "at_ns": 52041965118000,
+      "frame": 822,
+      "browser_ms": 32871.10000000149
+    },
+    {
+      "at_ns": 52041991932600,
+      "frame": 823,
+      "browser_ms": 32898.70000000298
+    },
+    {
+      "at_ns": 52042025929100,
+      "frame": 824,
+      "browser_ms": 32932.80000000447
+    },
+    {
+      "at_ns": 52042058434700,
+      "frame": 825,
+      "browser_ms": 32965.40000000596
+    },
+    {
+      "at_ns": 52042092326200,
+      "frame": 826,
+      "browser_ms": 32999.90000000596
+    },
+    {
+      "at_ns": 52042126286000,
+      "frame": 827,
+      "browser_ms": 33033.70000000298
+    },
+    {
+      "at_ns": 52042159680000,
+      "frame": 828,
+      "browser_ms": 33065.90000000596
+    },
+    {
+      "at_ns": 52042191606600,
+      "frame": 829,
+      "browser_ms": 33099
+    },
+    {
+      "at_ns": 52042231586300,
+      "frame": 830,
+      "browser_ms": 33139.10000000149
+    },
+    {
+      "at_ns": 52042265209000,
+      "frame": 831,
+      "browser_ms": 33171.80000000447
+    },
+    {
+      "at_ns": 52042293952100,
+      "frame": 832,
+      "browser_ms": 33201.70000000298
+    },
+    {
+      "at_ns": 52042325318600,
+      "frame": 833,
+      "browser_ms": 33233.20000000298
+    },
+    {
+      "at_ns": 52042360159400,
+      "frame": 834,
+      "browser_ms": 33267.20000000298
+    },
+    {
+      "at_ns": 52042392323000,
+      "frame": 835,
+      "browser_ms": 33299.40000000596
+    },
+    {
+      "at_ns": 52042425891300,
+      "frame": 836,
+      "browser_ms": 33333.70000000298
+    },
+    {
+      "at_ns": 52042461640500,
+      "frame": 837,
+      "browser_ms": 33367.40000000596
+    },
+    {
+      "at_ns": 52042487927100,
+      "frame": 838,
+      "browser_ms": 33395.10000000149
+    },
+    {
+      "at_ns": 52042522478300,
+      "frame": 839,
+      "browser_ms": 33429.70000000298
+    },
+    {
+      "at_ns": 52042565927800,
+      "frame": 840,
+      "browser_ms": 33473.60000000149
+    },
+    {
+      "at_ns": 52042598991500,
+      "frame": 841,
+      "browser_ms": 33505.5
+    },
+    {
+      "at_ns": 52042629991700,
+      "frame": 842,
+      "browser_ms": 33537.80000000447
+    },
+    {
+      "at_ns": 52042662300700,
+      "frame": 843,
+      "browser_ms": 33570.10000000149
+    },
+    {
+      "at_ns": 52042694511000,
+      "frame": 844,
+      "browser_ms": 33601.80000000447
+    },
+    {
+      "at_ns": 52042726148000,
+      "frame": 845,
+      "browser_ms": 33633.5
+    },
+    {
+      "at_ns": 52042758328800,
+      "frame": 846,
+      "browser_ms": 33665.60000000149
+    },
+    {
+      "at_ns": 52042791501800,
+      "frame": 847,
+      "browser_ms": 33699
+    },
+    {
+      "at_ns": 52042826162200,
+      "frame": 848,
+      "browser_ms": 33734.10000000149
+    },
+    {
+      "at_ns": 52042864517100,
+      "frame": 849,
+      "browser_ms": 33771.80000000447
+    },
+    {
+      "at_ns": 52042890979800,
+      "frame": 850,
+      "browser_ms": 33797.5
+    },
+    {
+      "at_ns": 52042927618500,
+      "frame": 851,
+      "browser_ms": 33834.90000000596
+    },
+    {
+      "at_ns": 52042958179200,
+      "frame": 852,
+      "browser_ms": 33865.40000000596
+    },
+    {
+      "at_ns": 52042995073200,
+      "frame": 853,
+      "browser_ms": 33901.20000000298
+    },
+    {
+      "at_ns": 52043029009600,
+      "frame": 854,
+      "browser_ms": 33936.90000000596
+    },
+    {
+      "at_ns": 52043061620800,
+      "frame": 855,
+      "browser_ms": 33969.40000000596
+    },
+    {
+      "at_ns": 52043093149900,
+      "frame": 856,
+      "browser_ms": 34001
+    },
+    {
+      "at_ns": 52043121368000,
+      "frame": 857,
+      "browser_ms": 34029
+    },
+    {
+      "at_ns": 52043153917500,
+      "frame": 858,
+      "browser_ms": 34061.80000000447
+    },
+    {
+      "at_ns": 52043189435800,
+      "frame": 859,
+      "browser_ms": 34097.60000000149
+    },
+    {
+      "at_ns": 52043229984700,
+      "frame": 860,
+      "browser_ms": 34137.40000000596
+    },
+    {
+      "at_ns": 52043258734000,
+      "frame": 861,
+      "browser_ms": 34165.90000000596
+    },
+    {
+      "at_ns": 52043292003700,
+      "frame": 862,
+      "browser_ms": 34199
+    },
+    {
+      "at_ns": 52043327425000,
+      "frame": 863,
+      "browser_ms": 34232.60000000149
+    },
+    {
+      "at_ns": 52043358877700,
+      "frame": 864,
+      "browser_ms": 34266.10000000149
+    },
+    {
+      "at_ns": 52043410957800,
+      "frame": 865,
+      "browser_ms": 34316.20000000298
+    },
+    {
+      "at_ns": 52043521842400,
+      "frame": 866,
+      "browser_ms": 34429.70000000298
+    }
+  ],
+  "commands": [
+    {
+      "at_ns": 52026795681000,
+      "seq": 1,
+      "keys": [
+        "w"
+      ],
+      "frame": 368,
+      "pipe_to_step_ms": 20.14106200000043,
+      "base_command": [
+        0.06,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "at_ns": 52026962982300,
+      "seq": 2,
+      "keys": [],
+      "frame": 373,
+      "pipe_to_step_ms": 10.400317999994968,
+      "base_command": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "at_ns": 52027195822300,
+      "seq": 3,
+      "keys": [
+        "s"
+      ],
+      "frame": 380,
+      "pipe_to_step_ms": 11.436614000004397,
+      "base_command": [
+        -0.06,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "at_ns": 52027395718500,
+      "seq": 4,
+      "keys": [],
+      "frame": 386,
+      "pipe_to_step_ms": 31.469170000001156,
+      "base_command": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "at_ns": 52027595595100,
+      "seq": 5,
+      "keys": [
+        "w"
+      ],
+      "frame": 392,
+      "pipe_to_step_ms": 8.494460999997955,
+      "base_command": [
+        0.06,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "at_ns": 52027795765900,
+      "seq": 6,
+      "keys": [],
+      "frame": 398,
+      "pipe_to_step_ms": 25.269121000000894,
+      "base_command": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "at_ns": 52028029881100,
+      "seq": 7,
+      "keys": [
+        "s"
+      ],
+      "frame": 405,
+      "pipe_to_step_ms": 28.002440000001627,
+      "base_command": [
+        -0.06,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "at_ns": 52028196066400,
+      "seq": 8,
+      "keys": [],
+      "frame": 410,
+      "pipe_to_step_ms": 8.995112999997446,
+      "base_command": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "at_ns": 52028429724500,
+      "seq": 9,
+      "keys": [
+        "w"
+      ],
+      "frame": 417,
+      "pipe_to_step_ms": 10.615942000001155,
+      "base_command": [
+        0.06,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "at_ns": 52028628932000,
+      "seq": 10,
+      "keys": [],
+      "frame": 423,
+      "pipe_to_step_ms": 21.72866600000134,
+      "base_command": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "at_ns": 52028862213600,
+      "seq": 11,
+      "keys": [
+        "s"
+      ],
+      "frame": 430,
+      "pipe_to_step_ms": 31.790272999998592,
+      "base_command": [
+        -0.06,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "at_ns": 52029030427500,
+      "seq": 12,
+      "keys": [],
+      "frame": 435,
+      "pipe_to_step_ms": 2.2413130000060733,
+      "base_command": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "at_ns": 52029263613600,
+      "seq": 13,
+      "keys": [
+        "w"
+      ],
+      "frame": 442,
+      "pipe_to_step_ms": 5.944376999998724,
+      "base_command": [
+        0.06,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "at_ns": 52029462382000,
+      "seq": 14,
+      "keys": [],
+      "frame": 448,
+      "pipe_to_step_ms": 22.714788999998348,
+      "base_command": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "at_ns": 52029698956500,
+      "seq": 15,
+      "keys": [
+        "s"
+      ],
+      "frame": 455,
+      "pipe_to_step_ms": 24.97500700000188,
+      "base_command": [
+        -0.06,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "at_ns": 52029862738600,
+      "seq": 16,
+      "keys": [],
+      "frame": 460,
+      "pipe_to_step_ms": 5.925746999999149,
+      "base_command": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "at_ns": 52030095709000,
+      "seq": 17,
+      "keys": [
+        "w"
+      ],
+      "frame": 467,
+      "pipe_to_step_ms": 6.2482380000048465,
+      "base_command": [
+        0.06,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "at_ns": 52030296024200,
+      "seq": 18,
+      "keys": [],
+      "frame": 473,
+      "pipe_to_step_ms": 20.057930999996643,
+      "base_command": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "at_ns": 52030531024200,
+      "seq": 19,
+      "keys": [
+        "s"
+      ],
+      "frame": 480,
+      "pipe_to_step_ms": 19.726489999996488,
+      "base_command": [
+        -0.06,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "at_ns": 52030729398900,
+      "seq": 20,
+      "keys": [],
+      "frame": 486,
+      "pipe_to_step_ms": 32.97631099999876,
+      "base_command": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "at_ns": 52030963058800,
+      "seq": 21,
+      "keys": [
+        "w"
+      ],
+      "frame": 493,
+      "pipe_to_step_ms": 29.924131000001353,
+      "base_command": [
+        0.06,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "at_ns": 52031130161000,
+      "seq": 22,
+      "keys": [],
+      "frame": 498,
+      "pipe_to_step_ms": 13.991542000006518,
+      "base_command": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "at_ns": 52031363833400,
+      "seq": 23,
+      "keys": [
+        "s"
+      ],
+      "frame": 505,
+      "pipe_to_step_ms": 16.035891000001357,
+      "base_command": [
+        -0.06,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "at_ns": 52031563002000,
+      "seq": 24,
+      "keys": [],
+      "frame": 511,
+      "pipe_to_step_ms": 27.55363600000038,
+      "base_command": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "at_ns": 52031799267800,
+      "seq": 25,
+      "keys": [
+        "w"
+      ],
+      "frame": 518,
+      "pipe_to_step_ms": 33.54838500000312,
+      "base_command": [
+        0.06,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "at_ns": 52031962406400,
+      "seq": 26,
+      "keys": [],
+      "frame": 523,
+      "pipe_to_step_ms": 12.31965299999871,
+      "base_command": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "at_ns": 52032195925300,
+      "seq": 27,
+      "keys": [
+        "s"
+      ],
+      "frame": 530,
+      "pipe_to_step_ms": 23.240084999997634,
+      "base_command": [
+        -0.06,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "at_ns": 52032365244400,
+      "seq": 28,
+      "keys": [],
+      "frame": 535,
+      "pipe_to_step_ms": 8.959664000002476,
+      "base_command": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "at_ns": 52032595544200,
+      "seq": 29,
+      "keys": [
+        "w"
+      ],
+      "frame": 542,
+      "pipe_to_step_ms": 10.552670000002706,
+      "base_command": [
+        0.06,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "at_ns": 52032796677300,
+      "seq": 30,
+      "keys": [],
+      "frame": 548,
+      "pipe_to_step_ms": 27.69210600000349,
+      "base_command": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "at_ns": 52033030013400,
+      "seq": 31,
+      "keys": [
+        "s"
+      ],
+      "frame": 555,
+      "pipe_to_step_ms": 33.70507399999667,
+      "base_command": [
+        -0.06,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "at_ns": 52033195741500,
+      "seq": 32,
+      "keys": [],
+      "frame": 560,
+      "pipe_to_step_ms": 2.4484929999957217,
+      "base_command": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "at_ns": 52033431644300,
+      "seq": 33,
+      "keys": [
+        "w"
+      ],
+      "frame": 567,
+      "pipe_to_step_ms": 6.622704000001534,
+      "base_command": [
+        0.06,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "at_ns": 52033629211900,
+      "seq": 34,
+      "keys": [],
+      "frame": 573,
+      "pipe_to_step_ms": 17.524117999997202,
+      "base_command": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "at_ns": 52033862722000,
+      "seq": 35,
+      "keys": [
+        "s"
+      ],
+      "frame": 580,
+      "pipe_to_step_ms": 16.77864099999482,
+      "base_command": [
+        -0.06,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "at_ns": 52034029444500,
+      "seq": 36,
+      "keys": [],
+      "frame": 585,
+      "pipe_to_step_ms": 2.2909739999974477,
+      "base_command": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "at_ns": 52034262221100,
+      "seq": 37,
+      "keys": [
+        "w"
+      ],
+      "frame": 592,
+      "pipe_to_step_ms": 10.710754999998073,
+      "base_command": [
+        0.06,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "at_ns": 52034462748800,
+      "seq": 38,
+      "keys": [],
+      "frame": 598,
+      "pipe_to_step_ms": 30.771336999997345,
+      "base_command": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "at_ns": 52034695629700,
+      "seq": 39,
+      "keys": [
+        "s"
+      ],
+      "frame": 605,
+      "pipe_to_step_ms": 26.491534000001593,
+      "base_command": [
+        -0.06,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "at_ns": 52034862947400,
+      "seq": 40,
+      "keys": [],
+      "frame": 610,
+      "pipe_to_step_ms": 7.368243000001939,
+      "base_command": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "at_ns": 52035095639100,
+      "seq": 41,
+      "keys": [
+        "w"
+      ],
+      "frame": 617,
+      "pipe_to_step_ms": 8.10264900000135,
+      "base_command": [
+        0.06,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "at_ns": 52035295716900,
+      "seq": 42,
+      "keys": [],
+      "frame": 623,
+      "pipe_to_step_ms": 24.548375999998484,
+      "base_command": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "at_ns": 52035529124400,
+      "seq": 43,
+      "keys": [
+        "s"
+      ],
+      "frame": 630,
+      "pipe_to_step_ms": 28.68566900000502,
+      "base_command": [
+        -0.06,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "at_ns": 52035698003100,
+      "seq": 44,
+      "keys": [],
+      "frame": 635,
+      "pipe_to_step_ms": 7.551708999997686,
+      "base_command": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "at_ns": 52035929254500,
+      "seq": 45,
+      "keys": [
+        "w"
+      ],
+      "frame": 642,
+      "pipe_to_step_ms": 6.6526539999998135,
+      "base_command": [
+        0.06,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "at_ns": 52036128995700,
+      "seq": 46,
+      "keys": [],
+      "frame": 648,
+      "pipe_to_step_ms": 23.123685000001615,
+      "base_command": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "at_ns": 52036362327600,
+      "seq": 47,
+      "keys": [
+        "s"
+      ],
+      "frame": 655,
+      "pipe_to_step_ms": 26.79133099999831,
+      "base_command": [
+        -0.06,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "at_ns": 52036529215200,
+      "seq": 48,
+      "keys": [],
+      "frame": 660,
+      "pipe_to_step_ms": 1.8573900000049548,
+      "base_command": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "at_ns": 52036762551400,
+      "seq": 49,
+      "keys": [
+        "w"
+      ],
+      "frame": 667,
+      "pipe_to_step_ms": 3.170434999994143,
+      "base_command": [
+        0.06,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "at_ns": 52036962047300,
+      "seq": 50,
+      "keys": [],
+      "frame": 673,
+      "pipe_to_step_ms": 24.450956999999107,
+      "base_command": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "at_ns": 52037195574700,
+      "seq": 51,
+      "keys": [
+        "s"
+      ],
+      "frame": 680,
+      "pipe_to_step_ms": 30.972076000004733,
+      "base_command": [
+        -0.06,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "at_ns": 52037362622200,
+      "seq": 52,
+      "keys": [],
+      "frame": 685,
+      "pipe_to_step_ms": 16.292359000004808,
+      "base_command": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "at_ns": 52037597697600,
+      "seq": 53,
+      "keys": [
+        "w"
+      ],
+      "frame": 692,
+      "pipe_to_step_ms": 26.715306999996358,
+      "base_command": [
+        0.06,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "at_ns": 52037795710900,
+      "seq": 54,
+      "keys": [],
+      "frame": 698,
+      "pipe_to_step_ms": 34.01883600000133,
+      "base_command": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "at_ns": 52038029078100,
+      "seq": 55,
+      "keys": [
+        "s"
+      ],
+      "frame": 705,
+      "pipe_to_step_ms": 34.33651999999654,
+      "base_command": [
+        -0.06,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "at_ns": 52038198350000,
+      "seq": 56,
+      "keys": [],
+      "frame": 710,
+      "pipe_to_step_ms": 19.034278000006566,
+      "base_command": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "at_ns": 52038429395300,
+      "seq": 57,
+      "keys": [
+        "w"
+      ],
+      "frame": 717,
+      "pipe_to_step_ms": 18.510378000001992,
+      "base_command": [
+        0.06,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "at_ns": 52038629364600,
+      "seq": 58,
+      "keys": [],
+      "frame": 723,
+      "pipe_to_step_ms": 33.705605999998056,
+      "base_command": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "at_ns": 52038862246200,
+      "seq": 59,
+      "keys": [
+        "s"
+      ],
+      "frame": 730,
+      "pipe_to_step_ms": 32.96931499999545,
+      "base_command": [
+        -0.06,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "at_ns": 52039029716500,
+      "seq": 60,
+      "keys": [],
+      "frame": 735,
+      "pipe_to_step_ms": 16.955692999999883,
+      "base_command": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "at_ns": 52039262481000,
+      "seq": 61,
+      "keys": [
+        "w"
+      ],
+      "frame": 742,
+      "pipe_to_step_ms": 19.511872000002484,
+      "base_command": [
+        0.06,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "at_ns": 52039462099100,
+      "seq": 62,
+      "keys": [],
+      "frame": 748,
+      "pipe_to_step_ms": 34.12250799999583,
+      "base_command": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "at_ns": 52039695552200,
+      "seq": 63,
+      "keys": [
+        "s"
+      ],
+      "frame": 755,
+      "pipe_to_step_ms": 32.383183000000315,
+      "base_command": [
+        -0.06,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "at_ns": 52039863183300,
+      "seq": 64,
+      "keys": [],
+      "frame": 760,
+      "pipe_to_step_ms": 13.486776000000589,
+      "base_command": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "at_ns": 52040098159400,
+      "seq": 65,
+      "keys": [
+        "w"
+      ],
+      "frame": 767,
+      "pipe_to_step_ms": 12.38418600000557,
+      "base_command": [
+        0.06,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "at_ns": 52040296680900,
+      "seq": 66,
+      "keys": [],
+      "frame": 773,
+      "pipe_to_step_ms": 29.763785000000098,
+      "base_command": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "at_ns": 52040529431100,
+      "seq": 67,
+      "keys": [
+        "s"
+      ],
+      "frame": 780,
+      "pipe_to_step_ms": 30.007518000005007,
+      "base_command": [
+        -0.06,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "at_ns": 52040697975900,
+      "seq": 68,
+      "keys": [],
+      "frame": 785,
+      "pipe_to_step_ms": 5.5152440000014735,
+      "base_command": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "at_ns": 52040929116400,
+      "seq": 69,
+      "keys": [
+        "w"
+      ],
+      "frame": 792,
+      "pipe_to_step_ms": 4.193227999998328,
+      "base_command": [
+        0.06,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "at_ns": 52041129631500,
+      "seq": 70,
+      "keys": [],
+      "frame": 798,
+      "pipe_to_step_ms": 23.899770999996406,
+      "base_command": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "at_ns": 52041362351100,
+      "seq": 71,
+      "keys": [
+        "s"
+      ],
+      "frame": 805,
+      "pipe_to_step_ms": 25.88781899999759,
+      "base_command": [
+        -0.06,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "at_ns": 52041529091900,
+      "seq": 72,
+      "keys": [],
+      "frame": 810,
+      "pipe_to_step_ms": 8.25365600000083,
+      "base_command": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "at_ns": 52041762135400,
+      "seq": 73,
+      "keys": [
+        "w"
+      ],
+      "frame": 817,
+      "pipe_to_step_ms": 6.263117999999679,
+      "base_command": [
+        0.06,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "at_ns": 52041964357400,
+      "seq": 74,
+      "keys": [],
+      "frame": 823,
+      "pipe_to_step_ms": 22.31975299999789,
+      "base_command": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "at_ns": 52042195927100,
+      "seq": 75,
+      "keys": [
+        "s"
+      ],
+      "frame": 830,
+      "pipe_to_step_ms": 31.19279899999583,
+      "base_command": [
+        -0.06,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "at_ns": 52042363579700,
+      "seq": 76,
+      "keys": [],
+      "frame": 835,
+      "pipe_to_step_ms": 7.382098999997311,
+      "base_command": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "at_ns": 52042598366500,
+      "seq": 77,
+      "keys": [
+        "w"
+      ],
+      "frame": 842,
+      "pipe_to_step_ms": 7.734473999995828,
+      "base_command": [
+        0.06,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "at_ns": 52042796988400,
+      "seq": 78,
+      "keys": [],
+      "frame": 848,
+      "pipe_to_step_ms": 23.965625999998963,
+      "base_command": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "at_ns": 52043029929600,
+      "seq": 79,
+      "keys": [
+        "s"
+      ],
+      "frame": 855,
+      "pipe_to_step_ms": 29.044382000002145,
+      "base_command": [
+        -0.06,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "at_ns": 52043196139100,
+      "seq": 80,
+      "keys": [],
+      "frame": 860,
+      "pipe_to_step_ms": 4.942307999996842,
+      "base_command": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "browser_errors": [],
+  "final_state": {
+    "phase": "ready",
+    "frame": 869,
+    "scene_mode": "grasp",
+    "cube_side_m": 0.03,
+    "sim_time": 29.46700000001303,
+    "recording_seconds": 0.0,
+    "controller": null,
+    "base_command": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "base_velocity": [
+      3.2302606892493227e-10,
+      3.617685511221414e-10,
+      -1.3961508011885855e-05
+    ],
+    "arm_degrees": [
+      0.0005792759934208768,
+      41.40667411671675,
+      12.711748532309402,
+      21.495293807133702,
+      -0.007594899491954587,
+      34.373427787749726
+    ],
+    "last_stop": "focus",
+    "lease_stop_ms": null,
+    "render_frame": 869,
+    "preview_publications": 870,
+    "capture": null,
+    "error": null,
+    "camera": {
+      "pivot": [
+        0.22159455681830847,
+        4.7492415394379794e-07,
+        0.014639844164848217
+      ],
+      "yaw_deg": 0.0,
+      "pitch_deg": 0.0
+    },
+    "applied_input": {
+      "seq": 80,
+      "keys": [],
+      "frame": 860,
+      "pipe_to_step_ms": 4.942307999996842,
+      "base_command": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "no_recording": true,
+  "release_ack_ms": 2.8138,
+  "edge_version": "159.0.4402.55",
+  "status": "passed",
+  "wsl_process_returncode": 0,
+  "server_thread_exited": true,
+  "isolated_runtime_removed": true
+}

@@ -37,11 +37,34 @@ def valid_axes(values, count):
             and all(type(value) in (int, float) and -1.0 <= value <= 1.0 for value in values))
 
 
+class _NoPreview:
+    """No renderer, server, Rerun import or history for a native consumer."""
+
+    def camera_state(self):
+        return {}
+
+    def publish(self, sim, frame):
+        pass
+
+    def reset_camera(self):
+        pass
+
+    def drag(self, sim, *delta):
+        pass
+
+    def orbit(self, *delta):
+        pass
+
+    def close(self):
+        pass
+
+
 class LiveSession:
     """All simulation, input and capture transitions run on the calling thread."""
 
-    def __init__(self, output, grpc_port, trace=False, *, mode='grasp'):
-        from .live_view import LiveView
+    def __init__(self, output, grpc_port=None, trace=False, *, mode='grasp', preview=True):
+        if preview:
+            from .live_view import LiveView
 
         self.output = Path(output).resolve(strict=True)
         if not self.output.is_dir():
@@ -73,7 +96,7 @@ class LiveSession:
         self.applied_input = None
         self.view = None
         self.reset()
-        self.view = LiveView(self.sim, grpc_port)
+        self.view = LiveView(self.sim, grpc_port) if preview else _NoPreview()
         self.publish()
 
     def state(self):
@@ -313,7 +336,7 @@ class LiveSession:
             raise ValueError('Unknown live-session action')
         return {}
 
-    def tick(self):
+    def tick(self, *, command=None, on_snapshot=None):
         if self.phase == 'paused':
             return
         now = time.monotonic()
@@ -323,7 +346,7 @@ class LiveSession:
             self.stop_motion('expired_input')
         self.input_deadline = None
         self.keyboard.recent = {key: now for key in self.keys - {'r', 'f', 'shift'}}
-        if self.gamepad is None:
+        if command is None and self.gamepad is None:
             command = self.keyboard.get_action()
             # Upstream adds one degree per tick. Scale the increment, never the pose.
             fine = .33 if 'shift' in self.keys else 1.
@@ -335,7 +358,7 @@ class LiveSession:
             if command[6] and command[7]:
                 command[6] /= 2 ** .5
                 command[7] /= 2 ** .5
-        else:
+        elif command is None:
             *arm, forward, left, yaw = self.gamepad
             command = [
                 current + rate * GAMEPAD_ARM_RATE * PERIOD
@@ -351,7 +374,15 @@ class LiveSession:
         before = round(self.step_index / 30 / self.sim.model.opt.timestep)
         self.step_index += 1
         after = round(self.step_index / 30 / self.sim.model.opt.timestep)
-        self.sim.step((after - before) * self.sim.model.opt.timestep)
+        if on_snapshot is None:
+            self.sim.step((after - before) * self.sim.model.opt.timestep)
+        else:
+            # Same cumulative millisecond boundaries and held action as V28.
+            middle = round((self.step_index - .5) / 30 / self.sim.model.opt.timestep)
+            self.sim.step((middle - before) * self.sim.model.opt.timestep)
+            on_snapshot(self)
+            self.sim.step((after - middle) * self.sim.model.opt.timestep)
+            on_snapshot(self)
         if any(self.camera_input):
             self.view.orbit(*self.camera_input, PERIOD)
         self.frame += 1

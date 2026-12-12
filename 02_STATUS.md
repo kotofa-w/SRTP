@@ -1,6 +1,15 @@
 # 当前状态
 
-更新日期：2026-12-12（Asia/Hong_Kong）
+更新日期：2026-12-13（Asia/Hong_Kong）
+
+## 2026-12-13 Windows 原生预览原型
+
+- 分支 `codex/desktop-preview`，基线 `fd13db7`。日常采集保留 V28。[复现命令](docs/LEKIWI_NEXT_STEPS.md#复现原生预览) · [无反射推物](evidence/lekiwi/desktop-push.png) · [夹持](evidence/lekiwi/desktop-grasp.png)
+- **用户接受 60 FPS。启动时的长帧已消除，运行中的偶发停顿仍超过 100 ms。** 创建模型绘制资源前先建立 WGL 交换链，增加长帧渲染线程 CPU 计时。不改变阴影、不启用反射、不修改 250 ms 续控保护。WSL 三项回归通过，180 个控制周期的状态、接触、动作和记录时间戳一致。
+- 保留版本在 RTX 5060 Laptop 上以 1590×1020 隐藏窗口测试，CPU 和 GPU 调度低于正常，10 秒预热后各测三轮 180 秒。统计不同姿态的成功缓冲交换，未测显示器实显。
+- [本地回放](evidence/lekiwi/desktop-local-swap-1213.json)三轮 59.91、60.00、60.00 次/秒，最高 P95 20.12 ms，最长 307.13 ms。[WSL 实时](evidence/lekiwi/desktop-live-swap-1213.json)三轮 59.99、59.94、60.00 次/秒，最高 P95 19.95 ms，最长 213.42 ms。两组各有一次超限，均集中于 mjr_render。第二种网格提交方案和旧报告见[历史](03_HISTORY.md)。
+- 夹持场景各 40 次 W/S 交替。[原生](evidence/lekiwi/desktop-native-input-swap-1213.json)命令回执与对应交换 P95 为 32.63、35.51 ms，[V28](evidence/lekiwi/desktop-v28-input-final-1213.json)命令回报与时间线通知 P95 为 38.77、71.40 ms。两端均已释放控制，画面指标的测量终点不同。
+- 后续如继续排查，先用渲染线程 CPU 采样定位长帧内的函数热点，并对照同一时间的驱动事件。未经证实不认定为驱动编译或调度问题，不再重复测试阴影。
 
 ## 2026-12-12 V28 实时预览
 

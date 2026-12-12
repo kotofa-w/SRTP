@@ -1,0 +1,38 @@
+{
+  "renderer": "NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2",
+  "gl": "4.6.0 NVIDIA 617.14",
+  "screen_hz": 180.0,
+  "scale": 1.5,
+  "swap_interval": 1,
+  "mode": "grasp",
+  "live": true,
+  "mujoco": "3.3.6",
+  "reflections": false,
+  "assets": 33,
+  "shadow_size": 1024,
+  "samples": 0,
+  "gpu_priority": "idle",
+  "presentation": "hidden FBO + WGL SwapBuffers, no display",
+  "pixels": [
+    1590,
+    1020
+  ],
+  "seconds": 24.160402300003625,
+  "exit_reason": "exception",
+  "complete": false,
+  "system_gpu_percent_mean": 12.1,
+  "total": {
+    "swaps": 1411,
+    "distinct": 1411,
+    "hz": 58.401,
+    "skipped": 27,
+    "p95_ms": 18.43,
+    "max_ms": 308.862
+  },
+  "cpu_percent_mean": 28.1,
+  "peak_rss": 540078080,
+  "received_pose_hz": 61.15,
+  "max_receive_gap_ms": 905.815,
+  "error": "{'type': 'reply', 'id': '69', 'ok': False, 'error': 'Acquire control before sending input', 'state': {'phase': 'ready', 'frame': 768, 'scene_mode': 'grasp', 'cube_side_m': 0.03, 'sim_time': 26.100000000008915, 'recording_seconds': 0.0, 'controller': None, 'base_command': [0.0, 0.0, 0.0], 'base_velocity': [4.107887690729713e-06, 9.54091095708221e-08, 3.983708563473157e-05], 'arm_degrees': [0.0005512470198224295, 41.39981017565824, 12.70997816446526, 21.495288057403513, -0.007594146931122851, 34.37342798328374], 'last_stop': 'lease', 'lease_stop_ms': 263.38, 'render_frame': 768, 'preview_publications': 769, 'capture': None, 'error': None, 'camera': {}}, 'generation': 0}",
+  "segments": []
+}

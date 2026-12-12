@@ -1,10 +1,10 @@
 # 文件索引
 
-盘点日期：2026-12-02（Asia/Hong_Kong），2026-12-12 增量更新。
-根目录：D:/Agent/Chatgpt/SRTP；Git 分支 `main`；版本以 `git rev-parse HEAD` 为准。
+盘点日期：2026-12-02（Asia/Hong_Kong），2026-12-13 增量更新。
+根目录：D:/Agent/Chatgpt/SRTP；Git 分支 `codex/desktop-preview`；版本以 `git rev-parse HEAD` 为准。
 
-排除可再生的 __pycache__、pyc、egg-info 和 .venv，以及 CLI 隔离运行包 work/studio-zh-supervision/repair/runtime/、原始任务会话日志 work/antigravity-runs/、独立 Studio 上游源码与构建目录 work/studio-native-zh/ 和实验台查看器缓存 work/experiment-desk-runtime/。不扫描 WSL 外部源码、运行数据和模型目录。
-本项目范围共 405 个文件，以下为路径清单。
+排除可再生的 __pycache__、pyc、egg-info 和 .venv，以及 CLI 隔离运行包 work/studio-zh-supervision/repair/runtime/、原始任务会话日志 work/antigravity-runs/、独立 Studio 上游源码与构建目录 work/studio-native-zh/、实验台查看器缓存 work/experiment-desk-runtime/ 和隔离预览运行目录 work/desktop/。不扫描 WSL 外部源码、运行数据和模型目录。
+本项目范围共 429 个文件，以下为路径清单。
 
 此索引面向本机工作区，也列出本地阶段产物。私有仓库实际检出的文件范围以 `git ls-files` 为准。
 
@@ -73,6 +73,28 @@
 | 03_HISTORY.md | .md |
 | 04_FILE_INDEX.md | .md |
 | AGENTS.md | .md |
+| evidence/lekiwi/desktop-grasp.png | .png |
+| evidence/lekiwi/desktop-live-1213.json | .json |
+| evidence/lekiwi/desktop-live-batch-1213.json | .json |
+| evidence/lekiwi/desktop-live-final-1213.json | .json |
+| evidence/lekiwi/desktop-live-swap-1213.json | .json |
+| evidence/lekiwi/desktop-live.json | .json |
+| evidence/lekiwi/desktop-local-1213.json | .json |
+| evidence/lekiwi/desktop-local-batch-1213.json | .json |
+| evidence/lekiwi/desktop-local-final-1213.json | .json |
+| evidence/lekiwi/desktop-local-swap-1213.json | .json |
+| evidence/lekiwi/desktop-local.json | .json |
+| evidence/lekiwi/desktop-native-input-1213.json | .json |
+| evidence/lekiwi/desktop-native-input-batch-1213.json | .json |
+| evidence/lekiwi/desktop-native-input-final-1213.json | .json |
+| evidence/lekiwi/desktop-native-input-swap-1213.json | .json |
+| evidence/lekiwi/desktop-native-input.json | .json |
+| evidence/lekiwi/desktop-push.png | .png |
+| evidence/lekiwi/desktop-qt-timer-1213.json | .json |
+| evidence/lekiwi/desktop-v28-input-final-1213.json | .json |
+| evidence/lekiwi/desktop-v28-input.json | .json |
+| extension/srtp_lekiwi/desktop_source.py | .py |
+| extension/tests/test_desktop_source.py | .py |
 | HANDOVER.md | .md |
 | MUJOCO_LOG.TXT | .TXT |
 | README.md | .md |
@@ -343,6 +365,7 @@
 | patches/mujoco-studio-native-4.0.1-zh/SrtpStudioZh.ttf | .ttf |
 | patches/mujoco-studio-native-4.0.1-zh/studio-zh.patch | .patch |
 | scripts/antigravity-runtime.json | .json |
+| scripts/benchmark-v28-input.py | .py |
 | scripts/check-experiment-desk-latency.cjs | .cjs |
 | scripts/check-experiment-desk-live.cjs | .cjs |
 | scripts/check-experiment-desk-review.cjs | .cjs |
@@ -353,6 +376,8 @@
 | scripts/check-lekiwi-trial.py | .py |
 | scripts/check-ros2-communication.sh | .sh |
 | scripts/collect-lekiwi-evidence.py | .py |
+| scripts/desktop_preview.py | .py |
+| scripts/desktop_stream.py | .py |
 | scripts/experiment-desk-live.js | .js |
 | scripts/experiment-desk-preview.html | .html |
 | scripts/experiment-desk-review.js | .js |

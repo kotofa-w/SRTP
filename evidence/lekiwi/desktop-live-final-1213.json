@@ -1,0 +1,189 @@
+{
+  "renderer": "NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2",
+  "gl": "4.6.0 NVIDIA 617.14",
+  "screen_hz": 180.0,
+  "scale": 1.5,
+  "swap_interval": 1,
+  "mode": "push",
+  "live": true,
+  "mujoco": "3.3.6",
+  "reflections": false,
+  "assets": 33,
+  "shadow_size": 1024,
+  "samples": 0,
+  "gpu_priority": "below_normal",
+  "presentation": "hidden FBO + WGL SwapBuffers, no display",
+  "pixels": [
+    1590,
+    1020
+  ],
+  "seconds": 550.0038430999994,
+  "exit_reason": "duration",
+  "complete": true,
+  "system_gpu_percent_mean": 5.6,
+  "total": {
+    "swaps": 32982,
+    "distinct": 32982,
+    "hz": 59.967,
+    "skipped": 18,
+    "p95_ms": 19.528,
+    "max_ms": 227.251
+  },
+  "cpu_percent_mean": 13.5,
+  "peak_rss": 535228416,
+  "received_pose_hz": 60.0,
+  "max_receive_gap_ms": 18.822,
+  "segments": [
+    {
+      "round": 1,
+      "motion": "base",
+      "swaps": 3600,
+      "distinct": 3600,
+      "hz": 60.0,
+      "skipped": 0,
+      "p95_ms": 19.913,
+      "max_ms": 22.486
+    },
+    {
+      "round": 1,
+      "motion": "arm",
+      "swaps": 3589,
+      "distinct": 3589,
+      "hz": 59.817,
+      "skipped": 11,
+      "p95_ms": 18.594,
+      "max_ms": 227.251
+    },
+    {
+      "round": 1,
+      "motion": "orbit",
+      "swaps": 3600,
+      "distinct": 3600,
+      "hz": 60.0,
+      "skipped": 0,
+      "p95_ms": 18.272,
+      "max_ms": 22.885
+    },
+    {
+      "round": 2,
+      "motion": "base",
+      "swaps": 3600,
+      "distinct": 3600,
+      "hz": 60.0,
+      "skipped": 0,
+      "p95_ms": 19.605,
+      "max_ms": 21.32
+    },
+    {
+      "round": 2,
+      "motion": "arm",
+      "swaps": 3600,
+      "distinct": 3600,
+      "hz": 60.0,
+      "skipped": 0,
+      "p95_ms": 20.401,
+      "max_ms": 23.173
+    },
+    {
+      "round": 2,
+      "motion": "orbit",
+      "swaps": 3600,
+      "distinct": 3600,
+      "hz": 60.0,
+      "skipped": 0,
+      "p95_ms": 20.412,
+      "max_ms": 22.95
+    },
+    {
+      "round": 3,
+      "motion": "base",
+      "swaps": 3600,
+      "distinct": 3600,
+      "hz": 60.0,
+      "skipped": 0,
+      "p95_ms": 20.926,
+      "max_ms": 23.258
+    },
+    {
+      "round": 3,
+      "motion": "arm",
+      "swaps": 3600,
+      "distinct": 3600,
+      "hz": 60.0,
+      "skipped": 0,
+      "p95_ms": 18.141,
+      "max_ms": 23.697
+    },
+    {
+      "round": 3,
+      "motion": "orbit",
+      "swaps": 3600,
+      "distinct": 3600,
+      "hz": 60.0,
+      "skipped": 0,
+      "p95_ms": 19.221,
+      "max_ms": 21.039
+    }
+  ],
+  "long_gaps": [
+    {
+      "at": 0.1509,
+      "gap_ms": 139.014,
+      "phase_max_ms": {
+        "event_loop": 1.551,
+        "select_buffer": 0.015,
+        "update_scene": 0.166,
+        "render": 131.157,
+        "copy": 0.025,
+        "flush": 0.114,
+        "draw_submit": 131.505,
+        "fence_poll": 0.029,
+        "gpu_ready_after_submit": 1.614,
+        "swap": 0.031
+      }
+    },
+    {
+      "at": 125.8297,
+      "gap_ms": 227.251,
+      "phase_max_ms": {
+        "event_loop": 1.654,
+        "select_buffer": 0.028,
+        "update_scene": 0.236,
+        "render": 211.221,
+        "copy": 0.019,
+        "flush": 0.181,
+        "draw_submit": 211.716,
+        "fence_poll": 0.032,
+        "gpu_ready_after_submit": 1.13,
+        "swap": 0.04
+      }
+    }
+  ],
+  "rounds": [
+    {
+      "swaps": 10789,
+      "distinct": 10789,
+      "hz": 59.939,
+      "skipped": 11,
+      "p95_ms": 19.005,
+      "max_ms": 227.251
+    },
+    {
+      "swaps": 10800,
+      "distinct": 10800,
+      "hz": 60.0,
+      "skipped": 0,
+      "p95_ms": 20.11,
+      "max_ms": 23.173
+    },
+    {
+      "swaps": 10800,
+      "distinct": 10800,
+      "hz": 60.0,
+      "skipped": 0,
+      "p95_ms": 18.969,
+      "max_ms": 23.697
+    }
+  ],
+  "passed": false
+}

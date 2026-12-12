@@ -2,7 +2,33 @@
 
 ## Windows 独立客户端方案
 
-2026-12-12 · 设计稿，尚未实施。以 [V28 源码](https://github.com/kotofa-w/SRTP/commit/5885d6a5cd5bca8e6b36e3ebcceb27ce801f68f0) 和[性能对照](../evidence/lekiwi/v28-preview.json)为基线。网页版保留独立入口，桌面原型在 `codex/desktop-preview` 分支开发。通过性能和兼容性验收后再决定是否替换日常入口。
+2026-12-13 · 已实现首轮预览原型。[当前验收结果](../02_STATUS.md)记录适用范围。以 [V28 源码](https://github.com/kotofa-w/SRTP/commit/5885d6a5cd5bca8e6b36e3ebcceb27ce801f68f0) 和[性能对照](../evidence/lekiwi/v28-preview.json)为基线。网页版保留独立入口，桌面原型在 `codex/desktop-preview` 分支开发。通过性能和兼容性验收后再决定是否替换日常入口。
+
+### 复现原生预览
+
+在项目根目录用 PowerShell 运行。沿用 WSL Ubuntu-24.04 的 `~/projects/lekiwi/.venv`，Windows 使用 Python 3.13。已有虚拟环境时跳过前两行。每次运行都在 `work/desktop/` 下新建临时目录，退出后清除模型和姿态副本。离线播放也要先由 WSL 生成姿态。
+
+```powershell
+python -m venv work/desktop/.venv
+work/desktop/.venv/Scripts/python.exe -m pip install mujoco==3.3.6 PySide6-Essentials==6.12.1 psutil==7.2.2
+$python = 'work/desktop/.venv/Scripts/python.exe'
+& $python -B scripts/desktop_preview.py --hidden --live --mode grasp --seconds 8 --snapshot work/desktop/grasp.png
+& $python -B scripts/desktop_preview.py --hidden --benchmark --report work/desktop/local.json
+& $python -B scripts/desktop_preview.py --hidden --live --benchmark --report work/desktop/live.json
+& $python -B scripts/desktop_preview.py --input-test --report work/desktop/native-input.json
+python -B scripts/benchmark-v28-input.py --output work/desktop/v28-input.json
+wsl.exe -d Ubuntu-24.04 --exec bash -c 'export PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$PWD/extension:$HOME/projects/lekiwi/packages/lekiwi_teleoperate"; "$HOME/projects/lekiwi/.venv/bin/python" -m unittest discover -v -s extension/tests -p test_desktop_source.py'
+```
+
+隐藏模式将测试进程的 CPU 和 GPU 调度优先级设为低于正常，不改变其他程序或系统的调度设置。隐藏窗口默认帧缓冲可能读出黑屏，因此先在同尺寸离屏缓冲绘制并校验首帧，再复制到隐藏窗口，通过单个 OpenGL 同步对象检查 GPU 是否完成，统计成功的 WGL 交换。等待期间 Qt 仍能处理按键和续控事件。输入测试中画面停滞超过 250 ms 会停止控制，WSL 仍保留独立的 250 ms 超时停轮。报告中的 CPU 和内存仅覆盖 Windows 预览进程，GPU 是整卡占用。交换间隔按不同姿态序号计算，`complete` 表示时长及轮数完整，`passed` 表示三轮均达到下文的交换指标。隐藏模式无法确认显示器实显或前台窗口的流畅度。
+
+创建模型绘制资源前，窗口清空并交换三次空缓冲。这部分时间记录在 `context_setup_ms`，不产生姿态样本。原有 10 秒预热和各轮计时保持不变。
+
+若有停顿，先查看 `long_gaps`。其中 `at` 是从开始播放起的秒数，前 10 秒为预热。`phase_max_ms` 记录该间隔内各步骤单次最长用时，`draw_submit` 已包括场景更新、渲染、复制和提交，不能把各项相加。渲染调用超过 50 ms 时另记 `render_thread_cpu`，用于区分线程计算与等待，Windows 的 CPU 计时粒度使它可能略大于墙钟耗时。实时报告还给出接收频率和最长接收间隔。
+
+需要手动查看时，运行 `& $python -B scripts/desktop_preview.py --live`。默认推物，夹持加 `--mode grasp`。中键拖动环绕，滚轮缩放，Home 恢复视角，Esc 退出。自动运动只用于预览，录制仍用 V28。地面反射关闭，保留阴影。[推物](../evidence/lekiwi/desktop-push.png) · [夹持](../evidence/lekiwi/desktop-grasp.png)
+
+延迟对照复用同一组 40 次 W/S 交替按键，夹持场景，预热 10 秒。网页脚本使用装有 Playwright 的系统 Python、本机 Edge 及已有 V28 查看器缓存，隔离解压 `fd13db7`。两端都用 Windows 单调时钟，从派发按键计时。网页测到整周期命令回报和查看器时间线通知，原生测到首个受影响的半周期回执和对应的缓冲区交换。两者的终点不同，不能据此推算显示器端到端延迟。
 
 ### 先验证原生视口
 
@@ -17,7 +43,7 @@ V28 网页时间线约 30 次/秒。隔离试验每秒发布约 60 个姿态时�
 
 - 在同机同尺寸下分别测试本地序列与 WSL 实时源。记录显卡、刷新率、分辨率、缩放及垂直同步。预热 10 秒，连续运动、移臂和环绕各 60 秒，重复三轮。按窗口交换与姿态序号统计，剔除重复姿态，另列掉帧、最长停顿、CPU、GPU 和内存。能用 PresentMon 时核对系统呈现事件，缺少实显数据时明确标注。
 - 目标为每轮平均每秒至少 58 个不同运动样本完成交换，帧间隔 P95 ≤ 22 ms，无超过 100 ms 的停顿。控制与记录维持 30 Hz。用同一脚本复测 V28 和原型，分别量按键到命令、按键到首个对应画面，使用同一 Windows 时钟，避免跨系统时钟相减。输入延迟 P95 应不劣于同条件 V28。
-- 本地序列未达标时先查上下文、驱动、阴影和抗锯齿。仅实时源未达标时分段测物理推进、传输、解包与绘制排队。出现控制退化或轨迹差异时保留 V28，先修复再扩展。首轮输出对照数据、运行截图、可复现入口和是否继续的结论。
+- 用户已接受当前帧率，保留阴影设置。超过 100 ms 的绘制停顿按上述分段计时排查。仅实时源未达标时分段测物理推进、传输、解包与绘制排队。出现控制退化或轨迹差异时保留 V28，先修复再扩展。首轮输出对照数据、运行截图、可复现入口和是否继续的结论。
 
 ### 通过首轮后
 

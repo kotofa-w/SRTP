@@ -27,10 +27,10 @@ const timeoutMessages = {
   open:'仿真启动确认超时。',
 };
 // Matched to the local keyboard controller; only these keys are forwarded.
-const allowedKeys = new Set('w a s d z x g t y h u j i k o l p ;'.split(' '));
+const allowedKeys = new Set('w a s d z x g t y h u j i k o l p ; shift'.split(' '));
 // Positive model angles lower these three joints in the pushing pose.
 const keyAliases = {
-  KeyQ:'z',KeyE:'x',ArrowLeft:'g',ArrowRight:'t',
+  Semicolon:';',KeyQ:'z',KeyE:'x',ArrowLeft:'g',ArrowRight:'t',
   ArrowUp:'h',ArrowDown:'y',KeyY:'h',KeyH:'y',KeyU:'j',KeyJ:'u',KeyI:'k',KeyK:'i',
 };
 const pageScrollKeys = new Set(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','PageUp','PageDown','Home','End',' ']);
@@ -86,12 +86,15 @@ function render(){
   if(progress && get('live-progress').textContent!==progress) get('live-progress').textContent=progress;
   for(const control of get('live-primary').children) control.hidden=control.id!==main;
   get('live-open').disabled=changing || Boolean(active());
-  get('live-close').disabled=changing || !active() || phase==='saving';
-  get('live-recovery').hidden=!active();
+  get('live-tools').hidden=!active() || hasRecording || Boolean(waitingForSave);
+  get('live-close').disabled=changing || !active() || hasRecording || waitingForSave || phase==='saving';
+  get('live-continue').hidden=!hasPrevious || hasRecording || Boolean(waitingForSave) || Boolean(progress);
   get('live-acquire').disabled=changing || !active() || !previewReady || armed || paused || phase==='saving' || Boolean(state.controller && state.controller!==owner);
   get('live-preview-reconnect').hidden=!canReconnectViewer();
   const sceneButton=get('live-scene');
-  const sceneLabel=`${sceneNames[sceneMode]} → ${sceneNames[otherScene[sceneMode]]}`;
+  const sceneName=get('live-scene-name');
+  if(sceneName.textContent!==sceneNames[sceneMode]) sceneName.textContent=sceneNames[sceneMode];
+  const sceneLabel='切换到'+sceneNames[otherScene[sceneMode]];
   if(sceneButton.textContent!==sceneLabel) sceneButton.textContent=sceneLabel;
   sceneButton.disabled=Boolean(!online || changing || session?.capture_pending ||
     (active() && phase!=='ready') || (state.controller && state.controller!==owner));
@@ -229,7 +232,7 @@ function accept(data){
   if(latest && latest.id!==saved?.id){
     savedCount=captures.length;
     addSaved(latest,captureSession);
-    if(saveFailed) message('本段已保存，可复位录下一段。');
+    if(saveFailed) message('本段已保存。可复位录下一段，或从当前位置续录。');
     saveFailed=false;
   }
   if(armed && (state.controller!==owner || !active())) release('控制已释放，请手动重新取得控制');
@@ -341,7 +344,7 @@ async function action(name,extra={}){
     }else if(name==='stop_recording'){
       if(session?.capture_pending || !session?.record_id) throw new Error('尚未收到保存回执。');
       saveFailed=false;
-      message('本段已保存，可复位录下一段。');
+      message('本段已保存。可复位录下一段，或从当前位置续录。');
     }else if(name==='close'){
       message('仿真已关闭，已保存的回合可继续审核。');
     }else if(name==='set_scene'){
@@ -497,7 +500,7 @@ function updatePad(){
   if(!pad.buttons[4].pressed){
     if(padMode || cameraChanged) pushPad(null);
     padReady=centered;padMode=null;padCentered=false;
-    report(`${name} · ${padReady ? '右杆看视角 · LB 使能运动' : '请将运动键归中再按住 LB'}`);
+    report(`${name} · ${padReady ? '右杆看视角 · LB 使能 · X 微调' : '请将运动键归中再按住 LB'}`);
     return;
   }
   if(!padReady){
@@ -520,8 +523,9 @@ function updatePad(){
   }
   padCentered=true;
   const command=mode==='arm' ? [-lx,ly,elbow,pitch,-turn,rt-lt,0,0,0] : [0,0,0,0,0,0,-ly,-lx,turn];
-  pushPad(command.map(value=>Number(value.toFixed(2))));
-  report(`${name} · ${mode==='arm' ? '机械臂' : '底盘'} · LB 使能中`);
+  const fine=pad.buttons[2].pressed;
+  pushPad(command.map(value=>Number((value*(fine ? .33 : 1)).toFixed(2))));
+  report(`${name} · ${mode==='arm' ? '机械臂' : '底盘'} · ${fine ? '微调' : 'LB 使能中'}`);
 }
 window.addEventListener('keydown',event=>{
   if(armed && pageScrollKeys.has(event.key) && !event.altKey && !event.ctrlKey && !event.metaKey){
@@ -545,7 +549,7 @@ zone.addEventListener('keydown',event=>{
   if(padMode) updatePad();
   if(!armed || padMode) return;
   event.preventDefault();
-  held.set(event.code || key,{key,label:event.key.toUpperCase()});
+  held.set(event.code || key,{key,label:key==='shift' ? '微调' : event.code==='Semicolon' ? ';' : event.key.toUpperCase()});
   if(keys.has(key)) return;
   keys.add(key);
   pushKeys();
@@ -612,4 +616,4 @@ setInterval(()=>{
   heartbeat(true);
 },100);
 render();poll();
-setInterval(updatePad,33);
+setInterval(updatePad,16);

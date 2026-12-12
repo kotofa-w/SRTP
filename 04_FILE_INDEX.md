@@ -1,10 +1,10 @@
 # 文件索引
 
-盘点日期：2026-12-02（Asia/Hong_Kong），2026-12-08 增量更新。
+盘点日期：2026-12-02（Asia/Hong_Kong），2026-12-12 增量更新。
 根目录：D:/Agent/Chatgpt/SRTP；Git 分支 `main`；版本以 `git rev-parse HEAD` 为准。
 
 排除可再生的 __pycache__、pyc、egg-info 和 .venv，以及 CLI 隔离运行包 work/studio-zh-supervision/repair/runtime/、原始任务会话日志 work/antigravity-runs/、独立 Studio 上游源码与构建目录 work/studio-native-zh/ 和实验台查看器缓存 work/experiment-desk-runtime/。不扫描 WSL 外部源码、运行数据和模型目录。
-本项目范围共 392 个文件，以下为路径清单。
+本项目范围共 400 个文件，以下为路径清单。
 
 此索引面向本机工作区，也列出本地阶段产物。私有仓库实际检出的文件范围以 `git ls-files` 为准。
 
@@ -250,6 +250,14 @@
 | evidence/lekiwi/v21-grasp-cube-20261211.png | .png |
 | evidence/lekiwi/v22-scene-switch-20261211.json | .json |
 | evidence/lekiwi/v22-scene-switch-20261211.png | .png |
+| evidence/lekiwi/v23-controls-20261212-saved.png | .png |
+| evidence/lekiwi/v23-controls-20261212.json | .json |
+| evidence/lekiwi/v23-controls-20261212.png | .png |
+| evidence/lekiwi/v24-files.png | .png |
+| evidence/lekiwi/v24-narrow.png | .png |
+| evidence/lekiwi/v24-review.png | .png |
+| evidence/lekiwi/v25-narrow.png | .png |
+| evidence/lekiwi/v25-review.png | .png |
 | evidence/lekiwi/physics-install-proxy.log | .log |
 | evidence/lekiwi/physics-install.log | .log |
 | evidence/lekiwi/push-visual.log | .log |

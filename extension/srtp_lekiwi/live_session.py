@@ -21,10 +21,13 @@ from .teleoperation import KeyboardController
 
 PERIOD = 1 / 30
 LEASE_SECONDS = .25
-KEYS = frozenset('wasdzxgtyhujikolp;rf ')
+KEYS = frozenset('wasdzxgtyhujikolp;rf ') | {'shift'}
 ARM_FIELDS = ('shoulder_pan', 'shoulder_lift', 'elbow_flex',
               'wrist_flex', 'wrist_roll', 'gripper')
-GAMEPAD_ARM_RATE = 60.0
+BASE_SPEED = .06
+YAW_RATE = 26.0
+KEYBOARD_ARM_RATE = 42.0
+GAMEPAD_ARM_RATE = 72.0
 GRASP_START_ARM_DEGREES = (0., 40.46, 12.32, 21.46, 0.)
 LIVE_CUBE_SIDES = {'push': PUSH_CUBE_SIDE_M, 'grasp': GRASP_CUBE_SIDE_M}
 
@@ -108,7 +111,7 @@ class LiveSession:
         self.last_stop = reason
         self.sim.send_action([*self.sim.action[:6], 0., 0., 0.])
         self.keyboard = KeyboardController(initial_arm=self.sim.action[:6])
-        self.keyboard.speed = .04
+        self.keyboard.speed = BASE_SPEED
 
     def reset(self):
         if self.phase != 'ready':
@@ -122,7 +125,7 @@ class LiveSession:
             pose = (*GRASP_START_ARM_DEGREES, jaw_open)
         prepare_push_scene(self.sim, pose=pose)
         self.keyboard = KeyboardController(initial_arm=self.sim.action[:6])
-        self.keyboard.speed = .04
+        self.keyboard.speed = BASE_SPEED
         self.step_index = 0
 
     def publish(self):
@@ -253,7 +256,7 @@ class LiveSession:
                 self.pending_trace = (seq, sorted(keys), received)
             self.seq, self.input_deadline = seq, deadline
             self.input_events += 1
-            self.key_events += len(keys - self.keys)
+            self.key_events += len(keys - self.keys - {'shift'})
             if gamepad and any(gamepad) and gamepad != self.gamepad:
                 self.gamepad_events += 1
             if ' ' in keys:
@@ -309,9 +312,16 @@ class LiveSession:
         if self.input_deadline is not None and now >= self.input_deadline:
             self.stop_motion('expired_input')
         self.input_deadline = None
-        self.keyboard.recent = {key: now for key in self.keys - {'r', 'f'}}
+        self.keyboard.recent = {key: now for key in self.keys - {'r', 'f', 'shift'}}
         if self.gamepad is None:
             command = self.keyboard.get_action()
+            # Upstream adds one degree per tick. Scale the increment, never the pose.
+            fine = .33 if 'shift' in self.keys else 1.
+            for i, current in enumerate(self.sim.action[:6]):
+                command[i] = current + (command[i] - current) * KEYBOARD_ARM_RATE * PERIOD * fine
+            command[6] *= fine
+            command[7] *= fine
+            command[8] = YAW_RATE * fine * (('z' in self.keys) - ('x' in self.keys))
             if command[6] and command[7]:
                 command[6] /= 2 ** .5
                 command[7] /= 2 ** .5
@@ -320,7 +330,7 @@ class LiveSession:
             command = [
                 current + rate * GAMEPAD_ARM_RATE * PERIOD
                 for current, rate in zip(self.sim.action[:6], arm, strict=True)
-            ] + [self.keyboard.speed * forward, self.keyboard.speed * left, 20.0 * yaw]
+            ] + [self.keyboard.speed * forward, self.keyboard.speed * left, YAW_RATE * yaw]
         action = self.sim.send_action(command)
         # Reflect actuator clipping in the incremental arm controller too.
         for name, value in zip(ARM_FIELDS, action[:6], strict=True):

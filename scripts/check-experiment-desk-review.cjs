@@ -68,6 +68,7 @@ async function verifyTraining(browser, page, errors) {
   assert.equal(record.files.dataset,original.files.dataset);
   assert.equal(record.files.batch_report,original.files.batch_report);
   const row = reopened.locator(`#review-exports li[data-export-id="${trainBatch}"]`);
+  await row.locator('.export-toggle').click();
   const model = row.getByRole('link',{name:'BC 模型',exact:true});
   await model.waitFor();
   const weights = await fetch(await model.getAttribute('href'));
@@ -253,6 +254,13 @@ async function run() {
     await exportRow.locator(`[data-train-record="${finished.record_id || id}"]`).waitFor();
     const noTraining=(await get('/api/state')).records.find(record=>record.id===(finished.record_id || id));
     assert.equal(Boolean(noTraining.results.training),false,'UI acceptance must not retrain');
+    const files=exportRow.locator('.export-toggle');
+    assert.equal(await files.getAttribute('aria-expanded'),'false');
+    assert.equal(await exportRow.getByRole('link').count(),0);
+    await files.click();
+    await exportRow.getByRole('link',{name:'合并轨迹',exact:true}).waitFor();
+    await files.click();
+    assert.equal(await exportRow.getByRole('link').count(),0);
     await exportRow.getByRole('button',{name:'查看实验记录',exact:true}).click();
     await page.waitForFunction(()=>location.hash==='#experiment-panel');
     assert.equal(await page.locator('#record-select').inputValue(),finished.record_id || id);

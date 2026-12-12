@@ -29,7 +29,7 @@ DISTRO = "Ubuntu-24.04"
 HOST = "127.0.0.1"
 PORT = 48766
 IDENTITY = str(SCRIPTS)
-DESK_VERSION = 22
+DESK_VERSION = 25
 STATE_CACHE_TTL = 10
 DEFAULTS = dict(target_distance=0.05, lateral_tolerance=0.02, seed=0,
                 trial_seconds=30)

@@ -7,12 +7,19 @@
 <style>
 :root {
   color-scheme:light;
-  --ink:#17312e;
-  --muted:#5b6b68;
-  --line:#d9e2df;
-  --accent:#176c57;
+  --ink:#202124;
+  --muted:#5f646c;
+  --line:#dfe2e6;
+  --accent:#b9185e;
   --paper:#fff;
-  --back:#f3f6f4
+  --back:#f7f9fc;
+  --field:#fff;
+  --raised:#f0f2f5;
+  --edge:#d1d5da;
+  --danger:#a82d29;
+  --rail:#edf3f9;
+  --chosen:#e5e9ee;
+  --rail-width:clamp(206px,18vw,268px);
 }
 * {
   box-sizing:border-box
@@ -21,7 +28,8 @@ body {
   margin:0;
   background:var(--back);
   color:var(--ink);
-  font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif
+  font:15px/1.6 "Segoe UI","Microsoft YaHei UI",sans-serif;
+  font-variant-numeric:tabular-nums
 }
 main {
   max-width:1180px;
@@ -36,19 +44,58 @@ header {
   gap:8px 16px;
   margin-bottom:12px
 }
-header nav{display:flex;flex-wrap:wrap;gap:4px}
-header nav a{padding:7px 9px;font-size:14px;text-underline-offset:3px}
+.desk-nav h1{display:flex;align-items:center;gap:10px;font-size:19px;letter-spacing:-.3px}
+.desk-nav svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round;flex:none}
+.desk-nav h1 svg{width:32px;height:32px;padding:5px;border-radius:9px;background:#fff;color:var(--accent);border:1px solid #e5dce3}
+.desk-nav nav{display:flex;gap:4px}
+.desk-nav a{display:flex;position:relative;align-items:center;gap:14px;padding:10px 14px;color:var(--ink);text-decoration:none;border-radius:6px}
+.desk-nav a:hover,.desk-nav a:focus-visible{background:#e8edf3}
+.desk-nav nav a[aria-current]{background:var(--chosen);font-weight:600;color:var(--ink)}
+.desk-nav a[aria-current]::before{content:"";position:absolute;left:0;width:3px;height:21px;border-radius:3px;background:#df357e}
+#connection{color:var(--muted);font-size:13px;margin:0}
+#shutdown{display:flex;gap:12px;align-items:center;justify-content:center;padding:7px 12px;font-size:14px}
+@media(min-width:981px){
+  body{padding-left:var(--rail-width);background:var(--rail)}
+  main{background:var(--back);border:1px solid var(--line);border-radius:14px 0 0 0;
+    border-right:0;margin:12px 0 0;max-width:none;padding:30px max(3vw, (100% - 1140px)/2) 40px;min-height:100svh}
+  .desk-nav{position:fixed;inset:0 auto 0 0;width:var(--rail-width);padding:24px 12px;
+    flex-direction:column;align-items:stretch;justify-content:flex-start;flex-wrap:nowrap;gap:16px;overflow:auto;margin:0}
+  .desk-nav h1{padding:0 8px 14px}
+  .desk-nav nav{flex-direction:column}
+  #connection{margin-top:auto;border-top:1px solid #dce2e9;padding:16px 8px 0;overflow-wrap:anywhere}
+}
+@media(max-width:980px){
+  .desk-nav{background:var(--rail);padding:12px 18px;margin:0;border-bottom:1px solid var(--line)}
+  .desk-nav a{padding:6px 10px;gap:6px;font-size:14px}
+  #connection{display:block;order:3;width:100%}
+}
+@media(max-width:760px){
+  .desk-nav{gap:6px;padding:10px 14px}
+  .desk-nav nav{order:2;width:100%}
+  .desk-nav a{padding:5px 9px;gap:5px}
+  .desk-nav a svg{width:17px;height:17px}
+  #shutdown{gap:6px;padding:5px 8px}
+}
+@media(max-width:420px){.desk-nav a svg{display:none}}
+button,a,summary{transition:background-color .14s,border-color .14s,color .14s}
+button:enabled:hover{background:#9f134f}
+button.secondary:enabled:hover{background:var(--raised);border-color:var(--accent);color:var(--accent)}
+button:enabled:active{transform:translateY(1px)}
+input,select{accent-color:var(--accent)}
+a{text-underline-offset:4px}
+a:hover,summary:hover{color:#861040}
+@media(prefers-reduced-motion:reduce){button,a,summary{transition:none}button:enabled:active{transform:none}}
 #experiment-heading{margin:24px 0 12px}
 h1 {
   font-size:24px;
   margin:0
 }
 h2 {
-  font-size:18px;
+  font-size:20px;
   margin:0 0 16px
 }
 h3 {
-  font-size:16px;
+  font-size:18px;
   margin:20px 0 8px
 }
 p {
@@ -80,9 +127,9 @@ input,select,button {
 input,select {
   width:100%;
   padding:10px;
-  border:1px solid #aabcb6;
+  border:1px solid var(--edge);
   border-radius:6px;
-  background:#fff;
+  background:var(--field);
   color:var(--ink)
 }
 button {
@@ -91,18 +138,23 @@ button {
   border-radius:6px;
   background:var(--accent);
   color:#fff;
+  font-weight:600;
   cursor:pointer
 }
 button.secondary {
-  background:#fff;
-  color:var(--accent)
+  background:var(--paper);
+  border-color:var(--edge);
+  box-shadow:0 1px 1px #1018200d;
+  color:var(--ink);
+  font-weight:500
 }
 button:disabled {
-  opacity:.5;
+  opacity:.65;
   cursor:not-allowed
 }
+button:disabled:not(.secondary):not(#live-stop){background:#eceef1;border-color:var(--line);color:#686d76;opacity:1}
 button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible {
-  outline:3px solid #d08b26;
+  outline:3px solid #ba256a;
   outline-offset:3px
 }
 .buttons {
@@ -126,18 +178,18 @@ fieldset {
   min-width:0
 }
 fieldset:disabled input {
-  background:#f1f3f2
+  background:var(--back)
 }
 .status {
   font-size:14px;
   border-radius:20px;
   padding:5px 12px;
-  background:#e7eee9;
+  background:#e6f2fc;color:#205683;
   display:inline-block
 }
 .error {
-  color:#9f2828;
-  background:#fff0ee;
+  color:var(--danger);
+  background:#fff1ef;
   padding:12px;
   border-radius:6px;
   white-space:pre-wrap;
@@ -203,9 +255,6 @@ footer {
   font-size:13px;
   color:var(--muted);
   padding:0 3px
-}
-#connection {
-  margin:0 0 16px
 }
 #trajectory-info {
   font-size:14px;
@@ -277,26 +326,43 @@ details summary {
 <style>
 .live-grid{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:16px;align-items:start}
 .live-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.live-heading h2{margin:0}
-#live-viewer{height:clamp(270px,calc(100svh - 250px),500px);background:#172322;border-radius:8px;overflow:hidden}
+#live-viewer{height:clamp(270px,calc(100svh - 250px),500px);background:#0e1520;border-radius:8px;overflow:hidden}
+#live-viewer:empty{display:grid;place-items:center;border:1px solid var(--line);background-color:var(--field);
+  background-image:linear-gradient(#65788d16 1px,transparent 1px),linear-gradient(90deg,#65788d16 1px,transparent 1px);
+  background-size:40px 40px;background-position:center}
+#live-viewer:empty::before{content:"打开仿真后，实时画面将在这里显示";color:var(--muted);font-size:14px;padding:12px;text-align:center}
 #live-viewer iframe{display:block;border:0;width:100%;height:100%}
 #live-viewer[data-control-capture] iframe{pointer-events:none}
-.live-actions{display:grid;gap:8px}
+.live-setup{display:flex;align-items:center;gap:10px;margin-right:auto;font-size:14px}
+#live-scene{font-size:14px;padding:3px 10px}
+.live-actions{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.live-actions>*{grid-column:1/-1;min-width:0}
+.live-actions:has(#live-pause-recording:not([hidden]),#live-continue:not([hidden])) #live-primary,
+#live-pause-recording,#live-continue{grid-column:auto}
+.live-actions button{padding:9px 4px;font-size:15px}
+#live-recovery,#live-tools{display:grid;grid-template-columns:1fr 1.25fr;gap:8px}
+#live-tools{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+#live-tools button{font-size:14px;padding:6px}
+#live-stop:enabled{background:#ad322d;border-color:#ad322d;color:#fff}
+#live-controls [hidden]{display:none}
 #live-primary>*{width:100%;min-height:44px}
-#live-stop{background:#a82d29;border-color:#a82d29;font-weight:700;min-height:44px}
-#live-control-zone{padding:9px 12px;border:2px dashed #8aa49b;border-radius:8px;margin:0;background:var(--back);outline-offset:3px;font-size:14px}
-#live-control-zone[data-controlled="true"]{border-color:var(--accent);background:#e5f4eb}#live-control-zone:focus-visible{outline:3px solid #d08b26}
+#live-stop{background:#fff3f2;color:#a92525;border-color:#e2aea8;font-weight:700;min-height:44px}
+#live-control-zone{padding:9px 12px;border:2px dashed var(--edge);border-radius:8px;margin:0;background:var(--back);outline-offset:3px;font-size:14px}
+#live-control-zone:focus-visible{outline:3px solid #ba256a}
 #live-controls p,#live-telemetry{font-size:14px}
 #live-gamepad{overflow-wrap:anywhere}
 .keymap-entry{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-top:8px}
 .keymap-entry p{margin:0}
+#live-stop:hover:enabled{background:#a82d29;color:white}
+#live-control-zone[data-controlled="true"]{background:#e5f2fc;color:#184366;border-color:#b6d9f5;border-style:solid}
 .keymap-entry button{padding:5px 10px;font-size:14px}
-#live-keymap{width:min(1020px,calc(100% - 28px));max-height:calc(100dvh - 28px);overflow:auto;padding:clamp(14px,3vw,26px);background:#15232d;color:#f1f7f8;border:1px solid #526b75;border-radius:14px}
+#live-keymap{width:min(1020px,calc(100% - 28px));max-height:calc(100dvh - 28px);overflow:auto;padding:clamp(14px,3vw,26px);background:var(--back);color:var(--ink);border:1px solid var(--edge);border-radius:14px}
 #live-keymap::backdrop{background:#0b141bcc}
-.keymap-header{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0;background:#15232d}
+.keymap-header{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0;background:var(--back)}
 .keymap-header h2{margin:0}
-.keymap-header button,.keymap-tabs button{color:#e3f1f2;background:#253943;border-color:#52727c;padding:6px 14px}
+.keymap-header button,.keymap-tabs button{color:var(--ink);background:var(--paper);border-color:var(--edge);padding:6px 14px}
 .keymap-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
-.keymap-tabs button[aria-pressed="true"]{background:#a5e2d3;color:#133b36;border-color:#a5e2d3;font-weight:700}
+.keymap-tabs button[aria-pressed="true"]{background:#fde7f1;color:var(--accent);border-color:#ebafcb;font-weight:700}
 .keymap-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:12px}
 .keymap-pad-figure{padding:14px clamp(10px,2vw,24px);background:radial-gradient(ellipse at 50% 45%,#253945,#101b25 76%);border:1px solid #3a535d;border-radius:10px}
 .keymap-pad-note{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin:8px 0 2px;text-align:center;font-size:14px;color:#d3dfe4}
@@ -307,8 +373,8 @@ details summary {
 .controller-callouts .controller-label{fill:#f6e8cf;font-size:17px;font-weight:650}
 .controller-callouts .controller-detail{fill:#cedde4;font-size:15px}
 .controller-callouts .controller-stop{fill:#ffa99c}
-.keymap-card{background:#1e303d;border:1px solid #3a535d;border-radius:10px;padding:14px;min-width:0}
-.keymap-card h3{margin:0 0 10px;color:#d0e9e6}
+.keymap-card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px;min-width:0}
+.keymap-card h3{margin:0 0 10px;color:var(--ink)}
 #live-keymap kbd{padding:2px 6px;border:1px solid #65838f;border-bottom-width:3px;border-radius:5px;background:#2a424d;color:#f5fbfc;font-family:inherit}
 .keymap-keyboard-diagram{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end;padding:12px;margin-bottom:12px;background:#111d26;border:1px solid #344d5c;border-radius:10px}
 .keymap-key-row,.keymap-arrow-row{display:flex;gap:4px;margin-top:4px}
@@ -325,12 +391,12 @@ details summary {
 #live-keymap .key-arm{color:#192e4a;background:#bfdbf1;border-color:#86abc9}
 #live-keymap .key-stop{color:#4e2021;background:#ffc0b6;border-color:#cf8d85}
 .keymap-bindings{list-style:none;padding:0;margin:0;display:grid;gap:0}
-.keymap-bindings li{min-width:0;margin:0;display:grid;grid-template-columns:minmax(5.6rem,auto) minmax(0,1fr);align-items:baseline;gap:10px;padding:6px 0;border-top:1px solid #344a59;font-size:14px;color:#e4eef3}
+.keymap-bindings li{min-width:0;margin:0;display:grid;grid-template-columns:minmax(5.6rem,auto) minmax(0,1fr);align-items:baseline;gap:10px;padding:6px 0;border-top:1px solid var(--line);font-size:14px;color:var(--ink)}
 .keymap-bindings li:first-child{border-top:0}
-.keymap-bindings .binding-label{font-weight:650;color:#c4d8e5;white-space:nowrap}
+.keymap-bindings .binding-label{font-weight:650;color:var(--ink);white-space:nowrap}
 .keymap-bindings .binding-description{min-width:0}
-.keymap-note{font-size:14px;color:#c7dbde;margin:12px 0 0}
-.keymap-note .keymap-stop{color:#ffc2bb}
+.keymap-note{font-size:14px;color:var(--muted);margin:12px 0 0}
+.keymap-note .keymap-stop{color:var(--danger)}
 .keymap-controller{display:block;width:100%;height:auto;margin:2px auto 0}
 @media(max-width:700px){
   .keymap-grid{grid-template-columns:minmax(0,1fr)}
@@ -347,7 +413,11 @@ details summary {
   #live-keymap :is(.keymap-key-row,.keymap-arrow-row) kbd{min-height:26px}
   .keymap-arrow-row kbd{width:23px}
 }
-#live-more{margin-top:10px}#live-more summary{cursor:pointer}
+@media(max-width:500px){
+  .live-heading{flex-wrap:wrap;gap:6px}
+  .live-setup{order:3;width:100%;justify-content:space-between}
+  .live-actions button{font-size:14px}
+}
 #live-saved{font-size:14px;padding:0;list-style:none;margin:4px 0}
 #live-saved .buttons{margin-top:6px;gap:6px}
 #live-saved button,#live-review-session{flex:none;font-size:14px;padding:5px 10px}
@@ -358,26 +428,147 @@ details summary {
   #live-panel{padding:14px}
   .live-grid{grid-template-columns:minmax(0,1fr);gap:8px}
   #live-viewer{height:clamp(160px,37svh,310px)}
-  .live-actions{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-  .live-actions>*{min-width:0}
-  #live-control-zone{grid-column:1/-1}
+  #live-telemetry{font-size:13px;margin-bottom:0}
 }
 </style>
 <style>
-.review-table{margin-top:16px}.review-table th,.review-table td{text-align:left;vertical-align:middle}.review-table input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent)}.review-table select{min-width:110px;padding:7px}.review-table button{white-space:nowrap;padding:7px 12px}.review-table td:nth-child(2){min-width:128px}.review-table :is(th,td):nth-child(3){white-space:nowrap}.review-row-error{display:block;color:#9f2828;font-size:12px;max-width:220px;overflow-wrap:anywhere}.review-preview-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px}#review-replay{display:block;width:100%;height:520px;border:1px solid var(--line);border-radius:8px;background:#172322}#review-exports button{padding:3px 8px;margin-left:10px;font-size:14px}#review-exports a{margin-left:12px}#review-export{flex:0 1 auto}@media(max-width:760px){#review-replay{height:370px}}
+main>section{scroll-margin-top:28px}
+#live-panel,#review-panel{padding:0;border:0;background:none;margin-bottom:46px}
+#live-heading,#review-heading,#experiment-heading{font-size:clamp(23px,2.1vw,31px);line-height:1.35;letter-spacing:-.4px}
+.live-heading{gap:20px;margin-bottom:22px}
+.live-setup{color:var(--muted)}
+#live-message:not(:empty),#review-status:not([hidden]){
+  background:#e6f2fc;color:#183c57;border:1px solid #b9daf7;border-radius:8px;padding:10px 14px;font-size:14px}
+#review-exports:not(:empty){overflow:hidden}
+#review-table,#review-exports:not(:empty){border:1px solid var(--line);border-radius:10px;background:var(--paper)}
+#review-exports li{padding-inline:16px}
+#review-exports li:first-child{border:0}
+#review-exports .export-files{background:var(--back)}
+#review-exports .export-toggle{background:transparent;box-shadow:none}
+#review-table tr:last-child td{border-bottom:0}
+#review-table th{font-weight:600;color:var(--ink)}
+#review-panel .review-history{border:0;margin-top:34px;padding-top:0}
+#review-panel .review-history h3{font-size:21px}
+@media(min-width:981px){
+  #live-panel,#review-panel{min-height:calc(100svh - 62px)}
+  #live-viewer{height:clamp(320px,calc(100svh - 200px),650px)}
+  #review-table table,#review-exports .export-row{font-size:15px}
+  .desk-nav nav a{font-size:16px}
+  #experiment-panel{min-height:calc(100svh - 100px)}
+}
+@media(min-width:981px) and (max-width:1140px){
+  #review-exports .export-actions{min-width:320px;gap:5px}
+  #review-panel #review-exports button{padding-inline:8px}
+}
+#review-table select[data-state=keep]{color:#14684d}
+#review-exports .export-state[data-state=trained]{color:#14684d}
+@media(max-width:760px){
+  #review-table tr{padding-inline:12px}
+  #review-table tr:first-child{border:0}
+  #review-exports li{padding-inline:12px}
+  .live-heading{gap:10px;margin-bottom:12px}
+}
+.review-heading,.review-session-bar,.review-footer,.review-tools,.export-actions,.review-preview-heading{
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap
+}
+.review-heading,.review-footer,.review-preview-heading{justify-content:space-between}
+.review-heading h2,.review-heading h3,.review-heading p,.review-session-bar label,.review-footer p{margin:0}
+#review-counts,#review-export-note,#review-total,#review-status{color:var(--muted);font-size:14px}
+.review-session-bar{margin:18px 0}
+#review-session{max-width:420px;min-width:0;flex:1;padding:8px 12px}
+#review-panel button{font-size:14px;padding:7px 14px}
+#review-custom{margin-left:auto}
+#review-custom[aria-expanded=true]{color:var(--accent);border-color:var(--accent)}
+.review-tools{gap:8px}
+.review-footer{margin-top:16px}
+.review-table{margin:0;max-height:460px;overflow:auto;scrollbar-color:var(--edge) var(--field)}
+.review-table th,.review-table td{text-align:left;vertical-align:middle;padding:14px 16px}
+.review-table th{position:sticky;top:0;background:var(--raised);color:var(--muted);font-weight:500;padding-block:10px}
+.review-table th:first-child{width:96px}
+.review-table th:nth-child(3){width:16%}
+.review-table th:nth-child(4){width:19%}
+.review-table th:last-child{width:18%}
+.review-table tbody tr:hover,#review-exports li:hover{background:#f6f8fb}
+.review-table input[type=checkbox]{width:18px;height:18px;margin:0;vertical-align:middle}
+.review-table select{width:116px;padding:6px 10px}
+.review-table select[data-state=keep]{color:var(--accent)}
+.review-table select[data-state=pending]{color:#905709}
+.review-table td:nth-child(2){overflow-wrap:anywhere}
+.review-table summary{font-size:13px;color:var(--muted)}
+.review-table details:not([open]){display:inline-block;margin-left:14px}
+.review-row-error{display:block;color:var(--danger);font-size:13px;overflow-wrap:anywhere}
+.review-preview-heading{margin-top:20px}
+#review-replay{display:block;width:100%;height:520px;border:1px solid var(--line);border-radius:8px;background:var(--field)}
+.review-history{margin-top:30px;border-top:1px solid var(--edge);padding-top:24px}
+#review-exports{list-style:none;padding:0;margin:12px 0 0}
+#review-exports li{margin:0;padding-block:17px;border-top:1px solid var(--line)}
+.export-row{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) 9em auto;gap:16px;font-size:14px}
+.export-name{font-weight:600;overflow-wrap:anywhere}
+.export-size{color:var(--muted);font-weight:400;white-space:nowrap;margin-left:12px}
+.export-state{color:var(--muted)}
+.export-state[data-state=trained]{color:var(--accent)}
+.export-state[data-state=running]{color:#905709}
+.export-state:is([data-state=failed],[data-state=interrupted]){color:var(--danger)}
+.export-actions{gap:8px;justify-content:flex-end}
+@media(min-width:921px){.export-actions{min-width:350px}}
+#review-exports [data-train-record]{color:var(--accent);border-color:var(--edge);background:transparent}
+#review-exports [data-train-record]:hover:enabled{background:var(--raised);border-color:var(--accent)}
+#review-exports button{padding:6px 12px}
+#review-exports .export-toggle{border-color:transparent;color:var(--accent);min-width:98px}
+.export-toggle::after{content:"";display:inline-block;width:6px;height:6px;margin:0 2px 3px 10px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.export-toggle[aria-expanded=true]::after{transform:rotate(225deg);margin-bottom:0}
+.export-files{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:14px;padding:18px 20px;background:var(--field);border-radius:8px;gap:20px}
+.export-files h4{margin:0 0 8px;font-size:13px;color:var(--muted);font-weight:500}
+.export-files a{display:block;width:fit-content;font-size:14px;text-decoration:none;padding:4px 0}
+.export-files a:hover{text-decoration:underline}
+@media(max-width:920px){
+  .export-row{grid-template-columns:minmax(0,1fr) auto;gap:10px}
+  .export-actions{grid-column:1/-1;justify-content:flex-start}
+  .review-table th,.review-table td{padding:10px 8px}
+}
+@media(max-width:760px){
+  #review-replay{height:370px}
+  #review-session{flex-basis:100%;max-width:none;order:3}
+  .review-table{max-height:60svh}
+  .review-table table,.review-table tbody{display:block}
+  .review-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .review-table tr{display:grid;grid-template-columns:auto 1fr auto;align-items:center;padding:14px 0;gap:10px;border-block-start:1px solid var(--line)}
+  .review-table td{border:none;padding:0}
+  .review-table td:first-child{grid-row:1/3}
+  .review-table td:nth-child(2),.review-table td:nth-child(4){grid-column:2}
+  .review-table td:nth-child(3),.review-table td:last-child{grid-column:3;text-align:right}
+  .review-table td:nth-child(3){color:var(--muted)}
+  .review-table td:last-child{max-width:150px}
+  .review-table details:not([open]){display:block;margin-left:0}
+  .review-footer{align-items:stretch;flex-direction:column}
+  .export-files{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .export-actions{gap:4px}
+  #review-exports button{padding:6px 8px;font-size:13px}
+  #review-exports .export-toggle{min-width:0}
+}
+@media(max-width:480px){
+  .export-row{gap:8px;font-size:13px}
+  .export-size{display:block;margin:0}
+  .review-table tr{gap:8px}
+  .review-table select{width:94px}
+}
 </style>
 </head>
 <body>
-<main>
-<header>
-<h1>SRTP 实验台</h1>
-<nav aria-label="实验台导航"><a href="#live-panel">采集</a><a href="#review-panel">审核与导出</a><a href="#experiment-panel">实验与结果</a></nav>
-<button id="shutdown" class="secondary" type="button">退出实验台</button>
-</header>
+<header class="desk-nav">
+<h1><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5"/></svg>SRTP 实验台</h1>
+<nav aria-label="实验台导航">
+<a href="#live-panel"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="14" height="14" rx="3"/><path d="m16 10 6-4v12l-6-4z"/></svg>采集</a>
+<a href="#review-panel"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m7 12 3 3 7-7"/></svg>审核与导出</a>
+<a href="#experiment-panel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M8 16v-5m5 5V5m5 11V8"/></svg>实验与结果</a>
+</nav>
 <p id="connection" class="muted" role="status" aria-live="polite">正在连接本地服务…</p>
+<button id="shutdown" class="secondary" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v10M6 5a9 9 0 1 0 12 0"/></svg>退出实验台</button>
+</header>
+<main>
 <p id="global-error" class="error" role="alert" hidden></p>
 <section id="live-panel" class="panel" aria-labelledby="live-heading" tabindex="-1">
-<div class="live-heading"><h2 id="live-heading">单窗采集</h2><span id="live-status" class="status" role="status">尚未启动</span></div>
+<div class="live-heading"><h2 id="live-heading">单窗采集</h2><div class="live-setup"><span id="live-scene-name">夹持 30 mm</span><button id="live-scene" class="secondary" type="button" disabled>切换到推物</button></div><span id="live-status" class="status" role="status">尚未启动</span></div>
 <div class="live-grid">
 <div><div id="live-viewer" aria-label="仿真实时画面"></div><p id="live-telemetry" class="muted">等待仿真状态</p></div>
 <div id="live-controls">
@@ -389,26 +580,24 @@ details summary {
 <button id="live-record-next" type="button" hidden disabled>复位并录下一段</button>
 <button id="live-progress" type="button" hidden disabled></button>
 </div>
-<button id="live-stop" type="button" disabled>停轮并释放控制</button>
+<button id="live-continue" class="secondary" type="button" hidden disabled>从当前位置续录</button>
 <button id="live-pause-recording" class="secondary" type="button" hidden disabled>暂停录制</button>
+<div id="live-recovery">
+<button id="live-acquire" class="secondary" type="button" disabled>取得控制</button>
+<button id="live-stop" type="button" disabled>停轮并释放控制</button>
+</div>
+<button id="live-preview-reconnect" class="secondary" type="button" hidden>重连画面</button>
 <div id="live-control-zone" tabindex="0" role="group" aria-label="遥操作控制区" aria-describedby="live-shortcuts live-gamepad" data-controlled="false">控制已释放</div>
 </div>
-<div id="live-recovery" class="buttons" hidden>
-<button id="live-acquire" class="secondary" type="button" disabled>取得控制</button>
-<button id="live-preview-reconnect" class="secondary" type="button" hidden>重连画面</button>
-</div>
+
 <div class="keymap-entry">
-<p id="live-shortcuts" class="muted">WASD 平移 · Q/E 转向 · 空格停轮</p>
+<p id="live-shortcuts" class="muted">WASD 平移 · Q/E 转向<br>Shift 微调 · 空格停轮</p>
 <button id="live-keymap-open" class="secondary" type="button" aria-haspopup="dialog">键位图</button>
 </div>
-<button id="live-scene" class="secondary" type="button" disabled>夹持 30 mm → 推物 80 mm</button>
 <p id="live-gamepad" class="muted"></p>
 <p id="live-message" class="muted" role="status" aria-live="polite"></p>
 <p id="live-error" class="error" role="alert" hidden></p>
-<details id="live-more">
-<summary>其他采集操作</summary>
-<div class="buttons"><button id="live-reset" class="secondary" type="button" disabled>仅复位</button><button id="live-continue" class="secondary" type="button" disabled>从当前位置续录</button><button id="live-close" class="secondary" type="button" disabled>关闭仿真</button></div>
-</details>
+<div id="live-tools" hidden><button id="live-reset" class="secondary" type="button" disabled>仅复位</button><button id="live-close" class="secondary" type="button" disabled>关闭仿真</button></div>
 </div>
 </div>
 <div id="live-receipt" hidden>
@@ -461,7 +650,7 @@ details summary {
 </ul>
 </section>
 </div>
-<p class="keymap-note"><kbd class="key-stop">空格</kbd> 或 <kbd class="key-stop">Esc</kbd> <span class="keymap-stop">停轮并释放控制</span></p>
+<p class="keymap-note">按住 <kbd>Shift</kbd> 微调。<kbd class="key-stop">空格</kbd> 或 <kbd class="key-stop">Esc</kbd> <span class="keymap-stop">停轮并释放控制</span></p>
 </div>
 <div id="keymap-xbox" hidden>
 <div class="keymap-pad-figure">
@@ -527,38 +716,45 @@ details summary {
 </ul>
 </section>
 <p class="keymap-note">取得控制后可直接用右杆观察。上推抬高视线，中心固定在底盘和方块的初始位置之间。</p>
-<p class="keymap-note">启用运动前松开 LB 并让运动键回中。切换模式时也要回中。</p>
+<p class="keymap-note">按住 X 微调。启用运动前松开 LB 并让运动键回中。切换模式时也要回中。</p>
 </div>
 </dialog>
 
 <section id="review-panel" class="panel" aria-labelledby="review-heading" tabindex="-1">
+<div class="review-heading">
 <h2 id="review-heading" tabindex="-1">审核与导出</h2>
+<p id="review-counts" role="status"></p>
+</div>
+<div class="review-session-bar">
 <label for="review-session">采集会话</label>
 <select id="review-session"><option value="">正在读取会话…</option></select>
-<p id="review-status" class="muted" role="status" aria-live="polite">正在读取审核状态…</p>
-<p id="review-counts" role="status"></p>
-<p id="review-error" class="error" role="alert" hidden></p>
-<div class="buttons">
-<button id="review-export-all" type="button" aria-describedby="review-export-note" disabled>导出全部保留（0）</button>
 <button id="review-custom" type="button" class="secondary" aria-expanded="false" aria-controls="review-custom-actions review-table">自定义选集</button>
 </div>
-<p id="review-export-note" class="muted"></p>
-<div id="review-custom-actions" class="buttons" hidden>
-<button id="review-export" type="button" disabled>导出已选回合（0）</button>
-<button id="review-select-kept" type="button" class="secondary" disabled>勾选所有保留回合</button>
-<button id="review-clear-selection" type="button" class="secondary" disabled>清空勾选</button>
-</div>
+<p id="review-status" class="muted" role="status" aria-live="polite">正在读取审核状态…</p>
+<p id="review-error" class="error" role="alert" hidden></p>
 <div id="review-table" class="episode-table review-table">
 <table aria-label="采集回合审核"><thead><tr><th id="review-select-column" scope="col" hidden>导出选择</th><th scope="col">回合</th><th scope="col">时长</th><th scope="col">审核状态</th><th scope="col">回看</th></tr></thead><tbody id="review-rows"></tbody></table>
 </div>
 <p id="review-empty" class="muted" hidden>此会话还没有已保存的回合。</p>
+<div class="review-footer">
+<p id="review-export-note"></p>
+<div id="review-custom-actions" class="review-tools" hidden>
+<button id="review-select-kept" type="button" class="secondary" disabled>勾选所有保留回合</button>
+<button id="review-clear-selection" type="button" class="secondary" disabled>清空勾选</button>
+<button id="review-export" type="button" disabled>导出已选回合（0）</button>
+</div>
+<button id="review-export-all" type="button" aria-describedby="review-export-note" disabled>导出全部保留（0）</button>
+</div>
 <div id="review-preview" hidden>
 <div class="review-preview-heading"><h3 id="review-preview-title" tabindex="-1">回合回看</h3><button id="review-close-replay" class="secondary" type="button">关闭回看</button></div>
 <p id="review-replay-status" role="status" class="muted"></p>
 <p class="muted"><small>按原始状态和动作回放。蓝色是底盘及朝向，红色是物体；X 向右，Y 向上。右侧可切换关节角、场景、速度和动作。</small></p>
 <iframe id="review-replay" title="已保存回合的独立回看" hidden allow="fullscreen"></iframe>
 </div>
-<h3>导出记录</h3><ul id="review-exports"></ul><p id="review-exports-empty" class="muted">尚无批量导出记录。</p>
+<section class="review-history" aria-labelledby="review-history-heading">
+<div class="review-heading"><h3 id="review-history-heading">全部导出记录</h3><span id="review-total"></span></div>
+<ul id="review-exports"></ul><p id="review-exports-empty" class="muted">尚无批量导出记录。</p>
+</section>
 </section>
 <section id="experiment-panel" aria-labelledby="experiment-heading" tabindex="-1">
 <h2 id="experiment-heading">实验与结果</h2>
@@ -937,6 +1133,18 @@ $('shutdown').addEventListener('click',async()=>{
   finally{posting = false;syncInputs();}
 });
 async function poll(){await refresh();if(!stopped) setTimeout(poll,2000);}
+const sections=[...document.querySelectorAll('.desk-nav nav a')].map(link=>[link,$(link.hash.slice(1))]);
+function updateNavigation(){
+  const atEnd=window.scrollY+innerHeight>=document.documentElement.scrollHeight-2;
+  const current=atEnd ? sections.at(-1) : sections.findLast(([,section])=>section.getBoundingClientRect().top<=innerHeight*.3) || sections[0];
+  for(const entry of sections){
+    if(entry===current && !entry[0].hasAttribute('aria-current')) entry[0].setAttribute('aria-current','location');
+    else if(entry!==current) entry[0].removeAttribute('aria-current');
+  }
+}
+window.addEventListener('scroll',updateNavigation,{passive:true});
+window.addEventListener('resize',updateNavigation);
+updateNavigation();
 window.addEventListener('hashchange',()=>{
   const id=location.hash.slice(1);
   if(!['live-panel','review-panel','experiment-panel'].includes(id)) return;

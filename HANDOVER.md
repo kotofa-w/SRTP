@@ -1,16 +1,20 @@
 # SRTP 项目接手
 
-更新日期：2026-12-11（Asia/Hong_Kong）
+更新日期：2026-12-12（Asia/Hong_Kong）
 
 ## 从这里接手
 
-当前交付为 Windows 实验台 **V22**，上一发布基线为 V14 `4cc25b4`。本次交付包含 V15–V22 的控制与采集改进、预览调整和固定初态直线推物闭环。[私有 main](https://github.com/kotofa-w/SRTP/tree/main) · [当前状态](02_STATUS.md) · [功能总览](README.md) · [项目材料撰写说明](docs/DEVELOPMENT.md#项目材料撰写说明)
+本次交付为实验台 **V25**，基于 V22 `fd1bdce`，包含 V23–V25 的预览、控制、采集、审核和浅色界面改进。[私有 main](https://github.com/kotofa-w/SRTP/tree/main) · [当前状态](02_STATUS.md) · [功能总览](README.md) · [项目材料撰写说明](docs/DEVELOPMENT.md#项目材料撰写说明)
 
-1. 在 Windows 文件资源管理器双击 [启动SRTP实验台.cmd](scripts/启动SRTP实验台.cmd)。若旧版仍在运行，先保存录制、关闭仿真并退出旧版。进入「采集」，用场景按钮选推物（80 毫米）或夹持（30 毫米），再开仿真，等待画面更新后取控。仿真空闲时切换会释放控制并复位场景。录制中或暂停时，先结束并保存本段。[按钮位置](evidence/lekiwi/v22-scene-switch-20261211.png) · [操作说明](docs/DEVELOPMENT.md#srtp-实验台)
+1. 在 Windows 文件资源管理器双击 [启动SRTP实验台.cmd](scripts/启动SRTP实验台.cmd)。若旧版仍在运行，先保存录制、关闭仿真并退出旧版。进入「采集」，用场景按钮选推物（80 毫米）或夹持（30 毫米），再开仿真，等待画面更新后取控。仿真空闲时切换会释放控制并复位场景。录制中或暂停时，先结束并保存本段。[按钮位置](evidence/lekiwi/v23-controls-20261212.png) · [操作说明](docs/DEVELOPMENT.md#srtp-实验台)
 2. 在「键位图」查看键盘和 Xbox One 操作。模拟手柄已核对 LB 使能、松开 LB 后切回键盘、右杆固定视角及断连停轮。画面停止更新或比最近的发布状态落后超过 30 个仿真步时，页面撤控。仿真在线而预览连续 8 秒无新帧或明确报错时，可点「重连画面」。它保留仿真和当前录制，画面追上后手动取控。整页刷新仍可重连同一仿真。[手柄说明](docs/DEVELOPMENT.md#xbox-one-手柄) · [撤控与重连验收](evidence/lekiwi/live-preview-control-20261203.json)
 3. 「暂停录制」冻结同一回合并释放控制，「继续录制」后需要手动取控。也可从暂停状态直接「结束并保存」。保存后可复位录下一段、排除重录或回看。「审核与导出」支持自定义选集。[暂停与保存](docs/DEVELOPMENT.md#srtp-实验台) · [审核与训练](docs/DEVELOPMENT.md#回看审核与训练)
 
 ## 已验证
+
+- V25 桌面版左侧导航，窄屏顶部导航，采集、审核和实验沿用原入口。[新版布局](evidence/lekiwi/v25-review.png)
+- V24 在审核表下方导出，全部导出记录按行显示，点「文件」展开下载链接。[V24 历史布局](evidence/lekiwi/v24-review.png) · [文件分组](evidence/lekiwi/v24-files.png)
+- V23 双端平移默认 60 mm/s，按住 Shift 或手柄 X 微调。场景在顶部，取控和停轮并排，保存后可直接选择复位或原位续录。[保存后布局](evidence/lekiwi/v23-controls-20261212-saved.png) · [键盘和模拟手柄验收](evidence/lekiwi/v23-controls-20261212.json)
 
 - V22 在 Edge＋WSL 核对启动前选场景、运行中切换、录制保护、暂停保存重试和回看。两个场景的实际方块边长为 80 和 30 毫米。[验收证据](evidence/lekiwi/v22-scene-switch-20261211.json)
 - V21 统一两层滚轮颜色，网页单窗使用 30 毫米方块和低位开爪初态。隔离 MuJoCo 已验证对位后双爪夹持并抬升约 40 毫米。[当前状态](02_STATUS.md)

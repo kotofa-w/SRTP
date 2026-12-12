@@ -28,6 +28,9 @@ function updateSelection(){
   byId('review-custom').disabled=!connected || !currentSession() || exporting;
   byId('review-custom').setAttribute('aria-expanded',String(custom));
   byId('review-custom-actions').hidden=!custom;
+  byId('review-export-all').hidden=custom;
+  const customLabel=custom ? '退出自定义选集' : '自定义选集';
+  if(byId('review-custom').textContent!==customLabel) byId('review-custom').textContent=customLabel;
   byId('review-select-column').hidden=!custom;
   byId('review-export').disabled=busy || !selected.size;
   byId('review-export').textContent=`导出已选回合（${selected.size}）`;
@@ -36,7 +39,7 @@ function updateSelection(){
   byId('review-session').disabled=exporting;
   byId('review-export-note').textContent=tooMany ?
     `本会话保留 ${kept.size} 段，超过单次导出上限 ${maxSelection} 段。请使用自定义选集。` :
-    '每次导出 1–100 个保留回合，按原采集顺序合并。';
+    !kept.size ? '将回合标为「保留」后即可导出。' : '按采集顺序合并，每次最多 100 段。';
   for(const record of records){
     const row=rowElements.get(record.id);
     if(row){
@@ -95,6 +98,7 @@ function renderRows(){
     ].join(' · ');
     const state=record.review || 'pending';
     counts[state]++;
+    elements.select.dataset.state=state;
     if(!marking.has(record.id)) elements.select.value=state;
     elements.select.disabled=!connected || marking.has(record.id);
     const action=replayAction(session.id,record);
@@ -127,11 +131,50 @@ function renderReplay(){
   if(!url) frame.removeAttribute('src');
   if(record.replay_state==='ready' && record.replay_url && !url) byId('review-replay-status').textContent='回看地址不属于本站，无法打开。';
 }
+function appendFiles(row,actions,item,expanded){
+  const groups=new Map([['模型与报告',[]],['数据与来源',[]],['运行日志',[]]]);
+  for(const artifact of item.artifacts || []){
+    const url=artifact.url && localURL(artifact.url);
+    if(!url) continue;
+    const key=new URL(url).pathname.split('/').pop();
+    const group=key.endsWith('_log') ? '运行日志' :
+      ['model','evaluation','training','dataset'].includes(key) ? '模型与报告' : '数据与来源';
+    const link=document.createElement('a');
+    link.textContent=artifact.label || '打开产物';
+    link.href=url;link.target='_blank';link.rel='noopener';
+    groups.get(group).push(link);
+  }
+  const files=document.createElement('div');
+  files.className='export-files';files.id='export-files-'+item.id;
+  let count=0;
+  for(const [name,links] of groups){
+    if(!links.length) continue;
+    count+=links.length;
+    const group=document.createElement('div'), heading=document.createElement('h4');
+    heading.textContent=name;group.append(heading,...links);files.append(group);
+  }
+  if(!count) return;
+  const toggle=document.createElement('button');
+  toggle.type='button';toggle.className='secondary export-toggle';
+  toggle.textContent='文件 '+count;
+  toggle.setAttribute('aria-controls',files.id);
+  function setOpen(open){
+    files.hidden=!open;
+    toggle.setAttribute('aria-expanded',String(open));
+  }
+  setOpen(expanded);
+  toggle.addEventListener('click',()=>setOpen(files.hidden));
+  actions.append(toggle);row.append(files);
+}
 function renderExports(){
   const signature=JSON.stringify([reviewState.exports,reviewState.busy,connected,trainingId]);
   if(signature===exportSignature) return;
   exportSignature=signature;
-  byId('review-exports').replaceChildren();byId('review-exports-empty').hidden=reviewState.exports.length>0;
+  const list=byId('review-exports');
+  const expanded=new Set([...list.children].filter(row=>row.querySelector('.export-files:not([hidden])'))
+    .map(row=>row.dataset.exportId));
+  byId('review-total').textContent=reviewState.exports.length+' 条';
+  list.replaceChildren();byId('review-exports-empty').hidden=reviewState.exports.length>0;
   for(const item of reviewState.exports){
     const row=document.createElement('li');row.dataset.exportId=item.id;
     const label=document.createElement('span');
@@ -139,8 +182,14 @@ function renderExports(){
     let status=exportLabels[item.status] || item.status;
     if(item.status==='running') status=runningStage[item.stage] || '任务进行中';
     if(item.status==='completed') status=item.trained ? '模型可下载' : '数据集已导出';
-    label.textContent=`${item.label || item.id} · ${status} · ${item.source_count ?? '—'} 段`;
-    row.append(label);
+    const line=document.createElement('div'),actions=document.createElement('div');
+    const state=document.createElement('span'),size=document.createElement('span');
+    line.className='export-row';actions.className='export-actions';
+    label.className='export-name';label.textContent=item.label || item.id;
+    size.className='export-size';size.textContent=(item.source_count ?? '—')+' 段';
+    state.className='export-state';state.textContent=status;
+    state.dataset.state=item.status==='completed' && item.trained ? 'trained' : item.status;
+    label.append(size);line.append(label,state,actions);row.append(line);
     if(item.dataset_ready && !item.trained && item.status!=='running'){
       const train=document.createElement('button');
       train.type='button';
@@ -148,13 +197,10 @@ function renderExports(){
       train.textContent=['failed','interrupted'].includes(item.status) ? '重试评价与训练' : '评价并训练';
       train.disabled=!connected || reviewState.busy || trainingId!==null;
       train.addEventListener('click',()=>startTraining(item.record_id));
-      row.append(train);
+      actions.append(train);
     }
-    if(item.record_id){const button=document.createElement('button');button.type='button';button.className='secondary';button.textContent='查看实验记录';button.addEventListener('click',()=>notifyRecord(item.record_id));row.append(button);}
-    for(const artifact of item.artifacts || []){
-      const url=artifact.url && localURL(artifact.url);if(!url) continue;
-      const link=document.createElement('a');link.textContent=artifact.label || '打开产物';link.href=url;link.target='_blank';link.rel='noopener';row.append(link);
-    }
+    if(item.record_id){const button=document.createElement('button');button.type='button';button.className='secondary';button.textContent='查看实验记录';button.addEventListener('click',()=>notifyRecord(item.record_id));actions.append(button);}
+    appendFiles(row,actions,item,expanded.has(item.id));
     if(item.error){const failure=document.createElement('span');failure.className='review-row-error';failure.textContent=item.error;row.append(failure);}
     byId('review-exports').append(row);
   }

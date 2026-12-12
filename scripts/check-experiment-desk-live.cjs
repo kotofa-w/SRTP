@@ -165,6 +165,10 @@ async function checkGamepad(page, started, errors) {
   await remainsStopped('LB release');
 
   await neutral();
+  await pad([0,-1,0,0],[4,2]);
+  await waitFor('X should reduce full-stick speed',async()=>Math.abs((await state()).base_command[0]-.0198)<.0001);
+  await pad([0,-1,0,0],[4]);
+  await waitFor('Release X to restore full speed',async()=>Math.abs((await state()).base_command[0]-.06)<.0001);
   await pad([.8,0,0,0],[4]);
   await waitFor('No base motion before switching modes',async()=> (await state()).base_command[1]<0);
   const armBefore=(await state()).arm_degrees;
@@ -260,6 +264,10 @@ async function checkGamepad(page, started, errors) {
   await neutral();
   await page.keyboard.down('w');
   await waitFor('Keyboard path failed in mixed input segment',async()=> (await state()).base_command[0]>0);
+  await page.keyboard.down('Shift');
+  await waitFor('Shift should reduce keyboard speed',async()=>Math.abs((await state()).base_command[0]-.0198)<.0001);
+  await page.keyboard.up('Shift');
+  await waitFor('Release Shift to restore full speed',async()=>Math.abs((await state()).base_command[0]-.06)<.0001);
   await page.keyboard.up('w');
   await waitFor('Mixed segment key release did not stop',async()=> zero(await state()));
   await page.keyboard.down('q');
@@ -329,13 +337,14 @@ async function checkGamepad(page, started, errors) {
   await waitFor('Scrolling did not return after Escape',async()=> await page.evaluate(start=>window.scrollY>start,scrollY));
   await save('keyboard-gamepad','web-keyboard-gamepad');
   assert.deepEqual(errors,[]);
-  await page.locator('#live-more > summary').click();
+  assert.ok(await page.locator('#live-continue').isVisible());
+  assert.ok(await page.locator('#live-close').isVisible());
   await page.locator('#live-close').click();
   await waitFor('Gamepad session did not close',async()=> await session()===null);
   await page.locator('#shutdown').click();
   await page.waitForFunction(()=>document.getElementById('connection').textContent.includes('已退出'));
   const evidence={session:started.id,inputs:'simulated standard Xbox gamepad against real WSL simulation',
-    initial_neutral_guard:true,lb_required:true,base_forward_sideways_yaw:true,
+    keyboard_and_pad_speed_m_s:[.06,.0198],initial_neutral_guard:true,lb_required:true,base_forward_sideways_yaw:true,
     immediate_lb_to_keyboard_handoff:true,lb_blocks_keyboard_without_replay:true,
     keyboard_yaw_aliases:true,keyboard_shoulder_arrow:true,dpad_base_yaw:true,keyboard_vertical_directions:true,
     control_blocks_keyboard_scroll:true,control_blocks_mouse_scroll:true,scroll_restored_after_escape:true,
@@ -368,7 +377,7 @@ async function main() {
         await page.setViewportSize({width,height});
         await page.evaluate(()=>window.scrollTo(0,0));
         const boxes = await page.evaluate(() => {
-          const selectors=['#live-primary','#live-stop','#live-status','#live-viewer','#live-control-zone','#live-shortcuts'];
+          const selectors=['#live-primary','#live-stop','#live-status','#live-viewer','#live-control-zone','#live-shortcuts','#live-scene','#live-acquire'];
           return selectors.map(selector=>{
             const element=document.querySelector(selector), box=element.getBoundingClientRect();
             return {selector,x:box.x,y:box.y,width:box.width,height:box.height,
@@ -376,6 +385,12 @@ async function main() {
                 box.right<=innerWidth+1 && box.bottom<=innerHeight+1};
           });
         });
+        const setup=boxes.find(box=>box.selector==='#live-scene');
+        const acquireButton=boxes.find(box=>box.selector==='#live-acquire');
+        const stop=boxes.find(box=>box.selector==='#live-stop');
+        assert.ok(setup.y+setup.height<=boxes[0].y,'Scene selection must precede capture');
+        assert.ok(acquireButton.x+acquireButton.width<=stop.x && Math.abs(acquireButton.y-stop.y)<1,
+          'Acquire and stop must stay side by side');
         for(const box of boxes) assert.ok(box.visible,`${phase} ${width}x${height}: ${box.selector} outside viewport: ${JSON.stringify(box)}`);
         assert.equal(await page.locator('#live-primary > button:visible').count(),1,'Primary position must display exactly one action');
         assert.equal(await page.locator('#live-stop').evaluate(element=>Boolean(element.closest('#live-primary'))),false,'Emergency stop must stay independent');
@@ -672,6 +687,10 @@ async function main() {
       assert.match(await receipt(savedId).innerText(), /秒.*帧.*次按键/);
       assert.equal(await page.locator('#live-saved li').count(),1,'Only the latest receipt should be prominent');
       assert.match(await page.locator('#live-review-session').innerText(),new RegExp(String(i+1)));
+      if(i===0){
+        await page.locator('#live-continue').waitFor();
+        await checkLayout('saved');
+      }
       if(i!==1){
         await receipt(savedId).getByRole('button',{name:'保留',exact:true}).click();
         await receipt(savedId).getByText('· 已保留').waitFor();

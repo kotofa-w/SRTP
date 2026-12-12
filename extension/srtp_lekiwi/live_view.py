@@ -24,16 +24,16 @@ DEFAULT_EYE_RIGHT = np.array([3.0, -1.0, 0.0]) / math.sqrt(10)
 WORLD_UP = np.array([0.0, 0.0, 1.0])
 SNAPSHOT_INTERVAL = 2.0
 PREVIEW_MESH_COLORS = {
-    'Base': (102, 127, 143),
-    'Rotation_Pitch': (153, 176, 187),
-    'Upper_Arm': (47, 116, 116),
-    'Lower_Arm': (221, 202, 162),
-    'Wrist_Pitch_Roll': (145, 171, 183),
-    'base_plate': (48, 67, 81),
-    'sbc_case_bottom': (111, 97, 80),
-    'sbc_case_top': (158, 135, 101),
-    'wheel_hub': (106, 64, 39),
-    'wheel': (153, 172, 187),
+    'Base': (112, 146, 169),
+    'Rotation_Pitch': (198, 216, 227),
+    'Upper_Arm': (37, 157, 177),
+    'Lower_Arm': (180, 214, 228),
+    'Wrist_Pitch_Roll': (57, 166, 181),
+    'base_plate': (90, 123, 151),
+    'sbc_case_bottom': (68, 93, 119),
+    'sbc_case_top': (143, 168, 188),
+    'wheel_hub': (51, 76, 98),
+    'wheel': (164, 188, 205),
 }
 
 
@@ -160,7 +160,7 @@ class LiveView:
             self._recording = rr.RecordingStream('srtp-lekiwi-live')
             self._recording.connect_grpc(self.uri)
             self._recording.send_blueprint(rrb.Spatial3DView(
-                origin='world', name='LeKiwi', background=rrb.Background(color=[186, 197, 202]),
+                origin='world', name='LeKiwi', background=rrb.Background(color=[14, 21, 32]),
                 line_grid=False,
             ))
             self._recording.log('world', rr.ViewCoordinates.RIGHT_HAND_Z_UP, static=True)
@@ -168,7 +168,7 @@ class LiveView:
             # fit centered at the workspace pivot as the preview geometry turns.
             corners = [
                 self._pivot + (x, y, z)
-                for x in (-1.05, 1.05) for y in (-1.05, 1.05) for z in (-.70, .70)
+                for x in (-.29, .29) for y in (-.25, .25) for z in (-.18, .18)
             ]
             # Rerun 0.39 fits robust bounds at mean ± 2σ. Center samples
             # preserve the fit without changing the corners' exact bounds.
@@ -215,14 +215,17 @@ class LiveView:
             color = np.rint(np.clip(rgba, 0, 1) * 255).astype(np.uint8)
             size = model.geom_size[geom]
             kind = model.geom_type[geom]
+            jaw = model.body(model.geom_bodyid[geom]).name in ('Fixed_Jaw', 'Moving_Jaw')
             solid = {'colors': color, 'fill_mode': rr.components.FillMode.Solid}
-            outline, details, boss_rim = [], [], []
+            outline, details, boss_rim, grid = [], [], [], []
             outline_radius = .68
             if kind == mujoco.mjtGeom.mjGEOM_MESH:
                 mesh = model.geom_dataid[geom]
                 mesh_name = model.mesh(mesh).name
                 # Leave headroom for Rerun's lighting on near-white robot parts.
-                if mesh_name in PREVIEW_MESH_COLORS:
+                if jaw:
+                    color[:3] = [226, 238, 244]
+                elif mesh_name in PREVIEW_MESH_COLORS:
                     color[:3] = PREVIEW_MESH_COLORS[mesh_name]
                 elif color[:3].min() >= 200:
                     color[:3] = np.rint(color[:3] * [.76, .79, .82])
@@ -258,14 +261,26 @@ class LiveView:
                 elif mesh_name in ('base_plate', 'sbc_case_bottom', 'sbc_case_top'):
                     outline = hull_outline(model, mesh, vertices)
             elif kind == mujoco.mjtGeom.mjGEOM_BOX:
+                if model.geom_bodyid[geom] == sim.object:
+                    color[:3] = [255, 119, 41]
+                elif jaw:
+                    color[:3] = [88, 198, 216]
                 shape = rr.Boxes3D(half_sizes=size, **solid)
             elif kind == mujoco.mjtGeom.mjGEOM_PLANE:
                 # A preview patch keeps the default camera near the robot and
                 # object while preserving the actual plane height.
-                x = min(float(size[0]), .70) if size[0] > 0 else .70
-                y = min(float(size[1]), .50) if size[1] > 0 else .50
-                color[:3] = [86, 108, 123]
-                shape = rr.Mesh3D(vertex_positions=[[-x, -y, 0], [x, -y, 0], [x, y, 0], [-x, y, 0]],
+                x = min(float(size[0]), .49) if size[0] > 0 else .49
+                y = min(float(size[1]), .34) if size[1] > 0 else .34
+                color[:3] = [42, 57, 74]
+                center = self._pivot[0] - data.geom_xpos[geom, 0]
+                patch = np.array([[-x, -y, 0], [x, -y, 0], [x, y, 0], [-x, y, 0]])
+                patch[:, 0] += center
+                # Static 50 mm references on the preview only, in plane coordinates.
+                grid = [[(a, -y, .0003), (a, y, .0003)]
+                        for a in np.arange(math.ceil((center-x)*20), (center+x)*20) / 20]
+                grid.extend([[(center-x, b, .0003), (center+x, b, .0003)]
+                             for b in np.arange(math.ceil(-y*20), y*20) / 20])
+                shape = rr.Mesh3D(vertex_positions=patch,
                                   triangle_indices=[[0, 1, 2], [0, 2, 3]], albedo_factor=color)
             elif kind == mujoco.mjtGeom.mjGEOM_SPHERE:
                 shape = rr.Ellipsoids3D(radii=float(size[0]), **solid)
@@ -282,18 +297,22 @@ class LiveView:
             body = welded_to[model.geom_bodyid[geom]]
             path = f'world/geoms/body_{body}/{geom}_{name}'
             self._recording.log(path, shape, static=True)
+            if grid:
+                self._recording.log(f'{path}/grid', rr.LineStrips3D(
+                    grid, colors=[65, 85, 104], radii=rr.Radius.ui_points(.4),
+                ), static=True)
             if len(outline):
-                outline_color = np.rint(.25 * color[:3] + [52, 58, 64]).astype(np.uint8)
+                outline_color = np.rint(.16 * color[:3] + [8, 17, 26]).astype(np.uint8)
                 self._recording.log(f'{path}/outline', rr.LineStrips3D(
                     outline, colors=outline_color, radii=rr.Radius.ui_points(outline_radius),
                 ), static=True)
             if len(boss_rim):
                 self._recording.log(f'{path}/boss_rim', rr.LineStrips3D(
-                    boss_rim, colors=[75, 57, 45], radii=rr.Radius.ui_points(.88),
+                    boss_rim, colors=[165, 198, 215], radii=rr.Radius.ui_points(.88),
                 ), static=True)
             if len(details):
                 self._recording.log(f'{path}/details', rr.LineStrips3D(
-                    details, colors=[112, 124, 135], radii=rr.Radius.ui_points(.26),
+                    details, colors=[173, 221, 232] if jaw else [112, 124, 135], radii=rr.Radius.ui_points(.26),
                 ), static=True)
             # All geoms welded to a body share one dynamic transform.
             inverse_rotation = data.xmat[body].reshape(3, 3).T

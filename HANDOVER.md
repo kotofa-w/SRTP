@@ -4,14 +4,24 @@
 
 ## 从这里接手
 
-本次交付为实验台 **V25**，基于 V22 `fd1bdce`，包含 V23–V25 的预览、控制、采集、审核和浅色界面改进。[私有 main](https://github.com/kotofa-w/SRTP/tree/main) · [当前状态](02_STATUS.md) · [功能总览](README.md) · [项目材料撰写说明](docs/DEVELOPMENT.md#项目材料撰写说明)
+网页实验台 **V28**（[源码 5885d6a](https://github.com/kotofa-w/SRTP/commit/5885d6a5cd5bca8e6b36e3ebcceb27ce801f68f0)），新增中键环绕、视角复位、[30 Hz 预览](evidence/lekiwi/v28-preview.json)和[整机明暗层次](evidence/lekiwi/v27-model.png)。[私有 main](https://github.com/kotofa-w/SRTP/tree/main) · [当前状态](02_STATUS.md) · [功能总览](README.md) · [项目材料撰写说明](docs/DEVELOPMENT.md#项目材料撰写说明)
 
 1. 在 Windows 文件资源管理器双击 [启动SRTP实验台.cmd](scripts/启动SRTP实验台.cmd)。若旧版仍在运行，先保存录制、关闭仿真并退出旧版。进入「采集」，用场景按钮选推物（80 毫米）或夹持（30 毫米），再开仿真，等待画面更新后取控。仿真空闲时切换会释放控制并复位场景。录制中或暂停时，先结束并保存本段。[按钮位置](evidence/lekiwi/v23-controls-20261212.png) · [操作说明](docs/DEVELOPMENT.md#srtp-实验台)
 2. 在「键位图」查看键盘和 Xbox One 操作。模拟手柄已核对 LB 使能、松开 LB 后切回键盘、右杆固定视角及断连停轮。画面停止更新或比最近的发布状态落后超过 30 个仿真步时，页面撤控。仿真在线而预览连续 8 秒无新帧或明确报错时，可点「重连画面」。它保留仿真和当前录制，画面追上后手动取控。整页刷新仍可重连同一仿真。[手柄说明](docs/DEVELOPMENT.md#xbox-one-手柄) · [撤控与重连验收](evidence/lekiwi/live-preview-control-20261203.json)
 3. 「暂停录制」冻结同一回合并释放控制，「继续录制」后需要手动取控。也可从暂停状态直接「结束并保存」。保存后可复位录下一段、排除重录或回看。「审核与导出」支持自定义选集。[暂停与保存](docs/DEVELOPMENT.md#srtp-实验台) · [审核与训练](docs/DEVELOPMENT.md#回看审核与训练)
 
+## 下一步接手
+
+优先验证 [Windows 独立客户端方案](docs/LEKIWI_NEXT_STEPS.md#windows-独立客户端方案)。目前只有设计，尚无桌面可执行文件。V28 仍是日常采集入口。
+
+首个动作是核对 WSL 的 MuJoCo 版本及推物、夹持场景的资源依赖，在隔离 Windows 环境加载整机。先测原生窗口播放真实姿态，再接 WSL 同场景实时源，分别记录有效帧率、帧间隔和输入延迟。首轮只做性能原型，保持 30 Hz 控制和轨迹契约，结果达标后再迁移采集界面。
+
 ## 已验证
 
+- V28 隔离 Edge＋WSL 交替按键 40 次，预览时间线约 30 次/秒，间隔中位数 33 ms，P95 为 41 ms。隔离试验发布约 60 次/秒时 WebGPU 取帧约 40 次/秒，未合入。两者均未测显示器实显。[对照数据](evidence/lekiwi/v28-preview.json)
+- V27 [整机](evidence/lekiwi/v27-model.png)和[夹爪近景](evidence/lekiwi/v27-front.png)可用于桌面原型的外观对照。
+
+- V26 键盘持控时按住中键在画面内拖动，可边驾驶边绕上层圆盘中心观察。复位时视角归初始值。[环绕实测](evidence/lekiwi/v26-orbit.png) · [验证](evidence/lekiwi/v26-camera.json)
 - V25 桌面版左侧导航，窄屏顶部导航，采集、审核和实验沿用原入口。[新版布局](evidence/lekiwi/v25-review.png)
 - V24 在审核表下方导出，全部导出记录按行显示，点「文件」展开下载链接。[V24 历史布局](evidence/lekiwi/v24-review.png) · [文件分组](evidence/lekiwi/v24-files.png)
 - V23 双端平移默认 60 mm/s，按住 Shift 或手柄 X 微调。场景在顶部，取控和停轮并排，保存后可直接选择复位或原位续录。[保存后布局](evidence/lekiwi/v23-controls-20261212-saved.png) · [键盘和模拟手柄验收](evidence/lekiwi/v23-controls-20261212.json)
@@ -33,7 +43,7 @@
 
 ## 待验证与恢复入口
 
-当前优先做实验台性能和操作优化。按预览与取控、真人操作、目录查询尾延迟的顺序推进，具体见 [优化建议与验收](docs/LEKIWI_NEXT_STEPS.md)。
+以下保留网页版及研究任务的恢复入口。
 
 1. V15 正式 600 MB 配置已验证自然回收时继续持控及正常保存。首轮发生在回收前的一次撤控仍待定位。后续有异常时保留页面提示、两端帧号、Rerun 回收日志与浏览器、Windows、WSL 的同请求标记。[V15 短回归](evidence/lekiwi/v15-preview-isolation-20261208.json) · [V15 正式限额验收](evidence/lekiwi/v15-600mb-viewer-gc-20261208.json)
 2. 实体 Xbox One 的 USB／蓝牙标准映射、回中、拔出停轮以及真人持续操控仍待实测。遇到无动作或画面卡顿时，保留页面提示、`/api/live` 的发布帧与页面已见帧，并参照现有测试入口。[开发验收入口](docs/DEVELOPMENT.md#srtp-实验台)

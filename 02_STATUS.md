@@ -2,9 +2,25 @@
 
 更新日期：2026-12-12（Asia/Hong_Kong）
 
+## 2026-12-12 V28 实时预览
+
+- 网页实验台 [V28 代码 5885d6a](https://github.com/kotofa-w/SRTP/commit/5885d6a5cd5bca8e6b36e3ebcceb27ce801f68f0) 保留整机着色，预览每个控制周期发布一次。隔离 Edge＋WSL 40 次按键，时间线约 30 次/秒，更新间隔中位数 33 ms。控制与录制仍为 30 Hz。
+- 60 Hz 仅在隔离副本测试，画布取帧约 40 次/秒，未合入。[性能对照](evidence/lekiwi/v28-preview.json)
+- 下一步按 [独立客户端方案](docs/LEKIWI_NEXT_STEPS.md#windows-独立客户端方案)验证原生视口及 WSL 数据传输。仅完成设计，客户端尚未实现。
+
+## 2026-12-12 V27 整机明暗层次
+
+- 实时预览按网格面朝向着色，提亮深色支架并加深夹爪折线。保留 V26 操作、场景光照和仿真模型。
+- 隔离 Edge＋WSL 自动操作验证通过，实例已退出。[整机](evidence/lekiwi/v27-model.png) · [环绕近景](evidence/lekiwi/v27-front.png)
+
+## 2026-12-12 V26 中键环绕与视角复位
+
+- 键盘持控时在画面中按住中键拖动，绕上层圆盘当前中心环绕。复位、复位录下一段和排除重录恢复初始视角。原位续录不执行复位。
+- 隔离 Edge＋WSL 验证按住 W 同时拖动、松开中键、暂停继续、滚轮缩放后复位开录、仅复位和回看；自动输入和模拟手柄，未做真人试采。隔离实例已退出。[实际画面](evidence/lekiwi/v26-orbit.png) · [验收](evidence/lekiwi/v26-camera.json)
+
 ## 2026-12-12 V25 浅色桌面布局
 
-- 当前交付 V25，上一发布版本为 V22 `fd1bdce`。浅蓝灰侧栏、浅色工作区、白色表格、玫红选中标记。980 px 及以下使用顶部导航。实时仿真保留深色背景。[审核页](evidence/lekiwi/v25-review.png) · [窄屏](evidence/lekiwi/v25-narrow.png)
+- 已发布 V25，上一发布版本为 V22 `fd1bdce`。浅蓝灰侧栏、浅色工作区、白色表格、玫红选中标记。980 px 及以下使用顶部导航。实时仿真保留深色背景。[审核页](evidence/lekiwi/v25-review.png) · [窄屏](evidence/lekiwi/v25-narrow.png)
 - Edge 隔离快照验证三个导航入口、六种窗口宽度、键位图、文件展开和模拟选集导出。未重跑仿真或训练，未退出用户实例。旧版保存后退出再从原入口启动。
 
 ## 2026-12-12 V24 审核与导出、全站深色主题

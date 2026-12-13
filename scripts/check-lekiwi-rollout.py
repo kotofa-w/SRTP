@@ -15,9 +15,26 @@ def main():
     with TemporaryDirectory(prefix='srtp-rollout-check-') as folder:
         root = Path(folder)
         legacy = push_demo(root / 'legacy')
-        scripted = rollout(lambda _, frame: np.r_[PUSH_POSE, .04 if 9 <= frame < 219 else 0., 0., 0.],
-                           root / 'scripted', source='scripted')
-        zero = rollout(lambda *_: np.zeros(9), root / 'zero', source='zero')
+
+        def policy(_, frame):
+            return np.r_[PUSH_POSE, .04 if 9 <= frame < 219 else 0., 0., 0.]
+
+        scripted = rollout(policy, root / 'scripted', source='scripted')
+        assert 'hand_contact_window' not in scripted['physics']
+        measured = rollout(policy, root / 'measured', source='scripted', contact_window_steps=(1, 7722))
+        assert measured['planar'] == scripted['planar']
+        window = measured['physics']['hand_contact_window']
+        assert measured['physics'] == {**scripted['physics'], 'hand_contact_window': window}
+        assert window['contact_steps'] == scripted['physics']['hand_contact_steps']
+        assert window['contact_fraction'] == window['contact_steps'] / 7722
+        assert window['status'] == 'contact_at_end' and window['terminal_gap_steps'] == 0
+        zero = rollout(lambda *_: np.zeros(9), root / 'zero', source='zero', contact_window_steps=(1, 7722))
+        missed = zero['physics']['hand_contact_window']
+        assert missed['status'] == 'no_contact' and missed['contact_fraction'] == 0
+        assert missed['longest_gap_steps'] == missed['terminal_gap_steps'] == 7722
+        for mode, expected in (('measured', window), ('zero', missed)):
+            saved = json.loads((root / mode / 'rollout.json').read_text())
+            assert saved['physics']['hand_contact_window'] == expected
         for result, passed in ((scripted, True), (zero, False)):
             assert result['frames'] == 234 and result['physics_steps'] == 7722
             assert result['planar']['planar_target_met'] is passed
@@ -49,7 +66,7 @@ def main():
                 assert np.all(np.diff(trajectory['timestamps']) > 0)
                 offline = json.loads((root / mode / 'evaluation.json').read_text())
                 assert offline['physical_contact_verified'] is None
-        print(json.dumps({'scripted': scripted, 'zero': zero}, allow_nan=False))
+        print(json.dumps({'scripted': scripted, 'scripted_window': window, 'zero': zero}, allow_nan=False))
 
 
 if __name__ == '__main__':

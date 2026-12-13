@@ -8,13 +8,13 @@ import time
 import numpy as np
 
 from .data import save_trajectory
-from .evaluation import evaluate
+from .evaluation import HandContactWindow, evaluate
 from .pushing import HAND_BODIES, object_contacts, prepare_push_scene
 from .simulation import Simulation
 
 
 def rollout_checkpoint(checkpoint_path, output, *, duration=7.8,
-                       target_distance=.05, lateral_tolerance=.02):
+                       target_distance=.05, lateral_tolerance=.02, contact_window_steps=None):
     import torch
 
     from .learning import ACTION_NAMES, STATE_NAMES, make_model
@@ -43,12 +43,13 @@ def rollout_checkpoint(checkpoint_path, output, *, duration=7.8,
 
     return rollout(policy, output, source='bc-rollout', duration=duration,
                    target_distance=target_distance, lateral_tolerance=lateral_tolerance,
+                   contact_window_steps=contact_window_steps,
                    metadata={'checkpoint': str(checkpoint_path.resolve()),
                              'checkpoint_sha256': digest, 'device': 'cpu'})
 
 
 def rollout(policy, output, *, source, duration=7.8, target_distance=.05,
-            lateral_tolerance=.02, metadata=None):
+            lateral_tolerance=.02, metadata=None, contact_window_steps=None):
     """Step a policy invoked with each fresh state and its zero-based frame index."""
     fps = 30
     if not np.isfinite(duration) or duration <= 0 or round(duration * fps) < 2:
@@ -57,6 +58,7 @@ def rollout(policy, output, *, source, duration=7.8, target_distance=.05,
         raise ValueError('target_distance must be finite and positive')
     if not np.isfinite(lateral_tolerance) or lateral_tolerance < 0:
         raise ValueError('lateral_tolerance must be finite and nonnegative')
+    window = HandContactWindow(*contact_window_steps) if contact_window_steps is not None else None
     output = Path(output)
     output.mkdir(parents=True, exist_ok=False)
     sim = Simulation(output)
@@ -78,7 +80,10 @@ def rollout(policy, output, *, source, duration=7.8, target_distance=.05,
             sim.step(timestep)
             bodies = {name for _, name in object_contacts(sim)} - {'world'}
             body_contact_steps.update(bodies)
-            if bodies & HAND_BODIES:
+            in_contact = bool(bodies & HAND_BODIES)
+            if window is not None:
+                window.observe(in_contact)
+            if in_contact:
                 step = frame * steps_per_frame + tick
                 hand_contact_steps += 1
                 if first_hand_step == 0:
@@ -125,6 +130,8 @@ def rollout(policy, output, *, source, duration=7.8, target_distance=.05,
             'external_forces_applied': False,
         },
     }
+    if window is not None:
+        result['physics']['hand_contact_window'] = window.report()
     with (output / 'rollout.json').open('x', encoding='utf-8') as stream:
         stream.write(json.dumps(result, indent=2, allow_nan=False) + '\n')
     return result

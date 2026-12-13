@@ -7,10 +7,59 @@ from tempfile import TemporaryDirectory
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'extension'))
-from srtp_lekiwi.evaluation import evaluate
+from srtp_lekiwi.evaluation import HandContactWindow, evaluate
+
+
+def check_hand_contact_window():
+    def measure(samples, start=1, end=10):
+        window = HandContactWindow(start, end)
+        for sample in samples:
+            window.observe(sample)
+        return window.report()
+
+    checks = []
+    for name, samples, status, contacts, longest, tail in (
+        ('continuous', [True] * 10, 'contact_at_end', 10, 0, 0),
+        ('early-drop', [True] * 3 + [False] * 7, 'terminal_loss', 3, 7, 7),
+        ('never-touched', [False] * 10, 'no_contact', 0, 10, 10),
+        ('late-recontact', [False] * 2 + [True] + [False] * 6 + [True], 'contact_at_end', 2, 6, 0),
+        ('approach', [False] * 9 + [True], 'contact_at_end', 1, 9, 0),
+    ):
+        report = measure(samples)
+        assert report['status'] == status and report['contact_steps'] == contacts
+        assert report['contact_fraction'] == contacts / 10
+        assert (report['longest_gap_steps'], report['terminal_gap_steps']) == (longest, tail)
+        checks.append(name)
+    clipped = measure([True, False, True, False, True], 2, 4)
+    assert clipped['status'] == 'terminal_loss' and clipped['contact_fraction'] == 1 / 3
+    assert measure([False, True, False], 2, 2)['contact_fraction'] == 1.
+    checks.append('inclusive-bounds')
+    for samples, count, reason in (([], 0, 'not_reached'), ([True] * 9, 9, 'truncated'),
+                                   ([True] * 9 + [None], 9, 'missing_sample')):
+        report = measure(samples)
+        assert report['observed_steps'] == count and report['status'] == 'unavailable'
+        assert report['unavailable_reason'] == reason
+        for key in ('contact_steps', 'contact_fraction', 'longest_gap_steps', 'terminal_gap_steps'):
+            assert report[key] is None
+    checks.append('incomplete-or-missing')
+    for bounds in ((0, 2), (2, 1), (1, 1.5), (True, 1)):
+        try:
+            HandContactWindow(*bounds)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError(f'Invalid contact window accepted: {bounds}')
+    try:
+        measure([np.nan])
+    except ValueError:
+        pass
+    else:
+        raise AssertionError('NaN must not be counted as contact')
+    return checks + ['invalid-bounds', 'invalid-observation']
 
 
 def main():
+    window_checks = check_hand_contact_window()
     with TemporaryDirectory() as folder:
         root = Path(folder)
         states = np.zeros((9, 15))
@@ -50,7 +99,8 @@ def main():
                 raise AssertionError(f'Invalid {name} accepted')
         print(json.dumps({'passed': True, 'checks': [
             'straight', 'lateral', 'backward', 'no-overwrite',
-            'invalid-time', 'nonfinite', 'invalid-shape', 'interleaved-episodes']}))
+            'invalid-time', 'nonfinite', 'invalid-shape', 'interleaved-episodes'],
+            'window_checks': window_checks}))
 
 
 if __name__ == '__main__':

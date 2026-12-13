@@ -184,7 +184,7 @@ def export_batch(selection_path, output):
         result = export_lerobot(selected, output / 'lerobot', source=batch['source'])
         verify_extra_features(output / 'lerobot', arrays)
         batch.update(status='completed', export=result,
-                     readback_features=['states', 'actions', 'object_quat', 'timestamps', 'episode_index'])
+                     readback_features=['states', 'actions', 'object_quat', 'timestamps', 'episode_index', 'task'])
     except Exception as exc:
         batch.update(status='failed', error=f'{type(exc).__name__}: {exc}')
         raise

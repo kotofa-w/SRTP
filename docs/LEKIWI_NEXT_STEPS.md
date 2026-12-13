@@ -30,6 +30,20 @@ wsl.exe -d Ubuntu-24.04 --exec bash -c 'export PYTHONDONTWRITEBYTECODE=1 PYTHONP
 
 延迟对照复用同一组 40 次 W/S 交替按键，夹持场景，预热 10 秒。网页脚本使用装有 Playwright 的系统 Python、本机 Edge 及已有 V28 查看器缓存，隔离解压 `fd13db7`。两端都用 Windows 单调时钟，从派发按键计时。网页测到整周期命令回报和查看器时间线通知，原生测到首个受影响的半周期回执和对应的缓冲区交换。两者的终点不同，不能据此推算显示器端到端延迟。
 
+### 离线核对长帧与回执
+
+在项目根目录运行。前两条只读取已有 JSON，不启动 WSL 或窗口。第三条用原生预览环境做单元测试，渲染与时钟用模拟值，不做性能验收。
+
+```powershell
+python -B scripts/desktop_stalls.py
+python -B scripts/desktop_stalls.py evidence/lekiwi/desktop-live-1213.json evidence/lekiwi/desktop-live-swap-1213.json
+& work/desktop/.venv/Scripts/python.exe -B -m unittest discover -s extension/tests -p test_desktop_stalls.py -v
+```
+
+- 默认读三份 `*-swap-1213.json`。本地长帧在第 1 轮移臂，实时长帧在第 2 轮底盘运动。另一次实时测试与保留版超限前的上次交换都在约 192.035 秒，值得在 190–193 秒附近对照 CPU 栈与驱动事件，不能据此判为同一原因。`previous_swap_s` 由已舍入的 `at` 和 `gap_ms` 反推，不是渲染开始时间；`intervals: null` 表示老报告没有分段记录。
+- 独立输入短测中，40 次回执对应的首个姿态均被交换。按每次按键求「交换时刻 − 回执到达时刻」再统计，P95 为 4.147 ms，不是两列 P95 之差，也不代表长帧期间的控制延迟。
+- 新跑 `--benchmark` 时，每个超限区间的 `longest_render` 只配对其中耗时最长且超过 50 ms 的一次渲染。用 `pid`、原生线程号 `tid` 和 Windows `perf_counter` 秒数 `start_perf_s/end_perf_s` 对齐同次采样。墙钟与线程 CPU 的差值不能指定等待原因。`pose` 与 `latest_before/latest_after` 为 [复位代次, 序号]；后两项仅表示调用前后 Windows 接收线程已交出的最新姿态，本地回放为空。旧报告不补造调用记录。
+
 ### 先验证原生视口
 
 V28 网页时间线约 30 次/秒。隔离试验每秒发布约 60 个姿态时，WebGPU 取帧约 40 次，尚未定位瓶颈。第一轮只交付一个能加载真实整机、播放运动、环绕、复位和输出性能记录的 Windows 窗口。无需浏览器或 WebView。

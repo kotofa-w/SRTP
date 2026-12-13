@@ -2,10 +2,12 @@
 import argparse
 import ctypes
 import json
+from os import getpid
 from pathlib import Path
 import runpy
 import sys
 import tempfile
+from threading import get_native_id
 from time import perf_counter as clock, sleep, thread_time
 
 import mujoco as mj
@@ -80,6 +82,7 @@ class Preview(QOpenGLWindow):
         self.background = None
         self.fence = None
         self.long_gaps = []
+        self.longest_render = None
         self.phase_ms = {}
         self.last_poll = None
         if args.input_test:
@@ -199,8 +202,10 @@ class Preview(QOpenGLWindow):
 
     def mark(self, phase, since):
         if self.args.benchmark:
-            duration = (clock()-since)*1000
+            ended = clock()
+            duration = (ended-since)*1000
             self.phase_ms[phase] = max(self.phase_ms.get(phase, 0), round(duration, 3))
+            return ended
 
     def poll(self):
         now = clock()
@@ -309,12 +314,23 @@ class Preview(QOpenGLWindow):
         w, h = [round(n*self.devicePixelRatio()) for n in (self.width(), self.height())]
         self.meta['pixels'] = [w, h]
         self.mark('update_scene', updating)
+        before = self.source.latest if self.args.benchmark else None
         rendering = clock()
         cpu = thread_time()
         mj.mjr_render(mj.MjrRect(0, 0, w, h), self.scene, self.context_mj)
-        self.mark('render', rendering)
-        if self.args.benchmark and clock()-rendering > .05:
-            self.phase_ms['render_thread_cpu'] = round((thread_time()-cpu)*1000, 3)
+        ended = self.mark('render', rendering)
+        if self.args.benchmark and ended-rendering > .05:
+            cpu_ms = round((thread_time()-cpu)*1000, 3)
+            after = self.source.latest
+            self.phase_ms['render_thread_cpu'] = max(self.phase_ms.get('render_thread_cpu', 0), cpu_ms)
+            # Keep a single matched call, not a pair of independent phase peaks.
+            wall_ms = (ended-rendering)*1000
+            if self.longest_render is None or wall_ms > self.longest_render['wall_ms']:
+                self.longest_render = dict(
+                    pid=getpid(), tid=get_native_id(), start_perf_s=rendering, end_perf_s=ended,
+                    wall_ms=wall_ms, thread_cpu_ms=cpu_ms, pose=(generation, seq),
+                    latest_before=before[:2] if before is not None else None,
+                    latest_after=after[:2] if after is not None else None)
         self.painted = generation, seq
         self.dirty = False
 
@@ -323,7 +339,8 @@ class Preview(QOpenGLWindow):
             at = clock()-self.start
             if self.args.benchmark and self.samples and at-self.samples[-1][0] > .1:
                 self.long_gaps.append(dict(at=round(at, 4), gap_ms=round((at-self.samples[-1][0])*1000, 3),
-                                           phase_max_ms=self.phase_ms))
+                                           phase_max_ms=self.phase_ms, longest_render=self.longest_render))
+            self.longest_render = None
             self.phase_ms = {}
             self.samples.append((at, self.painted[1]))
 

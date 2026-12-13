@@ -72,3 +72,18 @@ bash /mnt/d/Agent/Chatgpt/SRTP/scripts/run-lekiwi.sh rollout \
 无需检查点的脚本正例和零动作负例回归，可在现有 LeKiwi 虚拟环境中运行 `scripts/check-lekiwi-rollout.py`。它还核对原脚本推物终态、轨迹回读和输出防覆盖。
 
 人工遥操可通过 `scripts/start-lekiwi-trial.ps1` 和 `teleop --scene push` 使用相同初态。实际采集后先复核示范来源及本协议指标，再用约定的独立初态集合评测闭环。[人工试采入口](DEVELOPMENT.md#人工推物试采入口)
+
+### 可选：比较固定时间窗内的手部接触
+
+在上面的 `rollout` 命令末尾加 `--contact-window-steps 1 7722`，或给 Python 的 `rollout` / `rollout_checkpoint` 传 `contact_window_steps=(1, 7722)`。这只是覆盖默认回合（含接近阶段）的示例，不是正式考核区间。步号从场景初始化后的第 1 个物理步开始，包含两个端点。比较不同控制器时，在试验前统一步长和窗口，不随各自的首次或末次接触移动窗口。不传参数则不增加字段。
+
+新增的 `rollout.json → physics.hand_contact_window` 使用原有手部碰撞体分类（两爪及腕部）。`contact_fraction` 的分母是窗口总步数；`longest_gap_steps` 计入开头、内部和结尾所有连续无接触段的最大长度，`terminal_gap_steps` 只计窗口尾部连续无接触步数。乘以 `physics_timestep_s` 即得秒数。
+
+| status | 含义 |
+| --- | --- |
+| contact_at_end | 末步有接触，不代表全程接触 |
+| terminal_loss | 窗内曾有接触，末步已脱离 |
+| no_contact | 完整观测但窗内从未接触，占比 0，两个间隔均为整个窗口 |
+| unavailable | 未到窗口、窗口被截短或缺测，见 `unavailable_reason` 和 `observed_steps`；接触步数、占比与间隔均为 null |
+
+例如前 3 步接触、后 7 步脱离，原首末接触区间的占比仍是 100%、最长中断为 0；固定 10 步窗口为 30%、末端脱离 7 步。比较时保留全部试验，单列不可用原因，不把缺测当成未接触或通过。该统计不改变原平面或物理推物判定，不从 NPZ 反推接触，不代表接触力、硬件实测或转弯成功。

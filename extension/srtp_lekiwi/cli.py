@@ -18,6 +18,8 @@ def main():
                         help='0 keeps the viewer open or uses the default 7.8s rollout')
     parser.add_argument('--dataset', type=Path)
     parser.add_argument('--checkpoint', type=Path, help='Local BC checkpoint for rollout')
+    parser.add_argument('--contact-window-steps', nargs=2, type=int, metavar=('FIRST', 'LAST'),
+                        help='Rollout only: fixed 1-based physics steps, both endpoints included')
     parser.add_argument('--record', type=Path)
     parser.add_argument('--seed', type=int, default=0)
     parser.add_argument('--show', action='store_true', help='Show physical pushing in the WSLg viewer')
@@ -36,13 +38,18 @@ def main():
         check_trajectory_path(args.record)
     if args.checkpoint is not None and args.mode != 'rollout':
         parser.error('--checkpoint is only supported for rollout')
+    if args.contact_window_steps is not None:
+        first, last = args.contact_window_steps
+        if args.mode != 'rollout' or not 1 <= first <= last:
+            parser.error('--contact-window-steps requires rollout and 1 <= FIRST <= LAST')
     if args.mode == 'rollout':
         from .rollout import rollout_checkpoint
         if args.checkpoint is None or args.output is None:
             parser.error('rollout requires --checkpoint and a fresh --output directory')
         print(json.dumps(rollout_checkpoint(args.checkpoint, args.output,
             duration=args.seconds or 7.8, target_distance=args.target_distance,
-            lateral_tolerance=args.lateral_tolerance), indent=2))
+            lateral_tolerance=args.lateral_tolerance,
+            contact_window_steps=args.contact_window_steps), indent=2))
         return
     args.output = args.output or Path.home()/'projects'/'srtp-lekiwi'/'runs'
     args.output.mkdir(parents=True, exist_ok=True)

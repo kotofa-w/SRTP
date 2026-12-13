@@ -1,9 +1,62 @@
-"""Offline world-XY straight-push metrics for the existing NPZ contract."""
+"""Straight-push metrics. Only live physics observations establish contact."""
 import hashlib
 import json
 from pathlib import Path
 
 import numpy as np
+
+
+class HandContactWindow:
+    """Count contact on a preset, inclusive range of one-based physics steps."""
+
+    def __init__(self, start_step, end_step):
+        if (any(type(x) is not int for x in (start_step, end_step))
+                or not 1 <= start_step <= end_step):
+            raise ValueError('Expected integer physics steps 1 <= start_step <= end_step')
+        self.start, self.end = start_step, end_step
+        self.step = self.observed = self.contacts = self.gap = self.longest_gap = 0
+
+    def observe(self, in_contact):
+        """Pass one boolean per step from rollout start, or None if missing."""
+        if in_contact is not None and not isinstance(in_contact, (bool, np.bool_)):
+            raise ValueError('Expected a boolean contact observation or None')
+        self.step += 1
+        if not self.start <= self.step <= self.end or in_contact is None:
+            return
+        self.observed += 1
+        if in_contact:
+            self.contacts += 1
+            self.gap = 0
+        else:
+            self.gap += 1
+            self.longest_gap = max(self.longest_gap, self.gap)
+
+    def report(self):
+        size = self.end - self.start + 1
+        reason = None
+        if self.step < self.start:
+            reason = 'not_reached'
+        elif self.step < self.end:
+            reason = 'truncated'
+        elif self.observed != size:
+            reason = 'missing_sample'
+        complete = reason is None
+        if not complete:
+            status = 'unavailable'
+        elif not self.contacts:
+            status = 'no_contact'
+        elif self.gap:
+            status = 'terminal_loss'
+        else:
+            status = 'contact_at_end'
+        return {
+            'start_step': self.start, 'end_step': self.end, 'window_steps': size,
+            'observed_steps': self.observed, 'status': status, 'unavailable_reason': reason,
+            'contact_steps': self.contacts if complete else None,
+            'contact_fraction': self.contacts / size if complete else None,
+            'longest_gap_steps': self.longest_gap if complete else None,
+            'terminal_gap_steps': self.gap if complete else None,
+        }
 
 
 def evaluate(npz_path, output, *, target_distance=.05, lateral_tolerance=.02):

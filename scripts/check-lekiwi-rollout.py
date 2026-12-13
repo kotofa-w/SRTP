@@ -21,6 +21,25 @@ def main():
 
         scripted = rollout(policy, root / 'scripted', source='scripted')
         assert 'hand_contact_window' not in scripted['physics']
+        assert 'initial_object_y_offset_m' not in scripted
+        ini = np.array(scripted['physics']['object_initial_xyz_m'])
+        for label, shift in [('left', -.01), ('center', 0.), ('right', .01)]:
+            offset_run = rollout(lambda *_: np.r_[PUSH_POSE, 0., 0., 0.],
+                                 root / label, source='offset-smoke', duration=.1,
+                                 initial_object_y_offset_m=shift)
+            assert offset_run['initial_object_y_offset_m'] == shift
+            assert not offset_run['physics']['initial_robot_contacts']
+            np.testing.assert_allclose(offset_run['physics']['object_initial_xyz_m'],
+                                       ini + [0., shift, 0.], rtol=0., atol=1e-7)
+            with np.load(root / label / 'trajectory.npz', allow_pickle=False) as trajectory:
+                np.testing.assert_allclose(trajectory['states'][0, 9:12],
+                                           ini + [0., shift, 0.], rtol=0., atol=1e-7)
+        try:
+            rollout(policy, root / 'invalid', source='invalid', initial_object_y_offset_m=np.nan)
+        except ValueError:
+            assert not (root / 'invalid').exists()
+        else:
+            raise AssertionError('Nonfinite offset was accepted')
         measured = rollout(policy, root / 'measured', source='scripted', contact_window_steps=(1, 7722))
         assert measured['planar'] == scripted['planar']
         window = measured['physics']['hand_contact_window']

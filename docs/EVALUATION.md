@@ -2,7 +2,7 @@
 
 日期：2026-11-17。协议标识：`straight-push-world-x-v1`。
 
-本协议用于已有单方块场景的离线运动学评估，给后续人工示范和闭环控制提供统一入口。当前默认数值为工程基线，尚未确认成正式研究验收标准；转弯、连续接触控制和泛化实验另行定义。
+本协议用于已有单方块场景的离线运动学评估，给后续人工示范和闭环控制提供统一入口。当前默认数值为工程基线，尚未确认成正式研究验收标准；转弯、连续接触控制和泛化实验另行定义。 横向扰动的操作入口见[直线推物小规模对照](STRAIGHT_PUSH_PILOT.md)。
 
 ## 任务与判定
 
@@ -57,6 +57,23 @@ wsl.exe -d Ubuntu-24.04 --exec /home/kotofa/projects/lekiwi/.venv/bin/python /mn
 
 每段 234 帧，首末采样时间差 7.689 秒。这是确定初态下脚本轨迹的描述统计，不能用作人工专家质量、学习策略成功率或泛化证据。
 
+### 训练前检查：方块初始横向位置与输入尺度
+
+在 WSL 项目根目录运行，用实际训练的 NPZ 和种子。只读本地数据并向终端输出 JSON，不加载模型，不启动仿真。下例对应[既有训练记录](../evidence/lekiwi/training_metrics.json)的路径和种子。
+
+```bash
+~/projects/lekiwi/.venv/bin/python -B scripts/lekiwi_input_coverage.py \
+  --dataset ~/projects/srtp-lekiwi/runs/dataset-verified/lerobot-roundtrip.npz \
+  --seed 0 --y-offset-mm -10 0 10
+```
+
+先核对 `dataset_sha256` 与数据来源，再核对训练和验证的回合编号及帧数。既有训练用回合 0、1 的 468 帧，回合 2 的 234 帧仅用于验证。分回合留出并不保证初态不同。
+
+- `episode_starts` 列出每回合首个采样状态；`train_object_y.initial_range_mm` 和 `distinct_initial_values` 只看训练回合首帧的世界坐标 Y，按 float32 精确值去重，不代表独立场景数。
+- `frame_std_mm` 则用所有训练帧（不含验证帧）计算总体标准差。照 `learning.train` 的规则，归一化分母至少 0.001 mm。`normalized_delta` 是给定横移量除以该分母，表示输入变化量，不是初态相对均值的偏差，更不是成功概率。NumPy 对 float32 输入用 float64 累加，和 PyTorch 检查点可能有微小差异。
+
+可用同一 Python 运行 `-B scripts/check-lekiwi-evaluation.py`。合成例中训练初始 Y 相同，逐帧标准差仍为 0.05 mm，横移 10 mm 使归一化输入改变约 200。此例只检查统计口径，不是实测结果。
+
 ## 固定初态 BC 闭环
 
 `rollout` 使用现有训练检查点，在无界面的 MuJoCo 实例中从共享推物初态启动。每个控制周期读取刚生成的仿真状态，用训练时保存的归一化参数做 CPU 推理，并经现有动作限幅推进物理。指定尚不存在的输出目录：
@@ -78,6 +95,8 @@ bash /mnt/d/Agent/Chatgpt/SRTP/scripts/run-lekiwi.sh rollout \
 在上面的 `rollout` 命令末尾加 `--contact-window-steps 1 7722`，或给 Python 的 `rollout` / `rollout_checkpoint` 传 `contact_window_steps=(1, 7722)`。这只是覆盖默认回合（含接近阶段）的示例，不是正式考核区间。步号从场景初始化后的第 1 个物理步开始，包含两个端点。比较不同控制器时，在试验前统一步长和窗口，不随各自的首次或末次接触移动窗口。不传参数则不增加字段。
 
 新增的 `rollout.json → physics.hand_contact_window` 使用原有手部碰撞体分类（两爪及腕部）。`contact_fraction` 的分母是窗口总步数；`longest_gap_steps` 计入开头、内部和结尾所有连续无接触段的最大长度，`terminal_gap_steps` 只计窗口尾部连续无接触步数。乘以 `physics_timestep_s` 即得秒数。
+
+`contact_loss_count` 统计窗口内相邻两步从有接触到无接触（`1→0`）的次数。连续脱离只计一次，末步刚脱离也计一次；跨窗口边界的变化不计。例：`1100110011` 与 `1100101011` 的接触占比均为 60%，最长中断均为 2 步，但分别脱离 2 次和 3 次。该计数不滤除单步抖动。`no_contact` 时计数为 0，须结合状态解读，不能当作持续接触；`unavailable` 时为 null。旧报告缺此字段时不能按 0 补齐。
 
 | status | 含义 |
 | --- | --- |

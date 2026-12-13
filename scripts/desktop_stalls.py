@@ -5,6 +5,30 @@ from pathlib import Path
 from statistics import median, quantiles
 
 
+def stats(samples, start, end):
+    import numpy as np  # Only raw-sample statistics require the preview's NumPy.
+
+    events = [(t, seq) for t, seq in samples if start <= t < end]
+    unique = {}
+    for t, seq in events:
+        unique.setdefault(seq, t)
+    gaps = np.diff([start, *unique.values(), end]) * 1000
+    return dict(swaps=len(events), distinct=len(unique), hz=round(len(unique)/(end-start), 3),
+                skipped=sum(max(0, b-a-1) for a, b in zip(unique, list(unique)[1:])),
+                p95_ms=round(float(np.percentile(gaps, 95)), 3), max_ms=round(float(max(gaps)), 3))
+
+
+def benchmark_stats(samples, elapsed, complete):
+    rounds = [stats(samples, 10+i*180, 190+i*180) for i in range(3) if elapsed >= 190+i*180]
+    complete = complete and len(rounds) == 3
+    # Round limits clip gaps crossing 190 or 370 s. Recheck the same distinct
+    # poses without those cuts, excluding warmup and any shutdown overrun.
+    measurement_max_ms = stats(samples, 10, 550)['max_ms'] if complete else None
+    passed = complete and measurement_max_ms <= 100 and all(
+        row['hz'] >= 58 and row['p95_ms'] <= 22 and row['max_ms'] <= 100 for row in rounds)
+    return dict(rounds=rounds, complete=complete, measurement_max_ms=measurement_max_ms, passed=passed)
+
+
 def segment(seconds):
     """Label a Windows playback timestamp, not a simulation frame."""
     if seconds < 10:
@@ -30,11 +54,12 @@ def interval(event):
 
 def summarize(data):
     if 'rounds' in data:
-        # Older reports have only per-round stats. Lack of a trace is not
+        # Older reports may lack raw gap events. Lack of a trace is not
         # evidence of zero stalls. Preserve original completeness and verdict.
         gaps = data.get('long_gaps')
         return dict(live=data['live'], complete=data['complete'], passed=data['passed'],
                     round_max_ms=[r['max_ms'] for r in data['rounds']],
+                    measurement_max_ms=data.get('measurement_max_ms'),
                     max_receive_gap_ms=data.get('max_receive_gap_ms'),
                     intervals=None if gaps is None else [interval(g) for g in gaps])
     if data.get('inputs') and 'swap_latency' in data and data.get('complete'):

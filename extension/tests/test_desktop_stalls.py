@@ -9,7 +9,7 @@ from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[2]
 with patch.object(sys, 'path', [str(ROOT / 'scripts'), *sys.path]):
-    from desktop_stalls import interval, summarize
+    from desktop_stalls import benchmark_stats, interval, summarize
 
 
 def report(name):
@@ -32,6 +32,29 @@ class DesktopStallsTests(unittest.TestCase):
     def test_round_boundary(self):
         row = interval(dict(at=190.08, gap_ms=160, phase_max_ms={}))
         self.assertEqual((row['start_segment'], row['end_segment']), ('R1:orbit', 'R2:base'))
+
+    @unittest.skipUnless(find_spec('numpy'), 'Raw-sample metrics require NumPy')
+    def test_round_cut_must_not_hide_a_pause(self):
+        # 60 Hz except for nine missing poses. A repeated swap is not a new pose.
+        samples = [(i/60, i) for i in range(10*60, 550*60)]
+        for cut in (190, 370):
+            k = (cut-10)*60
+            for middle in ([], [(cut, samples[k-5][1])]):
+                paused = samples[:k-4] + middle + samples[k+5:]
+                row = benchmark_stats(paused, 550, True)
+                self.assertTrue(all(r['hz'] >= 58 and r['p95_ms'] <= 22 and r['max_ms'] <= 100
+                                    for r in row['rounds']))
+                self.assertEqual(row['measurement_max_ms'], 166.667)
+                self.assertFalse(row['passed'])
+        k = (190-10)*60
+        limit = benchmark_stats(samples[:k-2] + samples[k+3:], 550, True)
+        self.assertEqual(limit['measurement_max_ms'], 100)
+        self.assertTrue(limit['passed'])
+        clean = benchmark_stats([(1, -1), *samples, (551, 40000)], 552, True)
+        self.assertTrue(clean['passed'])
+        self.assertEqual(clean['measurement_max_ms'], 16.667)
+        self.assertIsNone(benchmark_stats(samples, 549, True)['measurement_max_ms'])
+        self.assertIsNone(report('live-swap-1213')['measurement_max_ms'])
 
     def test_paired_key_receipts(self):
         row = report('native-input-swap-1213')

@@ -20,7 +20,7 @@ python -B scripts/benchmark-v28-input.py --output work/desktop/v28-input.json
 wsl.exe -d Ubuntu-24.04 --exec bash -c 'export PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$PWD/extension:$HOME/projects/lekiwi/packages/lekiwi_teleoperate"; "$HOME/projects/lekiwi/.venv/bin/python" -m unittest discover -v -s extension/tests -p test_desktop_source.py'
 ```
 
-隐藏模式将测试进程的 CPU 和 GPU 调度优先级设为低于正常，不改变其他程序或系统的调度设置。隐藏窗口默认帧缓冲可能读出黑屏，因此先在同尺寸离屏缓冲绘制并校验首帧，再复制到隐藏窗口，通过单个 OpenGL 同步对象检查 GPU 是否完成，统计成功的 WGL 交换。等待期间 Qt 仍能处理按键和续控事件。输入测试中画面停滞超过 250 ms 会停止控制，WSL 仍保留独立的 250 ms 超时停轮。报告中的 CPU 和内存仅覆盖 Windows 预览进程，GPU 是整卡占用。交换间隔按不同姿态序号计算，`complete` 表示时长及轮数完整，`passed` 表示三轮均达到下文的交换指标。隐藏模式无法确认显示器实显或前台窗口的流畅度。
+隐藏模式将测试进程的 CPU 和 GPU 调度优先级设为低于正常，不改变其他程序或系统的调度设置。隐藏窗口默认帧缓冲可能读出黑屏，因此先在同尺寸离屏缓冲绘制并校验首帧，再复制到隐藏窗口，通过单个 OpenGL 同步对象检查 GPU 是否完成，统计成功的 WGL 交换。等待期间 Qt 仍能处理按键和续控事件。输入测试中画面停滞超过 250 ms 会停止控制，WSL 仍保留独立的 250 ms 超时停轮。报告中的 CPU 和内存仅覆盖 Windows 预览进程，GPU 是整卡占用。交换间隔按不同姿态序号计算，`complete` 表示时长及轮数完整，`passed` 还要求三轮均达到下文的交换指标，且跨轮没有超过 100 ms 的停顿。隐藏模式无法确认显示器实显或前台窗口的流畅度。
 
 创建模型绘制资源前，窗口清空并交换三次空缓冲。这部分时间记录在 `context_setup_ms`，不产生姿态样本。原有 10 秒预热和各轮计时保持不变。
 
@@ -41,6 +41,7 @@ python -B scripts/desktop_stalls.py evidence/lekiwi/desktop-live-1213.json evide
 ```
 
 - 默认读三份 `*-swap-1213.json`。本地长帧在第 1 轮移臂，实时长帧在第 2 轮底盘运动。另一次实时测试与保留版超限前的上次交换都在约 192.035 秒，值得在 190–193 秒附近对照 CPU 栈与驱动事件，不能据此判为同一原因。`previous_swap_s` 由已舍入的 `at` 和 `gap_ms` 反推，不是渲染开始时间；`intervals: null` 表示老报告没有分段记录。
+- 新报告的 `measurement_max_ms` 在第 10 秒至第 550 秒连续计算，不在 190、370 秒处截断。例如横跨换轮点的 160 ms 停顿，分轮可能只看到两个 80 ms。未完整测完或旧报告缺该字段时，离线摘要显示 `null`，保留原判定。不要用包含预热的 `total.max_ms` 代替。
 - 独立输入短测中，40 次回执对应的首个姿态均被交换。按每次按键求「交换时刻 − 回执到达时刻」再统计，P95 为 4.147 ms，不是两列 P95 之差，也不代表长帧期间的控制延迟。
 - 新跑 `--benchmark` 时，每个超限区间的 `longest_render` 只配对其中耗时最长且超过 50 ms 的一次渲染。用 `pid`、原生线程号 `tid` 和 Windows `perf_counter` 秒数 `start_perf_s/end_perf_s` 对齐同次采样。墙钟与线程 CPU 的差值不能指定等待原因。`pose` 与 `latest_before/latest_after` 为 [复位代次, 序号]；后两项仅表示调用前后 Windows 接收线程已交出的最新姿态，本地回放为空。旧报告不补造调用记录。
 

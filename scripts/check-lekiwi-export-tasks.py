@@ -1,4 +1,4 @@
-"""Check task labels on synthetic NPZs. Use --real for an installed local LeRobot."""
+"""Check export paths and task labels on synthetic NPZs. Use --real for an installed local LeRobot."""
 import argparse
 from contextlib import nullcontext
 import json
@@ -75,10 +75,38 @@ def check(root):
     info.update(speeds_m_s=[.04], minimum_push_m=.02)
     sidecar.write_text(json.dumps(info), encoding='utf-8')
 
+    # A rejected export must not even start the writer or alter any source bytes.
+    with TemporaryDirectory() as folder:
+        case = Path(folder)
+        trial = case / 'trial.npz'
+        trial.write_bytes((root / 'grasp.npz').read_bytes())
+        (case / 'trial.json').write_bytes((root / 'grasp.json').read_bytes())
+        (case / 'bare.npz').write_bytes(trial.read_bytes())
+        (case / 'occupied').mkdir()
+        (case / 'existing.json').write_bytes(b'old report')
+        (case / 'saved-roundtrip.npz').write_bytes(b'old readback')
+
+        def snapshot():
+            return {p.name: p.read_bytes() if p.is_file() else None for p in case.iterdir()}
+
+        before = snapshot()
+        with patch.object(LeRobotDataset, 'create', side_effect=AssertionError('writer started')):
+            for name in ('trial', 'trial.v2', 'occupied', 'existing', 'saved'):
+                with TestCase().assertRaises(FileExistsError):
+                    export_lerobot(trial, case / name)
+            with TestCase().assertRaises(ValueError):
+                export_lerobot(case / 'bare.npz', case / 'bare')
+            with TestCase().assertRaises(ValueError):
+                export_lerobot(trial, case / 'dataset.json')
+        assert snapshot() == before
+        print('PASS: 7 export conflicts rejected before create; files unchanged byte-for-byte')
+
     actual = {}
     for item in (grasp, old, scripted):
         out = root / ('export-' + item['id'])
-        export_lerobot(item['trajectory'], out)
+        result = export_lerobot(item['trajectory'], out)
+        assert json.loads(out.with_suffix('.json').read_text(encoding='utf-8')) == result
+        assert Path(result['roundtrip_npz']).is_file()
         actual[item['id']] = tasks(out)
 
     # Exercise the batch API directly; the web UI normally splits scenes into sessions.

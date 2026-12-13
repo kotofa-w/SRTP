@@ -13,8 +13,10 @@ PUSH_POSE = np.array([0., 29.46182339, 10.32118446, 34.45842732, 0., 0.])
 HAND_BODIES = {"Fixed_Jaw", "Moving_Jaw", "Wrist_Pitch_Roll"}
 
 
-def prepare_push_scene(sim, *, pose=PUSH_POSE):
-    """Initialize the shared scripted/manual straight-push starting state."""
+def prepare_push_scene(sim, *, pose=PUSH_POSE, object_y_offset_m=0.):
+    """Initialize the shared push state, optionally translating the cube on world Y."""
+    if not np.isfinite(object_y_offset_m):
+        raise ValueError("Initial object Y offset must be finite")
     model, data = sim.model, sim.data
     sim.step(.5)
     data.qpos[sim.arm_qpos] = np.radians(pose)
@@ -22,7 +24,8 @@ def prepare_push_scene(sim, *, pose=PUSH_POSE):
     mujoco.mj_forward(model, data)
     tip = data.geom_xpos[model.geom("fixed_jaw_pad_1").id].copy()
     object_qpos = model.jnt_qposadr[model.body_jntadr[sim.object]]
-    data.qpos[object_qpos:object_qpos + 7] = [tip[0] + .13, tip[1], sim.object_start_z, 1., 0., 0., 0.]
+    data.qpos[object_qpos:object_qpos + 7] = [
+        tip[0] + .13, tip[1] + object_y_offset_m, sim.object_start_z, 1., 0., 0., 0.]
     mujoco.mj_forward(model, data)
     initial_robot_contacts = [name for geom, name in object_contacts(sim)
                               if model.geom_bodyid[geom] != 0]

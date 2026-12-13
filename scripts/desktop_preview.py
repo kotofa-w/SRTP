@@ -18,6 +18,7 @@ from PySide6.QtCore import Qt, QTimer, QEvent
 from PySide6.QtGui import QGuiApplication, QSurfaceFormat, QOpenGLContext, QImage, QKeyEvent
 from PySide6.QtOpenGL import QOpenGLWindow
 
+from desktop_stalls import benchmark_stats, stats
 from desktop_stream import RUNTIME, Source, start_source
 
 
@@ -34,17 +35,6 @@ def gpu_reader():
     except OSError:
         pass
     return lambda: None
-
-
-def stats(samples, start, end):
-    events = [(t, seq) for t, seq in samples if start <= t < end]
-    unique = {}
-    for t, seq in events:
-        unique.setdefault(seq, t)
-    gaps = np.diff([start, *unique.values(), end]) * 1000
-    return dict(swaps=len(events), distinct=len(unique), hz=round(len(unique)/(end-start), 3),
-                skipped=sum(max(0, b-a-1) for a, b in zip(unique, list(unique)[1:])),
-                p95_ms=round(float(np.percentile(gaps, 95)), 3), max_ms=round(float(max(gaps)), 3))
 
 
 class Preview(QOpenGLWindow):
@@ -401,12 +391,7 @@ class Preview(QOpenGLWindow):
                               for i in range(9) if elapsed >= 70+i*60]
         if self.args.benchmark:
             result['long_gaps'] = self.long_gaps
-            result['rounds'] = [stats(self.samples, 10+i*180, 190+i*180)
-                                for i in range(3) if elapsed >= 190+i*180]
-            result['complete'] = complete and len(result['rounds']) == 3
-            result['passed'] = result['complete'] and all(
-                row['hz'] >= 58 and row['p95_ms'] <= 22 and row['max_ms'] <= 100
-                for row in result['rounds'])
+            result.update(benchmark_stats(self.samples, elapsed, complete))
         if self.args.input_test and result['complete']:
             try:
                 result.update(self.input_report())

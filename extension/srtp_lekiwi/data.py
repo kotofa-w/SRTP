@@ -97,9 +97,17 @@ def _episode_tasks(info, source, episodes):
 def export_lerobot(npz_path, root, *, source=None):
     from lerobot.datasets.lerobot_dataset import LeRobotDataset
     root = Path(root)
-    if root.exists():
+    if root.exists() or root.is_symlink():
         raise FileExistsError(root)
     sidecar = Path(npz_path).with_suffix('.json')
+    report = root.with_suffix('.json')
+    roundtrip = root.with_name(root.name + '-roundtrip.npz')
+    for path in (report, roundtrip):
+        if path.exists() or path.is_symlink():
+            raise FileExistsError(path)
+    # Never create an export report where a future read would expect input metadata.
+    if report == root or report.resolve() == sidecar.resolve():
+        raise ValueError(f'Export report would conflict with dataset or input metadata: {report}')
     info = json.loads(sidecar.read_text(encoding='utf-8')) if sidecar.exists() else {}
     if source is None:
         source = info.get('source', 'unspecified')
@@ -142,11 +150,10 @@ def export_lerobot(npz_path, root, *, source=None):
     states, actions = np.stack(states), np.stack(actions)
     np.testing.assert_allclose(states, arrays['states'], rtol=1e-6, atol=1e-6)
     np.testing.assert_allclose(actions, arrays['actions'], rtol=1e-6, atol=1e-6)
-    roundtrip = root.parent / (root.name+'-roundtrip.npz')
-    if roundtrip.exists():
-        raise FileExistsError(roundtrip)
-    np.savez_compressed(roundtrip, **{**arrays, 'states':states, 'actions':actions})
+    with roundtrip.open('xb') as output:
+        np.savez_compressed(output, **{**arrays, 'states':states, 'actions':actions})
     result = {'root':str(root), 'frames':len(restored), 'episodes':len(episodes),
               'source':source, 'readback_matches':True, 'uploaded':False, 'roundtrip_npz':str(roundtrip)}
-    root.with_suffix('.json').write_text(json.dumps(result, indent=2)+'\n')
+    with report.open('x', encoding='utf-8') as output:
+        output.write(json.dumps(result, indent=2)+'\n')
     return result

@@ -4,7 +4,7 @@
 根目录：D:/Agent/Chatgpt/SRTP；Git 分支 `codex/desktop-preview`；版本以 `git rev-parse HEAD` 为准。
 
 排除可再生的 __pycache__、pyc、egg-info 和 .venv，以及 CLI 隔离运行包 work/studio-zh-supervision/repair/runtime/、原始任务会话日志 work/antigravity-runs/、独立 Studio 上游源码与构建目录 work/studio-native-zh/、实验台查看器缓存 work/experiment-desk-runtime/ 和隔离预览运行目录 work/desktop/。不扫描 WSL 外部源码、运行数据和模型目录。
-本项目范围共 429 个文件，以下为路径清单。
+本索引共 434 个路径，以下为路径清单。
 
 此索引面向本机工作区，也列出本地阶段产物。私有仓库实际检出的文件范围以 `git ls-files` 为准。
 
@@ -95,6 +95,7 @@
 | evidence/lekiwi/desktop-v28-input.json | .json |
 | extension/srtp_lekiwi/desktop_source.py | .py |
 | extension/tests/test_desktop_source.py | .py |
+| extension/tests/test_desktop_stalls.py | .py |
 | HANDOVER.md | .md |
 | MUJOCO_LOG.TXT | .TXT |
 | README.md | .md |
@@ -168,6 +169,7 @@
 | docs/ENVIRONMENT.md | .md |
 | docs/EXPERIMENT_DESK_UI_PLAN.md | .md |
 | docs/EVALUATION.md | .md |
+| docs/STRAIGHT_PUSH_PILOT.md | .md |
 | docs/LEKIWI_NEXT_STEPS.md | .md |
 | docs/MUJOCO_3_COMPLEMENTARY_ZH.md | .md |
 | docs/MUJOCO_STUDIO_CALL_AUDIT.md | .md |
@@ -371,12 +373,14 @@
 | scripts/check-experiment-desk-review.cjs | .cjs |
 | scripts/check-experiment-desk.cjs | .cjs |
 | scripts/check-lekiwi-evaluation.py | .py |
+| scripts/check-lekiwi-export-tasks.py | .py |
 | scripts/check-lekiwi-grasp.py | .py |
 | scripts/check-lekiwi-rollout.py | .py |
 | scripts/check-lekiwi-trial.py | .py |
 | scripts/check-ros2-communication.sh | .sh |
 | scripts/collect-lekiwi-evidence.py | .py |
 | scripts/desktop_preview.py | .py |
+| scripts/desktop_stalls.py | .py |
 | scripts/desktop_stream.py | .py |
 | scripts/experiment-desk-live.js | .js |
 | scripts/experiment-desk-preview.html | .html |
@@ -387,6 +391,7 @@
 | scripts/experiment_desk_review.py | .py |
 | scripts/install-lekiwi-learning.sh | .sh |
 | scripts/install-lekiwi-system.sh | .sh |
+| scripts/lekiwi_input_coverage.py | .py |
 | scripts/install-ros2.sh | .sh |
 | scripts/repair-wsl1.sh | .sh |
 | scripts/run-antigravity-task.py | .py |

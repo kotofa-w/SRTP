@@ -15,6 +15,7 @@ class HandContactWindow:
             raise ValueError('Expected integer physics steps 1 <= start_step <= end_step')
         self.start, self.end = start_step, end_step
         self.step = self.observed = self.contacts = self.gap = self.longest_gap = 0
+        self.losses = 0
 
     def observe(self, in_contact):
         """Pass one boolean per step from rollout start, or None if missing."""
@@ -28,6 +29,8 @@ class HandContactWindow:
             self.contacts += 1
             self.gap = 0
         else:
+            if self.contacts and self.gap == 0:  # First absent step after in-window contact.
+                self.losses += 1
             self.gap += 1
             self.longest_gap = max(self.longest_gap, self.gap)
 
@@ -54,6 +57,7 @@ class HandContactWindow:
             'observed_steps': self.observed, 'status': status, 'unavailable_reason': reason,
             'contact_steps': self.contacts if complete else None,
             'contact_fraction': self.contacts / size if complete else None,
+            'contact_loss_count': self.losses if complete else None,
             'longest_gap_steps': self.longest_gap if complete else None,
             'terminal_gap_steps': self.gap if complete else None,
         }

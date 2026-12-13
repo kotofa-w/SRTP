@@ -1,5 +1,6 @@
 import argparse
 import json
+import math
 from pathlib import Path
 import time
 from contextlib import nullcontext
@@ -20,6 +21,8 @@ def main():
     parser.add_argument('--checkpoint', type=Path, help='Local BC checkpoint for rollout')
     parser.add_argument('--contact-window-steps', nargs=2, type=int, metavar=('FIRST', 'LAST'),
                         help='Rollout only: fixed 1-based physics steps, both endpoints included')
+    parser.add_argument('--initial-object-y-offset-m', type=float,
+                        help='Rollout only: signed initial cube shift on world Y, in meters')
     parser.add_argument('--record', type=Path)
     parser.add_argument('--seed', type=int, default=0)
     parser.add_argument('--show', action='store_true', help='Show physical pushing in the WSLg viewer')
@@ -42,6 +45,9 @@ def main():
         first, last = args.contact_window_steps
         if args.mode != 'rollout' or not 1 <= first <= last:
             parser.error('--contact-window-steps requires rollout and 1 <= FIRST <= LAST')
+    if args.initial_object_y_offset_m is not None and (
+            args.mode != 'rollout' or not math.isfinite(args.initial_object_y_offset_m)):
+        parser.error('--initial-object-y-offset-m requires rollout and a finite offset in meters')
     if args.mode == 'rollout':
         from .rollout import rollout_checkpoint
         if args.checkpoint is None or args.output is None:
@@ -49,7 +55,8 @@ def main():
         print(json.dumps(rollout_checkpoint(args.checkpoint, args.output,
             duration=args.seconds or 7.8, target_distance=args.target_distance,
             lateral_tolerance=args.lateral_tolerance,
-            contact_window_steps=args.contact_window_steps), indent=2))
+            contact_window_steps=args.contact_window_steps,
+            initial_object_y_offset_m=args.initial_object_y_offset_m), indent=2))
         return
     args.output = args.output or Path.home()/'projects'/'srtp-lekiwi'/'runs'
     args.output.mkdir(parents=True, exist_ok=True)

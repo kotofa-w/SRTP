@@ -4,7 +4,7 @@
 根目录：D:/Agent/Chatgpt/SRTP；Git 分支 `codex/desktop-preview`；版本以 `git rev-parse HEAD` 为准。
 
 排除可再生的 __pycache__、pyc、egg-info 和 .venv，以及 CLI 隔离运行包 work/studio-zh-supervision/repair/runtime/、原始任务会话日志 work/antigravity-runs/、独立 Studio 上游源码与构建目录 work/studio-native-zh/、实验台查看器缓存 work/experiment-desk-runtime/ 和隔离预览运行目录 work/desktop/。不扫描 WSL 外部源码、运行数据和模型目录。
-本索引共 475 个路径，以下为路径清单。
+本索引共 477 个路径，以下为路径清单。
 
 此索引面向本机工作区，也列出本地阶段产物。公开仓库实际检出的文件范围以 `git ls-files` 为准。
 
@@ -205,6 +205,7 @@
 | docs/images/native-replay-zh.png | .png |
 | docs/images/web-replay-zh.png | .png |
 | docs/images/native-replay3d-egl.png | .png |
+| docs/images/native-record-library-sidebar.png | .png |
 | evidence/lekiwi/bridge-host.log | .log |
 | evidence/lekiwi/bridge-run/bridge-host.json | .json |
 | evidence/lekiwi/bridge-run/scene.xml | .xml |
@@ -416,6 +417,7 @@
 | scripts/desktop_experiment.py | .py |
 | scripts/desktop_gamepad.py | .py |
 | scripts/desktop_keymap.py | .py |
+| scripts/desktop_navigation.py | .py |
 | scripts/desktop_preview.py | .py |
 | scripts/desktop_review.py | .py |
 | scripts/desktop_stalls.py | .py |

@@ -9,9 +9,7 @@ import socket
 import sys
 
 from PySide6.QtCore import Qt, Signal, QSize, QTimer
-from PySide6.QtGui import (QColor, QIcon, QPainter, QPalette, QPixmap, QShortcut,
-                           QSurfaceFormat)
-from PySide6.QtSvg import QSvgRenderer
+from PySide6.QtGui import QColor, QPalette, QShortcut, QSurfaceFormat
 from PySide6.QtWidgets import (QApplication, QBoxLayout, QDialog, QFileDialog, QFrame,
                                QHBoxLayout, QLabel, QMainWindow, QMessageBox,
                                QPlainTextEdit, QPushButton, QStackedWidget, QVBoxLayout, QWidget)
@@ -19,6 +17,7 @@ from PySide6.QtWidgets import (QApplication, QBoxLayout, QDialog, QFileDialog, Q
 from desktop_capture import CapturePage
 from desktop_review import ReviewPage
 from desktop_experiment import TrainingPage
+from desktop_navigation import Navigation, line_icon
 from desktop_worker import NativeWorker
 
 backend = import_module('experiment-desk')
@@ -80,27 +79,7 @@ ICONS = (
 
 
 def icon(index):
-    color = '#202124' if index else '#b9185e'
-    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path '
-           f'd="{ICONS[index]}" fill="none" stroke="{color}" stroke-width="1.65" '
-           'stroke-linecap="round" stroke-linejoin="round"/></svg>')
-    pixmap = QPixmap(64, 64)
-    pixmap.fill(Qt.GlobalColor.transparent)
-    painter = QPainter(pixmap)
-    QSvgRenderer(svg.encode()).render(painter)
-    painter.end()
-    return QIcon(pixmap)
-
-
-class Navigation(QPushButton):
-    def paintEvent(self, event):
-        super().paintEvent(event)
-        if self.isChecked():
-            painter = QPainter(self)
-            painter.setPen(Qt.PenStyle.NoPen)
-            painter.setBrush(QColor('#df357e'))
-            painter.drawRoundedRect(0, (self.height() - 21) // 2, 3, 21, 1, 1)
-            painter.end()
+    return line_icon(ICONS[index], '#202124' if index else '#b9185e')
 
 
 class Window(QMainWindow):

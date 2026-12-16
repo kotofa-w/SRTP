@@ -278,6 +278,15 @@ class CapturePage(QWidget):
         row.addWidget(btn, stretch)
         return btn
 
+    def using_plate(self):
+        return self.desk.live_mode == 'push' and getattr(self.desk, 'push_tool', 'claw') == 'plate'
+
+    def scene_label(self, mode):
+        if mode == 'push':
+            tool = '推板' if getattr(self.desk, 'push_tool', 'claw') == 'plate' else '夹爪'
+            return f'{tool} · {SCENES[mode]}'
+        return SCENES[mode]
+
     def fresh(self):
         return bool(self.view and monotonic() - self.view.presented < .25
                     and self.view.last_pose and self.view.last_pose[0] >= self.view.source.generation)
@@ -305,7 +314,7 @@ class CapturePage(QWidget):
         label = self.desk.live.start_names.get(choice.itemData(row)) or stamp.strftime('%m-%d %H:%M:%S')
         choice.setItemText(row, label)
         choice.setItemData(row, f'{label}\n保存时间  {stamp:%Y-%m-%d %H:%M:%S} (UTC+8)\n'
-                           f'场景  {SCENES[self.desk.live_mode]}', Qt.ItemDataRole.ToolTipRole)
+                           f'场景  {self.scene_label(self.desk.live_mode)}', Qt.ItemDataRole.ToolTipRole)
 
     def rename_selected_start(self):
         row = self.start_choice.findData(self.rename_action.data())
@@ -375,8 +384,8 @@ class CapturePage(QWidget):
         waiting = phase == 'ready' and recording
         mode = self.desk.live_mode
         other = 'grasp' if mode == 'push' else 'push'
-        self.scene_name.setText(SCENES[mode])
-        self.scene.setText('切换到' + SCENES[other])
+        self.scene_name.setText(self.scene_label(mode))
+        self.scene.setText('切换到' + self.scene_label(other))
         self.scene.setEnabled(not recording and available and (not worker or phase == 'ready'))
         status = PHASES.get(phase, '仿真已关闭' if self.saved_session else '尚未启动')
         if waiting:
@@ -509,7 +518,7 @@ class CapturePage(QWidget):
             from desktop_keymap import show_keymap
             self.release()
             self.inform('控制已释放。关闭键位图后请手动取得控制。' if self.view else '')
-            show_keymap(self)
+            show_keymap(self, plate=self.using_plate())
             return
         if name == 'reconnect':
             self.release()
@@ -575,7 +584,7 @@ class CapturePage(QWidget):
                 self.load_starts(result['start_id'])
                 self.edit_start_name()
             elif name == 'set_scene':
-                self.inform(f'下一次打开仿真时投放{SCENES[self.desk.live_mode]}方块。')
+                self.inform(f'下次打开仿真：{self.scene_label(self.desk.live_mode)}。')
             elif name == 'close':
                 self.detach()
                 if result.get('captures') and result['captures'][-1] != self.saved:
@@ -676,6 +685,8 @@ class CapturePage(QWidget):
             return
         axes, camera, status, release = self.pad.poll(bool(self.owner))
         self.pad_status.setText(status)
+        if axes is not None and self.using_plate():
+            axes[5] = 0
         if self.owner and release:
             self.release('手柄已撤控')
         # Sample only the latest analog value while a previous tick awaits WSL.
@@ -736,6 +747,8 @@ class CapturePage(QWidget):
             return False
         if key not in KEYS:
             return False
+        if self.using_plate() and KEYS[key] in ('p', ';'):
+            return True
         if not event.isAutoRepeat() and self.axes is None and self.fresh():
             if kind == QEvent.Type.KeyPress:
                 self.held[key] = KEYS[key]

@@ -12,5 +12,16 @@ if not exist "%~dp0desktop_desk.py" (
     pause
     exit /b 1
 )
-start "" "%native%" -B "%~dp0desktop_desk.py"
+set "tool=claw"
+if "%~1"=="" goto launch
+if /i not "%~1"=="--push-tool" goto usage
+if not "%~3"=="" goto usage
+if /i "%~2"=="claw" goto launch
+if /i not "%~2"=="plate" goto usage
+set "tool=plate"
+:launch
+start "" "%native%" -B "%~dp0desktop_desk.py" --push-tool %tool%
 exit /b %errorlevel%
+:usage
+echo Usage: "%~nx0" [--push-tool claw^|plate]
+exit /b 2

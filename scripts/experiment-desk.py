@@ -581,7 +581,8 @@ class Desk:
         command = ["pwsh.exe", "-NoProfile", "-File",
                    str(SCRIPTS / "start-lekiwi-trial.ps1"),
                    "-Distro", DISTRO, "-RunDir", self.linux_path(output),
-                   "-Seconds", str(record["params"]["trial_seconds"]), "-NoPrompt"]
+                   "-Seconds", str(record["params"]["trial_seconds"]),
+                   "-Tool", getattr(self, "push_tool", "claw"), "-NoPrompt"]
         result = subprocess.run(command, creationflags=subprocess.CREATE_NEW_CONSOLE)
         output = self.register_trajectory(record, output)
         report = output / "trial-result.json"

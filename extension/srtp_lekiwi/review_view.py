@@ -14,10 +14,14 @@ import rerun as rr
 import rerun.blueprint as rrb
 
 from .simulation import ACTION_NAMES, STATE_NAMES
+from .data import trajectory_tool
 
 
 def export_replay(dataset: Path, output: Path):
+    sidecar = dataset.with_suffix('.json')
+    info = json.loads(sidecar.read_text(encoding='utf-8')) if sidecar.exists() else {}
     with np.load(dataset, allow_pickle=False) as archive:
+        tool = trajectory_tool(info, archive)
         states = np.asarray(archive['states'], dtype=float)
         actions = np.asarray(archive['actions'], dtype=float)
         timestamps = np.asarray(archive['timestamps'], dtype=float)
@@ -40,6 +44,7 @@ def export_replay(dataset: Path, output: Path):
     points = np.concatenate((base_xy, object_xy))
     lower, upper = points.min(axis=0) - .16, points.max(axis=0) + .16
     metadata = {
+        'tool': tool,
         'frames': frames, 'duration_s': float(elapsed[-1]),
         'replay_kind': 'recorded_state_topdown', 'source': str(dataset.resolve()),
         'episode_index': int(episodes[0]) if episodes is not None else None,

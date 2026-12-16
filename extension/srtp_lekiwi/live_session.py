@@ -17,9 +17,10 @@ import mujoco
 import numpy as np
 
 from .data import append_final_frame, check_trajectory_path, save_trajectory
-from .pushing import PUSH_POSE, prepare_push_scene
+from .pushing import prepare_push_scene
 from .simulation import GRASP_CUBE_SIDE_M, PUSH_CUBE_SIDE_M, Simulation
 from .teleoperation import KeyboardController
+from .tools import resolve_tool
 
 
 PERIOD = 1 / 30
@@ -65,7 +66,10 @@ class _NoPreview:
 class LiveSession:
     """All simulation, input and capture transitions run on the calling thread."""
 
-    def __init__(self, output, grpc_port=None, trace=False, *, mode='grasp', preview=True):
+    def __init__(self, output, grpc_port=None, trace=False, *, mode='grasp', preview=True, tool='claw'):
+        tool = resolve_tool(tool)
+        if mode == 'grasp' and tool.name == 'plate':
+            raise ValueError('推板仅支持推物场景，请选择 --mode push。')
         if preview:
             from .live_view import LiveView
 
@@ -75,7 +79,11 @@ class LiveSession:
         self.mode = mode
         self.input_client = 'web' if preview else 'desktop'
         self.cube_side_m = LIVE_CUBE_SIDES[mode]
-        self.sim = Simulation(self.output / 'scene', cube_side_m=self.cube_side_m)
+        self.sim = Simulation(self.output / 'scene', cube_side_m=self.cube_side_m, tool=tool)
+        # Keep existing claw poses and their labels in the original directory.
+        self.start_folder = self.output.parent / 'recording-starts' / self.mode
+        if tool.name != 'claw':
+            self.start_folder /= tool.name
         self.phase = 'ready'
         self.frame = self.render_frame = self.preview_publications = 0
         self.controller = None
@@ -108,6 +116,7 @@ class LiveSession:
         state = {
             'phase': self.phase, 'frame': self.frame,
             'scene_mode': self.mode, 'cube_side_m': self.cube_side_m,
+            'tool': self.sim.tool.to_dict(),
             'sim_time': observation['timestamp'],
             'recording_seconds': (max(0., observation['timestamp'] - self.recording_origin)
                                   if self.recording_origin is not None else 0.),
@@ -145,13 +154,13 @@ class LiveSession:
     def list_starts(self):
         if self.input_client != 'desktop':
             raise ValueError('仅原生实验台支持录制起点。')
-        folder = self.output.parent / 'recording-starts' / self.mode
-        return sorted((p.stem for p in folder.glob('*.json') if p.is_file() and not p.is_symlink()),
+        return sorted((p.stem for p in self.start_folder.glob('*.json') if p.is_file() and not p.is_symlink()),
                       reverse=True)
 
     def start_signature(self):
         model = self.sim.model
-        return dict(version=1, mode=self.mode, cube_side_m=self.cube_side_m,
+        return dict(version=2, mode=self.mode, cube_side_m=self.cube_side_m,
+                    tool=self.sim.tool.to_dict(),
                     joints=[model.joint(i).name for i in range(model.njnt)],
                     types=model.jnt_type.tolist())
 
@@ -164,7 +173,7 @@ class LiveSession:
     def start_names(self, keys):
         names = {}
         for key in keys:
-            path = self.output.parent / 'recording-starts' / self.mode / (key + '.name')
+            path = self.start_folder / (key + '.name')
             try:
                 if path.is_file() and path.resolve() == path:
                     names[key] = self.start_name(path.read_text(encoding='utf-8'))
@@ -177,7 +186,7 @@ class LiveSession:
             raise ValueError('请先结束录制再改名。')
         name = self.start_name(name)
         self.load_start(key)
-        folder = self.output.parent / 'recording-starts' / self.mode
+        folder = self.start_folder
         with tempfile.TemporaryDirectory(dir=folder) as temp:
             staged = Path(temp) / 'name'
             staged.write_text(name, encoding='utf-8')
@@ -187,7 +196,7 @@ class LiveSession:
         if self.input_client != 'desktop' or self.phase != 'ready' or self.controller is not None:
             raise ValueError('请先结束录制并释放控制，再保存起点。')
         name = self.start_name(name)
-        folder = self.output.parent / 'recording-starts' / self.mode
+        folder = self.start_folder
         folder.mkdir(parents=True, exist_ok=True)
         if folder.resolve() != folder:
             raise ValueError('录制起点目录无效。')
@@ -215,14 +224,20 @@ class LiveSession:
     def load_start(self, key):
         if not isinstance(key, str) or key not in self.list_starts():
             raise ValueError('该场景没有所选起点，请重新打开仿真。')
-        path = self.output.parent / 'recording-starts' / self.mode / (key + '.json')
+        path = self.start_folder / (key + '.json')
         if path.resolve() != path:
             raise ValueError('录制起点路径无效。')
         raw = path.read_bytes()
         if hashlib.sha256(raw).hexdigest()[:16] != key.split('-')[-1]:
             raise ValueError('起点文件校验失败，请重新保存起点。')
         saved = json.loads(raw)
-        if saved.get('signature') != self.start_signature():
+        signature = saved.get('signature')
+        expected = self.start_signature()
+        if isinstance(signature, dict) and signature.get('version') == 1 and self.sim.tool == resolve_tool('claw'):
+            # All legacy start files used the original claw.
+            expected.pop('tool')
+            expected['version'] = 1
+        if signature != expected:
             raise ValueError('起点与当前场景或关节配置不一致。')
         qpos = np.asarray(saved['qpos'], dtype=float)
         arm = np.asarray(saved['arm'], dtype=float)
@@ -244,7 +259,7 @@ class LiveSession:
             self.sim.send_action([*arm, 0., 0., 0.])
             mujoco.mj_forward(self.sim.model, self.sim.data)
         else:
-            pose = PUSH_POSE
+            pose = self.sim.tool.pose
             if self.mode == 'grasp':
                 jaw_open = math.degrees(self.sim.model.jnt_range[self.sim.arm_joint_ids[-1], 1])
                 pose = (*GRASP_START_ARM_DEGREES, jaw_open)
@@ -283,6 +298,7 @@ class LiveSession:
         self.capture_path = capture_path
         self.recording_origin = float(self.sim.data.time)
         self.initial_state = self.sim.get_observation()['state'].tolist()
+        self.scripted = False
         self.input_events = self.key_events = self.gamepad_events = 0
         self.rows = [(self.observation(), self.sim.action.copy())]
         self.capture = None
@@ -300,8 +316,11 @@ class LiveSession:
         append_final_frame(self.rows, self.observation(), self.sim.action.copy())
         try:
             source = ('keyboard-gamepad' if self.key_events else 'gamepad') if self.gamepad_events else 'keyboard'
+            if self.scripted:
+                source = 'scripted'
             metadata = {
                 'scene': self.mode, 'cube_side_m': self.cube_side_m,
+                'tool': self.sim.tool.to_dict(),
                 **({'recording_start_id': self.recording_start_id} if self.recording_start_id else {}),
                 'input': f'{self.input_client}-{source}', 'termination': reason,
                 'operator_verified': False, 'input_event_count': self.input_events,
@@ -466,6 +485,7 @@ class LiveSession:
     def tick(self, *, command=None, on_snapshot=None):
         if self.phase == 'paused':
             return
+        scripted = command is not None
         now = time.monotonic()
         if self.controller and now - self.last_input > LEASE_SECONDS:
             self.stop_motion('lease')
@@ -496,6 +516,7 @@ class LiveSession:
         for name, value in zip(ARM_FIELDS, action[:6], strict=True):
             setattr(self.keyboard.arm, name + '_cmd', float(value))
         if self.phase == 'recording':
+            self.scripted |= scripted
             append_final_frame(self.rows, self.observation(), action)
         # 33/33/34 one-millisecond steps preserve the existing 30-fps export contract.
         before = round(self.step_index / 30 / self.sim.model.opt.timestep)
@@ -561,6 +582,7 @@ def main():
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--grpc-port', type=int, required=True)
     parser.add_argument('--mode', choices=LIVE_CUBE_SIDES, default='grasp')
+    parser.add_argument('--tool', choices=('claw', 'plate'), default='claw')
     parser.add_argument('--trace', action='store_true')
     parser.add_argument('--preview-batch-ms', type=int, choices=(10, 200))
     args = parser.parse_args()
@@ -578,7 +600,7 @@ def main():
     # Library diagnostics belong on stderr, leaving stdout a strict JSON-lines pipe.
     with redirect_stdout(sys.stderr):
         try:
-            session = LiveSession(args.output, args.grpc_port, args.trace, mode=args.mode)
+            session = LiveSession(args.output, args.grpc_port, args.trace, mode=args.mode, tool=args.tool)
             session.notify = lambda: emit({'type': 'state', 'state': session.state()})
             emit({'type': 'ready', 'state': session.state(), 'viewer_uri': session.view.uri})
             commands = queue.Queue(maxsize=128)

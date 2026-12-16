@@ -4,11 +4,11 @@
 根目录：D:/Agent/Chatgpt/SRTP；Git 分支 `codex/desktop-preview`；版本以 `git rev-parse HEAD` 为准。
 
 排除可再生的 __pycache__、pyc、egg-info 和 .venv，以及 CLI 隔离运行包 work/studio-zh-supervision/repair/runtime/、原始任务会话日志 work/antigravity-runs/、独立 Studio 上游源码与构建目录 work/studio-native-zh/、实验台查看器缓存 work/experiment-desk-runtime/ 和隔离预览运行目录 work/desktop/。不扫描 WSL 外部源码、运行数据和模型目录。
-本索引共 442 个路径，以下为路径清单。
+本索引共 456 个路径，以下为路径清单。
 
 此索引面向本机工作区，也列出本地阶段产物。公开仓库实际检出的文件范围以 `git ls-files` 为准。
 
-入口：01_PROJECT.md 管目标；02_STATUS.md 为唯一当前状态；HANDOVER.md 为独立接手文件；03_HISTORY.md 管历史；docs/ 管环境、开发与程序接口说明；scripts/ 为运行入口；extension/ 为扩展维护源；evidence/ 为验收与必要失败证据；work/ 为已保留探针及小型过程产物；codex-robotics-skills/ 为导出的 Codex 技能包。
+入口：01_PROJECT.md 管目标；02_STATUS.md 为唯一当前状态；HANDOVER.md 为独立接手文件；03_HISTORY.md 管实验与过程历史；CHANGELOG.md 管用法和兼容性变更；docs/ 管环境、开发与程序接口说明；scripts/ 为运行入口；extension/ 为扩展维护源；evidence/ 为验收与必要失败证据；work/ 为已保留探针及小型过程产物；codex-robotics-skills/ 为导出的 Codex 技能包。
 
 | 相对路径 | 类型 |
 | --- | --- |
@@ -73,6 +73,7 @@
 | 03_HISTORY.md | .md |
 | 04_FILE_INDEX.md | .md |
 | AGENTS.md | .md |
+| CHANGELOG.md | .md |
 | evidence/lekiwi/desk-flow.svg | .svg |
 | evidence/lekiwi/native-desk.png | .png |
 | evidence/lekiwi/push-results.svg | .svg |
@@ -101,6 +102,7 @@
 | extension/tests/test_desktop_stalls.py | .py |
 | extension/tests/test_learning_features.py | .py |
 | extension/tests/test_rollout_stop.py | .py |
+| extension/tests/test_tools.py | .py |
 | HANDOVER.md | .md |
 | MUJOCO_LOG.TXT | .TXT |
 | README.md | .md |
@@ -171,6 +173,7 @@
 | docs/AUTOMATION_INTERFACES.md | .md |
 | docs/COLLECTION_IMPROVEMENTS.md | .md |
 | docs/DEVELOPMENT.md | .md |
+| docs/END_EFFECTORS.md | .md |
 | docs/ENVIRONMENT.md | .md |
 | docs/EXPERIMENT_DESK_UI_PLAN.md | .md |
 | docs/EVALUATION.md | .md |
@@ -180,6 +183,14 @@
 | docs/MUJOCO_STUDIO_CALL_AUDIT.md | .md |
 | docs/MUJOCO_STUDIO_ZH_PATCH.md | .md |
 | docs/MUJOCO_STUDIO_ZH_RESEARCH.md | .md |
+| docs/QUICKSTART_ZH.md | .md |
+| docs/images/native-claw-capture.png | .png |
+| docs/images/native-plate-capture.png | .png |
+| docs/images/native-plate-viewport.png | .png |
+| docs/images/native-recording-controls.png | .png |
+| docs/images/native-trial-review.png | .png |
+| docs/images/native-training.png | .png |
+| docs/images/rollout-flow.svg | .svg |
 | docs/mujoco_zh/00_OVERVIEW.md | .md |
 | docs/mujoco_zh/01_MODELING.md | .md |
 | docs/mujoco_zh/02_XML_REFERENCE.md | .md |
@@ -302,6 +313,7 @@
 | evidence/lekiwi/ros-talker.log | .log |
 | evidence/lekiwi/setup.log | .log |
 | evidence/lekiwi/straight-push-rollout-20261208.json | .json |
+| evidence/lekiwi/tool-stage1-cloud-20261216.json | .json |
 | evidence/lekiwi/training.log | .log |
 | evidence/lekiwi/training_metrics.json | .json |
 | evidence/lekiwi/trial-entry-20261117/cli-smoke.log | .log |
@@ -368,6 +380,7 @@
 | extension/srtp_lekiwi/rollout.py | .py |
 | extension/srtp_lekiwi/simulation.py | .py |
 | extension/srtp_lekiwi/teleoperation.py | .py |
+| extension/srtp_lekiwi/tools.py | .py |
 | patches/mujoco-studio-native-4.0.1-zh/NotoSansSC-OFL.txt | .txt |
 | patches/mujoco-studio-native-4.0.1-zh/SrtpStudioZh.ttf | .ttf |
 | patches/mujoco-studio-native-4.0.1-zh/studio-zh.patch | .patch |
@@ -381,6 +394,7 @@
 | scripts/check-lekiwi-export-tasks.py | .py |
 | scripts/check-lekiwi-grasp.py | .py |
 | scripts/check-lekiwi-rollout.py | .py |
+| scripts/check-lekiwi-tools.py | .py |
 | scripts/check-lekiwi-trial.py | .py |
 | scripts/check-ros2-communication.sh | .sh |
 | scripts/collect-lekiwi-evidence.py | .py |

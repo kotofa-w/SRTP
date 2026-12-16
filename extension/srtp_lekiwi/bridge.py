@@ -10,8 +10,8 @@ import zmq
 from .simulation import ACTION_NAMES, Simulation
 
 
-def run(output, *, cmd_port=15555, obs_port=15556, seconds=0):
-    sim = Simulation(Path(output))
+def run(output, *, cmd_port=15555, obs_port=15556, seconds=0, tool=None):
+    sim = Simulation(Path(output), tool=tool)
     context = zmq.Context()
     command = context.socket(zmq.PULL)
     observation = context.socket(zmq.PUSH)
@@ -56,7 +56,8 @@ def run(output, *, cmd_port=15555, obs_port=15556, seconds=0):
         command.close()
         observation.close()
         context.term()
-    result = {'adapter': 'SRTP Simulation state-only bridge', 'physics_timestep': sim.model.opt.timestep,
+    result = {'adapter': 'SRTP Simulation state-only bridge', 'tool': sim.tool.to_dict(),
+              'physics_timestep': sim.model.opt.timestep,
               'steps': steps, 'watchdog_stops': watchdog_stops, 'final_action': sim.action.tolist(),
               'final_state': sim.get_observation()['state'].tolist(), 'sockets_closed': True}
     (Path(output) / 'bridge-host.json').write_text(json.dumps(result, indent=2))
@@ -69,6 +70,7 @@ def main():
     parser.add_argument('--obs-port', type=int, default=15556)
     parser.add_argument('--seconds', type=float, default=0)
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--tool', choices=('claw', 'plate'), default='claw')
     print(json.dumps(run(**vars(parser.parse_args())), indent=2))
 
 

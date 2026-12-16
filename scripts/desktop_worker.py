@@ -13,7 +13,7 @@ from experiment_desk_live import LiveWorker
 class NativeWorker(LiveWorker):
     """Use LiveWorker's ordered commands, deadlines and desk snapshot contract."""
 
-    def __init__(self, wsl, run_script, directory, linux_path, *, mode="grasp"):
+    def __init__(self, wsl, run_script, directory, linux_path, *, mode="grasp", push_tool="claw"):
         self.id = directory.name
         self.state = self.viewer_uri = self.record_id = self.error = None
         self.captures = []
@@ -24,7 +24,8 @@ class NativeWorker(LiveWorker):
         self.exited = False
         self.source = self.process = None
         RUNTIME.mkdir(parents=True, exist_ok=True)
-        args = SimpleNamespace(mode=mode, live=True, benchmark=False, input_test=False)
+        args = SimpleNamespace(mode=mode, tool=push_tool if mode == "push" else "claw",
+                               live=True, benchmark=False, input_test=False)
         try:
             with tempfile.TemporaryDirectory(dir=RUNTIME) as folder:
                 self.process = start_source(
@@ -36,6 +37,10 @@ class NativeWorker(LiveWorker):
                 self.source = Source(Path(folder), self.process, on_message=self.receive)
                 if self.exited or not self.state:
                     raise RuntimeError("WSL 原生仿真未就绪。")
+                info = self.source.info
+                if (info.get("mode") != mode or info.get("tool", {}).get("name") != args.tool
+                        or self.state.get("tool") != info["tool"]):
+                    raise RuntimeError("WSL 场景或末端与所选配置不一致。")
                 saved = self.call("list_starts")
                 self.starts = saved["starts"]
                 self.start_names = saved["names"]

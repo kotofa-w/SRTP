@@ -8,6 +8,8 @@ from PySide6.QtWidgets import (QComboBox, QFrame, QGridLayout, QHBoxLayout, QLab
                                QLineEdit, QPushButton, QScrollArea, QSizePolicy,
                                QTreeWidget, QTreeWidgetItem, QVBoxLayout, QWidget)
 
+from experiment_desk_review import tool_label
+
 backend = import_module("experiment-desk")
 STAGES = {"trial": "键盘试采", "evaluate": "离线评价", "export": "导出数据集", "train": "GPU 训练"}
 SOURCES = {"scripted": "脚本轨迹", "keyboard": "键盘采集（待人工复核）",
@@ -131,6 +133,8 @@ def _summary(record):
         yield "采集保存时间", _time(record["saved_at"])
     yield "来源", _source(record)
     yield "场景", SCENES.get(record.get("scene"), record.get("scene"))
+    if record.get("trajectory"):
+        yield "末端", tool_label(record)
     meta = (record.get("trajectory_metadata") or {}).get("metadata") or {}
     if meta.get("key_event_count") == 0 and not meta.get("gamepad_event_count"):
         yield "试采复核", "未记录到操作输入"
@@ -270,7 +274,8 @@ class TrainingPage(QWidget):
             button.clicked.connect(partial(self._run, action))
             parent.addWidget(button)
         left.addLayout(secondary)
-        self.trial_note = _label("试采会打开终端和 WSLg 窗口。在终端操作，按 Q 保存。采集结果需人工复核。",
+        tool = "推板" if getattr(self.desk, "push_tool", "claw") == "plate" else "夹爪"
+        self.trial_note = _label(f"{tool}推物试采会打开终端和 WSLg 窗口。在终端操作，按 Q 保存。采集结果需人工复核。",
                                  "muted", True)
         body.addWidget(self.trial_note)
         self.message = _label("", "notice", True)
@@ -317,7 +322,9 @@ class TrainingPage(QWidget):
         entries = [("", "选择轨迹" if self.trajectories else "暂无轨迹")]
         for key, trajectory in self.trajectories.items():
             name = trajectory.get("label") or key
-            entries.append((key, name if name.startswith("键盘采集 ") else f"{name} · {_source(trajectory)}"))
+            if not name.startswith("键盘采集 "):
+                name = f"{name} · {_source(trajectory)}"
+            entries.append((key, f"{tool_label(trajectory)} · {name}"))
         _options(self.trajectory, entries, self.trajectory.currentData())
         self._select()
 
@@ -368,7 +375,7 @@ class TrainingPage(QWidget):
             info = _source(record) if record.get("trajectory") else "尚未保存轨迹"
         elif trajectory:
             scene = trajectory.get("scene")
-            info = " / ".join(filter(None, [_source(trajectory), SCENES.get(scene, scene),
+            info = " / ".join(filter(None, [_source(trajectory), tool_label(trajectory), SCENES.get(scene, scene),
                                             f"{trajectory.get('episodes', '—')} 段 · {trajectory.get('frames', '—')} 帧"]))
         else:
             info = "请选择用于评价或训练的轨迹。" if self.trajectories else "暂无可用轨迹，可先启动键盘试采。"

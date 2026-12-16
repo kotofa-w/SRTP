@@ -9,7 +9,8 @@ import numpy as np
 
 from .data import save_trajectory
 from .evaluation import HandContactWindow, evaluate
-from .pushing import HAND_BODIES, object_contacts, prepare_push_scene
+from .pushing import object_contacts, prepare_push_scene
+from .tools import ToolSpec, resolve_tool
 from .simulation import Simulation
 
 
@@ -21,13 +22,13 @@ def assist_forward(state, action):
     return action
 
 
-def estimate_jaw_y(state):
-    """Project the nominal 320 mm reach of PUSH_POSE onto world Y."""
-    return state[7] + .320 * np.sin(state[8])
+def estimate_jaw_y(state, tool=ToolSpec()):
+    """Project nominal TCP reach onto world Y for the fixed push pose."""
+    return state[7] + tool.reach_m * np.sin(state[8])
 
 
 def align_push(state, action, tip_y, remaining):
-    """Assist a world-X push using jaw position and base heading."""
+    """Assist a world-X push using TCP position and base heading."""
     error = state[10] - tip_y
     yaw_deg = np.degrees(state[8])
     command = action.copy()
@@ -46,7 +47,7 @@ def rollout_checkpoint(checkpoint_path, output, *, duration=7.8,
                        target_distance=.05, lateral_tolerance=.02, contact_window_steps=None,
                        initial_object_y_offset_m=None, auto_stop=True, forward_assist=False,
                        alignment_assist=False, estimated_alignment=False,
-                       unload_stop=False, control_observer=None, filtered_stop=False):
+                       unload_stop=False, control_observer=None, filtered_stop=False, tool=None):
     if sum((alignment_assist, forward_assist, estimated_alignment)) > 1:
         raise ValueError('Choose only one push assist')
     if forward_assist and not auto_stop:
@@ -60,6 +61,11 @@ def rollout_checkpoint(checkpoint_path, output, *, duration=7.8,
         digest = hashlib.file_digest(stream, 'sha256').hexdigest()
         stream.seek(0)
         checkpoint = torch.load(stream, map_location='cpu', weights_only=True)
+    if 'tool' in checkpoint and checkpoint['tool'] is None:
+        raise ValueError('Invalid checkpoint tool')
+    trained_tool = resolve_tool(checkpoint.get('tool'))
+    if tool is not None and resolve_tool(tool) != trained_tool:
+        raise ValueError('Checkpoint and requested tool differ')
     if checkpoint['state_names'] != STATE_NAMES or checkpoint['action_names'] != ACTION_NAMES:
         raise ValueError('Checkpoint state and action feature names do not match the BC pipeline')
     for name, size in (('state_mean', 15), ('state_std', 15), ('action_mean', 9), ('action_std', 9)):
@@ -78,7 +84,7 @@ def rollout_checkpoint(checkpoint_path, output, *, duration=7.8,
         action = (model(normalized) * checkpoint['action_std'] + checkpoint['action_mean']).numpy()
         return assist_forward(state, action) if forward_assist else action
 
-    return rollout(policy, output, source='bc-rollout', duration=duration,
+    return rollout(policy, output, source='bc-rollout', duration=duration, tool=trained_tool,
                    unload_stop=unload_stop, control_observer=control_observer,
                    filtered_stop=filtered_stop,
                    alignment_assist=alignment_assist, estimated_alignment=estimated_alignment,
@@ -137,9 +143,12 @@ def rollout(policy, output, *, source, duration=7.8, target_distance=.05,
             lateral_tolerance=.02, metadata=None, contact_window_steps=None,
             initial_object_y_offset_m=None, auto_stop=False, alignment_assist=False,
             estimated_alignment=False, unload_stop=False, control_observer=None,
-            filtered_stop=False):
+            filtered_stop=False, tool=None):
     """Step a policy invoked with each fresh state and its zero-based frame index."""
     fps = 30
+    tool = resolve_tool(tool)
+    if unload_stop and not tool.control.unload_supported:
+        raise ValueError('Stop unloading is calibrated only for the claw')
     if filtered_stop and not unload_stop:
         raise ValueError('Filtered stop requires stop unloading')
     if unload_stop and not estimated_alignment:
@@ -161,7 +170,9 @@ def rollout(policy, output, *, source, duration=7.8, target_distance=.05,
         raise ValueError("Initial object Y offset must be finite")
     output = Path(output)
     output.mkdir(parents=True, exist_ok=False)
-    sim = Simulation(output)
+    sim = Simulation(output, tool=tool)
+    contact_bodies = tool.contact_bodies
+    metadata = dict(metadata or {}, tool=tool.to_dict())
     initial_robot_contacts = prepare_push_scene(
         sim, object_y_offset_m=0. if initial_object_y_offset_m is None else initial_object_y_offset_m)
     initial = sim.get_observation()
@@ -175,7 +186,6 @@ def rollout(policy, output, *, source, duration=7.8, target_distance=.05,
     if auto_stop:
         metadata = dict(metadata or {}, auto_stop=True, target_distance_m=target_distance)
     if alignment_assist:
-        pad = sim.model.geom('fixed_jaw_pad_1').id
         metadata['alignment_assist'] = True
     if estimated_alignment:
         metadata['estimated_alignment'] = True
@@ -216,7 +226,7 @@ def rollout(policy, output, *, source, duration=7.8, target_distance=.05,
             action[1] -= .45 * relief
             action[3] += 1.25 * relief
         if (alignment_assist or estimated_alignment) and hold is None:
-            tip_y = estimate_jaw_y(state) if estimated_alignment else sim.data.geom_xpos[pad, 1]
+            tip_y = estimate_jaw_y(state, tool) if estimated_alignment else sim.tcp_pose()[1, 3]
             action = align_push(state, action, tip_y, remaining)
         applied = sim.send_action(action)
         rows.append((observation, applied))
@@ -224,7 +234,7 @@ def rollout(policy, output, *, source, duration=7.8, target_distance=.05,
             sim.step(timestep)
             bodies = {name for _, name in object_contacts(sim)} - {'world'}
             body_contact_steps.update(bodies)
-            in_contact = bool(bodies & HAND_BODIES)
+            in_contact = bool(bodies & contact_bodies)
             if window is not None:
                 window.observe(in_contact)
             if in_contact:
@@ -235,7 +245,7 @@ def rollout(policy, output, *, source, duration=7.8, target_distance=.05,
                 else:
                     longest_hand_gap = max(longest_hand_gap, step - last_hand_step - 1)
                 last_hand_step = step
-            nonhand_contact_steps += bool(bodies - HAND_BODIES)
+            nonhand_contact_steps += bool(bodies - contact_bodies)
     elapsed = time.perf_counter() - started
     final = sim.get_observation()
     initial_xyz, final_xyz = initial['state'][9:12], final['state'][9:12]

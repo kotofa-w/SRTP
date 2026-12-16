@@ -26,7 +26,8 @@ def start_source(directory, args, *, wsl=None, project=None, session_output=None
               'shift; exec "$repo/.venv/bin/python" -Bu -m srtp_lekiwi.desktop_source "$@"')
     launcher = wsl or ['wsl.exe', '-d', 'Ubuntu-24.04', '--exec']
     cmd = [*launcher, 'bash', '-c', script, 'desktop',
-           project or mounted(ROOT), '--output', mounted(directory), '--mode', args.mode]
+           project or mounted(ROOT), '--output', mounted(directory), '--mode', args.mode,
+           '--tool', getattr(args, 'tool', 'claw')]
     if session_output is not None:
         cmd.extend(['--session-output', session_output])
     if args.benchmark:

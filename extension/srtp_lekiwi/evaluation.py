@@ -72,7 +72,11 @@ def evaluate(npz_path, output, *, target_distance=.05, lateral_tolerance=.02):
     npz_path, output = Path(npz_path), Path(output)
     if output.exists():
         raise FileExistsError(output)
+    from .data import trajectory_tool
+    sidecar = npz_path.with_suffix('.json')
+    info = json.loads(sidecar.read_text(encoding='utf-8')) if sidecar.exists() else {}
     with np.load(npz_path, allow_pickle=False) as archive:
+        tool = trajectory_tool(info, archive)
         states = archive['states']
         actions = archive['actions']
         times = archive['timestamps']
@@ -113,13 +117,12 @@ def evaluate(npz_path, output, *, target_distance=.05, lateral_tolerance=.02):
             'straightness_ratio': displacement / path if path > 0 else None,
             'planar_target_met': progress >= target_distance and max_lateral <= lateral_tolerance,
         })
-    sidecar = npz_path.with_suffix('.json')
-    source = json.loads(sidecar.read_text()).get('source', 'unspecified') if sidecar.exists() else 'unspecified'
+    source = info.get('source', 'unspecified')
     with npz_path.open('rb') as stream:
         digest = hashlib.file_digest(stream, 'sha256').hexdigest()
     report = {
         'protocol': 'straight-push-world-x-v1', 'dataset': str(npz_path.resolve()),
-        'dataset_sha256': digest, 'source': source,
+        'dataset_sha256': digest, 'source': source, 'tool': tool,
         'target_distance_m': target_distance, 'lateral_tolerance_m': lateral_tolerance,
         'episodes': results, 'episode_count': len(results), 'frames': n,
         'planar_target_count': sum(r['planar_target_met'] for r in results),

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="390" viewBox="0 0 960 390" role="img" aria-labelledby="title desc">
+ <title id="title">SRTP 固定初态闭环操作图</title>
+ <desc id="desc">训练产物进入 rollout。策略和 MuJoCo 每周期交换状态和动作。读轨迹评价、停稳与接触报告。</desc>
+ <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10Z" fill="#496a85"/></marker></defs>
+ <rect width="960" height="390" rx="20" fill="#eef5fa"/>
+ <g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#19344e">
+  <text x="40" y="49" font-size="26" font-weight="700">用一次新仿真检查训练出的模型</text>
+  <text x="40" y="80" font-size="17" fill="#496a85">流程示意 · 不是轨迹或实体机器人测试截图</text>
+  <rect x="40" y="115" width="225" height="177" rx="12" fill="#ffffff" stroke="#b6cbdc"/>
+  <text x="59" y="153" font-size="21" font-weight="700">1. 选检查点</text>
+  <text x="59" y="199" font-size="19" font-family="monospace">bc_model.pt</text>
+  <text x="59" y="241" font-size="17">由权重恢复末端</text>
+  <text x="59" y="270" font-size="17">输出到新目录</text>
+  <rect x="312" y="115" width="318" height="177" rx="12" fill="#ffffff" stroke="#b6cbdc"/>
+  <text x="331" y="153" font-size="21" font-weight="700">2. 跑闭环仿真</text>
+  <text x="336" y="211" font-size="18">策略</text>
+  <text x="530" y="211" font-size="18">MuJoCo</text>
+  <path d="M400 195 H510" stroke="#496a85" stroke-width="2" marker-end="url(#arrow)" />
+  <path d="M510 228 H400" stroke="#496a85" stroke-width="2" marker-end="url(#arrow)" />
+  <text x="425" y="185" font-size="16">发动作</text>
+  <text x="425" y="252" font-size="16">读状态</text>
+  <rect x="678" y="115" width="242" height="177" rx="12" fill="#ffffff" stroke="#b6cbdc"/>
+  <text x="697" y="153" font-size="21" font-weight="700">3. 查报告</text>
+  <text x="697" y="197" font-size="18" font-family="monospace">evaluation.json</text>
+  <text x="697" y="224" font-size="17">看前移和横偏</text>
+  <text x="697" y="256" font-size="18" font-family="monospace">rollout.json</text>
+  <text x="697" y="281" font-size="17">看停稳与接触</text>
+  <path d="M275 204 H301" stroke="#496a85" stroke-width="2" marker-end="url(#arrow)" />
+  <path d="M641 204 H667" stroke="#496a85" stroke-width="2" marker-end="url(#arrow)" />
+  <text x="40" y="343" font-size="18" font-weight="700">区别：回放读取原来录下的帧；闭环是在新仿真中边看状态边控制。</text>
+ </g>
+</svg>

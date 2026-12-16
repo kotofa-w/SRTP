@@ -10,6 +10,7 @@ import mujoco
 import numpy as np
 from lekiwi_sim.kinematics import LeKiwiMobileBase
 from lekiwi_sim.standalone_mujoco_sim import get_scene_path
+from .tools import TCP_AXES, install_plate, resolve_tool
 
 ARM_JOINTS = ('Rotation', 'Pitch', 'Elbow', 'Wrist_Pitch', 'Wrist_Roll', 'Jaw')
 ACTION_NAMES = ('arm_shoulder_pan.pos', 'arm_shoulder_lift.pos', 'arm_elbow_flex.pos',
@@ -22,11 +23,15 @@ PUSH_CUBE_SIDE_M = .08
 
 
 class Simulation:
-    def __init__(self, run_dir: Path, *, cube_side_m=PUSH_CUBE_SIDE_M):
+    def __init__(self, run_dir: Path, *, cube_side_m=PUSH_CUBE_SIDE_M, tool=None):
+        self.tool = resolve_tool(tool)
         run_dir.mkdir(parents=True, exist_ok=True)
         original = Path(get_scene_path())
         root = ET.parse(original).getroot()
-        root.find('include').set('file', str(original.parent / 'lekiwi' / 'lekiwi.xml'))
+        robot = original.parent / 'lekiwi' / 'lekiwi.xml'
+        if self.tool.name == 'plate':
+            robot = install_plate(robot, run_dir, self.tool)
+        root.find('include').set('file', str(robot))
         world = root.find('worldbody')
         for name in ('blue_cube', 'green_cube'):
             world.remove(world.find(f"body[@name='{name}']"))
@@ -49,14 +54,33 @@ class Simulation:
         self.base = self.model.body('base_plate_layer_1_link').id
         self.object = self.model.body('object').id
         self.object_geom = self.model.geom('object').id
-        self.arm_joint_ids = np.array([self.model.joint(j).id for j in ARM_JOINTS])
+        joints = ARM_JOINTS if self.tool.name == 'claw' else ARM_JOINTS[:-1]
+        self.arm_joint_ids = np.array([self.model.joint(j).id for j in joints])
         self.arm_qpos = self.model.jnt_qposadr[self.arm_joint_ids]
-        self.arm_actuators = np.array([self.model.actuator(j).id for j in ARM_JOINTS])
+        self.arm_actuators = np.array([self.model.actuator(j).id for j in joints])
+        self.tool_body = self.model.body(self.tool.body).id
+        self.tool_geom = self.model.geom(self.tool.tcp_geom).id
         self.wheel_actuators = np.array([self.model.actuator('base_' + w + '_wheel').id for w in ('left', 'right', 'back')])
         self.wheel_dofs = np.array([self.model.jnt_dofadr[self.model.joint('base_' + w + '_wheel_joint').id] for w in ('left', 'right', 'back')])
         self.kinematics = LeKiwiMobileBase(.05, .125)
         self.action = np.zeros(9)
         mujoco.mj_forward(self.model, self.data)
+
+    def tcp_pose(self, frame='world'):
+        """Homogeneous transform from TCP to world, mobile base or arm base."""
+        result = np.eye(4)
+        result[:3, :3] = self.data.xmat[self.tool_body].reshape(3, 3) @ TCP_AXES
+        result[:3, 3] = self.data.geom_xpos[self.tool_geom]
+        if self.tool.name == 'plate':
+            result[:3, 3] += result[:3, 0] * (self.tool.thickness_m / 2)
+        if frame != 'world':
+            if frame not in ('base', 'arm'):
+                raise ValueError('Expected world, base or arm frame')
+            body = self.base if frame == 'base' else self.model.body('Base').id
+            rotation = self.data.xmat[body].reshape(3, 3).T
+            result[:3, 3] = rotation @ (result[:3, 3] - self.data.xpos[body])
+            result[:3, :3] = rotation @ result[:3, :3]
+        return result
 
     def send_action(self, action):
         if isinstance(action, dict):
@@ -65,14 +89,16 @@ class Simulation:
         if action.shape != (9,) or not np.isfinite(action).all():
             raise ValueError('Expected nine finite action values')
         self.action = action.copy()
-        targets = np.radians(action[:6])
+        n = len(self.arm_actuators)
+        targets = np.radians(action[:n])
         limits = self.model.actuator_ctrlrange[self.arm_actuators]
         self.data.ctrl[self.arm_actuators] = np.clip(targets, limits[:, 0], limits[:, 1])
         velocity = np.array([np.clip(action[6], -.1, .1), np.clip(action[7], -.1, .1), np.radians(np.clip(action[8], -30, 30))])
         wheels = self.kinematics.inverse_kinematics(velocity)
         limits = self.model.actuator_ctrlrange[self.wheel_actuators]
         self.data.ctrl[self.wheel_actuators] = np.clip(wheels, limits[:, 0], limits[:, 1])
-        self.action[:6] = np.degrees(self.data.ctrl[self.arm_actuators])
+        self.action[5] = 0.
+        self.action[:n] = np.degrees(self.data.ctrl[self.arm_actuators])
         self.action[6:] = np.r_[velocity[:2], np.degrees(velocity[2])]
         return self.action.copy()
 
@@ -86,16 +112,18 @@ class Simulation:
         w, x, y, z = quat
         yaw = np.arctan2(2*(w*z+x*y), 1-2*(y*y+z*z))
         velocity = self.kinematics.forward_kinematics(self.data.qvel[self.wheel_dofs])
-        state = np.r_[np.degrees(self.data.qpos[self.arm_qpos]), self.data.xpos[self.base, :2], yaw,
+        arm = np.zeros(6)
+        arm[:len(self.arm_qpos)] = np.degrees(self.data.qpos[self.arm_qpos])
+        state = np.r_[arm, self.data.xpos[self.base, :2], yaw,
                       self.data.xpos[self.object], velocity[:2], np.degrees(velocity[2])]
         return {'state': state.copy(), 'object_quat': self.data.xquat[self.object].copy(),
                 'timestamp': float(self.data.time)}
 
 
-def control_check(run_dir):
+def control_check(run_dir, *, tool=None):
     results = {}
     for name, index, target in [('forward', 6, .08), ('lateral', 7, .08), ('turn', 8, 20.), ('arm', 0, 25.)]:
-        sim = Simulation(run_dir / name)
+        sim = Simulation(run_dir / name, tool=tool)
         sim.step(.5)
         before = sim.get_observation()['state']
         action = np.zeros(9)

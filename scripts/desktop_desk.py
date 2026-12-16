@@ -1,5 +1,7 @@
 """Windows experiment desk with the V28 navigation and native MuJoCo viewport."""
+import argparse
 from concurrent.futures import ThreadPoolExecutor
+from functools import partial
 from importlib import import_module
 from pathlib import Path
 from shutil import copyfileobj
@@ -357,6 +359,9 @@ def configure():
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--push-tool', choices=('claw', 'plate'), default='claw')
+    args = parser.parse_args()
     configure()
     app = QApplication([])
     app.setStyle('Fusion')
@@ -376,7 +381,10 @@ def main():
             QMessageBox.information(None, 'SRTP', '实验台端口已占用。请切回原生窗口，或先在网页版退出实验台。')
             return 1
         try:
-            window = Window(backend.Desk(worker_factory=NativeWorker))
+            factory = partial(NativeWorker, push_tool=args.push_tool)
+            desk = backend.Desk(worker_factory=factory)
+            desk.push_tool = args.push_tool
+            window = Window(desk)
         except Exception as exc:
             QMessageBox.critical(None, '实验台启动失败', str(exc))
             return 1

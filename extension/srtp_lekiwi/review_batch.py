@@ -7,10 +7,13 @@ import re
 
 import numpy as np
 
+from .data import tool_marker, trajectory_tool
+from .tools import resolve_tool
+
 
 ARRAY_KEYS = ('states', 'actions', 'timestamps', 'episode_index', 'object_quat')
 PRODUCTS = ('selected.npz', 'selected.json', 'batch.json', 'batch.tmp',
-            'lerobot', 'lerobot.json', 'lerobot-roundtrip.npz')
+            'lerobot', 'lerobot.json', 'lerobot-roundtrip.npz', 'lerobot-roundtrip.json')
 
 
 def read_json(path):
@@ -68,6 +71,7 @@ def load_selection(selection):
         raise ValueError('Selection session_id must be a nonempty string or null')
     combined = {key: [] for key in ARRAY_KEYS}
     provenance, ids, paths, offset = [], set(), set(), 0
+    tool = None
     for episode, record in enumerate(records):
         context = f'Selection record {episode}'
         try:
@@ -92,10 +96,17 @@ def load_selection(selection):
                 if expected is not None and digest != expected.lower():
                     raise ValueError(f'trajectory SHA256 changed: expected {expected}, found {digest}')
                 stream.seek(0)
+                sidecar = read_json(trajectory.with_suffix('.json'))
                 with np.load(stream, allow_pickle=False) as archive:
+                    current_tool = trajectory_tool(sidecar, archive)
                     arrays = {key: archive[key] for key in ARRAY_KEYS}
             n = validate_arrays(arrays, context)
-            sidecar = read_json(trajectory.with_suffix('.json'))
+            if 'tool' in record and (record['tool'] is None
+                                     or resolve_tool(record['tool']).to_dict() != current_tool):
+                raise ValueError('Selection tool differs from the recorded tool')
+            if tool is not None and tool != current_tool:
+                raise ValueError('Cannot merge trajectories with different tool specifications')
+            tool = current_tool
             if sidecar.get('source') != record['source']:
                 raise ValueError('source differs between selection and original trajectory metadata')
             for key, names in (('state_names', STATE_NAMES), ('action_names', ACTION_NAMES)):
@@ -126,7 +137,7 @@ def load_selection(selection):
     arrays = {key: np.concatenate(values) for key, values in combined.items()}
     sources = {record['source'] for record in provenance}
     return arrays, {
-        'session_id': session_id, 'records': provenance, 'frames': offset,
+        'session_id': session_id, 'records': provenance, 'frames': offset, 'tool': tool,
         'episodes': len(provenance), 'source': next(iter(sources)) if len(sources) == 1 else 'mixed',
         'frame_boundary_convention': '[frame_start, frame_stop)',
     }
@@ -167,7 +178,7 @@ def export_batch(selection_path, output):
     arrays, batch = load_selection(read_json(selection_path))
     selected = output / 'selected.npz'
     with selected.open('xb') as stream:
-        np.savez_compressed(stream, **arrays)
+        np.savez_compressed(stream, srtp_tool_json=tool_marker(batch['tool']), **arrays)
     with selected.open('rb') as stream:
         selected_digest = hashlib.file_digest(stream, 'sha256').hexdigest()
     batch.update(selection=str(selection_path), trajectory=str(selected),
@@ -176,7 +187,7 @@ def export_batch(selection_path, output):
         'source': batch['source'], 'frames': batch['frames'], 'episodes': batch['episodes'],
         'state_names': STATE_NAMES, 'action_names': ACTION_NAMES,
         'metadata': {'session_id': batch['session_id'], 'batch': str(output / 'batch.json'),
-                     'records': batch['records'],
+                     'records': batch['records'], 'tool': batch['tool'],
                      'scope': 'Explicitly selected local input records; no policy-success claim.'},
     })
     write_json(output / 'batch.json', batch)

@@ -8,6 +8,8 @@ import numpy as np
 import torch
 from torch import nn
 
+from .data import trajectory_tool
+
 JOINTS = ["shoulder_pan", "shoulder_lift", "elbow_flex", "wrist_flex", "wrist_roll", "gripper"]
 STATE_NAMES = [f"arm_{j}_deg" for j in JOINTS] + [
     "base_x", "base_y", "base_yaw", "object_x", "object_y", "object_z",
@@ -54,6 +56,8 @@ def train(dataset, output_dir, *, device="cuda", steps=200, batch_size=128, widt
     started = time.perf_counter()
     if min(steps, batch_size, width) < 1:
         raise ValueError("steps, batch_size and width must be positive")
+    sidecar = Path(dataset).with_suffix(".json")
+    info = json.loads(sidecar.read_text(encoding="utf-8")) if sidecar.exists() else {}
     target = torch.device(device)
     if target.type not in {"cuda", "cpu"}:
         raise ValueError("device must be cpu, cuda or cuda:<index>")
@@ -66,6 +70,7 @@ def train(dataset, output_dir, *, device="cuda", steps=200, batch_size=128, widt
         if probe.item() != 2:
             raise RuntimeError("CUDA arithmetic probe failed")
     with np.load(dataset, allow_pickle=False) as archive:
+        tool = trajectory_tool(info, archive)
         arrays = {key: archive[key] for key in ("states", "actions", "timestamps", "episode_index")}
     states, actions = arrays["states"], arrays["actions"]
     n = len(states)
@@ -126,11 +131,13 @@ def train(dataset, output_dir, *, device="cuda", steps=200, batch_size=128, widt
     train_loss = evaluate(train_indices)
     val_loss = evaluate(np.flatnonzero(validation_mask)) if validation_mask.any() else None
     checkpoint = {"state_dict": {k: v.cpu() for k, v in model.state_dict().items()},
-                  "width": width, **transform,
+                  "width": width, "tool": tool, **transform,
                   "action_mean": y_mean, "action_std": y_std,
                   "state_names": STATE_NAMES, "action_names": ACTION_NAMES, "seed": seed}
     torch.save(checkpoint, weights_path)
     saved = torch.load(weights_path, map_location="cpu", weights_only=True)
+    if saved["tool"] != tool:
+        raise ValueError("Reloaded BC tool differs from training dataset")
     reloaded = make_model(saved["width"]).to(target)
     reloaded.load_state_dict(saved["state_dict"])
     reloaded.eval()
@@ -146,7 +153,7 @@ def train(dataset, output_dir, *, device="cuda", steps=200, batch_size=128, widt
               "status": "holdout" if len(held_out) else "training-only", "device": str(target),
               "gpu_verified": target.type == "cuda", "gpu": torch.cuda.get_device_name(target) if target.type == "cuda" else None,
               "torch_version": str(torch.__version__), "cuda_version": torch.version.cuda,
-              "features": FEATURES, "steps": steps, "batch_size": batch_size, "width": width, "seed": seed,
+              "features": FEATURES, "tool": tool, "steps": steps, "batch_size": batch_size, "width": width, "seed": seed,
               "train_frames": len(train_indices), "validation_frames": int(validation_mask.sum()),
               "train_episodes": np.setdiff1d(unique, held_out).tolist(), "validation_episodes": held_out.tolist(),
               "initial_train_normalized_mse": initial_loss, "train_normalized_mse": train_loss,

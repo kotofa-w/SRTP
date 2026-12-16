@@ -114,16 +114,16 @@ def automatic_action(initial, seconds, benchmark=False):
     return action
 
 
-def prepare(output, mode, *, benchmark=False, session_output=None):
+def prepare(output, mode, *, benchmark=False, session_output=None, tool='claw'):
     output.mkdir(parents=True, exist_ok=True)
     if any((output / name).exists() for name in ('manifest.json', 'scene.xml', 'poses.bin', 'scene')):
         raise FileExistsError('Choose a fresh output directory to preserve existing results')
     # A desk session keeps the same WSL sibling-directory checks as the web
     # worker. Only the throwaway portable model belongs on the Windows drive.
-    session = LiveSession(session_output or output, mode=mode, preview=False)
+    session = LiveSession(session_output or output, mode=mode, preview=False, tool=tool)
     identifier = secrets.randbits(32)
     model = session.sim.model
-    manifest = dict(version=mujoco.__version__,
+    manifest = dict(version=mujoco.__version__, tool=session.sim.tool.to_dict(),
                     joints=[mujoco.mj_id2name(model, mujoco.mjtObj.mjOBJ_JOINT, index)
                             for index in range(model.njnt)],
                     nq=model.nq, nv=model.nv, na=model.na,
@@ -218,7 +218,8 @@ def live(session, manifest, stream, *, manual=False, benchmark=False, report_sta
                 if request['action'] in ('acquire', 'release'):
                     automatic = False
                 if (request['action'] in ('reset', 'pause_recording', 'resume_recording')
-                        or request['action'] == 'start_recording' and request.get('reset') is True):
+                        or request['action'] == 'start_recording' and
+                        (request.get('reset') is True or request.get('start_id') is not None)):
                     generation += 1
                     origin = float(session.sim.data.time)
                     initial = session.sim.action.copy()
@@ -255,6 +256,7 @@ def main():
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--session-output', type=Path)
     parser.add_argument('--mode', choices=LIVE_CUBE_SIDES, default='push')
+    parser.add_argument('--tool', choices=('claw', 'plate'), default='claw')
     parser.add_argument('--live', action='store_true')
     parser.add_argument('--manual', action='store_true')
     parser.add_argument('--benchmark', action='store_true')
@@ -266,7 +268,7 @@ def main():
     with redirect_stdout(sys.stderr):
         try:
             session, manifest = prepare(args.output, args.mode, benchmark=args.benchmark,
-                                        session_output=args.session_output)
+                                        session_output=args.session_output, tool=args.tool)
             if args.live:
                 live(session, manifest, binary, manual=args.manual, benchmark=args.benchmark,
                      report_state=args.session_output is not None)

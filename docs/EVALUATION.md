@@ -22,17 +22,17 @@
 
 在直推 `rollout` 命令中加 `--alignment-assist`，或给 `rollout_checkpoint` 传 `alignment_assist=True`。默认关闭，与 `--forward-assist` 互斥，要求自动停车。启用后 `metadata.alignment_assist` 为 true。该模式使用 MuJoCo 真值，仅用于近零偏航、沿世界 +X 的仿真推物。
 
-底盘转速取偏航角的 −4 倍，限幅 ±20°/s。横移指令取方块中心与固定爪垫 `fixed_jaw_pad_1` 的世界 Y 差乘 4，限幅 ±60 mm/s。偏航绝对值达到 1° 或爪端横差达到 3 mm 时，以 12 mm/s 接近。对正后将模型前进指令限制在 48–56 mm/s，剩余距离不超过 10 mm 时降到 30 mm/s。机械臂沿用模型输出。触发停车后所有底盘指令归零，沿用原验收标准。报告时单列此混合控制结果。
+底盘转速取偏航角的 −4 倍，限幅 ±20°/s。横移指令取方块中心与[当前 TCP](END_EFFECTORS.md#夹爪基线和统一坐标) 的世界 Y 差乘 4，限幅 ±60 mm/s。偏航绝对值达到 1° 或 TCP 横差达到 3 mm 时，以 12 mm/s 接近。对正后将模型前进指令限制在 48–56 mm/s，剩余距离不超过 10 mm 时降到 30 mm/s。机械臂沿用模型输出。触发停车后所有底盘指令归零，沿用原验收标准。报告时单列此混合控制结果。
 
 ### 固定臂姿下估算爪端位置
 
-使用 `--estimated-alignment` 或 `estimated_alignment=True`，默认关闭，与另外两种辅助互斥，要求自动停车。报告写入 `metadata.estimated_alignment=true`。对位控制只用已有状态，以底盘世界 Y 加上 0.320 m 乘以底盘偏航角的正弦估算固定爪垫的世界 Y。320 mm 取自标准推物初态约 319.83 mm 的水平前伸距离。其余控制和验收与偏航与爪端对位辅助一致。
+使用 `--estimated-alignment` 或 `estimated_alignment=True`，默认关闭，与另外两种辅助互斥，要求自动停车。报告写入 `metadata.estimated_alignment=true`。对位控制只用已有状态，以底盘世界 Y 加上标称前伸量（夹爪 0.320 m、默认推板 0.340 m）乘以底盘偏航角的正弦估算 TCP 的世界 Y。320 mm 取自标准推物初态约 319.83 mm 的水平前伸距离。其余控制和验收与偏航与爪端对位辅助一致。
 
-这项近似仅适用于当前直推臂姿。控制器不读取爪垫几何坐标，场景初始化、碰撞判定及误差评测仍使用仿真几何。底盘和方块位姿仍来自仿真，未验证真实传感器输入。
+这项近似仅适用于当前直推臂姿。控制器不读取 TCP 几何坐标，场景初始化、碰撞判定及误差评测仍使用仿真几何。底盘和方块位姿仍来自仿真，未验证真实传感器输入。
 
 ### 停车后渐进卸力
 
-在 `--estimated-alignment` 后加 `--unload-stop`，或传入 `estimated_alignment=True, unload_stop=True`。默认关闭。底盘仍在达到目标时锁定零速。以触发前的机械臂目标为基准，超过目标 0.5 mm 后开始调整肩抬升和腕俯仰，超出 2.5 mm 时请求完整调整量（−0.45° 和 +1.25°）。中间按比例插值，每周期最多增加完整量的 4%，同一回合不回撤。此时固定臂姿估计不再参与控制。报告中 `metadata.unload_stop` 为 true。卸力不要求完全脱离方块。
+仅夹爪支持本节卸力和下节依赖它的滤波；推板不可直接沿用该标定。在 `--estimated-alignment` 后加 `--unload-stop`，或传入 `estimated_alignment=True, unload_stop=True`。默认关闭。底盘仍在达到目标时锁定零速。以触发前的机械臂目标为基准，超过目标 0.5 mm 后开始调整肩抬升和腕俯仰，超出 2.5 mm 时请求完整调整量（−0.45° 和 +1.25°）。中间按比例插值，每周期最多增加完整量的 4%，同一回合不回撤。此时固定臂姿估计不再参与控制。报告中 `metadata.unload_stop` 为 true。卸力不要求完全脱离方块。
 
 本地扰动实验可通过 Python 的 `control_observer(state, frame)` 回调返回修改后的 15 维状态。只支持估算对位。控制、位移基准和停车触发使用该观测，NPZ 状态、物理接触和任务成败使用未扰动的仿真记录。报告标记 `metadata.modified_control_observations`，具体扰动参数和种子另存实验计划。
 
@@ -132,7 +132,7 @@ bash /mnt/d/Agent/Chatgpt/SRTP/scripts/run-lekiwi.sh rollout \
 
 在上面的 `rollout` 命令末尾加 `--contact-window-steps 1 7722`，或给 Python 的 `rollout` / `rollout_checkpoint` 传 `contact_window_steps=(1, 7722)`。这只是覆盖默认回合（含接近阶段）的示例，不是正式考核区间。步号从场景初始化后的第 1 个物理步开始，包含两个端点。比较不同控制器时，在试验前统一步长和窗口，不随各自的首次或末次接触移动窗口。不传参数则不增加字段。
 
-新增的 `rollout.json → physics.hand_contact_window` 使用原有手部碰撞体分类（两爪及腕部）。`contact_fraction` 的分母是窗口总步数；`longest_gap_steps` 计入开头、内部和结尾所有连续无接触段的最大长度，`terminal_gap_steps` 只计窗口尾部连续无接触步数。乘以 `physics_timestep_s` 即得秒数。
+新增的 `rollout.json → physics.hand_contact_window` 与全程统计使用同一末端分类：夹爪计 `Fixed_Jaw`、`Moving_Jaw` 和 `Wrist_Pitch_Roll`，推板只计 `PushPlate`。`contact_fraction` 的分母是窗口总步数；`longest_gap_steps` 计入开头、内部和结尾所有连续无接触段的最大长度，`terminal_gap_steps` 只计窗口尾部连续无接触步数。乘以 `physics_timestep_s` 即得秒数。
 
 `contact_loss_count` 统计窗口内相邻两步从有接触到无接触（`1→0`）的次数。连续脱离只计一次，末步刚脱离也计一次；跨窗口边界的变化不计。例：`1100110011` 与 `1100101011` 的接触占比均为 60%，最长中断均为 2 步，但分别脱离 2 次和 3 次。该计数不滤除单步抖动。`no_contact` 时计数为 0，须结合状态解读，不能当作持续接触；`unavailable` 时为 null。旧报告缺此字段时不能按 0 补齐。
 

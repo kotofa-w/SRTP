@@ -1,6 +1,9 @@
 """Native review of recorded trajectories and local experiment exports."""
 
 from functools import partial
+import json
+from pathlib import Path
+import sys
 
 import numpy as np
 from PySide6.QtCore import QElapsedTimer, QPointF, Qt, QTimer
@@ -9,6 +12,13 @@ from PySide6.QtWidgets import (
     QAbstractItemView, QCheckBox, QComboBox, QFrame, QHBoxLayout, QHeaderView,
     QLabel, QPushButton, QScrollArea, QSlider, QTableWidget, QToolButton, QVBoxLayout, QWidget,
 )
+
+
+from experiment_desk_review import record_tool, tool_label
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'extension'))
+from srtp_lekiwi.data import trajectory_tool
+from srtp_lekiwi.tools import resolve_tool
 
 
 LABELS = {"pending": "待审核", "keep": "保留", "exclude": "排除"}
@@ -71,7 +81,12 @@ def _cell(widget):
 
 def _trajectory(desk, key):
     record = desk.review.capture(key)
-    with np.load(desk.runs / record["trajectory"], allow_pickle=False) as data:
+    path = desk.runs / record["trajectory"]
+    sidecar = path.with_suffix(".json")
+    info = json.loads(sidecar.read_text(encoding="utf-8")) if sidecar.is_file() else {}
+    with np.load(path, allow_pickle=False) as data:
+        if trajectory_tool(info, data) != resolve_tool(record_tool(record)).to_dict():
+            raise ValueError("回看轨迹与实验记录的末端配置不一致。")
         states, actions, times = (np.asarray(data[name], dtype=float)
                                   for name in ("states", "actions", "timestamps"))
         count = len(states)
@@ -273,7 +288,8 @@ class ReviewPage(QWidget):
         self.session.blockSignals(True)
         self.session.clear()
         for sid, session in self.sessions.items():
-            self.session.addItem(f"{session['label']} · {len(session['records'])} 段", sid)
+            tools = " / ".join(dict.fromkeys(map(tool_label, session["records"])))
+            self.session.addItem(f"{session['label']} · {tools} · {len(session['records'])} 段", sid)
         if not self.sessions:
             self.session.addItem("暂无采集会话")
         for sid in (requested, previous, state.get("closed_session_id")):
@@ -361,7 +377,7 @@ class ReviewPage(QWidget):
             if key in expanded:
                 toggle.setChecked(True)
             if self.replay_id == key:
-                self.preview_title.setText(f"回看 · {record['label']} · {LABELS[record['review']]}")
+                self.preview_title.setText(f"回看 · {tool_label(record)} · {record['label']} · {LABELS[record['review']]}")
         self.empty.setVisible(not self.records)
         self.table.setFixedHeight(min(460, 47 + self.table.verticalHeader().length()))
         self.table.verticalScrollBar().setValue(scroll)
@@ -469,7 +485,7 @@ class ReviewPage(QWidget):
             title = _Title(item["label"])
             line.addWidget(title)
             title.setStyleSheet("font-weight:600")
-            _label(line, f"{item['source_count']} 段", "muted")
+            _label(line, f"{tool_label(item)} · {item['source_count']} 段", "muted")
             line.addStretch()
             state = item["status"]
             status = STATUS.get(state, state)
@@ -564,7 +580,8 @@ class ReviewPage(QWidget):
             self.stop()
             self.replay_id = key
             record = next(r for r in self.records if r["id"] == key)
-            self.preview_title.setText(f"回看 · {record['label']} · {LABELS[record['review']]}")
+            self.preview_title.setText(f"回看 · {tool_label(record)} · {record['label']} · {LABELS[record['review']]}")
+            self.replay_plate = resolve_tool(record_tool(record)).name == "plate"
             self.track = track
             self.map.load(track[0])
             self.slider.setRange(0, len(track[2]) - 1)
@@ -585,11 +602,13 @@ class ReviewPage(QWidget):
         state, action = states[index], actions[index]
         delta = (state[9:12] - states[0, 9:12]) * 1000
         self.position.setText(f"{index + 1} / {len(times)} 帧    {times[index]:.2f} / {times[-1]:.2f} s")
+        joints = state[:5] if self.replay_plate else state[:6]
+        label = "关节（°，刚性推板）" if self.replay_plate else "关节与夹爪（°）"
         self.signals.setText(
             f"方块位移（mm）   X {delta[0]:+.1f}     Y {delta[1]:+.1f}     Z {delta[2]:+.1f}\n"
             f"底盘位置（m）   X {state[6]:.3f}     Y {state[7]:.3f}     航向 {np.degrees(state[8]):.1f}°\n"
             f"底盘指令   X {action[6]:+.3f} m/s     Y {action[7]:+.3f} m/s     转向 {action[8]:+.1f} °/s\n"
-            "关节与夹爪（°）   " + "    ".join(f"{x:.1f}" for x in state[:6]))
+            f"{label}   " + "    ".join(f"{x:.1f}" for x in joints))
 
     def stop(self):
         self.timer.stop()

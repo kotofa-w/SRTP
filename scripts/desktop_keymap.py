@@ -109,7 +109,7 @@ def controller(content):
 
 
 class Keymap(QDialog):
-    def __init__(self, parent):
+    def __init__(self, parent, *, plate=False):
         super().__init__(parent)
         self.setWindowTitle('键位图')
         self.setWindowFlag(Qt.WindowType.FramelessWindowHint)
@@ -138,6 +138,8 @@ class Keymap(QDialog):
         stack = QStackedWidget()
         scroll.setWidget(stack)
         content = Path(__file__).with_name('experiment-desk.html').read_text(encoding='utf8')
+        if plate:
+            content = content.replace('夹爪', '推板无开合')
         for index, (name, build) in enumerate([('键盘', keyboard), ('Xbox One', controller)]):
             stack.addWidget(build(content))
             button = QPushButton(name)
@@ -150,7 +152,7 @@ class Keymap(QDialog):
         tabs.addStretch()
 
 
-def show_keymap(parent):
-    dialog = Keymap(parent)
+def show_keymap(parent, *, plate=False):
+    dialog = Keymap(parent, plate=plate)
     dialog.exec()
     dialog.deleteLater()

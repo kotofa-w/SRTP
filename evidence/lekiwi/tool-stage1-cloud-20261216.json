@@ -1,0 +1,262 @@
+{
+  "scope": "Fixed TCP-relative initial pose, scripted simulated episodes only. Not human data, a generalization study or a hardware test.",
+  "versions": {
+    "mujoco": "3.3.6",
+    "numpy": "2.3.3",
+    "lerobot": "0.4.0",
+    "torch": "2.7.1+cpu",
+    "rerun-sdk": "0.26.2"
+  },
+  "python": "3.12.16",
+  "claw": {
+    "tool": {
+      "name": "claw"
+    },
+    "control": {
+      "forward": {
+        "delta": 0.09610270468397965,
+        "minimum_magnitude": 0.015,
+        "passed": true
+      },
+      "lateral": {
+        "delta": 0.09534196408037875,
+        "minimum_magnitude": 0.015,
+        "passed": true
+      },
+      "turn": {
+        "delta": 0.6810979653235707,
+        "minimum_magnitude": 0.1,
+        "passed": true
+      },
+      "arm": {
+        "delta": 24.93599678908801,
+        "minimum_magnitude": 5.0,
+        "passed": true
+      }
+    },
+    "scripted": {
+      "speeds_m_s": [
+        0.04,
+        0.045,
+        0.05
+      ],
+      "frames": 702,
+      "episodes": 3,
+      "minimum_push_m": 0.06553654692885516,
+      "sampled_progress_m": [
+        0.06551594500236801,
+        0.08593372467061178,
+        0.10703120178832448
+      ],
+      "source_sha256": "af6a9ff96778b5bc6cb7d1a761d1455c861e75219cd66c2686ff950fe534931e"
+    },
+    "replay": {
+      "frames": 234,
+      "kind": "recorded_state_topdown",
+      "rrd_bytes": 376457
+    },
+    "lerobot": {
+      "frames": 702,
+      "episodes": 3,
+      "readback_matches": true,
+      "uploaded": false
+    },
+    "bc": {
+      "device": "cpu",
+      "gpu_verified": false,
+      "steps": 200,
+      "width": 64,
+      "batch_size": 128,
+      "seed": 0,
+      "train_frames": 468,
+      "validation_frames": 234,
+      "train_episodes": [
+        0,
+        1
+      ],
+      "validation_episodes": [
+        2
+      ],
+      "initial_train_normalized_mse": 6.755519131536384,
+      "train_normalized_mse": 0.055473911343363505,
+      "validation_normalized_mse": 0.12915106444616942,
+      "reload_max_abs_error": 0.0
+    },
+    "wrong_tool_rejected": true,
+    "closed_loop": {
+      "checkpoint_sha256": "49a0266885cceef05d27b59e50bcad9806caac2c0b414c69f1bda42ace3ed07a",
+      "estimated_alignment": true,
+      "inference": "cpu",
+      "sampled_progress_m": 0.05272272229194641,
+      "sampled_max_lateral_m": 0.00010282020571139583,
+      "physics": {
+        "object_initial_xyz_m": [
+          0.4498344407906595,
+          9.696921062151504e-07,
+          -0.059
+        ],
+        "object_final_xyz_m": [
+          0.5025972999074335,
+          -9.080183215634069e-05,
+          -0.05828866072470754
+        ],
+        "initial_robot_contacts": [],
+        "hand_contact_steps": 4893,
+        "first_hand_contact_s": 2.83,
+        "hand_contact_fraction_in_span": 1.0,
+        "longest_hand_contact_gap_in_span_s": 0.0,
+        "nonhand_robot_contact_steps": 0,
+        "object_contact_steps_by_robot_body": {
+          "Moving_Jaw": 4893
+        },
+        "final_horizontal_displacement_m": 0.05276293892676193,
+        "minimum_displacement_m": 0.02,
+        "physical_push_verified": true,
+        "object_qpos_changes_after_initialization": 0,
+        "external_forces_applied": false
+      },
+      "auto_stop": {
+        "trigger_frame": 160,
+        "trigger_s": 5.280000000000265,
+        "final_progress_m": 0.05276285911677403,
+        "max_overshoot_m": 0.0027628591167740274,
+        "tail_base_motion_m": 6.9387898785423885e-06,
+        "tail_cube_motion_m": 0.00039210134414265253,
+        "tail_yaw_span_deg": 9.656317424299674e-05,
+        "settled": true,
+        "stopped_on_target": true,
+        "task_passed": true
+      },
+      "frames": 234,
+      "physics_steps": 7722
+    }
+  },
+  "plate": {
+    "tool": {
+      "name": "plate",
+      "width_m": 0.09,
+      "height_m": 0.05,
+      "thickness_m": 0.008,
+      "mass_kg": 0.08,
+      "friction": 0.8
+    },
+    "control": {
+      "forward": {
+        "delta": 0.09590072775108101,
+        "minimum_magnitude": 0.015,
+        "passed": true
+      },
+      "lateral": {
+        "delta": 0.09593474522429543,
+        "minimum_magnitude": 0.015,
+        "passed": true
+      },
+      "turn": {
+        "delta": 0.6811876584789214,
+        "minimum_magnitude": 0.1,
+        "passed": true
+      },
+      "arm": {
+        "delta": 24.937621387029353,
+        "minimum_magnitude": 5.0,
+        "passed": true
+      }
+    },
+    "scripted": {
+      "speeds_m_s": [
+        0.04,
+        0.045,
+        0.05
+      ],
+      "frames": 702,
+      "episodes": 3,
+      "minimum_push_m": 0.0546427287569975,
+      "sampled_progress_m": [
+        0.05460235575302452,
+        0.07601428172230096,
+        0.09771862881106697
+      ],
+      "source_sha256": "9a198c6481b1990871b32e21d56d63aa1530f5105d420b5b340c5ab02b8f7c2e"
+    },
+    "replay": {
+      "frames": 234,
+      "kind": "recorded_state_topdown",
+      "rrd_bytes": 375396
+    },
+    "lerobot": {
+      "frames": 702,
+      "episodes": 3,
+      "readback_matches": true,
+      "uploaded": false
+    },
+    "bc": {
+      "device": "cpu",
+      "gpu_verified": false,
+      "steps": 200,
+      "width": 64,
+      "batch_size": 128,
+      "seed": 0,
+      "train_frames": 468,
+      "validation_frames": 234,
+      "train_episodes": [
+        0,
+        1
+      ],
+      "validation_episodes": [
+        2
+      ],
+      "initial_train_normalized_mse": 6.751977933211657,
+      "train_normalized_mse": 0.06515619489881727,
+      "validation_normalized_mse": 0.12474991453339232,
+      "reload_max_abs_error": 0.0
+    },
+    "wrong_tool_rejected": true,
+    "closed_loop": {
+      "checkpoint_sha256": "169eee8d0fe559582be319e5d9f75225c11847ce95c2b62173c05b8414567814",
+      "estimated_alignment": true,
+      "inference": "cpu",
+      "sampled_progress_m": 0.05173248052597046,
+      "sampled_max_lateral_m": 0.0002960172861321553,
+      "physics": {
+        "object_initial_xyz_m": [
+          0.46986238839013394,
+          1.0469083110365144e-06,
+          -0.059
+        ],
+        "object_final_xyz_m": [
+          0.5216023451527324,
+          0.00029682878148311705,
+          -0.06010584579570833
+        ],
+        "initial_robot_contacts": [],
+        "hand_contact_steps": 4302,
+        "first_hand_contact_s": 3.411,
+        "hand_contact_fraction_in_span": 0.9976808905380334,
+        "longest_hand_contact_gap_in_span_s": 0.002,
+        "nonhand_robot_contact_steps": 0,
+        "object_contact_steps_by_robot_body": {
+          "PushPlate": 4302
+        },
+        "final_horizontal_displacement_m": 0.05174080220398651,
+        "minimum_displacement_m": 0.02,
+        "physical_push_verified": true,
+        "object_qpos_changes_after_initialization": 0,
+        "external_forces_applied": false
+      },
+      "auto_stop": {
+        "trigger_frame": 174,
+        "trigger_s": 5.742000000000419,
+        "final_progress_m": 0.05173995676259846,
+        "max_overshoot_m": 0.0017399567625984574,
+        "tail_base_motion_m": 1.0637818567583733e-06,
+        "tail_cube_motion_m": 7.945983156793593e-05,
+        "tail_yaw_span_deg": 2.6218400755265367e-06,
+        "settled": true,
+        "stopped_on_target": true,
+        "task_passed": true
+      },
+      "frames": 234,
+      "physics_steps": 7722
+    }
+  }
+}

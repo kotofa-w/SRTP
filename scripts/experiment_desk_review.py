@@ -15,6 +15,20 @@ REVIEW_VALUES = {"pending", "keep", "exclude"}
 REPLAY_VERSION = 2
 
 
+def record_tool(record):
+    """Use the saved tool for captures, indexed trajectories and exported selections."""
+    metadata = record.get("trajectory_metadata") or record
+    params = metadata.get("metadata") or metadata.get("parameters") or {}
+    dataset = (record.get("results") or {}).get("dataset") or {}
+    return params.get("tool", record.get("tool", dataset.get("tool", {"name": "claw"})))
+
+
+def tool_label(record):
+    tool = record_tool(record)
+    name = tool.get("name") if isinstance(tool, dict) else tool
+    return {"plate": "推板", "claw": "夹爪"}.get(name, "末端未知")
+
+
 def capture_order(record):
     return (record.get("saved_at") or record["created_at"],
             record.get("capture_sequence", 0), record["id"])
@@ -80,6 +94,7 @@ class ReviewDesk:
                     exports.append({
                         "id": record_id, "record_id": record_id, "label": record["label"],
                         "status": status, "source_count": len(record["review_export"]["records"]),
+                        "tool": record_tool(record),
                         "stage": record.get("stage"), "dataset_ready": bool(record.get("trajectory")),
                         "trained": bool(record.get("results", {}).get("training")),
                         "artifacts": list(self.desk.artifacts(record)), "error": record.get("error"),
@@ -115,6 +130,7 @@ class ReviewDesk:
                         replay_state, error = "failed", "回看文件已不可用，可以重新生成。"
                 sessions[session_id]["records"].append({
                     "id": record_id, "label": record["label"], "source": record["source"],
+                    "tool": record_tool(record),
                     "frames": frames, "seconds": seconds, "seconds_approximate": approximate,
                     "termination": details.get("termination"),
                     "review": (record.get("review") or {}).get("state", "pending"),
@@ -181,13 +197,15 @@ class ReviewDesk:
                 raise ValueError("请选择同一采集会话的回合。")
             if (capture.get("review") or {}).get("state") != "keep":
                 raise ValueError("只有已标记为保留的回合可以导出。")
+            if sources and record_tool(capture) != sources[0]["tool"]:
+                raise ValueError("不能合并不同末端配置的回合。")
             path = self.desk.runs / capture["trajectory"]
             with path.open("rb") as stream:
                 digest = hashlib.file_digest(stream, "sha256").hexdigest()
             sources.append(dict(
                 id=capture["id"], label=capture["label"], source=capture["source"],
                 trajectory=self.desk.linux_path(path), sha256=digest,
-                params=capture["params"], review=capture["review"],
+                params=capture["params"], review=capture["review"], tool=record_tool(capture),
             ))
         now = datetime.now().astimezone()
         record_id = now.strftime("%Y%m%d-%H%M%S-") + uuid.uuid4().hex[:8]
@@ -196,6 +214,7 @@ class ReviewDesk:
             "id": record_id, "created_at": now.isoformat(timespec="seconds"),
             "label": now.strftime("回合选集 %Y-%m-%d %H:%M"),
             "source": sources[0]["source"], "scene": captures[0].get("scene") or "push",
+            "tool": sources[0]["tool"],
             "params": captures[0]["params"], "trajectory": None,
             "status": "running", "files": {}, "results": {}, "error": None,
             "review_export": {"records": sources, "session_id": session_id},

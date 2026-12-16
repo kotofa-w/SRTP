@@ -182,7 +182,7 @@ class Preview(QOpenGLWindow):
                          gl=GL.glGetString(GL.GL_VERSION).decode(),
                          screen_hz=self.screen().refreshRate(), scale=self.devicePixelRatio(),
                          swap_interval=QOpenGLContext.currentContext().format().swapInterval(),
-                         mode=self.args.mode, live=self.args.live, mujoco=mj.__version__,
+                         mode=self.args.mode, tool=self.source.info['tool'], live=self.args.live, mujoco=mj.__version__,
                          reflections=False, assets=len(self.source.info['files']),
                          shadow_size=1024, samples=int(GL.glGetIntegerv(GL.GL_SAMPLES)),
                          gpu_priority='below_normal' if self.args.hidden else 'default',
@@ -406,6 +406,8 @@ class Preview(QOpenGLWindow):
 
 def run(directory, process, args):
     source = Source(directory, process)
+    if source.info.get('mode') != args.mode or source.info.get('tool', {}).get('name') != args.tool:
+        raise ValueError('预览场景或末端与所选配置不一致')
     fmt = QSurfaceFormat()
     fmt.setVersion(3, 3)
     fmt.setProfile(QSurfaceFormat.OpenGLContextProfile.CompatibilityProfile)
@@ -457,6 +459,7 @@ def run(directory, process, args):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--mode', choices=['push', 'grasp'], default='push')
+    parser.add_argument('--tool', choices=['claw', 'plate'], default='claw')
     parser.add_argument('--live', action='store_true')
     parser.add_argument('--hidden', action='store_true')
     parser.add_argument('--benchmark', action='store_true')
@@ -465,6 +468,8 @@ def main():
     parser.add_argument('--snapshot', type=Path)
     parser.add_argument('--input-test', action='store_true')
     args = parser.parse_args()
+    if args.tool == 'plate' and (args.mode != 'push' or args.input_test):
+        parser.error('推板仅支持推物场景')
     if args.input_test:
         if args.benchmark or args.seconds or args.snapshot:
             parser.error('--input-test 单独运行')

@@ -1,6 +1,7 @@
 """Windows-side loader for locally generated MuJoCo assets and pose streams."""
 from pathlib import Path
 import hashlib
+from io import TextIOBase
 import json
 import struct
 import subprocess
@@ -20,11 +21,14 @@ def mounted(path):
     return '/mnt/' + path.drive[0].lower() + path.as_posix()[2:]
 
 
-def start_source(directory, args):
-    script = ('repo="$HOME/projects/lekiwi"; export PYTHONPATH="$1/extension:$repo/packages/lekiwi_teleoperate"; '
+def start_source(directory, args, *, wsl=None, project=None, session_output=None):
+    script = ('repo="${LEKIWI_ROOT:-$HOME/projects/lekiwi}"; export PYTHONPATH="$1/extension:$repo/packages/lekiwi_teleoperate"; '
               'shift; exec "$repo/.venv/bin/python" -Bu -m srtp_lekiwi.desktop_source "$@"')
-    cmd = ['wsl.exe', '-d', 'Ubuntu-24.04', '--exec', 'bash', '-c', script, 'desktop',
-           mounted(ROOT), '--output', mounted(directory), '--mode', args.mode]
+    launcher = wsl or ['wsl.exe', '-d', 'Ubuntu-24.04', '--exec']
+    cmd = [*launcher, 'bash', '-c', script, 'desktop',
+           project or mounted(ROOT), '--output', mounted(directory), '--mode', args.mode]
+    if session_output is not None:
+        cmd.extend(['--session-output', session_output])
     if args.benchmark:
         cmd.append('--benchmark')
     if not args.live:
@@ -34,15 +38,16 @@ def start_source(directory, args):
             result.check_returncode()
         return None
     cmd.append('--live')
-    if args.input_test:
+    if args.input_test or session_output is not None:
         cmd.append('--manual')
     return subprocess.Popen(cmd, creationflags=subprocess.CREATE_NO_WINDOW, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                             stderr=subprocess.PIPE)
 
 
 class Source:
-    def __init__(self, directory, process):
+    def __init__(self, directory, process, *, on_message=None):
         self.process = process
+        self.on_message = on_message
         self.latest = self.error = None
         self.received = None
         self.first_received = None
@@ -53,7 +58,8 @@ class Source:
         self.ready = threading.Event()
         manifest = directory / 'manifest.json'
         if process:
-            threading.Thread(target=self.replies, daemon=True).start()
+            self.reply_thread = threading.Thread(target=self.replies, daemon=True)
+            self.reply_thread.start()
             deadline = time.monotonic() + 45
             while not manifest.exists():
                 if process.poll() is not None or time.monotonic() > deadline:
@@ -76,30 +82,43 @@ class Source:
         if process:
             if not self.ready.wait(5) or self.remote_manifest != info:
                 raise ValueError('WSL 会话与本地模型清单不一致')
-            threading.Thread(target=self.read, daemon=True).start()
+            self.pose_thread = threading.Thread(target=self.read, daemon=True)
+            self.pose_thread.start()
         else:
             self.poses = (directory / 'poses.bin').read_bytes()
             if len(self.poses) != info['frames'] * self.size:
                 raise ValueError('姿态序列不完整')
 
     def replies(self):
-        for raw in self.process.stderr:
-            try:
+        try:
+            for raw in self.process.stderr:
                 received = time.perf_counter()
-                message = json.loads(raw.lstrip(b'\0'))
+                try:
+                    message = json.loads(raw.lstrip(b'\0'))
+                except (ValueError, UnicodeError):
+                    if b'\0' not in raw:
+                        print(raw.decode(errors='replace'), file=sys.stderr, end='')
+                    continue
+                if not isinstance(message, dict) or message.get('type') not in ('ready', 'state', 'reply'):
+                    continue
                 self.generation = max(self.generation, message.get('generation', 0))
-                if message.get('type') == 'ready':
+                if self.on_message:
+                    self.on_message(message)
+                elif message['type'] == 'reply':
+                    # Only finite benchmark runs need the complete input history.
+                    self.acks.append((received, message))
+                if message['type'] == 'ready':
                     self.remote_manifest = message['manifest']
                     self.ready.set()
-                elif message.get('type') == 'reply':
-                    self.acks.append((received, message))
-            except (ValueError, UnicodeError):
-                if b'\0' not in raw:
-                    print(raw.decode(errors='replace'), file=sys.stderr, end='')
+        finally:
+            if self.on_message:
+                self.on_message(None)
 
     def send(self, action, **kw):
-        self.process.stdin.write((json.dumps(dict(action=action, **kw)) + '\n').encode())
-        self.process.stdin.flush()
+        message = json.dumps(dict(action=action, **kw)) + '\n'
+        stream = self.process.stdin
+        stream.write(message if isinstance(stream, TextIOBase) else message.encode())
+        stream.flush()
 
     def unpack(self, raw):
         session, generation, seq, stamp = HEADER.unpack_from(raw)

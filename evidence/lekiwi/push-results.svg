@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 288" role="img">
+<title>仿真观测扰动对任务通过次数的影响</title>
+<style>text{font-family:"Microsoft YaHei", "Noto Sans CJK SC",sans-serif;fill:#202124;font-size:20px}.strong{font-weight:700}.note{fill:#596578;font-size:17px}.pink{fill:#b9185e;font-weight:700}</style>
+<rect width="960" height="288" rx="16" fill="#f7f9fc"/>
+<text x="30" y="42" class="strong">直线推物与停车</text><text x="930" y="42" class="note" text-anchor="end">同一批 60 个初态 · 每行满格为 60 次通过</text><text x="30" y="93">无扰动</text><rect x="225" y="72" width="600" height="26" rx="5" fill="#e1e6ed"/><rect x="225" y="72" width="600" height="26" rx="5" fill="#b9185e"/><text x="930" y="93" text-anchor="end" class="strong">60 / 60</text>
+<text x="30" y="146">仅位置与偏航噪声</text><rect x="225" y="125" width="600" height="26" rx="5" fill="#e1e6ed"/><rect x="225" y="125" width="470" height="26" rx="5" fill="#b9185e"/><text x="930" y="146" text-anchor="end" class="strong">47 / 60</text>
+<text x="30" y="199">仅延迟两帧</text><rect x="225" y="178" width="600" height="26" rx="5" fill="#e1e6ed"/><rect x="225" y="178" width="580" height="26" rx="5" fill="#b9185e"/><text x="930" y="199" text-anchor="end" class="strong">58 / 60</text>
+<text x="30" y="252">噪声与延迟叠加</text><rect x="225" y="231" width="600" height="26" rx="5" fill="#e1e6ed"/><rect x="225" y="231" width="490" height="26" rx="5" fill="#b9185e"/><text x="930" y="252" text-anchor="end" class="strong">49 / 60</text>
+
+</svg>

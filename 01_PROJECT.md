@@ -26,7 +26,7 @@
 
 实验数据和模型默认保存在 Linux 的 `~/projects/srtp-lekiwi/runs`，小型验收记录在本项目 `evidence/lekiwi`；安装及运行入口放 `scripts/`，开发说明放 `docs/`。采集默认仅本地，未经用户另行授权不调用上游自动上传流程。
 
-项目使用 Git 管理，私有远端为 `https://github.com/kotofa-w/SRTP`。项目目录内源码、文档、小型轨迹与验收记录纳入备份；WSL 中的上游源码、虚拟环境、运行数据集和模型不在本仓库。
+项目使用 Git 管理，公开远端为 `https://github.com/kotofa-w/SRTP`。项目目录内源码、文档、小型轨迹与验收记录纳入备份；WSL 中的上游源码、虚拟环境、运行数据集和模型不在本仓库。
 
 ## 文档入口
 

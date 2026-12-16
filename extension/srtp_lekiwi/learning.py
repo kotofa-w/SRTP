@@ -18,6 +18,32 @@ ACTION_NAMES = [f"arm_{j}_target_deg" for j in JOINTS] + [
 ]
 
 
+FEATURES = "base-relative-xy-v1"
+# Degrees, metres, radians, m/s and degrees/s in STATE_NAMES order.
+MIN_SCALE = [1.] * 6 + [.03, .02, .05, .03, .01, .01, .02, .02, 2.]
+
+
+def state_features(state, version):
+    if version == "raw":
+        return state
+    if version != FEATURES:
+        raise ValueError(f"Unsupported BC feature version: {version}")
+    # Keep the raw trajectory schema. Express object XY in the robot frame.
+    result = state.clone()
+    dx, dy = (state[..., 9:11] - state[..., 6:8]).unbind(-1)
+    c, s = state[..., 8].cos(), state[..., 8].sin()
+    result[..., 9] = c * dx + s * dy
+    result[..., 10] = -s * dx + c * dy
+    return result
+
+
+def normalize_state(state, checkpoint):
+    version = checkpoint.get("features", "raw")
+    values = state_features(state, version)
+    z = (values - checkpoint["state_mean"]) / checkpoint["state_std"]
+    return z if version == "raw" else z.clamp(-5., 5.)
+
+
 def make_model(width=64):
     return nn.Sequential(nn.Linear(15, width), nn.ReLU(), nn.Linear(width, width),
                          nn.ReLU(), nn.Linear(width, 9))
@@ -66,10 +92,12 @@ def train(dataset, output_dir, *, device="cuda", steps=200, batch_size=128, widt
     y = torch.as_tensor(actions, dtype=torch.float32)
     if not torch.isfinite(x).all() or not torch.isfinite(y).all():
         raise ValueError("states/actions overflow float32")
-    x_mean, y_mean = x[train_indices].mean(0), y[train_indices].mean(0)
-    x_std = x[train_indices].std(0, unbiased=False).clamp_min(1e-6)
+    features = state_features(x[train_indices], FEATURES)
+    x_mean, y_mean = features.mean(0), y[train_indices].mean(0)
+    x_std = features.std(0, unbiased=False).maximum(x.new_tensor(MIN_SCALE))
     y_std = y[train_indices].std(0, unbiased=False).clamp_min(1e-6)
-    normalized_x, normalized_y = (x - x_mean) / x_std, (y - y_mean) / y_std
+    transform = dict(features=FEATURES, state_mean=x_mean, state_std=x_std)
+    normalized_x, normalized_y = normalize_state(x, transform), (y - y_mean) / y_std
     model = make_model(width).to(target)
     optimizer = torch.optim.Adam(model.parameters(), lr=1e-3)
 
@@ -98,7 +126,7 @@ def train(dataset, output_dir, *, device="cuda", steps=200, batch_size=128, widt
     train_loss = evaluate(train_indices)
     val_loss = evaluate(np.flatnonzero(validation_mask)) if validation_mask.any() else None
     checkpoint = {"state_dict": {k: v.cpu() for k, v in model.state_dict().items()},
-                  "width": width, "state_mean": x_mean, "state_std": x_std,
+                  "width": width, **transform,
                   "action_mean": y_mean, "action_std": y_std,
                   "state_names": STATE_NAMES, "action_names": ACTION_NAMES, "seed": seed}
     torch.save(checkpoint, weights_path)
@@ -108,8 +136,8 @@ def train(dataset, output_dir, *, device="cuda", steps=200, batch_size=128, widt
     reloaded.eval()
     sample = x[:min(n, batch_size)]
     with torch.inference_mode():
-        before = model(((sample - x_mean) / x_std).to(target)).cpu() * y_std + y_mean
-        after = reloaded(((sample - saved["state_mean"]) / saved["state_std"]).to(target)).cpu()
+        before = model(normalized_x[:len(sample)].to(target)).cpu() * y_std + y_mean
+        after = reloaded(normalize_state(sample, saved).to(target)).cpu()
         after = after * saved["action_std"] + saved["action_mean"]
     torch.testing.assert_close(before, after, rtol=1e-5, atol=1e-6)
     if target.type == "cuda":
@@ -118,7 +146,7 @@ def train(dataset, output_dir, *, device="cuda", steps=200, batch_size=128, widt
               "status": "holdout" if len(held_out) else "training-only", "device": str(target),
               "gpu_verified": target.type == "cuda", "gpu": torch.cuda.get_device_name(target) if target.type == "cuda" else None,
               "torch_version": str(torch.__version__), "cuda_version": torch.version.cuda,
-              "steps": steps, "batch_size": batch_size, "width": width, "seed": seed,
+              "features": FEATURES, "steps": steps, "batch_size": batch_size, "width": width, "seed": seed,
               "train_frames": len(train_indices), "validation_frames": int(validation_mask.sum()),
               "train_episodes": np.setdiff1d(unique, held_out).tolist(), "validation_episodes": held_out.tolist(),
               "initial_train_normalized_mse": initial_loss, "train_normalized_mse": train_loss,

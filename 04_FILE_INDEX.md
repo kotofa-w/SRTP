@@ -1,12 +1,12 @@
 # 文件索引
 
-盘点日期：2026-12-02（Asia/Hong_Kong），2026-12-13 增量更新。
+盘点日期：2026-12-02（Asia/Hong_Kong），2026-12-16 增量更新。
 根目录：D:/Agent/Chatgpt/SRTP；Git 分支 `codex/desktop-preview`；版本以 `git rev-parse HEAD` 为准。
 
 排除可再生的 __pycache__、pyc、egg-info 和 .venv，以及 CLI 隔离运行包 work/studio-zh-supervision/repair/runtime/、原始任务会话日志 work/antigravity-runs/、独立 Studio 上游源码与构建目录 work/studio-native-zh/、实验台查看器缓存 work/experiment-desk-runtime/ 和隔离预览运行目录 work/desktop/。不扫描 WSL 外部源码、运行数据和模型目录。
-本索引共 434 个路径，以下为路径清单。
+本索引共 442 个路径，以下为路径清单。
 
-此索引面向本机工作区，也列出本地阶段产物。私有仓库实际检出的文件范围以 `git ls-files` 为准。
+此索引面向本机工作区，也列出本地阶段产物。公开仓库实际检出的文件范围以 `git ls-files` 为准。
 
 入口：01_PROJECT.md 管目标；02_STATUS.md 为唯一当前状态；HANDOVER.md 为独立接手文件；03_HISTORY.md 管历史；docs/ 管环境、开发与程序接口说明；scripts/ 为运行入口；extension/ 为扩展维护源；evidence/ 为验收与必要失败证据；work/ 为已保留探针及小型过程产物；codex-robotics-skills/ 为导出的 Codex 技能包。
 
@@ -73,6 +73,9 @@
 | 03_HISTORY.md | .md |
 | 04_FILE_INDEX.md | .md |
 | AGENTS.md | .md |
+| evidence/lekiwi/desk-flow.svg | .svg |
+| evidence/lekiwi/native-desk.png | .png |
+| evidence/lekiwi/push-results.svg | .svg |
 | evidence/lekiwi/desktop-grasp.png | .png |
 | evidence/lekiwi/desktop-live-1213.json | .json |
 | evidence/lekiwi/desktop-live-batch-1213.json | .json |
@@ -96,6 +99,8 @@
 | extension/srtp_lekiwi/desktop_source.py | .py |
 | extension/tests/test_desktop_source.py | .py |
 | extension/tests/test_desktop_stalls.py | .py |
+| extension/tests/test_learning_features.py | .py |
+| extension/tests/test_rollout_stop.py | .py |
 | HANDOVER.md | .md |
 | MUJOCO_LOG.TXT | .TXT |
 | README.md | .md |
@@ -379,13 +384,20 @@
 | scripts/check-lekiwi-trial.py | .py |
 | scripts/check-ros2-communication.sh | .sh |
 | scripts/collect-lekiwi-evidence.py | .py |
+| scripts/desktop_capture.py | .py |
+| scripts/desktop_desk.py | .py |
+| scripts/desktop_experiment.py | .py |
+| scripts/desktop_gamepad.py | .py |
+| scripts/desktop_keymap.py | .py |
 | scripts/desktop_preview.py | .py |
+| scripts/desktop_review.py | .py |
 | scripts/desktop_stalls.py | .py |
 | scripts/desktop_stream.py | .py |
 | scripts/experiment-desk-live.js | .js |
 | scripts/experiment-desk-preview.html | .html |
 | scripts/experiment-desk-review.js | .js |
 | scripts/experiment-desk.html | .html |
+| scripts/desktop_worker.py | .py |
 | scripts/experiment-desk.py | .py |
 | scripts/experiment_desk_live.py | .py |
 | scripts/experiment_desk_review.py | .py |
@@ -400,15 +412,11 @@
 | scripts/start-lekiwi-trial.ps1 | .ps1 |
 | scripts/verify-ros2.sh | .sh |
 | scripts/wsl1-lock.c | .c |
+| scripts/启动SRTP网页版.cmd | .cmd |
 | scripts/启动SRTP实验台.cmd | .cmd |
 | scripts/启动SRTP实验台.cmd - 快捷方式.lnk | .lnk |
 | work/bridge-smoke.py | .py |
-| work/push_probe/scene.xml | .xml |
 | work/push_search.py | .py |
-| work/push_search/scene.xml | .xml |
-| work/push_verified_01/pushing_metrics.json | .json |
-| work/push_verified_01/scene.xml | .xml |
-| work/push_verified_01/trajectory.npz | .npz |
 | work/studio-zh-supervision/agy-output.jsonl | .jsonl |
 | work/studio-zh-supervision/agy-stderr.log | .log |
 | work/studio-zh-supervision/audit-call.py | .py |

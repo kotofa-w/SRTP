@@ -1,27 +1,16 @@
 @echo off
 setlocal
 cd /d "%~dp0"
-if not exist "%~dp0experiment-desk.py" (
-    echo SRTP experiment desk was not found: "%~dp0experiment-desk.py"
+set "native=%~dp0..\work\desktop\.venv\Scripts\pythonw.exe"
+if not exist "%native%" (
+    echo Native environment not found. See docs\DEVELOPMENT.md or use the web launcher.
     pause
     exit /b 1
 )
-py -3 -c "import sys" >nul 2>&1
-if not errorlevel 1 (
-    py -3 "%~dp0experiment-desk.py"
-    goto finished
-)
-python -c "import sys" >nul 2>&1
-if errorlevel 1 (
-    echo Python 3 is required to start the SRTP experiment desk.
+if not exist "%~dp0desktop_desk.py" (
+    echo Native experiment desk not found: "%~dp0desktop_desk.py"
     pause
     exit /b 1
 )
-python "%~dp0experiment-desk.py"
-:finished
-set "deskExit=%errorlevel%"
-if not "%deskExit%"=="0" (
-    echo SRTP experiment desk exited with code %deskExit%.
-    pause
-)
-exit /b %deskExit%
+start "" "%native%" -B "%~dp0desktop_desk.py"
+exit /b %errorlevel%

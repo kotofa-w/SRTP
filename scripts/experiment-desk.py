@@ -70,7 +70,8 @@ def parameters(request):
 class Desk:
     """Keep experiment manifests with their existing WSL artifacts."""
 
-    def __init__(self):
+    def __init__(self, *, worker_factory=None):
+        self.worker_factory = worker_factory
         self.wsl = ["wsl.exe", "-d", DISTRO, "--exec"]
         self.run_script = self.wsl_value(
             "wslpath", "-a", (SCRIPTS / "run-lekiwi.sh").as_posix()
@@ -323,10 +324,23 @@ class Desk:
                 raise RuntimeError("请先打开仿真。")
             if request.get("session_id", worker.id) != worker.id:
                 raise ValueError("仿真实例已变化，请刷新后重试。")
+            start_id = request.get("start_id")
+            if start_id is not None and (not isinstance(start_id, str)
+                                         or start_id not in getattr(worker, "starts", ())):
+                raise ValueError("请选择当前场景的录制起点。")
+            if action in ("save_start", "rename_start") and hasattr(worker, "starts"):
+                if self.live_capture:
+                    raise RuntimeError("请先完成当前回合的保存。")
+                label = request.get("name", "")
+                key = worker.call(action, name=label, start_id=start_id)["start_id"]
+                if action == "save_start":
+                    worker.starts.insert(0, key)
+                worker.start_names[key] = label.strip()
+                return dict(self.live_state(), start_id=key)
             if action == "reset":
                 if self.live_capture:
                     raise RuntimeError("请先完成当前回合的保存。")
-                worker.call(action)
+                worker.call(action, **({"start_id": start_id} if start_id else {}))
             elif action == "start_recording":
                 self.start_live_capture(worker, parameters(request))
             elif action in ("start_and_control", "record_next"):
@@ -341,8 +355,10 @@ class Desk:
                         raise ValueError("上一段记录已变化，请刷新后重试。")
                     if request.get("exclude") is True:
                         self.review.action(dict(action="mark", record_id=previous, review="exclude"))
-                self.start_live_capture(worker, DEFAULTS.copy(), reset=action == "record_next",
-                                        owner=owner, take_control=True)
+                self.start_live_capture(worker, DEFAULTS.copy(),
+                                        reset=action == "record_next" or start_id is not None,
+                                        owner=owner, take_control=True,
+                                        **({"start_id": start_id} if start_id else {}))
             elif action in ("pause_recording", "resume_recording"):
                 worker.call(action, owner=request.get("owner"))
             elif action == "stop_recording":
@@ -397,11 +413,13 @@ class Desk:
                 raise RuntimeError("请等当前实验任务完成再打开仿真。")
             self.live_opening = True
         try:
-            ensure_viewer()
+            if self.worker_factory is None:
+                ensure_viewer()
             directory = self.root / f"live-{uuid.uuid4().hex[:12]}"
             directory.mkdir()
-            self.live = LiveWorker(self.wsl, self.run_script, directory,
-                                   self.linux_path(directory), mode=self.live_mode)
+            factory = self.worker_factory or LiveWorker
+            self.live = factory(self.wsl, self.run_script, directory,
+                                self.linux_path(directory), mode=self.live_mode)
         finally:
             self.live_opening = False
 

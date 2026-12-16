@@ -114,11 +114,13 @@ def automatic_action(initial, seconds, benchmark=False):
     return action
 
 
-def prepare(output, mode, *, benchmark=False):
+def prepare(output, mode, *, benchmark=False, session_output=None):
     output.mkdir(parents=True, exist_ok=True)
     if any((output / name).exists() for name in ('manifest.json', 'scene.xml', 'poses.bin', 'scene')):
         raise FileExistsError('Choose a fresh output directory to preserve existing results')
-    session = LiveSession(output, mode=mode, preview=False)
+    # A desk session keeps the same WSL sibling-directory checks as the web
+    # worker. Only the throwaway portable model belongs on the Windows drive.
+    session = LiveSession(session_output or output, mode=mode, preview=False)
     identifier = secrets.randbits(32)
     model = session.sim.model
     manifest = dict(version=mujoco.__version__,
@@ -140,7 +142,8 @@ def prepare(output, mode, *, benchmark=False):
     staged_manifest.replace(output / 'manifest.json')
     # The generated source XML contains an absolute upstream include; it is not a
     # bundle dependency and must never be copied to the Windows consumer.
-    shutil.rmtree(output / 'scene')
+    if session_output is None:
+        shutil.rmtree(output / 'scene')
     return session, manifest
 
 
@@ -159,13 +162,13 @@ def offline(session, manifest, output, *, benchmark=False):
     return sequence
 
 
-def live(session, manifest, stream, *, manual=False, benchmark=False):
+def live(session, manifest, stream, *, manual=False, benchmark=False, report_state=False):
     commands = queue.Queue(maxsize=128)
     threading.Thread(target=read_commands, args=(sys.stdin, commands), daemon=True).start()
     origin = float(session.sim.data.time)
     initial = session.sim.action.copy()
     sequence = generation = 0
-    next_tick = time.monotonic()
+    next_tick = next_state = time.monotonic()
     frame_deadline = next_tick
     automatic = not manual
 
@@ -225,6 +228,8 @@ def live(session, manifest, stream, *, manual=False, benchmark=False):
                     emit(dict(type='reply', id=request['id'], ok=True, state=session.state(),
                               generation=generation, **result))
             except (ValueError, OSError, RuntimeError) as exc:
+                if request.get('action') in ('start_recording', 'stop_recording', 'reset', 'close'):
+                    session.error = str(exc)
                 emit(dict(type='reply', id=request['id'], ok=False, error=str(exc),
                           state=session.state(), generation=generation))
             if session.phase == 'closed':
@@ -237,6 +242,9 @@ def live(session, manifest, stream, *, manual=False, benchmark=False):
             session.tick(command=action, on_snapshot=publish)
             next_tick = max(next_tick + PERIOD, time.monotonic())
         acknowledge_input()
+        if report_state and now >= next_state:
+            session.notify()
+            next_state = time.monotonic() + .1
         if session.phase != 'closed':
             time.sleep(min(.005, max(0., next_tick - time.monotonic())))
     emit(dict(type='state', state=session.state(), generation=generation))
@@ -245,18 +253,23 @@ def live(session, manifest, stream, *, manual=False, benchmark=False):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--session-output', type=Path)
     parser.add_argument('--mode', choices=LIVE_CUBE_SIDES, default='push')
     parser.add_argument('--live', action='store_true')
     parser.add_argument('--manual', action='store_true')
     parser.add_argument('--benchmark', action='store_true')
     args = parser.parse_args()
+    if args.session_output is not None and (not args.live or not args.manual or args.benchmark):
+        parser.error('--session-output requires manual live mode')
     binary = sys.stdout.buffer
     session = None
     with redirect_stdout(sys.stderr):
         try:
-            session, manifest = prepare(args.output, args.mode, benchmark=args.benchmark)
+            session, manifest = prepare(args.output, args.mode, benchmark=args.benchmark,
+                                        session_output=args.session_output)
             if args.live:
-                live(session, manifest, binary, manual=args.manual, benchmark=args.benchmark)
+                live(session, manifest, binary, manual=args.manual, benchmark=args.benchmark,
+                     report_state=args.session_output is not None)
             else:
                 frames = offline(session, manifest, args.output, benchmark=args.benchmark)
                 sys.stderr.write(json.dumps(dict(type='complete', frames=frames, manifest=manifest)) + '\n')

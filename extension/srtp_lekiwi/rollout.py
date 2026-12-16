@@ -1,5 +1,5 @@
 """Headless straight-push rollout from a local behavior-cloning checkpoint."""
-from collections import Counter
+from collections import Counter, deque
 import hashlib
 import json
 from pathlib import Path
@@ -13,12 +13,47 @@ from .pushing import HAND_BODIES, object_contacts, prepare_push_scene
 from .simulation import Simulation
 
 
+def assist_forward(state, action):
+    """Use the slowest aligned demonstration speed for straight world-X pushes."""
+    if abs(state[10] - state[7]) < .003 and action[6] < .044:
+        action = action.copy()
+        action[6] = .044
+    return action
+
+
+def estimate_jaw_y(state):
+    """Project the nominal 320 mm reach of PUSH_POSE onto world Y."""
+    return state[7] + .320 * np.sin(state[8])
+
+
+def align_push(state, action, tip_y, remaining):
+    """Assist a world-X push using jaw position and base heading."""
+    error = state[10] - tip_y
+    yaw_deg = np.degrees(state[8])
+    command = action.copy()
+    command[8] = np.clip(-4 * yaw_deg, -20., 20.)
+    command[7] = np.clip(4 * error, -.06, .06)
+    if abs(error) >= .003 or abs(yaw_deg) >= 1.:
+        command[6] = .012
+    elif remaining <= .010:
+        command[6] = .030
+    else:
+        command[6] = np.clip(action[6], .048, .056)
+    return command
+
+
 def rollout_checkpoint(checkpoint_path, output, *, duration=7.8,
                        target_distance=.05, lateral_tolerance=.02, contact_window_steps=None,
-                       initial_object_y_offset_m=None):
+                       initial_object_y_offset_m=None, auto_stop=True, forward_assist=False,
+                       alignment_assist=False, estimated_alignment=False,
+                       unload_stop=False, control_observer=None, filtered_stop=False):
+    if sum((alignment_assist, forward_assist, estimated_alignment)) > 1:
+        raise ValueError('Choose only one push assist')
+    if forward_assist and not auto_stop:
+        raise ValueError('Forward assist requires automatic stopping')
     import torch
 
-    from .learning import ACTION_NAMES, STATE_NAMES, make_model
+    from .learning import ACTION_NAMES, STATE_NAMES, make_model, normalize_state
 
     checkpoint_path = Path(checkpoint_path)
     with checkpoint_path.open('rb') as stream:
@@ -39,22 +74,82 @@ def rollout_checkpoint(checkpoint_path, output, *, duration=7.8,
     @torch.inference_mode()
     def policy(state, _frame):
         state = torch.as_tensor(state, dtype=torch.float32)
-        normalized = (state - checkpoint['state_mean']) / checkpoint['state_std']
-        return (model(normalized) * checkpoint['action_std'] + checkpoint['action_mean']).numpy()
+        normalized = normalize_state(state, checkpoint)
+        action = (model(normalized) * checkpoint['action_std'] + checkpoint['action_mean']).numpy()
+        return assist_forward(state, action) if forward_assist else action
 
     return rollout(policy, output, source='bc-rollout', duration=duration,
+                   unload_stop=unload_stop, control_observer=control_observer,
+                   filtered_stop=filtered_stop,
+                   alignment_assist=alignment_assist, estimated_alignment=estimated_alignment,
+                   auto_stop=auto_stop,
                    target_distance=target_distance, lateral_tolerance=lateral_tolerance,
                    contact_window_steps=contact_window_steps,
                    initial_object_y_offset_m=initial_object_y_offset_m,
-                   metadata={'checkpoint': str(checkpoint_path.resolve()),
+                   metadata={**({'forward_assist': True} if forward_assist else {}),
+                             'checkpoint': str(checkpoint_path.resolve()),
                              'checkpoint_sha256': digest, 'device': 'cpu'})
+
+
+class PushProgressFilter:
+    """Estimate displacement for the straight-push scene's stationary approach."""
+
+    def __init__(self):
+        self.approach = []
+        self.active = False
+        self.recent = deque(maxlen=3)
+        self.hits = 0
+
+    def update(self, x, target):
+        if len(self.approach) < 30:
+            self.approach.append(x)
+            if len(self.approach) == 30:
+                # Avoid adding decision latency to stable observations.
+                self.active = np.std(self.approach) >= .0001
+                self.origin = np.mean(self.approach)
+        self.recent.append(x)
+        if not self.active:
+            remaining = target - (x - self.approach[0])
+            return remaining, len(self.approach) == 30 and remaining <= 0
+        remaining = target - (sum(self.recent) / len(self.recent) - self.origin)
+        self.hits = self.hits + 1 if remaining <= 0 else 0
+        return remaining, self.hits >= 2
+
+
+def stop_report(rows, final, trigger, target_distance):
+    """Check actual motion over the final ten complete control intervals."""
+    tail = np.array([obs['state'] for obs, _ in rows[-10:]] + [final['state']])
+    base_motion = float(np.linalg.norm(tail[:, 6:8] - tail[0, 6:8], axis=1).max())
+    cube_motion = float(np.linalg.norm(tail[:, 9:11] - tail[0, 9:11], axis=1).max())
+    yaw_span = float(np.degrees(np.ptp(np.unwrap(tail[:, 8]))))
+    progress = tail[-1, 9] - rows[0][0]['state'][9]
+    peak = max(progress, max(obs['state'][9] for obs, _ in rows) - rows[0][0]['state'][9])
+    settled = (trigger is not None and trigger <= len(rows) - 10
+               and max(base_motion, cube_motion) <= .0005 and yaw_span <= .1)
+    return dict(trigger_frame=trigger, trigger_s=rows[trigger][0]['timestamp'] if trigger is not None else None,
+                final_progress_m=float(progress), max_overshoot_m=float(max(0., peak - target_distance)),
+                tail_base_motion_m=base_motion, tail_cube_motion_m=cube_motion, tail_yaw_span_deg=yaw_span,
+                settled=settled, stopped_on_target=bool(settled and target_distance <= progress
+                                                        and peak <= target_distance + .005))
 
 
 def rollout(policy, output, *, source, duration=7.8, target_distance=.05,
             lateral_tolerance=.02, metadata=None, contact_window_steps=None,
-            initial_object_y_offset_m=None):
+            initial_object_y_offset_m=None, auto_stop=False, alignment_assist=False,
+            estimated_alignment=False, unload_stop=False, control_observer=None,
+            filtered_stop=False):
     """Step a policy invoked with each fresh state and its zero-based frame index."""
     fps = 30
+    if filtered_stop and not unload_stop:
+        raise ValueError('Filtered stop requires stop unloading')
+    if unload_stop and not estimated_alignment:
+        raise ValueError('Stop unloading requires estimated alignment')
+    if control_observer is not None and not estimated_alignment:
+        raise ValueError('Control observation experiments require estimated alignment')
+    if alignment_assist and estimated_alignment:
+        raise ValueError('Choose only one push assist')
+    if (alignment_assist or estimated_alignment) and not auto_stop:
+        raise ValueError('Alignment assist requires automatic stopping')
     if not np.isfinite(duration) or duration <= 0 or round(duration * fps) < 2:
         raise ValueError('Duration must be finite and cover at least two 30 Hz samples')
     if not np.isfinite(target_distance) or target_distance <= 0:
@@ -76,11 +171,54 @@ def rollout(policy, output, *, source, duration=7.8, target_distance=.05,
     body_contact_steps = Counter()
     hand_contact_steps = nonhand_contact_steps = 0
     first_hand_step = last_hand_step = longest_hand_gap = 0
+    trigger = hold = None
+    if auto_stop:
+        metadata = dict(metadata or {}, auto_stop=True, target_distance_m=target_distance)
+    if alignment_assist:
+        pad = sim.model.geom('fixed_jaw_pad_1').id
+        metadata['alignment_assist'] = True
+    if estimated_alignment:
+        metadata['estimated_alignment'] = True
+    if unload_stop:
+        metadata['unload_stop'] = True
+        relief = 0.
+    if filtered_stop:
+        metadata['filtered_stop'] = True
+        progress_filter = PushProgressFilter()
+    if control_observer is not None:
+        metadata['modified_control_observations'] = True
     started = time.perf_counter()
     for frame in range(round(duration * fps)):
         observation = sim.get_observation()
         observation['timestamp'] -= initial['timestamp']
-        applied = sim.send_action(policy(observation['state'], frame))
+        state = observation['state']
+        if control_observer is not None:
+            state = np.asarray(control_observer(state.copy(), frame))
+            if state.shape != (15,) or not np.isfinite(state).all():
+                raise ValueError('Expected a finite 15-value control observation')
+        if filtered_stop:
+            remaining, reached = progress_filter.update(state[9], target_distance)
+        else:
+            if frame == 0:
+                start_x = state[9]
+            remaining = target_distance - (state[9] - start_x)
+            reached = remaining <= 0
+        if auto_stop and trigger is None and reached:
+            # Latch the previous arm targets even if the cube subsequently rebounds.
+            trigger = frame
+            hold = np.r_[sim.action[:6], 0., 0., 0.]
+        action = hold if hold is not None else policy(state, frame)
+        if unload_stop and hold is not None:
+            # Ramp from the latched arm pose without accumulating joint offsets.
+            demand = np.clip((-remaining - .0005) / .002, 0., 1.)
+            relief = max(relief, min(relief + .04, demand))
+            action = hold.copy()
+            action[1] -= .45 * relief
+            action[3] += 1.25 * relief
+        if (alignment_assist or estimated_alignment) and hold is None:
+            tip_y = estimate_jaw_y(state) if estimated_alignment else sim.data.geom_xpos[pad, 1]
+            action = align_push(state, action, tip_y, remaining)
+        applied = sim.send_action(action)
         rows.append((observation, applied))
         for tick in range(1, steps_per_frame + 1):
             sim.step(timestep)
@@ -136,6 +274,14 @@ def rollout(policy, output, *, source, duration=7.8, target_distance=.05,
             'external_forces_applied': False,
         },
     }
+    if auto_stop:
+        stop = stop_report(rows, final, trigger, target_distance)
+        if filtered_stop:
+            stop['filter_active'] = bool(progress_filter.active)
+        stop['task_passed'] = bool(stop['stopped_on_target'] and result['planar']['planar_target_met']
+                                   and result['physics']['physical_push_verified'] and not initial_robot_contacts
+                                   and abs(final_xyz[1] - initial_xyz[1]) <= lateral_tolerance)
+        result['auto_stop'] = stop
     if initial_object_y_offset_m is not None:
         result['initial_object_y_offset_m'] = float(initial_object_y_offset_m)
     if window is not None:

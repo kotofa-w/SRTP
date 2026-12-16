@@ -1,6 +1,8 @@
 """One MuJoCo owner, with JSON-lines control over the Windows launcher's pipes."""
 import argparse
 from contextlib import redirect_stdout
+from datetime import datetime, timedelta, timezone
+import hashlib
 import json
 import math
 import os
@@ -12,6 +14,7 @@ import threading
 import time
 
 import mujoco
+import numpy as np
 
 from .data import append_final_frame, check_trajectory_path, save_trajectory
 from .pushing import PUSH_POSE, prepare_push_scene
@@ -70,6 +73,7 @@ class LiveSession:
         if not self.output.is_dir():
             raise ValueError('Session output must be an existing directory')
         self.mode = mode
+        self.input_client = 'web' if preview else 'desktop'
         self.cube_side_m = LIVE_CUBE_SIDES[mode]
         self.sim = Simulation(self.output / 'scene', cube_side_m=self.cube_side_m)
         self.phase = 'ready'
@@ -138,17 +142,113 @@ class LiveSession:
         self.keyboard = KeyboardController(initial_arm=self.sim.action[:6])
         self.keyboard.speed = BASE_SPEED
 
-    def reset(self):
+    def list_starts(self):
+        if self.input_client != 'desktop':
+            raise ValueError('仅原生实验台支持录制起点。')
+        folder = self.output.parent / 'recording-starts' / self.mode
+        return sorted((p.stem for p in folder.glob('*.json') if p.is_file() and not p.is_symlink()),
+                      reverse=True)
+
+    def start_signature(self):
+        model = self.sim.model
+        return dict(version=1, mode=self.mode, cube_side_m=self.cube_side_m,
+                    joints=[model.joint(i).name for i in range(model.njnt)],
+                    types=model.jnt_type.tolist())
+
+    @staticmethod
+    def start_name(name):
+        if not isinstance(name, str) or not name.isprintable() or len(name.strip()) > 32:
+            raise ValueError('起点名称最多 32 个字符，不能包含控制字符。')
+        return name.strip()
+
+    def start_names(self, keys):
+        names = {}
+        for key in keys:
+            path = self.output.parent / 'recording-starts' / self.mode / (key + '.name')
+            try:
+                if path.is_file() and path.resolve() == path:
+                    names[key] = self.start_name(path.read_text(encoding='utf-8'))
+            except (OSError, ValueError):
+                continue  # A damaged label must not prevent restoring the pose.
+        return names
+
+    def rename_start(self, key, name):
+        if self.phase != 'ready':
+            raise ValueError('请先结束录制再改名。')
+        name = self.start_name(name)
+        self.load_start(key)
+        folder = self.output.parent / 'recording-starts' / self.mode
+        with tempfile.TemporaryDirectory(dir=folder) as temp:
+            staged = Path(temp) / 'name'
+            staged.write_text(name, encoding='utf-8')
+            staged.replace(folder / (key + '.name'))
+
+    def save_start(self, name=''):
+        if self.input_client != 'desktop' or self.phase != 'ready' or self.controller is not None:
+            raise ValueError('请先结束录制并释放控制，再保存起点。')
+        name = self.start_name(name)
+        folder = self.output.parent / 'recording-starts' / self.mode
+        folder.mkdir(parents=True, exist_ok=True)
+        if folder.resolve() != folder:
+            raise ValueError('录制起点目录无效。')
+        # Store positions and actuator targets, never held keys or motion.
+        raw = json.dumps(dict(signature=self.start_signature(), qpos=self.sim.data.qpos.tolist(),
+                              arm=self.sim.action[:6].tolist()), allow_nan=False).encode()
+        stamp = datetime.now(timezone(timedelta(hours=8))).strftime('%Y%m%d-%H%M%S-%f')
+        key = stamp + '-' + hashlib.sha256(raw).hexdigest()[:16]
+        with tempfile.TemporaryDirectory(dir=folder) as temp:
+            staged = Path(temp) / 'start'
+            staged.write_bytes(raw)
+            label = folder / (key + '.name')
+            if name:
+                staged_name = Path(temp) / 'name'
+                staged_name.write_text(name, encoding='utf-8')
+                os.link(staged_name, label)
+            try:
+                os.link(staged, folder / (key + '.json'))
+            except OSError:
+                if name:
+                    label.unlink(missing_ok=True)
+                raise
+        return key
+
+    def load_start(self, key):
+        if not isinstance(key, str) or key not in self.list_starts():
+            raise ValueError('该场景没有所选起点，请重新打开仿真。')
+        path = self.output.parent / 'recording-starts' / self.mode / (key + '.json')
+        if path.resolve() != path:
+            raise ValueError('录制起点路径无效。')
+        raw = path.read_bytes()
+        if hashlib.sha256(raw).hexdigest()[:16] != key.split('-')[-1]:
+            raise ValueError('起点文件校验失败，请重新保存起点。')
+        saved = json.loads(raw)
+        if saved.get('signature') != self.start_signature():
+            raise ValueError('起点与当前场景或关节配置不一致。')
+        qpos = np.asarray(saved['qpos'], dtype=float)
+        arm = np.asarray(saved['arm'], dtype=float)
+        if (qpos.shape != (self.sim.model.nq,) or arm.shape != (6,)
+                or not np.isfinite(qpos).all() or not np.isfinite(arm).all()):
+            raise ValueError('起点姿态无效。')
+        return qpos, arm
+
+    def reset(self, start_id=None):
         if self.phase != 'ready':
             raise ValueError('Stop and save the current recording before resetting')
+        saved = self.load_start(start_id) if start_id is not None else None
         self.stop_motion('reset')
         mujoco.mj_resetData(self.sim.model, self.sim.data)
         self.sim.action[:] = 0.
-        pose = PUSH_POSE
-        if self.mode == 'grasp':
-            jaw_open = math.degrees(self.sim.model.jnt_range[self.sim.arm_joint_ids[-1], 1])
-            pose = (*GRASP_START_ARM_DEGREES, jaw_open)
-        prepare_push_scene(self.sim, pose=pose)
+        if saved is not None:
+            qpos, arm = saved
+            self.sim.data.qpos[:] = qpos
+            self.sim.send_action([*arm, 0., 0., 0.])
+            mujoco.mj_forward(self.sim.model, self.sim.data)
+        else:
+            pose = PUSH_POSE
+            if self.mode == 'grasp':
+                jaw_open = math.degrees(self.sim.model.jnt_range[self.sim.arm_joint_ids[-1], 1])
+                pose = (*GRASP_START_ARM_DEGREES, jaw_open)
+            prepare_push_scene(self.sim, pose=pose)
         self.keyboard = KeyboardController(initial_arm=self.sim.action[:6])
         self.keyboard.speed = BASE_SPEED
         self.step_index = 0
@@ -166,7 +266,7 @@ class LiveSession:
         observation['timestamp'] -= self.recording_origin
         return observation
 
-    def start_recording(self, output, *, reset=False):
+    def start_recording(self, output, *, reset=False, start_id=None):
         if self.phase != 'ready':
             raise ValueError('A recording is already in progress')
         if not isinstance(output, str) or not Path(output).is_absolute():
@@ -177,8 +277,9 @@ class LiveSession:
         if not directory.is_relative_to(self.output.parent) or directory.is_relative_to(self.output):
             raise ValueError('Recording output must be a separate experiment under the experiment-desk directory')
         capture_path = check_trajectory_path(directory / 'trajectory.npz')
-        if reset:
-            self.reset()
+        if reset or start_id is not None:
+            self.reset(start_id)
+        self.recording_start_id = start_id
         self.capture_path = capture_path
         self.recording_origin = float(self.sim.data.time)
         self.initial_state = self.sim.get_observation()['state'].tolist()
@@ -201,7 +302,8 @@ class LiveSession:
             source = ('keyboard-gamepad' if self.key_events else 'gamepad') if self.gamepad_events else 'keyboard'
             metadata = {
                 'scene': self.mode, 'cube_side_m': self.cube_side_m,
-                'input': f'web-{source}', 'termination': reason,
+                **({'recording_start_id': self.recording_start_id} if self.recording_start_id else {}),
+                'input': f'{self.input_client}-{source}', 'termination': reason,
                 'operator_verified': False, 'input_event_count': self.input_events,
                 'key_event_count': self.key_events, 'gamepad_event_count': self.gamepad_events,
                 'initial_state': self.initial_state,
@@ -231,6 +333,20 @@ class LiveSession:
         self.error = None
         return True
 
+    def validate_owner(self, owner):
+        if not isinstance(owner, str) or not 1 <= len(owner) <= 128:
+            raise ValueError('A non-empty controller owner is required')
+        if owner in self.retired_owners:
+            raise ValueError('Acquire control with a new owner after release or lease expiry')
+        if self.controller not in (None, owner):
+            raise ValueError('Another page already controls this session')
+
+    def acquire(self, owner, received):
+        if self.controller is None:
+            self.controller, self.seq = owner, -1
+            self.last_input = received
+            self.keys.clear()
+
     def command(self, request, received):
         if self.phase == 'closed':
             raise ValueError('Session is closed')
@@ -239,16 +355,8 @@ class LiveSession:
         if action == 'acquire':
             if self.phase == 'paused':
                 raise ValueError('Resume recording before acquiring control')
-            if not isinstance(owner, str) or not 1 <= len(owner) <= 128:
-                raise ValueError('A non-empty controller owner is required')
-            if owner in self.retired_owners:
-                raise ValueError('Acquire control with a new owner after release or lease expiry')
-            if self.controller not in (None, owner):
-                raise ValueError('Another page already controls this session')
-            if self.controller is None:
-                self.controller, self.seq = owner, -1
-                self.last_input = received
-                self.keys.clear()
+            self.validate_owner(owner)
+            self.acquire(owner, received)
         elif action in ('heartbeat', 'input'):
             if not owner or owner != self.controller:
                 raise ValueError('Acquire control before sending input')
@@ -307,12 +415,31 @@ class LiveSession:
                 raise ValueError('Controller owner does not match')
             if self.controller is not None:
                 self.stop_motion('focus')
+        elif action == 'list_starts':
+            keys = self.list_starts()
+            return {'starts': keys, 'names': self.start_names(keys)}
+        elif action == 'save_start':
+            return {'start_id': self.save_start(request.get('name', ''))}
+        elif action == 'rename_start':
+            key = request.get('start_id')
+            self.rename_start(key, request.get('name'))
+            return {'start_id': key}
         elif action == 'reset':
-            self.reset()
+            self.reset(request.get('start_id'))
         elif action == 'start_recording':
             if request.get('take_control') and self.controller not in (None, owner):
                 raise ValueError('Another page already controls this session')
-            self.start_recording(request.get('output'), reset=request.get('reset') is True)
+            # Web acquires separately after the viewer catches up. Native sends
+            # a fresh owner with the recording request. Validate before capture.
+            acquire = self.input_client == 'desktop' and request.get('take_control')
+            reset = request.get('reset') is True or request.get('start_id') is not None
+            if acquire:
+                self.validate_owner(owner)
+                if reset and self.controller is not None:
+                    raise ValueError('Release control and use a new owner before resetting')
+            self.start_recording(request.get('output'), reset=reset, start_id=request.get('start_id'))
+            if acquire:
+                self.acquire(owner, received)
         elif action == 'pause_recording':
             if self.phase not in ('recording', 'paused'):
                 raise ValueError('No recording is in progress')

@@ -19,6 +19,18 @@ def main():
                         help='0 keeps the viewer open or uses the default 7.8s rollout')
     parser.add_argument('--dataset', type=Path)
     parser.add_argument('--checkpoint', type=Path, help='Local BC checkpoint for rollout')
+    parser.add_argument('--no-auto-stop', action='store_true', help='Rollout only: run the unassisted policy')
+    parser.add_argument('--unload-stop', action='store_true',
+                        help='With estimated alignment: gradually relieve jaw pressure after stopping')
+    parser.add_argument('--filtered-stop', action='store_true',
+                        help='With stop unloading: filter displacement and confirm for two frames')
+    assist = parser.add_mutually_exclusive_group()
+    assist.add_argument('--estimated-alignment', action='store_true',
+                        help='Straight push rollout: estimate jaw Y from base pose and fixed reach')
+    assist.add_argument('--alignment-assist', action='store_true',
+                        help='Straight push rollout: correct yaw, align jaw and slow near target')
+    assist.add_argument('--forward-assist', action='store_true',
+                        help='Straight push rollout: enforce 44 mm/s when aligned within 3 mm')
     parser.add_argument('--contact-window-steps', nargs=2, type=int, metavar=('FIRST', 'LAST'),
                         help='Rollout only: fixed 1-based physics steps, both endpoints included')
     parser.add_argument('--initial-object-y-offset-m', type=float,
@@ -39,6 +51,18 @@ def main():
             parser.error('--record is only supported for teleop/viewer')
         from .data import check_trajectory_path
         check_trajectory_path(args.record)
+    if args.filtered_stop and not args.unload_stop:
+        parser.error('--filtered-stop requires --unload-stop')
+    if args.unload_stop and not args.estimated_alignment:
+        parser.error('--unload-stop requires --estimated-alignment')
+    if args.estimated_alignment and (args.mode != 'rollout' or args.no_auto_stop):
+        parser.error('--estimated-alignment requires rollout with automatic stopping')
+    if args.alignment_assist and (args.mode != 'rollout' or args.no_auto_stop):
+        parser.error('--alignment-assist requires rollout with automatic stopping')
+    if args.forward_assist and (args.mode != 'rollout' or args.no_auto_stop):
+        parser.error('--forward-assist requires rollout with automatic stopping')
+    if args.no_auto_stop and args.mode != 'rollout':
+        parser.error('--no-auto-stop is only supported for rollout')
     if args.checkpoint is not None and args.mode != 'rollout':
         parser.error('--checkpoint is only supported for rollout')
     if args.contact_window_steps is not None:
@@ -54,6 +78,12 @@ def main():
             parser.error('rollout requires --checkpoint and a fresh --output directory')
         print(json.dumps(rollout_checkpoint(args.checkpoint, args.output,
             duration=args.seconds or 7.8, target_distance=args.target_distance,
+            auto_stop=not args.no_auto_stop,
+            forward_assist=args.forward_assist,
+            alignment_assist=args.alignment_assist,
+            estimated_alignment=args.estimated_alignment,
+            unload_stop=args.unload_stop,
+            filtered_stop=args.filtered_stop,
             lateral_tolerance=args.lateral_tolerance,
             contact_window_steps=args.contact_window_steps,
             initial_object_y_offset_m=args.initial_object_y_offset_m), indent=2))

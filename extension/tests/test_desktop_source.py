@@ -20,6 +20,107 @@ from srtp_lekiwi.live_session import LiveSession, PERIOD
 
 
 class DesktopSourceTests(unittest.TestCase):
+    def test_saved_start_persists_and_replays_the_same_first_frame(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            for name in ('first', 'second', 'other', 'take1', 'take2'):
+                (root / name).mkdir()
+            session = LiveSession(root / 'first', mode='push', preview=False)
+            try:
+                action = session.sim.action.copy()
+                action[1] += 8
+                action[6] = .04
+                for _ in range(15):
+                    session.tick(command=action)
+                session.stop_motion('release')
+                pos = session.sim.data.qpos.copy()
+                def send(action, **params):
+                    return session.command(dict(action=action, **params), time.monotonic())
+
+                key = send('save_start', name='  左侧推物  ')['start_id']
+                old = session.save_start()
+                self.assertNotEqual(old, key)
+                self.assertEqual(send('list_starts')['names'], {key: '左侧推物'})
+                path = root / 'recording-starts' / 'push' / (key + '.json')
+                original = path.read_bytes()
+                send('rename_start', start_id=old, name='旧起点')
+                send('rename_start', start_id=old, name='')
+                send('rename_start', start_id=key, name='正前方')
+                for bad in ('x' * 33, 'a\nb', None):
+                    with self.assertRaises(ValueError):
+                        send('rename_start', start_id=key, name=bad)
+                self.assertEqual(original, path.read_bytes())
+            finally:
+                session.close('test')
+            other = LiveSession(root / 'other', mode='grasp', preview=False)
+            try:
+                self.assertNotIn(key, other.list_starts())
+                with self.assertRaises(ValueError):
+                    other.reset(key)
+            finally:
+                other.close('test')
+            session = LiveSession(root / 'second', mode='push', preview=False)
+            try:
+                self.assertIn(key, session.list_starts())
+                self.assertEqual(send('list_starts')['names'], {key: '正前方', old: ''})
+                for name in ('take1', 'take2'):
+                    session.tick(command=action)
+                    session.command(dict(action='start_recording', start_id=key,
+                                         output=str(root / name)), time.monotonic())
+                    np.testing.assert_array_equal(session.sim.data.qpos, pos)
+                    np.testing.assert_array_equal(session.sim.data.qvel, 0.)
+                    self.assertEqual(session.step_index, 0)
+                    with self.assertRaises(ValueError):
+                        session.save_start()
+                    with self.assertRaises(ValueError):
+                        send('rename_start', start_id=key, name='禁止改名')
+                    with self.assertRaises(ValueError):
+                        session.reset(key)
+                    for _ in range(5):
+                        session.tick()
+                    session.stop_recording()
+                    meta = json.loads((root / name / 'trajectory.json').read_text())
+                    self.assertEqual(meta['metadata']['recording_start_id'], key)
+                with np.load(root / 'take1/trajectory.npz') as a, np.load(root / 'take2/trajectory.npz') as b:
+                    for field in ('states', 'object_quat', 'actions', 'timestamps'):
+                        np.testing.assert_array_equal(a[field], b[field])
+                session.reset()
+                self.assertFalse(np.array_equal(session.sim.data.qpos, pos))
+                baseline = session.sim.data.qpos.copy()
+                (root / 'recording-starts' / 'push' / (key + '.json')).write_text('{}')
+                with self.assertRaises(ValueError):
+                    session.reset(key)
+                np.testing.assert_array_equal(session.sim.data.qpos, baseline)
+            finally:
+                session.close('test')
+
+    def test_manual_desk_recording_and_lease(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            work, capture = root / 'live', root / 'record'
+            work.mkdir()
+            capture.mkdir()
+            session, _ = prepare(root / 'portable', 'push', session_output=work)
+            try:
+                def command(action, **kw):
+                    session.command(dict(action=action, owner='manual', **kw), time.monotonic())
+                command('start_recording', take_control=True, reset=True, output=str(capture))
+                self.assertEqual(session.controller, 'manual')
+                command('input', seq=1, keys=['w'], remaining_ms=150)
+                session.tick()
+                command('pause_recording')
+                self.assertIsNone(session.controller)
+                command('resume_recording')
+                with self.assertRaises(ValueError):
+                    command('acquire')
+                session.tick()
+                command('stop_recording')
+                metadata = json.loads((capture / 'trajectory.json').read_text())['metadata']
+                self.assertEqual(metadata['input'], 'desktop-keyboard')
+                self.assertEqual(metadata['key_event_count'], 1)
+            finally:
+                session.close('test')
+
     def test_live_commands_generation_and_eof(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

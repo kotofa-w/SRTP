@@ -2,7 +2,7 @@
 
 ## Windows 独立客户端方案
 
-2026-12-13 · 已实现首轮预览原型。[当前验收结果](../02_STATUS.md)记录适用范围。以 [V28 源码](https://github.com/kotofa-w/SRTP/commit/5885d6a5cd5bca8e6b36e3ebcceb27ce801f68f0) 和[性能对照](../evidence/lekiwi/v28-preview.json)为基线。网页版保留独立入口，桌面原型在 `codex/desktop-preview` 分支开发。通过性能和兼容性验收后再决定是否替换日常入口。
+2026-12-13 · 已实现首轮预览原型。[当前验收结果](../02_STATUS.md)记录适用范围。以 [V28 源码](https://github.com/kotofa-w/SRTP/commit/5885d6a5cd5bca8e6b36e3ebcceb27ce801f68f0) 和[性能对照](../evidence/lekiwi/v28-preview.json)为基线。网页版保留独立入口，桌面原型在 `codex/desktop-preview` 分支开发。2026-12-14 已接入[原生实验台](../HANDOVER.md#从这里接手)，下方命令仅运行独立预览测试。
 
 ### 复现原生预览
 

@@ -10,3 +10,6 @@ srtp-lekiwi = "srtp_lekiwi.cli:main"
 [build-system]
 requires = ["setuptools"]
 build-backend = "setuptools.build_meta"
+
+[tool.setuptools.package-data]
+srtp_lekiwi = ["tool_profiles.json"]

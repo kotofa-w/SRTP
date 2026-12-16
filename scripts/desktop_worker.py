@@ -7,6 +7,7 @@ import threading
 from types import SimpleNamespace
 
 from desktop_stream import RUNTIME, Source, start_source
+from desktop_tool_context import encode_tool_spec, resolve_tool
 from experiment_desk_live import LiveWorker
 
 
@@ -24,7 +25,9 @@ class NativeWorker(LiveWorker):
         self.exited = False
         self.source = self.process = None
         RUNTIME.mkdir(parents=True, exist_ok=True)
-        args = SimpleNamespace(mode=mode, tool=push_tool if mode == "push" else "claw",
+        tool = resolve_tool(push_tool if mode == "push" else "claw")
+        args = SimpleNamespace(mode=mode, tool=tool.name,
+                               tool_spec=encode_tool_spec(tool) if tool != resolve_tool(tool.name) else None,
                                live=True, benchmark=False, input_test=False)
         try:
             with tempfile.TemporaryDirectory(dir=RUNTIME) as folder:
@@ -38,7 +41,7 @@ class NativeWorker(LiveWorker):
                 if self.exited or not self.state:
                     raise RuntimeError("WSL 原生仿真未就绪。")
                 info = self.source.info
-                if (info.get("mode") != mode or info.get("tool", {}).get("name") != args.tool
+                if (info.get("mode") != mode or info.get("tool") != tool.to_dict()
                         or self.state.get("tool") != info["tool"]):
                     raise RuntimeError("WSL 场景或末端与所选配置不一致。")
                 saved = self.call("list_starts")

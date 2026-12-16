@@ -13,6 +13,8 @@ from PySide6.QtWidgets import (QApplication, QComboBox, QFrame, QHBoxLayout, QLa
 
 from desktop_gamepad import Gamepad
 from desktop_preview import Preview
+from desktop_scene_config import SCENE_NAMES as SCENES, SceneConfiguration
+import desktop_tool_context as tool_api
 
 
 class Viewport(Preview):
@@ -72,15 +74,14 @@ KEYS.update({Qt.Key.Key_Shift: 'shift', Qt.Key.Key_Left: 'g', Qt.Key.Key_Right: 
              Qt.Key.Key_Up: 'h', Qt.Key.Key_Down: 'y'})
 
 
-SCENES = {'push': '推物（80 mm 方块）', 'grasp': '夹持（30 mm 方块）'}
-PROGRESS = {'save_start': '正在保存起点…', 'open': '正在启动仿真…', 'set_scene': '正在切换场景…', 'close': '正在关闭仿真…',
+PROGRESS = {'save_start': '正在保存起点…', 'open': '正在启动仿真…', 'scene_config': '正在应用配置…',
+            'preview_start': '正在预览起点…', 'close': '正在关闭仿真…',
             'stop_recording': '正在保存…', 'pause_recording': '正在暂停…',
             'resume_recording': '正在继续录制…', 'start_and_control': '正在开录…',
             'record_next': '正在开录…', 'reset': '正在复位…'}
 PHASES = {'ready': '可采集', 'recording': '正在录制', 'paused': '录制已暂停',
           'closed': '连接中断', 'saving': '正在保存'}
 MESSAGES = {'open': '仿真已打开。可以先试操作，也可以开始本段录制。',
-            'set_scene': '场景已切换，画面更新后可取控。',
             'acquire': '按住按键移动，松开或失焦即停轮。',
             'start_and_control': '本段正在录制，遥操作已就绪。',
             'record_next': '新一段正在录制，遥操作已就绪。',
@@ -131,7 +132,7 @@ def divider():
 
 class CapturePage(QWidget):
     control_error = Signal(str, str)
-    action_error = Signal(str)
+    action_error = Signal(str, str)
     start_renamed = Signal(str, str, str)
 
     def __init__(self, desk, submit, notify):
@@ -149,6 +150,11 @@ class CapturePage(QWidget):
         self.changing = None
         self.save_failed = False
         self.saved = self.saved_session = None
+        self.scene_dialog = None
+        self.applied_start = None
+        self.previewed_start = None
+        self._last_tool_payload = None
+        self._non_gripper = False
         self.commands = ThreadPoolExecutor(1, thread_name_prefix='controls')
         self.control_error.connect(self.lost)
         self.action_error.connect(self.failed)
@@ -161,7 +167,9 @@ class CapturePage(QWidget):
         toolbar.addWidget(label('单窗采集', 'pageTitle'))
         self.scene_name = label()
         toolbar.addWidget(self.scene_name)
-        self.scene = self.button(toolbar, 'set_scene', '', 'compact')
+        self.scene = self.button(toolbar, 'scene_config', '场景与末端', 'compact')
+        self.scene.setAccessibleName('场景与末端配置')
+        self.scene.setToolTip('选择末端和场景；在同一窗口管理仿真初始位置。')
         toolbar.addStretch()
         self.phase = label('', 'status')
         toolbar.addWidget(self.phase)
@@ -216,12 +224,30 @@ class CapturePage(QWidget):
         tools = QVBoxLayout(self.tools)
         tools.setContentsMargins(0, 4, 0, 0)
         tools.addWidget(divider())
+        self.active_start_note = label('', wrap=True)
+        tools.addWidget(self.active_start_note)
+        row = QHBoxLayout()
+        tools.addLayout(row)
+        self.button(row, 'reset', '仅复位', 'compact', 4)
+        self.button(row, 'close', '关闭仿真', 'compact', 5)
+        side.addWidget(self.tools)
+        side.addStretch()
+
+        self.start_controls = QFrame(self)
+        self.start_controls.setObjectName('panel')
+        self.start_controls.hide()
+        setup = QVBoxLayout(self.start_controls)
+        setup.setContentsMargins(14, 12, 14, 12)
+        setup.addWidget(label('录制起点', 'heading'))
+        setup.addWidget(label('起点包含机器人和方块的姿态，仅在同一场景、同一末端配置下使用。'
+                              '预览不会改变后续录制起点。', wrap=True))
+        self.start_status = label('', wrap=True)
+        setup.addWidget(self.start_status)
         starts = QHBoxLayout()
-        tools.addLayout(starts)
+        setup.addLayout(starts)
         self.start_choice = QComboBox()
         self.start_choice.setAccessibleName('录制起点')
         self.start_choice.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Fixed)
-        self.start_choice.setStyleSheet('QComboBox{font-size:14px; padding:5px 18px 5px 7px}')
         self.start_choice.addItem('不套用起点', None)
         starts.addWidget(self.start_choice, 1)
         self.start_editor = QLineEdit()
@@ -235,13 +261,18 @@ class CapturePage(QWidget):
         self.start_menu = QMenu(self)
         self.rename_action = self.start_menu.addAction('重命名', self.rename_selected_start)
         self.button(starts, 'save_start', '保存起点', 'compact')
-        self.buttons['save_start'].setToolTip('释放控制并保存当前机器人和方块姿态，后续从静止开始。')
-        row = QHBoxLayout()
-        tools.addLayout(row)
-        self.button(row, 'reset', '仅复位', 'compact', 4)
-        self.button(row, 'close', '关闭仿真', 'compact', 5)
-        side.addWidget(self.tools)
-        side.addStretch()
+        self.buttons['save_start'].setToolTip('释放控制，保存当前机器人和方块的姿态。')
+        start_actions = QHBoxLayout()
+        setup.addLayout(start_actions)
+        self.button(start_actions, 'rename_start', '重命名', 'compact')
+        self.button(start_actions, 'preview_start', '回到所选起点', 'compact')
+        self.button(start_actions, 'apply_start', '用于后续录制', 'primary')
+        self.buttons['preview_start'].setToolTip('将仿真移到所选姿态并回到采集页，不改变已选用的录制起点。')
+        self.buttons['apply_start'].setToolTip('只为后续录制及复位选用起点，不移动当前仿真。')
+        for key in ('save_start', 'rename_start', 'preview_start', 'apply_start'):
+            self.buttons[key].setAutoDefault(False)
+            self.buttons[key].setDefault(False)
+        setup.addWidget(label('录制时可选择「从起点录制」，仍可不套用起点、从当前位置录新一段。', wrap=True))
 
         self.receipt_box = QWidget()
         receipt = QVBoxLayout(self.receipt_box)
@@ -279,13 +310,115 @@ class CapturePage(QWidget):
         return btn
 
     def using_plate(self):
-        return self.desk.live_mode == 'push' and getattr(self.desk, 'push_tool', 'claw') == 'plate'
+        if self.desk.live_mode != 'push':
+            return False
+        raw = getattr(self.desk, 'push_tool', 'claw')
+        if raw is not self._last_tool_payload:
+            self._non_gripper = not tool_api.resolve_tool(raw).gripper
+            self._last_tool_payload = raw
+        return self._non_gripper
 
     def scene_label(self, mode):
-        if mode == 'push':
-            tool = '推板' if getattr(self.desk, 'push_tool', 'claw') == 'plate' else '夹爪'
-            return f'{tool} · {SCENES[mode]}'
-        return SCENES[mode]
+        value = getattr(self.desk, 'push_tool', 'claw') if mode == 'push' else 'claw'
+        return f'{tool_api.tool_label(value)} · {SCENES[mode]}'
+
+    def _active_start(self):
+        worker = self.desk.live
+        if worker and not worker.exited and self.applied_start and self.applied_start[0] == worker.id:
+            key = self.applied_start[1]
+            return key if key in getattr(worker, 'starts', ()) else None
+        return None
+
+    def _format_start(self, worker, key):
+        if not key:
+            return '不套用起点'
+        try:
+            stamp = datetime.strptime(key[:22], '%Y%m%d-%H%M%S-%f').strftime('%m-%d %H:%M:%S')
+        except ValueError:
+            stamp = key
+        return worker.start_names.get(key) or stamp
+
+    def _can_change_starts(self):
+        worker = self.desk.live
+        if not worker or worker.exited or self.desk.live_capture or self.changing or getattr(self.desk, 'active', None):
+            return False
+        state = worker.snapshot()['state']
+        return (state.get('phase') == 'ready' and state.get('controller') in (None, self.owner)
+                and self.fresh())
+
+    def _config_block(self):
+        if self.desk.live_capture:
+            return '请先结束并保存当前回合。'
+        if getattr(self.desk, 'active', None) or getattr(self.desk, 'live_opening', False):
+            return '请等待当前仿真或实验任务完成。'
+        if self.desk.live is not None:
+            return '先关闭仿真，再应用场景或末端配置。管理初始位置不必关闭。'
+        if self.changing and self.changing != 'scene_config':
+            return '请等待当前操作完成。'
+        return ''
+
+    def _open_scene_config(self):
+        if self.desk.live_capture or self.changing or getattr(self.desk, 'active', None):
+            self.notify('请在完成当前采集或实验任务后再查看配置。')
+            return
+        self.release()
+        if self.scene_dialog is None:
+            self.scene_dialog = SceneConfiguration(self, self.start_controls, tool_api)
+            self.scene_dialog.apply_requested.connect(self._apply_scene_config)
+        self.scene_dialog.prepare(self.desk.live_mode, getattr(self.desk, 'push_tool', 'claw'))
+        current = self._active_start()
+        worker = self.desk.live
+        if worker and self.previewed_start and self.previewed_start[0] == worker.id:
+            current = self.previewed_start[1]
+        self.load_starts(current)
+        if worker and self.previewed_start and self.previewed_start[0] == worker.id:
+            self.scene_dialog.tabs.setCurrentIndex(1)
+        self.scene_dialog.open()
+        self.refresh()
+
+    def _apply_scene_config(self, mode, tool):
+        dialog = self.scene_dialog
+        if self.changing or (reason := self._config_block()):
+            dialog.show_feedback(reason if not self.changing else '请先等待当前操作。', error=True)
+            return
+        dialog.set_applying(True)
+        dialog.show_feedback('正在校验并应用配置…')
+        self.changing = 'scene_config'
+        self.refresh()
+
+        def work():
+            try:
+                return self.desk.apply_scene_configuration(mode, tool), ''
+            except Exception as exc:
+                return None, str(exc)
+
+        def done(result):
+            configured, error = result
+            self.changing = None
+            dialog.set_applying(False)
+            if configured is not None:
+                self.applied_start = self.previewed_start = None
+                dialog.prepare(configured['mode'], configured['push_tool'])
+                self.load_starts()
+                dialog.show_feedback('配置已应用。需要仿真时，请在采集页手动打开。')
+                self.inform('场景与末端已应用 · ' + self.scene_label(configured['mode']))
+            else:
+                dialog.show_feedback('未应用配置 · ' + error, error=True)
+            self.refresh()
+
+        if self.submit(work, done, quiet=True) is False:
+            done((None, '请等待当前操作完成后重试。'))
+
+    def _apply_start(self):
+        worker = self.desk.live
+        key = self.start_choice.currentData()
+        if not self._can_change_starts() or (key and key not in getattr(worker, 'starts', ())):
+            self.scene_dialog.show_feedback('当前无法应用起点。请确认仿真就绪、场景及末端没有变化。', error=True)
+            return
+        self.applied_start = (worker.id, key) if key else None
+        self.previewed_start = None
+        self.scene_dialog.show_feedback('后续录制起点：' + self._format_start(worker, key) + '。未改变当前仿真姿态。')
+        self.refresh()
 
     def fresh(self):
         return bool(self.view and monotonic() - self.view.presented < .25
@@ -362,7 +495,10 @@ class CapturePage(QWidget):
         if not self.desk.live or self.desk.live.id != session:
             return
         if error:
-            self.notify(f'起点改名失败 · {error}')
+            if self.scene_dialog and self.scene_dialog.isVisible():
+                self.scene_dialog.show_feedback(f'起点改名失败 · {error}', error=True)
+            else:
+                self.notify(f'起点改名失败 · {error}')
             return
         row = self.start_choice.findData(key)
         if row > 0:
@@ -383,10 +519,10 @@ class CapturePage(QWidget):
         progress = PROGRESS.get(self.changing) or ('正在保存…' if phase == 'saving' else '')
         waiting = phase == 'ready' and recording
         mode = self.desk.live_mode
-        other = 'grasp' if mode == 'push' else 'push'
         self.scene_name.setText(self.scene_label(mode))
-        self.scene.setText('切换到' + self.scene_label(other))
-        self.scene.setEnabled(not recording and available and (not worker or phase == 'ready'))
+        self.scene.setEnabled(not self.changing and not recording and available
+                              and not getattr(self.desk, 'active', None)
+                              and (not worker or worker.exited or phase in ('ready', 'closed')))
         status = PHASES.get(phase, '仿真已关闭' if self.saved_session else '尚未启动')
         if waiting:
             status = '等待保存确认'
@@ -440,10 +576,26 @@ class CapturePage(QWidget):
                                     '重试保存本段' if self.save_failed else '结束并保存')
         b['stop_recording'].setEnabled(online and (waiting or phase in ('recording', 'paused')))
         self.tools.setVisible(bool(worker and (worker.exited or not recording)))
-        fixed = bool(self.start_choice.currentData())
-        self.start_choice.setEnabled(ready and not self.changing)
-        self.start_choice.setToolTip(self.start_choice.currentText() + '\n复位和从起点开录时恢复所选起点。「从当前位置录新一段」不使用该起点。')
-        b['save_start'].setEnabled(ready and not self.changing)
+        applied = self._active_start()
+        fixed = bool(applied)
+        can_starts = ready and not self.changing and not getattr(self.desk, 'active', None)
+        candidate = self.start_choice.currentData()
+        self.start_choice.setEnabled(can_starts)
+        self.start_choice.setToolTip(self.start_choice.currentText() + '\n选择只标记条目；点击「回到所选起点」可预览，「用于后续录制」才启用。')
+        b['save_start'].setEnabled(can_starts)
+        b['rename_start'].setEnabled(can_starts and bool(candidate))
+        b['preview_start'].setEnabled(can_starts and bool(candidate))
+        b['apply_start'].setEnabled(can_starts and candidate != applied)
+        name = self._format_start(worker, applied) if worker else '不套用起点'
+        self.active_start_note.setText('录制起点：' + name)
+        self.active_start_note.setVisible(fixed)
+        self.start_status.setText(('当前已用：' + name +
+                                   ('。没有与当前配置匹配的已存起点；可保存当前姿态。'
+                                    if not getattr(worker, 'starts', ()) else '')) if can_starts else
+                                  '请先打开仿真并等待画面就绪；录制或保存期间不能改动起点。')
+        if self.scene_dialog is not None:
+            reason = self._config_block()
+            self.scene_dialog.set_context(allowed=not reason and not self.changing, reason=reason)
         b['reset'].setText('回到起点' if fixed else '仅复位')
         b['start_and_control'].setText('从起点录制并控制' if fixed else '开始录制并控制')
         b['record_next'].setText('从起点录下一段' if fixed else '复位并录下一段')
@@ -510,17 +662,29 @@ class CapturePage(QWidget):
         else:
             navigate()
 
-    def failed(self, name):
+    def failed(self, name, detail=''):
         self.changing = None
         if name == 'stop_recording':
             self.save_failed = True
             self.inform('保存未确认。请重试保存本段。')
         else:
             self.inform('操作未完成，请查看错误提示。')
+        if self.scene_dialog and self.scene_dialog.isVisible() and name in ('save_start', 'preview_start'):
+            self.scene_dialog.show_feedback('起点操作未完成 · ' + detail, error=True)
         self.refresh()
 
     def action(self, name, after=None):
         if self.changing:
+            return
+        if name == 'scene_config':
+            self._open_scene_config()
+            return
+        if name == 'apply_start':
+            self._apply_start()
+            return
+        if name == 'rename_start':
+            if self._can_change_starts():
+                self.edit_start_name()
             return
         if name == 'keymap':
             from desktop_keymap import show_keymap
@@ -542,8 +706,12 @@ class CapturePage(QWidget):
             self.inform('已停轮并释放控制')
             return
         worker = self.desk.live
-        start_id = self.start_choice.currentData() if name in (
+        start_id = self._active_start() if name in (
             'reset', 'start_and_control', 'record_next', 'retry') else None
+        if name == 'preview_start':
+            start_id = self.start_choice.currentData()
+            if not start_id or not self._can_change_starts() or start_id not in getattr(worker, 'starts', ()):
+                return
         exclude = name == 'retry'
         if exclude:
             name = 'record_next'
@@ -552,7 +720,11 @@ class CapturePage(QWidget):
         if name == 'pause_recording' and worker.snapshot()['state']['phase'] == 'paused':
             name = 'resume_recording'
         take_control = name in ('acquire', 'start_and_control', 'record_next')
-        if (take_control or name == 'save_start') and not self.fresh():
+        if name == 'save_start' and not self._can_change_starts():
+            if self.scene_dialog:
+                self.scene_dialog.show_feedback('请等待当前仿真就绪后再保存起点。', error=True)
+            return
+        if take_control and not self.fresh():
             self.notify('等待实时画面更新后再取控')
             return
         if name == 'close' and self.desk.live_capture and not worker.exited:
@@ -560,12 +732,11 @@ class CapturePage(QWidget):
             return
         self.release()
         owner = uuid4().hex
-        req = dict(action=name, owner=owner, session_id=worker.id if worker else None)
+        req = dict(action='reset' if name == 'preview_start' else name,
+                   owner=owner, session_id=worker.id if worker else None)
         if start_id:
             req['start_id'] = start_id
-        if name == 'set_scene':
-            req['mode'] = 'grasp' if self.desk.live_mode == 'push' else 'push'
-        elif name == 'close':
+        if name == 'close':
             req['require_saved'] = bool(after)
         elif name == 'record_next':
             req.update(previous_record=self.saved['id'] if exclude else worker.record_id, exclude=exclude)
@@ -575,8 +746,8 @@ class CapturePage(QWidget):
                 # Wait for queued release on the desk worker, never on the GUI thread.
                 self.commands.submit(lambda: None).result()
                 return self.desk.live_action(req)
-            except Exception:
-                self.action_error.emit(name)
+            except Exception as exc:
+                self.action_error.emit(name, str(exc))
                 raise
 
         def done(result):
@@ -584,21 +755,33 @@ class CapturePage(QWidget):
             if name in ('open', 'close', 'stop_recording', 'start_and_control', 'record_next'):
                 self.save_failed = False
             self.inform(MESSAGES.get(name, ''))
-            if name in ('open', 'set_scene') and self.desk.live:
+            if name == 'open' and self.desk.live:
+                self.applied_start = self.previewed_start = None
                 self.load_starts()
                 self.show_receipt(result)
                 self.mount()
             elif name == 'save_start':
                 self.load_starts(result['start_id'])
-                self.edit_start_name()
-            elif name == 'set_scene':
-                self.inform(f'下次打开仿真：{self.scene_label(self.desk.live_mode)}。')
+                if self.scene_dialog and self.scene_dialog.isVisible():
+                    self.edit_start_name()
+                    self.scene_dialog.show_feedback('姿态已保存。可命名；需要用于后续录制时请明确选用。')
+                else:
+                    self.inform('起点已保存。可在「场景与末端」内查看和启用。')
+            elif name == 'preview_start':
+                self.previewed_start = (worker.id, start_id)
+                if self.view:
+                    self.view.reset_camera()
+                if self.scene_dialog:
+                    self.scene_dialog.accept()
+                self.inform('已预览起点：' + self._format_start(worker, start_id) + '。后续录制起点未改变。')
             elif name == 'close':
+                self.applied_start = self.previewed_start = None
                 self.detach()
                 if result.get('captures') and result['captures'][-1] != self.saved:
                     self.show_receipt(result)
             elif name in ('reset', 'record_next') or start_id:
-                self.view.reset_camera()
+                if self.view:
+                    self.view.reset_camera()
                 if exclude:
                     self.update_mark(req['previous_record'], 'exclude')
             elif name == 'stop_recording':
@@ -716,7 +899,8 @@ class CapturePage(QWidget):
         kind = event.type()
         if self.owner and kind == QEvent.Type.ApplicationDeactivate:
             self.release('窗口失焦，已释放控制')
-        if not self.isVisible() or QApplication.activeModalWidget() is not None:
+        modal = QApplication.activeModalWidget()
+        if not self.isVisible() or (modal is not None and modal is not self.scene_dialog):
             return False
         if not self.start_editor.isHidden():
             if (kind == QEvent.Type.MouseButtonPress and obj != self.start_editor
@@ -737,7 +921,7 @@ class CapturePage(QWidget):
                     self.rename_action.setData(self.start_choice.itemData(row))
                     self.start_menu.popup(event.globalPosition().toPoint())
             return True
-        if not self.view or kind not in (QEvent.Type.KeyPress, QEvent.Type.KeyRelease):
+        if modal is not None or not self.view or kind not in (QEvent.Type.KeyPress, QEvent.Type.KeyRelease):
             return False
         key = event.key()
         if key == Qt.Key.Key_Home:

@@ -4,7 +4,7 @@
 根目录：D:/Agent/Chatgpt/SRTP；Git 分支 `codex/desktop-preview`；版本以 `git rev-parse HEAD` 为准。
 
 排除可再生的 __pycache__、pyc、egg-info 和 .venv，以及 CLI 隔离运行包 work/studio-zh-supervision/repair/runtime/、原始任务会话日志 work/antigravity-runs/、独立 Studio 上游源码与构建目录 work/studio-native-zh/、实验台查看器缓存 work/experiment-desk-runtime/ 和隔离预览运行目录 work/desktop/。不扫描 WSL 外部源码、运行数据和模型目录。
-本索引共 482 个路径，以下为路径清单。
+本索引共 489 个路径，以下为路径清单。
 
 此索引面向本机工作区，也列出本地阶段产物。公开仓库实际检出的文件范围以 `git ls-files` 为准。
 
@@ -455,6 +455,13 @@
 | scripts/desktop_experiment_state.py | .py |
 | scripts/desktop_playback.py | .py |
 | extension/tests/test_desktop_playback.py | .py |
+| extension/srtp_lekiwi/tool_mjcf.py | .py |
+| extension/srtp_lekiwi/tool_profiles.json | .json |
+| extension/tests/test_desktop_scene_ui.py | .py |
+| extension/tests/test_tool_configuration.py | .py |
+| extension/tests/test_tool_mjcf.py | .py |
+| scripts/desktop_scene_config.py | .py |
+| scripts/desktop_tool_context.py | .py |
 | work/bridge-smoke.py | .py |
 | work/push_search.py | .py |
 | work/studio-zh-supervision/agy-output.jsonl | .jsonl |

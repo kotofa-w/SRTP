@@ -1,7 +1,6 @@
 """Windows experiment desk with the V28 navigation and native MuJoCo viewport."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
-from functools import partial
 from importlib import import_module
 from pathlib import Path
 from shutil import copyfileobj
@@ -20,6 +19,7 @@ from desktop_experiment import TrainingPage
 from desktop_playback import PlaybackPage
 from desktop_navigation import Navigation, line_icon
 from desktop_worker import NativeWorker
+from desktop_tool_context import resolve_tool, tool_names
 
 backend = import_module('experiment-desk')
 
@@ -371,7 +371,7 @@ def configure():
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('--push-tool', choices=('claw', 'plate'), default='claw')
+    parser.add_argument('--push-tool', choices=tool_names(), default='claw')
     args = parser.parse_args()
     configure()
     app = QApplication([])
@@ -392,9 +392,13 @@ def main():
             QMessageBox.information(None, 'SRTP', '实验台端口已占用。请切回原生窗口，或先在网页版退出实验台。')
             return 1
         try:
-            factory = partial(NativeWorker, push_tool=args.push_tool)
-            desk = backend.Desk(worker_factory=factory)
-            desk.push_tool = args.push_tool
+            desk = backend.Desk()
+            desk.push_tool = resolve_tool(args.push_tool).to_dict()
+
+            def native_worker(*values, **options):
+                return NativeWorker(*values, push_tool=desk.push_tool, **options)
+
+            desk.worker_factory = native_worker
             window = Window(desk)
         except Exception as exc:
             QMessageBox.critical(None, '实验台启动失败', str(exc))

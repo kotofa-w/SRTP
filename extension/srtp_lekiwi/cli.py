@@ -9,14 +9,16 @@ import mujoco
 import mujoco.viewer
 
 from .simulation import Simulation, control_check
+from .tools import ToolSpec, decode_tool_spec, tool_names
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('mode', choices=['check', 'viewer', 'teleop', 'push', 'collect', 'dataset', 'train', 'evaluate', 'rollout'])
     parser.add_argument('--output', type=Path)
-    parser.add_argument('--tool', choices=('claw', 'plate'),
+    parser.add_argument('--tool', choices=tool_names(),
                         help='Simulation tool (default claw, or inferred from rollout checkpoint)')
+    parser.add_argument('--tool-spec', help=argparse.SUPPRESS)
     parser.add_argument('--plate-mm', type=float, nargs=3, metavar=('WIDTH', 'HEIGHT', 'THICKNESS'))
     parser.add_argument('--plate-mass-g', type=float)
     parser.add_argument('--plate-friction', type=float)
@@ -28,7 +30,7 @@ def main():
                         help='Rollout only: save exact poses and portable native scene')
     parser.add_argument('--no-auto-stop', action='store_true', help='Rollout only: run the unassisted policy')
     parser.add_argument('--unload-stop', action='store_true',
-                        help='With estimated alignment: gradually relieve jaw pressure after stopping')
+                        help='With estimated alignment: gradually relieve pressure with the selected calibration after stopping')
     parser.add_argument('--filtered-stop', action='store_true',
                         help='With stop unloading: filter displacement and confirm for two frames')
     assist = parser.add_mutually_exclusive_group()
@@ -51,12 +53,21 @@ def main():
     parser.add_argument('--target-distance', type=float, default=.05, help='World +X progress target in meters')
     parser.add_argument('--lateral-tolerance', type=float, default=.02, help='Maximum world-Y deviation in meters')
     args = parser.parse_args()
+    if args.tool_spec:
+        try:
+            spec = decode_tool_spec(args.tool_spec)
+        except ValueError as exc:
+            parser.error(str(exc))
+        if args.tool and args.tool != spec.name:
+            parser.error('--tool and --tool-spec refer to different end effectors')
+        if any(value is not None for value in (args.plate_mm, args.plate_mass_g, args.plate_friction)):
+            parser.error('--tool-spec and separate plate overrides cannot be combined')
+        args.tool = spec
     if args.tool and args.mode in ('train', 'dataset', 'evaluate'):
         parser.error('The tool is determined by dataset metadata')
     if any(x is not None for x in (args.plate_mm, args.plate_mass_g, args.plate_friction)):
         if args.tool != 'plate':
             parser.error('Plate parameters require --tool plate')
-        from .tools import ToolSpec
         params = {}
         if args.plate_mm is not None:
             params.update(zip(('width_m', 'height_m', 'thickness_m'),

@@ -23,9 +23,13 @@ def assist_forward(state, action):
     return action
 
 
-def estimate_jaw_y(state, tool=ToolSpec()):
+def estimate_tcp_y(state, tool=ToolSpec()):
     """Project nominal TCP reach onto world Y for the fixed push pose."""
     return state[7] + tool.reach_m * np.sin(state[8])
+
+
+# Historical callers use this name for the same calibrated TCP estimate.
+estimate_jaw_y = estimate_tcp_y
 
 
 def align_push(state, action, tip_y, remaining):
@@ -149,8 +153,9 @@ def rollout(policy, output, *, source, duration=7.8, target_distance=.05,
     """Step a policy invoked with each fresh state and its zero-based frame index."""
     fps = 30
     tool = resolve_tool(tool)
-    if unload_stop and not tool.control.unload_supported:
-        raise ValueError('Stop unloading is calibrated only for the claw')
+    unload = tool.control.unload
+    if unload_stop and unload is None:
+        raise ValueError('Stop unloading requires a configured strategy (currently only for the claw)')
     if filtered_stop and not unload_stop:
         raise ValueError('Filtered stop requires stop unloading')
     if unload_stop and not estimated_alignment:
@@ -223,13 +228,13 @@ def rollout(policy, output, *, source, duration=7.8, target_distance=.05,
         action = hold if hold is not None else policy(state, frame)
         if unload_stop and hold is not None:
             # Ramp from the latched arm pose without accumulating joint offsets.
-            demand = np.clip((-remaining - .0005) / .002, 0., 1.)
-            relief = max(relief, min(relief + .04, demand))
+            demand = np.clip((-remaining - unload.start_overshoot_m) / unload.ramp_span_m, 0., 1.)
+            relief = max(relief, min(relief + unload.max_frame_gain, demand))
             action = hold.copy()
-            action[1] -= .45 * relief
-            action[3] += 1.25 * relief
+            for slot, degrees in unload.joint_offsets_deg:
+                action[slot] += degrees * relief
         if (alignment_assist or estimated_alignment) and hold is None:
-            tip_y = estimate_jaw_y(state, tool) if estimated_alignment else sim.tcp_pose()[1, 3]
+            tip_y = estimate_tcp_y(state, tool) if estimated_alignment else sim.tcp_pose()[1, 3]
             action = align_push(state, action, tip_y, remaining)
         applied = sim.send_action(action)
         rows.append((observation, applied))

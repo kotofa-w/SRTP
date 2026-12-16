@@ -8,22 +8,25 @@ import threading
 import uuid
 from datetime import datetime
 
+from desktop_tool_context import tool_label as registered_tool_label
+
 REVIEW_VALUES = {"pending", "keep", "exclude"}
 REPLAY_VERSION = 3
 
 
-def record_tool(record):
-    """Use the saved tool for captures, indexed trajectories and exported selections."""
+_LEGACY_TOOL = {"name": "claw"}
+
+
+def record_tool(record, *, default=_LEGACY_TOOL):
+    """Use saved provenance; only historical callers opt into the claw fallback."""
     metadata = record.get("trajectory_metadata") or record
     params = metadata.get("metadata") or metadata.get("parameters") or {}
     dataset = (record.get("results") or {}).get("dataset") or {}
-    return params.get("tool", record.get("tool", dataset.get("tool", {"name": "claw"})))
+    return params.get("tool", record.get("tool", dataset.get("tool", default)))
 
 
 def tool_label(record):
-    tool = record_tool(record)
-    name = tool.get("name") if isinstance(tool, dict) else tool
-    return {"plate": "推板", "claw": "夹爪"}.get(name, "末端未知")
+    return registered_tool_label(record_tool(record))
 
 
 def capture_order(record):

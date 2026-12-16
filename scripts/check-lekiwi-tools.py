@@ -1,4 +1,4 @@
-"""Local-only two-tool acceptance: controls → demonstration → replay → LeRobot → BC."""
+"""Local-only simulated tool acceptance: controls → demonstration → replay → LeRobot → BC."""
 import argparse
 import hashlib
 import json
@@ -20,7 +20,7 @@ from srtp_lekiwi.learning import train
 from srtp_lekiwi.review_view import export_replay
 from srtp_lekiwi.rollout import rollout_checkpoint
 from srtp_lekiwi.simulation import control_check
-from srtp_lekiwi.tools import resolve_tool
+from srtp_lekiwi.tools import resolve_tool, tool_names
 
 
 def check_one(directory, name, device):
@@ -44,7 +44,7 @@ def check_one(directory, name, device):
         raise RuntimeError(f'{name}: expected a held-out episode and a reloadable model')
     checkpoint = Path(fit['model'])
     digest = hashlib.sha256(checkpoint.read_bytes()).hexdigest()
-    wrong = 'claw' if name == 'plate' else 'plate'
+    wrong = next(candidate for candidate in tool_names() if candidate != name)
     try:
         rollout_checkpoint(checkpoint, directory / 'wrong-tool', tool=wrong)
     except ValueError as exc:
@@ -86,7 +86,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, required=True, help='New local directory')
     parser.add_argument('--device', choices=('cpu', 'cuda'), default='cpu', help='BC training only')
+    parser.add_argument('--tools', nargs='+', choices=tool_names(), default=('claw', 'plate'),
+                        help='Tools to validate; omit for the unchanged R3 two-tool run')
     args = parser.parse_args()
+    names = tuple(dict.fromkeys(args.tools))
     torch.set_num_threads(1)
     args.output.mkdir(parents=True, exist_ok=False)
     summary = {
@@ -95,14 +98,14 @@ def main():
         'versions': {pkg: version(pkg) for pkg in ('mujoco', 'numpy', 'lerobot', 'torch', 'rerun-sdk')},
         'python': sys.version.split()[0],
     }
-    for name in ('claw', 'plate'):
+    for name in names:
         print(f'Checking {name} ...', flush=True)
         summary[name] = check_one(args.output / name, name, args.device)
         print(name, summary[name]['closed_loop']['auto_stop'], flush=True)
     path = args.output / 'summary.json'
     path.write_text(json.dumps(summary, indent=2, allow_nan=False) + '\n', encoding='utf-8')
     print(path)
-    if not all(summary[name]['closed_loop']['auto_stop']['task_passed'] for name in ('claw', 'plate')):
+    if not all(summary[name]['closed_loop']['auto_stop']['task_passed'] for name in names):
         raise SystemExit('Closed-loop task threshold missed. Inspect summary.json.')
 
 

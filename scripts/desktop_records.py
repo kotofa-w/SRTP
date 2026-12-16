@@ -12,6 +12,7 @@ from PySide6.QtWidgets import (
 )
 
 from desktop_navigation import Navigation, line_icon
+from desktop_tool_context import tool_labels
 
 
 NAV_ITEMS = (
@@ -28,7 +29,7 @@ IMPORT_LABELS = {"record": "外部记录", "trajectory": "轨迹（NPZ）",
 SOURCES = {"scripted": "脚本", "keyboard": "键盘输入", "browser_keyboard": "网页键盘输入",
            "keyboard_browser": "网页键盘输入", "gamepad": "手柄输入", "keyboard-gamepad": "键盘＋手柄",
            "mixed": "混合来源", "imported": "本地导入", "unspecified": "来源未记录"}
-TOOLS = {"claw": "夹爪", "plate": "推板", "unknown": "末端未记录"}
+TOOLS = {**tool_labels(), "unknown": "末端未记录"}
 ROLE = Qt.ItemDataRole.UserRole
 PAGE = 200
 RECENT_LIMIT = 8
@@ -62,7 +63,7 @@ def _tool(record):
     dataset = (record.get("results") or {}).get("dataset") or {}
     value = params.get("tool") or record.get("tool") or dataset.get("tool")
     name = value.get("name") if isinstance(value, dict) else value
-    if name in ("claw", "plate"):
+    if isinstance(name, str) and name in TOOLS:
         return name, TOOLS[name]
     if value is None and record.get("trajectory"):
         return "claw", "夹爪（旧格式）"

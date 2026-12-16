@@ -16,7 +16,7 @@ from experiment_desk_review import record_tool
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "extension"))
 from srtp_lekiwi.data import trajectory_tool
-from srtp_lekiwi.tools import resolve_tool
+from srtp_lekiwi.tools import resolve_tool, tool_label
 from srtp_lekiwi.replay_labels import GROUPS
 
 
@@ -102,9 +102,10 @@ def load_record_replay(desk, record, *, rollout=False):
     resolved = path.resolve(strict=True)
     if path.is_symlink() or not resolved.is_relative_to(root) or resolved.suffix.lower() != ".npz":
         raise ValueError("回看只接受实验台目录中的 NPZ 轨迹。")
-    # A rollout carries its own tool metadata. An imported model record has no capture
-    # sidecar-derived tool field, and the old default of claw must not override it.
-    return load_replay(resolved, None if rollout else record_tool(record), recorded=not rollout)
+    # Old standalone model rows may not state their tool. When present, explicit
+    # parent metadata applies to rollout as well as original trajectory provenance.
+    expected = record_tool(record, default=None) if rollout else record_tool(record)
+    return load_replay(resolved, expected, recorded=not rollout)
 
 
 
@@ -698,7 +699,7 @@ class EpisodeReplay(QWidget):
     def _update_info(self):
         if self.episode is None:
             return
-        tool = "刚性推板" if self.data.tool == "plate" else "夹爪"
+        tool = "刚性推板" if self.data.tool == "plate" else tool_label(self.data.tool)
         tag = "记录轨迹" if self.data.recorded else "策略闭环仿真轨迹"
         gaps = int(gap_mask(self.episode.elapsed)[0].sum())
         if self.gl_failed:

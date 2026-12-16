@@ -9,6 +9,7 @@ from PySide6.QtWidgets import (QBoxLayout, QComboBox, QFileDialog, QFrame, QGrid
                                QLabel, QLineEdit, QPushButton, QScrollArea, QSizePolicy,
                                QTreeWidget, QTreeWidgetItem, QVBoxLayout, QWidget)
 
+from desktop_tool_context import tool_label as registered_tool_label
 from desktop_records import RecordLibrary, has_record_product
 from desktop_experiment_state import RecordContext, replay_products, training_actions
 from experiment_desk_review import tool_label
@@ -383,7 +384,7 @@ class TrainingPage(QWidget):
         self.model_replay.setObjectName("record_product_rollout_trajectory")
         self.model_replay.clicked.connect(self._replay_model)
         self.model_replay.hide()
-        tool = "推板" if getattr(self.desk, "push_tool", "claw") == "plate" else "夹爪"
+        tool = registered_tool_label(getattr(self.desk, "push_tool", "claw"))
         self.trial_note = _label(f"{tool}推物试采会打开终端和 WSLg 窗口。在终端操作，按 Q 保存。采集结果需人工复核。",
                                  "muted", True)
         body.addWidget(self.trial_note)

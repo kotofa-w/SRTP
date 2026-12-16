@@ -10,7 +10,8 @@ import mujoco
 import numpy as np
 from lekiwi_sim.kinematics import LeKiwiMobileBase
 from lekiwi_sim.standalone_mujoco_sim import get_scene_path
-from .tools import TCP_AXES, install_plate, resolve_tool
+from .tool_mjcf import TCP_SITE, install_tool
+from .tools import TCP_AXES, resolve_tool
 
 ARM_JOINTS = ('Rotation', 'Pitch', 'Elbow', 'Wrist_Pitch', 'Wrist_Roll', 'Jaw')
 ACTION_NAMES = ('arm_shoulder_pan.pos', 'arm_shoulder_lift.pos', 'arm_elbow_flex.pos',
@@ -29,8 +30,7 @@ class Simulation:
         original = Path(get_scene_path())
         root = ET.parse(original).getroot()
         robot = original.parent / 'lekiwi' / 'lekiwi.xml'
-        if self.tool.name == 'plate':
-            robot = install_plate(robot, run_dir, self.tool)
+        robot = install_tool(robot, run_dir, self.tool)
         root.find('include').set('file', str(robot))
         world = root.find('worldbody')
         for name in ('blue_cube', 'green_cube'):
@@ -54,12 +54,13 @@ class Simulation:
         self.base = self.model.body('base_plate_layer_1_link').id
         self.object = self.model.body('object').id
         self.object_geom = self.model.geom('object').id
-        joints = ARM_JOINTS if self.tool.name == 'claw' else ARM_JOINTS[:-1]
+        joints = ARM_JOINTS if self.tool.profile.gripper else ARM_JOINTS[:-1]
         self.arm_joint_ids = np.array([self.model.joint(j).id for j in joints])
         self.arm_qpos = self.model.jnt_qposadr[self.arm_joint_ids]
         self.arm_actuators = np.array([self.model.actuator(j).id for j in joints])
         self.tool_body = self.model.body(self.tool.body).id
         self.tool_geom = self.model.geom(self.tool.tcp_geom).id
+        self.tool_site = mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_SITE, TCP_SITE)
         self.wheel_actuators = np.array([self.model.actuator('base_' + w + '_wheel').id for w in ('left', 'right', 'back')])
         self.wheel_dofs = np.array([self.model.jnt_dofadr[self.model.joint('base_' + w + '_wheel_joint').id] for w in ('left', 'right', 'back')])
         self.kinematics = LeKiwiMobileBase(.05, .125)
@@ -69,10 +70,15 @@ class Simulation:
     def tcp_pose(self, frame='world'):
         """Homogeneous transform from TCP to world, mobile base or arm base."""
         result = np.eye(4)
-        result[:3, :3] = self.data.xmat[self.tool_body].reshape(3, 3) @ TCP_AXES
-        result[:3, 3] = self.data.geom_xpos[self.tool_geom]
-        if self.tool.name == 'plate':
-            result[:3, 3] += result[:3, 0] * (self.tool.thickness_m / 2)
+        if self.tool_site >= 0:
+            result[:3, :3] = self.data.site_xmat[self.tool_site].reshape(3, 3)
+            result[:3, 3] = self.data.site_xpos[self.tool_site]
+        else:
+            # Preserve the baseline TCP arithmetic for OEM claw and old plate.
+            result[:3, :3] = self.data.xmat[self.tool_body].reshape(3, 3) @ TCP_AXES
+            result[:3, 3] = self.data.geom_xpos[self.tool_geom]
+            if self.tool.profile.surface_tcp:
+                result[:3, 3] += result[:3, 0] * (self.tool.thickness_m / 2)
         if frame != 'world':
             if frame not in ('base', 'arm'):
                 raise ValueError('Expected world, base or arm frame')

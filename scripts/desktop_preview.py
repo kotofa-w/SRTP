@@ -19,6 +19,7 @@ from PySide6.QtGui import QGuiApplication, QSurfaceFormat, QOpenGLContext, QImag
 from PySide6.QtOpenGL import QOpenGLWindow
 
 from desktop_stalls import benchmark_stats, stats
+from desktop_tool_context import tool_names
 from desktop_stream import RUNTIME, Source, start_source
 
 
@@ -460,7 +461,7 @@ def run(directory, process, args):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--mode', choices=['push', 'grasp'], default='push')
-    parser.add_argument('--tool', choices=['claw', 'plate'], default='claw')
+    parser.add_argument('--tool', choices=tool_names(), default='claw')
     parser.add_argument('--live', action='store_true')
     parser.add_argument('--hidden', action='store_true')
     parser.add_argument('--benchmark', action='store_true')

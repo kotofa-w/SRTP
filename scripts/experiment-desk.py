@@ -22,7 +22,8 @@ from urllib.parse import parse_qs
 from urllib.request import ProxyHandler, build_opener
 
 from experiment_desk_live import ASSETS, VIEWER_FILES, LiveWorker, ensure_viewer
-from experiment_desk_review import ReviewDesk
+from experiment_desk_review import ReviewDesk, record_tool
+from desktop_tool_context import encode_tool_spec, resolve_tool
 
 
 SCRIPTS = Path(__file__).resolve().parent
@@ -404,6 +405,26 @@ class Desk:
             current_records.append(record)
         return {"busy": busy, "error": None, "trajectories": trajectories, "records": current_records}
 
+    def apply_scene_configuration(self, mode, tool=None):
+        """Stage native settings atomically, only before creating a new simulation."""
+        if mode not in ("push", "grasp"):
+            raise ValueError("请选择推物或夹持场景。")
+        candidate = resolve_tool(tool) if tool is not None else None
+        if mode == "grasp" and candidate is not None and candidate != resolve_tool("claw"):
+            raise ValueError("夹持场景继续使用原装夹爪。")
+        with self.live_lock, self.lock:
+            if self.live is not None or self.live_opening or self.live_capture or self.active or self.closing:
+                raise RuntimeError("请先保存录制、关闭仿真并等任务结束，再更改场景与末端。")
+            previous = resolve_tool(getattr(self, "push_tool", "claw"))
+            push = candidate if mode == "push" and candidate is not None else previous
+            effective = push if mode == "push" else resolve_tool("claw")
+            self.push_tool = push.to_dict()
+            self.live_mode = mode
+            return {"mode": mode, "tool": effective.to_dict(), "push_tool": push.to_dict()}
+
+    def apply_push_configuration(self, tool):
+        return self.apply_scene_configuration("push", tool)["push_tool"]
+
     def live_active(self):
         """Prevent another CLI task from modifying the shared runtime during capture."""
         return self.live_opening or bool(self.live and not self.live.exited)
@@ -709,11 +730,16 @@ class Desk:
         """Use the existing interactive Windows and WSLg trial entry point."""
         parent, output = self.attempt(record, "trial")
         self.save(record)
+        configured = getattr(self, "push_tool", "claw")
+        # Separately maintained V28 still runs from regular Windows Python.
+        tool = resolve_tool(configured) if not isinstance(configured, str) else None
         command = ["pwsh.exe", "-NoProfile", "-File",
                    str(SCRIPTS / "start-lekiwi-trial.ps1"),
                    "-Distro", DISTRO, "-RunDir", self.linux_path(output),
                    "-Seconds", str(record["params"]["trial_seconds"]),
-                   "-Tool", getattr(self, "push_tool", "claw"), "-NoPrompt"]
+                   "-Tool", tool.name if tool else configured, "-NoPrompt"]
+        if tool and tool != resolve_tool(tool.name):
+            command.extend(["-ToolSpec", encode_tool_spec(tool)])
         result = subprocess.run(command, creationflags=subprocess.CREATE_NEW_CONSOLE)
         output = self.register_trajectory(record, output)
         report = output / "trial-result.json"
@@ -751,6 +777,9 @@ class Desk:
     def rollout(self, record):
         """Run the repository's fixed-start push evaluation on a known checkpoint."""
         checkpoint = self.artifact_path(record["id"], "model")
+        expected = record_tool(record, default=None)
+        # Untagged standalone legacy weights infer their own identity in the loader.
+        tool_args = ["--tool-spec", encode_tool_spec(expected)] if expected is not None else []
         parent, attempt = self.attempt(record, "rollout")
         output = attempt / "result"
         log_path = attempt / "run.log"
@@ -762,7 +791,7 @@ class Desk:
                        "bash", self.run_script, "rollout", "--record-3d",
                        "--checkpoint", self.linux_path(checkpoint), "--output", self.linux_path(output),
                        "--target-distance", str(params["target_distance"]),
-                       "--lateral-tolerance", str(params["lateral_tolerance"])]
+                       "--lateral-tolerance", str(params["lateral_tolerance"]), *tool_args]
             result = subprocess.run(command, stdout=log, stderr=subprocess.STDOUT,
                                     creationflags=subprocess.CREATE_NO_WINDOW)
         report, trajectory = output / "rollout.json", output / "trajectory.npz"

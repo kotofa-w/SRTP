@@ -28,6 +28,8 @@ def start_source(directory, args, *, wsl=None, project=None, session_output=None
     cmd = [*launcher, 'bash', '-c', script, 'desktop',
            project or mounted(ROOT), '--output', mounted(directory), '--mode', args.mode,
            '--tool', getattr(args, 'tool', 'claw')]
+    if profile := getattr(args, 'tool_spec', None):
+        cmd.extend(['--tool-spec', profile])
     if session_output is not None:
         cmd.extend(['--session-output', session_output])
     if args.benchmark:

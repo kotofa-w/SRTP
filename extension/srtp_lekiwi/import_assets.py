@@ -259,7 +259,7 @@ def import_assets(source, kind, output):
         if original_scene in ('push', 'grasp') and scene and scene != original_scene:
             raise ValueError('记录声明的场景与轨迹不一致。')
         scene = scene or (original_scene if original_scene in ('push', 'grasp') else None)
-        if scene == 'grasp' and tool['name'] == 'plate':
+        if scene == 'grasp' and not resolve_tool(tool).supports_grasp:
             raise ValueError('夹持回合不能使用推板。')
         if not npz:
             with path.open('xb') as stream:

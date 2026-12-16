@@ -19,15 +19,18 @@ def trajectory_tool(info, archive=None):
     metadata = info.get('metadata', {})
     if 'tool' in metadata and metadata['tool'] is None:
         raise ValueError('Invalid tool metadata')
-    tool = resolve_tool(metadata.get('tool')).to_dict()
+    spec = resolve_tool(metadata.get('tool'))
+    tool = spec.to_dict()
+    if spec.needs_profile_hash and metadata.get('tool') != tool:
+        raise ValueError('A configured end effector requires its canonical metadata')
     if archive is not None and 'srtp_tool_json' in archive:
         marker = archive['srtp_tool_json']
         if marker.shape != () or marker.dtype.kind != 'U':
             raise ValueError('Invalid NPZ tool marker')
         if metadata.get('tool') != tool or json.loads(marker.item()) != tool:
             raise ValueError('Missing or mismatched tool metadata for tagged NPZ')
-    if tool['name'] == 'plate' and metadata.get('scene') == 'grasp':
-        raise ValueError('Plate does not support the grasp scene')
+    if not spec.supports_grasp and metadata.get('scene') == 'grasp':
+        raise ValueError('The selected end effector does not support the grasp scene')
     for record in metadata.get('records', []):
         if trajectory_tool(record['original_metadata']) != tool:
             raise ValueError('Selected episodes have different tool specifications')

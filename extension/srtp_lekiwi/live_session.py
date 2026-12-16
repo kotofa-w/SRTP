@@ -21,7 +21,7 @@ from .pushing import prepare_push_scene
 from .replay3d import snapshot_pose, write_pose_replay
 from .simulation import GRASP_CUBE_SIDE_M, PUSH_CUBE_SIDE_M, Simulation
 from .teleoperation import KeyboardController
-from .tools import resolve_tool
+from .tools import resolve_tool, tool_names
 
 
 PERIOD = 1 / 30
@@ -69,8 +69,8 @@ class LiveSession:
 
     def __init__(self, output, grpc_port=None, trace=False, *, mode='grasp', preview=True, tool='claw'):
         tool = resolve_tool(tool)
-        if mode == 'grasp' and tool.name == 'plate':
-            raise ValueError('推板仅支持推物场景，请选择 --mode push。')
+        if mode == 'grasp' and not tool.supports_grasp:
+            raise ValueError('该末端仅支持推物场景，请选择 --mode push。')
         if preview:
             from .live_view import LiveView
 
@@ -85,6 +85,10 @@ class LiveSession:
         self.start_folder = self.output.parent / 'recording-starts' / self.mode
         if tool.name != 'claw':
             self.start_folder /= tool.name
+        if tool.needs_profile_hash:
+            # Same name with edited geometry/control must not overwrite another tool's starts.
+            tool_id = json.dumps(tool.to_dict(), sort_keys=True).encode()
+            self.start_folder /= hashlib.sha256(tool_id).hexdigest()[:20]
         self.phase = 'ready'
         self.frame = self.render_frame = self.preview_publications = 0
         self.controller = None
@@ -157,8 +161,15 @@ class LiveSession:
     def list_starts(self):
         if self.input_client != 'desktop':
             raise ValueError('仅原生实验台支持录制起点。')
-        return sorted((p.stem for p in self.start_folder.glob('*.json') if p.is_file() and not p.is_symlink()),
-                      reverse=True)
+        expected = self.start_signature()
+        keys = []
+        for path in self.start_folder.glob('*.json'):
+            try:
+                self._read_start(path.stem, expected)
+            except (OSError, ValueError, TypeError, KeyError):
+                continue  # Hidden is not deleted: old variants keep their own starts.
+            keys.append(path.stem)
+        return sorted(keys, reverse=True)
 
     def start_signature(self):
         model = self.sim.model
@@ -225,21 +236,30 @@ class LiveSession:
         return key
 
     def load_start(self, key):
-        if not isinstance(key, str) or key not in self.list_starts():
+        if self.input_client != 'desktop':
+            raise ValueError('仅原生实验台支持录制起点。')
+        return self._read_start(key, self.start_signature())
+
+    def _read_start(self, key, expected):
+        if not isinstance(key, str) or not key or any(c in key for c in ('.', '/', chr(92))):
             raise ValueError('该场景没有所选起点，请重新打开仿真。')
         path = self.start_folder / (key + '.json')
-        if path.resolve() != path:
-            raise ValueError('录制起点路径无效。')
+        if not path.is_file():
+            raise ValueError('该场景没有所选起点，请重新打开仿真。')
+        if path.resolve() != path or path.stat().st_size > 65536:
+            raise ValueError('录制起点路径或内容无效。')
         raw = path.read_bytes()
         if hashlib.sha256(raw).hexdigest()[:16] != key.split('-')[-1]:
             raise ValueError('起点文件校验失败，请重新保存起点。')
         saved = json.loads(raw)
+        if not isinstance(saved, dict):
+            raise ValueError('录制起点不是有效记录。')
         signature = saved.get('signature')
-        expected = self.start_signature()
-        if isinstance(signature, dict) and signature.get('version') == 1 and self.sim.tool == resolve_tool('claw'):
-            # All legacy start files used the original claw.
+        if (isinstance(signature, dict) and signature.get('version') == 1
+                and self.sim.tool.name == 'claw' and not self.sim.tool.needs_profile_hash):
+            # All v1 files used the preserved OEM claw, never an edited profile.
+            expected = {**expected, 'version': 1}
             expected.pop('tool')
-            expected['version'] = 1
         if signature != expected:
             raise ValueError('起点与当前场景或关节配置不一致。')
         qpos = np.asarray(saved['qpos'], dtype=float)
@@ -601,7 +621,7 @@ def main():
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--grpc-port', type=int, required=True)
     parser.add_argument('--mode', choices=LIVE_CUBE_SIDES, default='grasp')
-    parser.add_argument('--tool', choices=('claw', 'plate'), default='claw')
+    parser.add_argument('--tool', choices=tool_names(), default='claw')
     parser.add_argument('--trace', action='store_true')
     parser.add_argument('--preview-batch-ms', type=int, choices=(10, 200))
     args = parser.parse_args()

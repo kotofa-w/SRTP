@@ -3,7 +3,8 @@ param(
     [string]$RunDir,
     [switch]$NoPrompt,
     [ValidateNotNullOrEmpty()][string]$Distro = 'Ubuntu-24.04',
-    [ValidateSet('claw', 'plate')][string]$Tool = 'claw'
+    [ValidatePattern('^[a-z][a-z0-9_]{0,31}$')][string]$Tool = 'claw',
+    [ValidatePattern('^[A-Za-z0-9_=-]*$')][string]$ToolSpec = ''
 )
 
 $ErrorActionPreference = 'Stop'
@@ -28,6 +29,8 @@ Write-Host ('记录目录：' + $runDir)
 if (-not $NoPrompt) {
     Read-Host '按 Enter 开始；图形窗口打开后在本终端操作' | Out-Null
 }
-wsl.exe -d $Distro --exec bash $linuxScript teleop --scene push --tool $Tool --input terminal --seconds $Seconds --output $RunDir --record "$RunDir/trajectory.npz"
+$toolArgs = @('--tool', $Tool)
+if ($ToolSpec) { $toolArgs += @('--tool-spec', $ToolSpec) }
+wsl.exe -d $Distro --exec bash $linuxScript teleop --scene push @toolArgs --input terminal --seconds $Seconds --output $RunDir --record "$RunDir/trajectory.npz"
 if ($LASTEXITCODE -ne 0) { throw "Teleoperation exited with code $LASTEXITCODE; inspect any saved trajectory before retrying." }
 Write-Host '采集结束。记录只标记键盘来源，需复核实际操作和任务结果。'

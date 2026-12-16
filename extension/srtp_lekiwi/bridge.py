@@ -8,6 +8,7 @@ import numpy as np
 import zmq
 
 from .simulation import ACTION_NAMES, Simulation
+from .tools import tool_names
 
 
 def run(output, *, cmd_port=15555, obs_port=15556, seconds=0, tool=None):
@@ -70,7 +71,7 @@ def main():
     parser.add_argument('--obs-port', type=int, default=15556)
     parser.add_argument('--seconds', type=float, default=0)
     parser.add_argument('--output', type=Path, required=True)
-    parser.add_argument('--tool', choices=('claw', 'plate'), default='claw')
+    parser.add_argument('--tool', choices=tool_names(), default='claw')
     print(json.dumps(run(**vars(parser.parse_args())), indent=2))
 
 

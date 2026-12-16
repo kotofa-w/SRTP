@@ -1,0 +1,223 @@
+{
+  "format": 1,
+  "tools": {
+    "claw": {
+      "model_revision": 1,
+      "defaults": {
+        "width_m": 0.09,
+        "height_m": 0.05,
+        "thickness_m": 0.008,
+        "mass_kg": 0.08,
+        "friction": 0.8
+      },
+      "mount_xyz_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mount_rpy_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tcp_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "inertia_kg_m2": null,
+      "friction_spin": 0.005,
+      "friction_roll": 0.0001,
+      "normal": [
+        -0.96241764,
+        -0.27157373,
+        0.0
+      ],
+      "lateral": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "label_zh": "夹爪",
+      "family": "oem",
+      "gripper": true,
+      "grasp_supported": true,
+      "tcp_body": "Fixed_Jaw",
+      "tcp_geom": "fixed_jaw_pad_1",
+      "surface_tcp": false,
+      "contact_center_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "contact_bodies": [
+        "Fixed_Jaw",
+        "Moving_Jaw",
+        "Wrist_Pitch_Roll"
+      ],
+      "compliance": null,
+      "control": {
+        "reach_m": 0.32,
+        "pose": [
+          0.0,
+          29.46182339,
+          10.32118446,
+          34.45842732,
+          0.0,
+          0.0
+        ],
+        "unload": {
+          "start_overshoot_m": 0.0005,
+          "ramp_span_m": 0.002,
+          "max_frame_gain": 0.04,
+          "joint_offsets_deg": [
+            [
+              1,
+              -0.45
+            ],
+            [
+              3,
+              1.25
+            ]
+          ]
+        }
+      }
+    },
+    "plate": {
+      "model_revision": 1,
+      "defaults": {
+        "width_m": 0.09,
+        "height_m": 0.05,
+        "thickness_m": 0.008,
+        "mass_kg": 0.08,
+        "friction": 0.8
+      },
+      "mount_xyz_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mount_rpy_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tcp_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "inertia_kg_m2": null,
+      "friction_spin": 0.005,
+      "friction_roll": 0.0001,
+      "normal": [
+        -0.96241764,
+        -0.27157373,
+        0.0
+      ],
+      "lateral": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "label_zh": "推板",
+      "family": "rigid",
+      "gripper": false,
+      "grasp_supported": false,
+      "tcp_body": "PushPlate",
+      "tcp_geom": "push_face",
+      "surface_tcp": true,
+      "contact_center_m": [
+        0.039,
+        0.0,
+        -0.107
+      ],
+      "contact_bodies": [
+        "PushPlate"
+      ],
+      "compliance": null,
+      "control": {
+        "reach_m": 0.34,
+        "pose": [
+          0.0,
+          29.46182339,
+          10.32118446,
+          34.45842732,
+          0.0,
+          0.0
+        ],
+        "unload": null
+      }
+    },
+    "compliant": {
+      "model_revision": 1,
+      "defaults": {
+        "width_m": 0.09,
+        "height_m": 0.05,
+        "thickness_m": 0.008,
+        "mass_kg": 0.08,
+        "friction": 0.8
+      },
+      "mount_xyz_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mount_rpy_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tcp_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "inertia_kg_m2": null,
+      "friction_spin": 0.005,
+      "friction_roll": 0.0001,
+      "normal": [
+        -0.96241764,
+        -0.27157373,
+        0.0
+      ],
+      "lateral": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "label_zh": "柔性推板",
+      "family": "compliant",
+      "gripper": false,
+      "grasp_supported": false,
+      "tcp_body": "CompliantFace",
+      "tcp_geom": "compliant_push_face",
+      "surface_tcp": true,
+      "contact_center_m": [
+        0.039,
+        0.0,
+        -0.107
+      ],
+      "contact_bodies": [
+        "CompliantFace"
+      ],
+      "compliance": {
+        "stiffness_n_m": 400.0,
+        "damping_n_s_m": 6.0,
+        "travel_m": 0.01
+      },
+      "control": {
+        "reach_m": 0.34,
+        "pose": [
+          0.0,
+          29.46182339,
+          10.32118446,
+          34.45842732,
+          0.0,
+          0.0
+        ],
+        "unload": null
+      }
+    }
+  }
+}

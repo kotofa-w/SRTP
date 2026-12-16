@@ -1,5 +1,6 @@
 """Portable MuJoCo model and binary 60 Hz snapshots for a native desktop viewer."""
 import argparse
+from .tools import decode_tool_spec, tool_names
 from contextlib import redirect_stdout
 import hashlib
 import json
@@ -264,13 +265,22 @@ def main():
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--session-output', type=Path)
     parser.add_argument('--mode', choices=LIVE_CUBE_SIDES, default='push')
-    parser.add_argument('--tool', choices=('claw', 'plate'), default='claw')
+    parser.add_argument('--tool', choices=tool_names(), default='claw')
+    parser.add_argument('--tool-spec', help=argparse.SUPPRESS)
     parser.add_argument('--live', action='store_true')
     parser.add_argument('--manual', action='store_true')
     parser.add_argument('--benchmark', action='store_true')
     args = parser.parse_args()
     if args.session_output is not None and (not args.live or not args.manual or args.benchmark):
         parser.error('--session-output requires manual live mode')
+    if args.tool_spec:
+        try:
+            spec = decode_tool_spec(args.tool_spec)
+        except ValueError as exc:
+            parser.error(str(exc))
+        if spec.name != args.tool:
+            parser.error('--tool and --tool-spec refer to different end effectors')
+        args.tool = spec
     binary = sys.stdout.buffer
     session = None
     with redirect_stdout(sys.stderr):

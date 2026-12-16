@@ -17,11 +17,15 @@ if "%~1"=="" goto launch
 if /i not "%~1"=="--push-tool" goto usage
 if not "%~3"=="" goto usage
 if /i "%~2"=="claw" goto launch
-if /i not "%~2"=="plate" goto usage
+if /i "%~2"=="plate" goto plate
+if /i not "%~2"=="compliant" goto usage
+set "tool=compliant"
+goto launch
+:plate
 set "tool=plate"
 :launch
 start "" "%native%" -B "%~dp0desktop_desk.py" --push-tool %tool%
 exit /b %errorlevel%
 :usage
-echo Usage: "%~nx0" [--push-tool claw^|plate]
+echo Usage: "%~nx0" [--push-tool claw^|plate^|compliant]
 exit /b 2

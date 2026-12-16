@@ -10,6 +10,7 @@ import numpy as np
 from .data import save_trajectory
 from .evaluation import HandContactWindow, evaluate
 from .pushing import object_contacts, prepare_push_scene
+from .replay3d import snapshot_pose, write_pose_replay
 from .tools import ToolSpec, resolve_tool
 from .simulation import Simulation
 
@@ -47,7 +48,8 @@ def rollout_checkpoint(checkpoint_path, output, *, duration=7.8,
                        target_distance=.05, lateral_tolerance=.02, contact_window_steps=None,
                        initial_object_y_offset_m=None, auto_stop=True, forward_assist=False,
                        alignment_assist=False, estimated_alignment=False,
-                       unload_stop=False, control_observer=None, filtered_stop=False, tool=None):
+                       unload_stop=False, control_observer=None, filtered_stop=False, tool=None,
+                       record_3d=False):
     if sum((alignment_assist, forward_assist, estimated_alignment)) > 1:
         raise ValueError('Choose only one push assist')
     if forward_assist and not auto_stop:
@@ -91,7 +93,7 @@ def rollout_checkpoint(checkpoint_path, output, *, duration=7.8,
                    auto_stop=auto_stop,
                    target_distance=target_distance, lateral_tolerance=lateral_tolerance,
                    contact_window_steps=contact_window_steps,
-                   initial_object_y_offset_m=initial_object_y_offset_m,
+                   initial_object_y_offset_m=initial_object_y_offset_m, record_3d=record_3d,
                    metadata={**({'forward_assist': True} if forward_assist else {}),
                              'checkpoint': str(checkpoint_path.resolve()),
                              'checkpoint_sha256': digest, 'device': 'cpu'})
@@ -143,7 +145,7 @@ def rollout(policy, output, *, source, duration=7.8, target_distance=.05,
             lateral_tolerance=.02, metadata=None, contact_window_steps=None,
             initial_object_y_offset_m=None, auto_stop=False, alignment_assist=False,
             estimated_alignment=False, unload_stop=False, control_observer=None,
-            filtered_stop=False, tool=None):
+            filtered_stop=False, tool=None, record_3d=False):
     """Step a policy invoked with each fresh state and its zero-based frame index."""
     fps = 30
     tool = resolve_tool(tool)
@@ -179,6 +181,7 @@ def rollout(policy, output, *, source, duration=7.8, target_distance=.05,
     timestep = sim.model.opt.timestep
     steps_per_frame = max(1, round(1 / fps / timestep))
     rows = []
+    poses = [] if record_3d else None
     body_contact_steps = Counter()
     hand_contact_steps = nonhand_contact_steps = 0
     first_hand_step = last_hand_step = longest_hand_gap = 0
@@ -230,6 +233,8 @@ def rollout(policy, output, *, source, duration=7.8, target_distance=.05,
             action = align_push(state, action, tip_y, remaining)
         applied = sim.send_action(action)
         rows.append((observation, applied))
+        if poses is not None:
+            poses.append(snapshot_pose(sim.data))
         for tick in range(1, steps_per_frame + 1):
             sim.step(timestep)
             bodies = {name for _, name in object_contacts(sim)} - {'world'}
@@ -252,7 +257,24 @@ def rollout(policy, output, *, source, duration=7.8, target_distance=.05,
     displacement = float(np.linalg.norm(final_xyz[:2] - initial_xyz[:2]))
 
     trajectory = output / 'trajectory.npz'
+    if poses is not None:
+        metadata['scene'] = 'push'
     save_trajectory(trajectory, rows, source=source, metadata=metadata)
+    if poses is not None:
+        # Reuse the same model/material export as the actual native viewport.
+        import tempfile
+        from types import SimpleNamespace
+        import mujoco
+        from .desktop_source import export_model
+
+        with tempfile.TemporaryDirectory(dir=output) as folder:
+            model = sim.model
+            portable = dict(version=mujoco.__version__, mode='push', tool=tool.to_dict(),
+                            nq=model.nq, nv=model.nv, na=model.na,
+                            joints=[mujoco.mj_id2name(model, mujoco.mjtObj.mjOBJ_JOINT, i)
+                                    for i in range(model.njnt)],
+                            files=export_model(SimpleNamespace(sim=sim), Path(folder)))
+            metadata['replay3d'] = write_pose_replay(trajectory, poses, folder, portable)
     evaluation = evaluate(trajectory, output / 'evaluation.json',
                           target_distance=target_distance, lateral_tolerance=lateral_tolerance)
     result = {

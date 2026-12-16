@@ -1,4 +1,4 @@
-"""Native, local-only view of recorded SRTP samples. Never runs physics or training."""
+"""Native, local-only view of recorded SRTP samples. Never steps physics or starts training."""
 from dataclasses import dataclass
 import json
 from pathlib import Path
@@ -9,7 +9,7 @@ from PySide6.QtCore import QElapsedTimer, QPointF, QRectF, Qt, QTimer, Signal
 from PySide6.QtGui import QColor, QKeySequence, QPainter, QPen, QPolygonF, QShortcut
 from PySide6.QtWidgets import (
     QCheckBox, QComboBox, QHBoxLayout, QLabel, QPushButton, QSlider, QSplitter,
-    QToolTip, QVBoxLayout, QWidget,
+    QStackedWidget, QToolTip, QVBoxLayout, QWidget,
 )
 
 from experiment_desk_review import record_tool
@@ -33,6 +33,8 @@ class ReplayData:
     episodes: tuple[Episode, ...]
     tool: str
     recorded: bool = True
+    pose: object | None = None
+    pose_error: bool = False
 
 
 def load_replay(path, expected_tool=None, *, recorded=True):
@@ -71,7 +73,20 @@ def load_replay(path, expected_tool=None, *, recorded=True):
         elapsed.setflags(write=False)
         seen.add(key)
         episodes.append(Episode(key, states[start:end], actions[start:end], elapsed))
-    return ReplayData(tuple(episodes), tool["name"], recorded)
+    pose, pose_error = None, False
+    # A 3D asset is optional. If its own validation fails, the independently
+    # validated 2D track and signals remain usable. Legacy records stay 2D.
+    if "replay3d" in (info.get("metadata") or {}):
+        try:
+            from replay3d_data import load_pose_replay
+            if len(episodes) != 1:
+                raise ValueError("当前三维记录只支持一个连续回合。")
+            pose = load_pose_replay(path)
+            if pose is None or not np.array_equal(pose.timestamps, ts):
+                raise ValueError("三维帧与回看时间轴未逐帧对齐。")
+        except Exception:
+            pose, pose_error = None, True
+    return ReplayData(tuple(episodes), tool["name"], recorded, pose, pose_error)
 
 
 def load_record_replay(desk, record, *, rollout=False):
@@ -450,6 +465,8 @@ class EpisodeReplay(QWidget):
 
         self.data = self.episode = None
         self.index = self.origin = 0
+        self.view3d = self.container3d = None
+        self.gl_failed = False
         self.bounds = (0, 0)
         self.axis_scale = 1
         self.active_channels = [set(range(len(row[1]))) for row in GROUPS]
@@ -483,10 +500,40 @@ class EpisodeReplay(QWidget):
         side = QWidget()
         left = QVBoxLayout(side)
         left.setContentsMargins(0, 0, 0, 0)
+        view_header = QHBoxLayout()
+        left.addLayout(view_header)
+        view_header.addWidget(QLabel("视图"))
+        self.view_choice = _combo(view_header,
+                                  (("三维仿真", "3d"), ("顶视轨迹", "2d")), "选择回看视图")
+        self.view_choice.setCurrentIndex(1)
+        self.view_choice.currentIndexChanged.connect(self._switch_view)
+        view_header.addStretch()
+        self.view_stack = QStackedWidget()
+        left.addWidget(self.view_stack, 1)
+        reconstructed = QWidget()
+        view_3d = QVBoxLayout(reconstructed)
+        view_3d.setContentsMargins(0, 0, 0, 0)
+        self.gl_stage = QWidget()
+        self.gl_stage.setMinimumHeight(184)
+        self.gl_layout = QVBoxLayout(self.gl_stage)
+        self.gl_layout.setContentsMargins(0, 0, 0, 0)
+        view_3d.addWidget(self.gl_stage, 1)
+        camera = QHBoxLayout()
+        view_3d.addLayout(camera)
+        hint = QLabel("中键环绕 · 滚轮缩放")
+        hint.setObjectName("muted")
+        hint.setWordWrap(True)
+        camera.addWidget(hint, 1)
+        _button(camera, "复位视角", self._reset_camera, "Home")
+        self.view_stack.addWidget(reconstructed)
+
+        top = QWidget()
+        map_layout = QVBoxLayout(top)
+        map_layout.setContentsMargins(0, 0, 0, 0)
         self.map = ReplayMap()
-        left.addWidget(self.map, 1)
+        map_layout.addWidget(self.map, 1)
         map_buttons = QHBoxLayout()
-        left.addLayout(map_buttons)
+        map_layout.addLayout(map_buttons)
         for i, name in enumerate(("底盘", "方块")):
             flag = QCheckBox(name)
             flag.setChecked(True)
@@ -494,6 +541,8 @@ class EpisodeReplay(QWidget):
             map_buttons.addWidget(flag)
         map_buttons.addStretch()
         _button(map_buttons, "复位顶视", self.map.reset)
+        self.view_stack.addWidget(top)
+        self.view_stack.setCurrentIndex(1)
         splitter.addWidget(side)
 
         right = QWidget()
@@ -504,7 +553,7 @@ class EpisodeReplay(QWidget):
         self.groups = _combo(filter_box, tuple((name, k) for k, (name, *_) in enumerate(GROUPS)), "信号类别")
         self.groups.currentIndexChanged.connect(self._set_group)
         _button(filter_box, "全选", lambda: self._select_channels(True))
-        _button(filter_box, "清空", lambda: self._select_channels(False))
+        _button(filter_box, "取消全选", lambda: self._select_channels(False))
         filter_box.addStretch()
         _button(filter_box, "复位曲线", lambda: self.plot.reset())
         self.key_box = QGridLayout()
@@ -549,7 +598,7 @@ class EpisodeReplay(QWidget):
         self.loop.currentIndexChanged.connect(self._play_clock_changed)
         self.in_point = _button(loops, "设为起点", lambda: self._set_bound(0))
         self.out_point = _button(loops, "设为终点", lambda: self._set_bound(1))
-        _button(loops, "清除片段", self._clear_range)
+        _button(loops, "清除循环范围", self._clear_range)
         self.loop_note = QLabel()
         self.loop_note.setObjectName("muted")
         loops.addWidget(self.loop_note, 1)
@@ -577,7 +626,10 @@ class EpisodeReplay(QWidget):
         if not isinstance(data, ReplayData) or not data.episodes:
             raise ValueError("没有可回看的有效回合。")
         self.stop()
+        self._dispose_3d()
         self.data = data
+        self.gl_failed = False
+        self._choose_3d(data.pose is not None)
         self.episodes.blockSignals(True)
         self.episodes.clear()
         for i, episode in enumerate(data.episodes, 1):
@@ -588,7 +640,10 @@ class EpisodeReplay(QWidget):
 
     def clear(self):
         self.stop()
+        self._dispose_3d()
         self.data = self.episode = None
+        self.gl_failed = False
+        self._choose_3d(False)
         self.play_axis = np.empty(0)
         self.index = 0
         self.map.set_episode(None)
@@ -615,13 +670,85 @@ class EpisodeReplay(QWidget):
         self.plot.set_episode(self.episode)
         self._axis_changed()
         self._show_bounds()
+        self._update_info()
+        self._reframe(0)
+
+    def _update_info(self):
+        if self.episode is None:
+            return
         tool = "刚性推板" if self.data.tool == "plate" else "夹爪"
         tag = "记录轨迹" if self.data.recorded else "策略闭环仿真轨迹"
         gaps = int(gap_mask(self.episode.elapsed)[0].sum())
+        if self.gl_failed:
+            status = "三维视口未能启动，仍可看顶视轨迹和曲线。"
+        elif self.data.pose_error:
+            status = "三维姿态或场景校验失败，仍可看顶视轨迹和曲线。"
+        elif self.data.pose is None:
+            status = "此记录没有完整三维姿态，保留顶视轨迹和曲线。"
+        else:
+            status = "同一帧同步三维姿态、顶视和曲线；不重新运行仿真。"
         self.info.setText(f"{tag} · {tool} · {self.count} 帧"
                           + (f" · {gaps} 处明显采样空档（黄色虚线）" if gaps else "")
-                          + "｜只显示已记录数据，不还原三维或接触状态。")
-        self._reframe(0)
+                          + f"｜{status}")
+
+    def _choose_3d(self, enabled):
+        option = self.view_choice.model().item(0)
+        option.setEnabled(enabled)
+        index = 0 if enabled else 1
+        if self.view_choice.currentIndex() == index:
+            self._switch_view(index)
+        else:
+            self.view_choice.setCurrentIndex(index)
+
+    def _switch_view(self, index):
+        self.view_stack.setCurrentIndex(index)
+        if index == 0:
+            if self.view3d is not None:
+                self.view3d.present(self.index)
+            else:
+                QTimer.singleShot(0, self, self._mount_3d)
+
+    def _mount_3d(self):
+        if (not self.isVisible() or self.view_choice.currentData() != "3d" or self.gl_failed
+                or self.data is None or self.data.pose is None or self.view3d is not None):
+            return
+        view = None
+        try:
+            from desktop_replay3d import ReplayViewport
+            view = ReplayViewport(self.data.pose)
+            self.view3d = view
+            view.failed_render.connect(lambda: self._gl_error(view), Qt.ConnectionType.QueuedConnection)
+            self.container3d = view.make_container()
+            self.gl_layout.addWidget(self.container3d)
+            view.present(self.index)
+        except Exception:
+            if view is not None and self.container3d is None:
+                view.dispose()
+                view.deleteLater()
+                self.view3d = None
+            self._gl_error()
+
+    def _gl_error(self, origin=None):
+        if origin is not None and origin is not self.view3d:
+            return
+        self.gl_failed = True
+        self._dispose_3d()
+        self._choose_3d(False)
+        self._update_info()
+
+    def _reset_camera(self):
+        if self.view3d is not None:
+            self.view3d.reset_camera()
+
+    def _dispose_3d(self):
+        view, container = self.view3d, self.container3d
+        self.view3d = self.container3d = None
+        if view is not None:
+            view.dispose()
+        if container is not None:
+            self.gl_layout.removeWidget(container)
+            container.hide()
+            container.deleteLater()
 
     def _axis_changed(self, _value=None):
         if self.episode is None:
@@ -706,6 +833,8 @@ class EpisodeReplay(QWidget):
         self.index = self.map.index = self.plot.index = i
         self.map.update()
         self.plot.update()
+        if self.view3d is not None and self.view_choice.currentData() == "3d":
+            self.view3d.present(i)
         elapsed = self.episode.elapsed
         pos = i if self.frame_axis else round(self.axis_scale * elapsed[i] / elapsed[-1]) if elapsed[-1] else 0
         self.slider.blockSignals(True)
@@ -811,6 +940,12 @@ class EpisodeReplay(QWidget):
         self.timer.stop()
         self.play.setText("播放")
 
+    def showEvent(self, event):
+        super().showEvent(event)
+        if self.view_choice.currentData() == "3d":
+            QTimer.singleShot(0, self, self._mount_3d)
+
     def hideEvent(self, event):
         self.stop()
+        self._dispose_3d()
         super().hideEvent(event)

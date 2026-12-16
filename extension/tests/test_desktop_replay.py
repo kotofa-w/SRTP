@@ -5,8 +5,9 @@ from pathlib import Path
 import os
 import sys
 from tempfile import TemporaryDirectory
-from types import SimpleNamespace
+from types import ModuleType, SimpleNamespace
 import unittest
+from unittest.mock import patch
 
 import numpy as np
 
@@ -15,11 +16,11 @@ if not find_spec("PySide6"):
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
-from PySide6.QtCore import QPoint, Qt
+from PySide6.QtCore import QObject, QPoint, Qt, Signal
 from PySide6.QtTest import QTest
-from PySide6.QtWidgets import QApplication
+from PySide6.QtWidgets import QApplication, QWidget
 from desktop_replay import (
-    EpisodeReplay, envelope_indices, gap_mask, load_record_replay,
+    EpisodeReplay, ReplayData, envelope_indices, gap_mask, load_record_replay,
     load_replay, playback_times,
 )
 from srtp_lekiwi.data import tool_marker
@@ -85,6 +86,26 @@ class ReplaySamples(unittest.TestCase):
             load_replay(p)
         with self.assertRaisesRegex(ValueError, "本地轨迹"):
             load_record_replay(SimpleNamespace(runs=self.root), {"trajectory": "../outside.npz"})
+
+    def test_optional_pose_reader_matches_exact_clock_and_keeps_invalid_3d_separate(self):
+        p = self.root / "with-poses.npz"
+        time = np.array([2.0, 2.045, 2.13])
+        states, actions = fixture(p, timeline=time, groups=np.array([0, 0, 0]))
+        sidecar = p.with_suffix(".json")
+        info = json.loads(sidecar.read_text(encoding="utf-8"))
+        info["metadata"]["replay3d"] = {"format": "srtp-pose-replay-v1"}
+        sidecar.write_text(json.dumps(info), encoding="utf-8")
+        module = ModuleType("replay3d_data")
+        exact = SimpleNamespace(timestamps=time)
+        with patch.dict(sys.modules, {"replay3d_data": module}):
+            module.load_pose_replay = lambda _: exact
+            self.assertIs(load_replay(p).pose, exact)
+            module.load_pose_replay = lambda _: SimpleNamespace(timestamps=time + 1)
+            fallback = load_replay(p)
+        self.assertIsNone(fallback.pose)
+        self.assertTrue(fallback.pose_error)
+        np.testing.assert_array_equal(fallback.episodes[0].states, states)
+        np.testing.assert_array_equal(fallback.episodes[0].actions, actions)
 
     def test_gap_preserves_source_clock_and_peak_envelope(self):
         original = CLOCK[:6].copy()
@@ -170,6 +191,69 @@ class ReplayQt(unittest.TestCase):
         self.assertTrue(w.timer.isActive())
         w.hide()
         self.assertFalse(w.timer.isActive())
+
+    def test_3d_view_tracks_original_frame_and_switches_without_losing_2d(self):
+        class Surface(QObject):
+            failed_render = Signal()
+
+            def __init__(self, pose):
+                super().__init__()
+                self.pose = pose
+                self.indices = []
+                self.resets = 0
+                self.closed = False
+
+            def make_container(self):
+                return QWidget()
+
+            def present(self, index):
+                self.indices.append(index)
+
+            def reset_camera(self):
+                self.resets += 1
+
+            def dispose(self):
+                self.closed = True
+
+        w = self.view
+        data = w.data
+        self.assertEqual(w.view_choice.currentData(), "2d")
+        self.assertFalse(w.view_choice.model().item(0).isEnabled())
+        module = ModuleType("desktop_replay3d")
+        module.ReplayViewport = Surface
+        exact = ReplayData((data.episodes[0],), data.tool, pose=object())
+        with patch.dict(sys.modules, {"desktop_replay3d": module}):
+            w.load(exact)
+            self.app.processEvents()
+            surface = w.view3d
+            self.assertIsNotNone(surface)
+            self.assertEqual(w.view_choice.currentData(), "3d")
+            w.seek(3)
+            self.assertEqual((w.index, w.map.index, w.plot.index, surface.indices[-1]), (3, 3, 3, 3))
+            w._reset_camera()
+            self.assertEqual(surface.resets, 1)
+            w.view_choice.setCurrentIndex(1)
+            w.seek(5)
+            self.assertEqual(surface.indices[-1], 3)
+            w.view_choice.setCurrentIndex(0)
+            self.assertEqual(surface.indices[-1], 5)
+            # Loading a different 3D trajectory while its view selector already
+            # points to 3D still has to mount the new viewport at frame 0.
+            w.load(exact)
+            self.app.processEvents()
+            new = w.view3d
+            self.assertIsNot(new, surface)
+            self.assertTrue(surface.closed)
+            self.assertEqual(new.indices, [0])
+            new.failed_render.emit()
+            self.app.processEvents()
+            self.assertTrue(new.closed)
+            self.assertIn("三维视口未能启动", w.info.text())
+            self.assertEqual(w.view_choice.currentData(), "2d")
+            w.seek(4)
+            self.assertEqual((w.map.index, w.plot.index), (4, 4))
+            w.clear()
+            self.assertIsNone(w.view3d)
 
     def test_loop_faster_and_explicit_reload(self):
         w = self.view

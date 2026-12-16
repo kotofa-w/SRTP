@@ -24,6 +24,8 @@ def main():
                         help='0 keeps the viewer open or uses the default 7.8s rollout')
     parser.add_argument('--dataset', type=Path)
     parser.add_argument('--checkpoint', type=Path, help='Local BC checkpoint for rollout')
+    parser.add_argument('--record-3d', action='store_true',
+                        help='Rollout only: save exact poses and portable native scene')
     parser.add_argument('--no-auto-stop', action='store_true', help='Rollout only: run the unassisted policy')
     parser.add_argument('--unload-stop', action='store_true',
                         help='With estimated alignment: gradually relieve jaw pressure after stopping')
@@ -84,6 +86,8 @@ def main():
         parser.error('--alignment-assist requires rollout with automatic stopping')
     if args.forward_assist and (args.mode != 'rollout' or args.no_auto_stop):
         parser.error('--forward-assist requires rollout with automatic stopping')
+    if args.record_3d and args.mode != 'rollout':
+        parser.error('--record-3d is only supported for rollout')
     if args.no_auto_stop and args.mode != 'rollout':
         parser.error('--no-auto-stop is only supported for rollout')
     if args.checkpoint is not None and args.mode != 'rollout':
@@ -101,7 +105,7 @@ def main():
             parser.error('rollout requires --checkpoint and a fresh --output directory')
         print(json.dumps(rollout_checkpoint(args.checkpoint, args.output,
             duration=args.seconds or 7.8, target_distance=args.target_distance,
-            auto_stop=not args.no_auto_stop, tool=args.tool,
+            auto_stop=not args.no_auto_stop, tool=args.tool, record_3d=args.record_3d,
             forward_assist=args.forward_assist,
             alignment_assist=args.alignment_assist,
             estimated_alignment=args.estimated_alignment,

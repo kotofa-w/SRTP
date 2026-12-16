@@ -72,7 +72,7 @@ KEYS.update({Qt.Key.Key_Shift: 'shift', Qt.Key.Key_Left: 'g', Qt.Key.Key_Right: 
              Qt.Key.Key_Up: 'h', Qt.Key.Key_Down: 'y'})
 
 
-SCENES = {'push': '推物 80 mm', 'grasp': '夹持 30 mm'}
+SCENES = {'push': '推物（80 mm 方块）', 'grasp': '夹持（30 mm 方块）'}
 PROGRESS = {'save_start': '正在保存起点…', 'open': '正在启动仿真…', 'set_scene': '正在切换场景…', 'close': '正在关闭仿真…',
             'stop_recording': '正在保存…', 'pause_recording': '正在暂停…',
             'resume_recording': '正在继续录制…', 'start_and_control': '正在开录…',
@@ -86,7 +86,7 @@ MESSAGES = {'open': '仿真已打开。可以先试操作，也可以开始本�
             'record_next': '新一段正在录制，遥操作已就绪。',
             'pause_recording': '本段已暂停。可以继续录制，也可以结束并保存。',
             'resume_recording': '已继续录制同一回合。画面恢复更新后请手动取得控制。',
-            'stop_recording': '本段已保存。可复位录下一段，或从当前位置续录。',
+            'stop_recording': '本段已保存。可复位录下一段，或从当前位置录新一段。',
             'reset': '场景与视角已复位，画面更新后可继续录制。',
             'close': '仿真已关闭，已保存的回合可继续审核。'}
 
@@ -187,7 +187,7 @@ class CapturePage(QWidget):
         side.addLayout(primary)
         for key, text in [('open', '打开单窗仿真'), ('start_and_control', '开始录制并控制'),
                           ('stop_recording', '结束并保存'), ('record_next', '复位并录下一段'),
-                          ('progress', ''), ('continue', '从当前位置续录'),
+                          ('progress', ''), ('continue', '从当前位置录新一段'),
                           ('pause_recording', '暂停录制')]:
             style = '' if key in ('continue', 'pause_recording') else 'primary'
             self.button(primary, key, text, style, 1)
@@ -442,7 +442,7 @@ class CapturePage(QWidget):
         self.tools.setVisible(bool(worker and (worker.exited or not recording)))
         fixed = bool(self.start_choice.currentData())
         self.start_choice.setEnabled(ready and not self.changing)
-        self.start_choice.setToolTip(self.start_choice.currentText() + '\n复位和开录时恢复所选起点。原位续录不受影响。')
+        self.start_choice.setToolTip(self.start_choice.currentText() + '\n复位和从起点开录时恢复所选起点。「从当前位置录新一段」不使用该起点。')
         b['save_start'].setEnabled(ready and not self.changing)
         b['reset'].setText('回到起点' if fixed else '仅复位')
         b['start_and_control'].setText('从起点录制并控制' if fixed else '开始录制并控制')
@@ -450,9 +450,13 @@ class CapturePage(QWidget):
         b['reset'].setEnabled(ready)
         b['retry'].setVisible(previous and not recording)
         b['retry'].setEnabled(ready)
+        replay_label = '关闭仿真并回看' if worker else '回看'
+        if b['replay'].text() != replay_label:
+            b['replay'].setText(replay_label)
         for key in ('replay', 'review_session'):
             b[key].setEnabled(not recording)
-            b[key].setToolTip('请先结束并保存当前回合' if recording else '将关闭当前仿真并前往审核')
+            b[key].setToolTip('请先结束并保存当前回合' if recording else
+                              '将关闭当前仿真并前往审核' if worker else '前往审核')
         if worker and worker.exited and not self.changing:
             self.inform(snapshot.get('error') or '仿真已结束，请关闭后重新打开。')
         elif self.view and self.view.render_error:

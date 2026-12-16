@@ -331,6 +331,37 @@ class Desk:
                 yield {"label": label, "path": self.linux_path(path),
                        "url": None}
 
+    def catalog_origin(self, parent, record):
+        """Classify an imported manifest from its managed copy, never by filename labels."""
+        imported = record.get("imported") or {}
+        if imported.get("kind") != "record" or record.get("files", {}).get("source_record") != "imported/source-record.json":
+            return None
+        path = parent / "imported" / "source-record.json"
+        try:
+            if (path.is_symlink() or not path.resolve(strict=True).is_relative_to(parent.resolve())
+                    or path.stat().st_size > 2 * 1024**2):
+                return None
+            source = load_json(path)
+        except (OSError, ValueError):
+            return None
+        if not isinstance(source, dict):
+            return None
+        export = source.get("review_export")
+        if isinstance(export, dict) or imported.get("filename") == "batch.json":
+            members = (export if isinstance(export, dict) else source).get("records")
+            members = [dict(id=item["id"], label=item.get("label") or item["id"]) for item in members[:100]
+                       if isinstance(item, dict) and isinstance(item.get("id"), str)] if isinstance(members, list) else []
+            return dict(kind="selection", records=members)
+        if isinstance(source.get("id"), str) and RECORD_ID.fullmatch(source["id"]):
+            session = source.get("live_session_id")
+            session = session if isinstance(session, str) and session else None
+            stamp = source.get("saved_at")
+            if session or isinstance(stamp, str):
+                day = stamp[:10] if isinstance(stamp, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", stamp[:10]) else None
+                return dict(kind="capture", session=session, date=day)
+            return dict(kind="experiment")
+        return None
+
     def state(self):
         """List finished trajectories and newest-first experiment records."""
         with self._directory_scan_lock:
@@ -351,6 +382,8 @@ class Desk:
                         continue
                     record = load_json(path)
                     record["artifacts"] = list(self.artifacts(record))
+                    if origin := self.catalog_origin(path.parent, record):
+                        record["catalog_origin"] = origin
                     records[path] = record
                 trajectories = list(self.trajectories(records))
                 records = list(records.values())
@@ -726,7 +759,7 @@ class Desk:
         params = record["params"]
         with log_path.open("xb") as log:
             command = [*self.wsl, "env", "HF_HUB_OFFLINE=1", "HF_DATASETS_OFFLINE=1",
-                       "bash", self.run_script, "rollout",
+                       "bash", self.run_script, "rollout", "--record-3d",
                        "--checkpoint", self.linux_path(checkpoint), "--output", self.linux_path(output),
                        "--target-distance", str(params["target_distance"]),
                        "--lateral-tolerance", str(params["lateral_tolerance"])]

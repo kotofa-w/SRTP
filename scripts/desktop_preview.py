@@ -32,7 +32,7 @@ def gpu_reader():
                 if not nv.nvmlDeviceGetUtilizationRates(handle, rates):
                     return rates[0]
             return read
-    except OSError:
+    except (AttributeError, OSError):
         pass
     return lambda: None
 
@@ -171,7 +171,8 @@ class Preview(QOpenGLWindow):
 
     def initializeGL(self):
         setup = clock()
-        self.prepare_swap_chain()
+        if sys.platform == 'win32':
+            self.prepare_swap_chain()
         self.m.vis.quality.shadowsize = 1024
         if self.args.hidden:
             self.m.vis.global_.offwidth = round(self.width()*self.devicePixelRatio())

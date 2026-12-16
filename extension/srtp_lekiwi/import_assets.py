@@ -12,6 +12,7 @@ import numpy as np
 
 from .data import tool_marker, trajectory_tool
 from .review_batch import ARRAY_KEYS, validate_arrays
+from .replay3d import MODEL_DIR, POSE_FILE, copy_scene, load_pose_replay
 from .simulation import ACTION_NAMES, STATE_NAMES
 from .tools import resolve_tool
 
@@ -275,6 +276,23 @@ def import_assets(source, kind, output):
         info['metadata']['operator_verified'] = False
         if scene:
             info['metadata']['scene'] = scene
+        if npz and info['metadata'].get('replay3d'):
+            try:
+                replay = load_pose_replay(npz)
+                if replay is None or info['metadata']['replay3d']['trajectory_sha256'] != digest(path):
+                    raise ValueError('未找到与此轨迹精确对应的三维附件。')
+                src_scene = npz.parent / MODEL_DIR
+                copy_scene(src_scene, output / MODEL_DIR, replay.manifest)
+                shutil.copyfile(src_scene / 'manifest.json', output / MODEL_DIR / 'manifest.json')
+                shutil.copyfile(npz.parent / POSE_FILE, output / POSE_FILE)
+                result['replay3d'] = 'exact'
+            except (OSError, ValueError, RuntimeError, TypeError, KeyError, zipfile.BadZipFile):
+                # Missing optional assets must not destroy a valid 2D import.
+                (output / POSE_FILE).unlink(missing_ok=True)
+                shutil.rmtree(output / MODEL_DIR, ignore_errors=True)
+                info['metadata'].pop('replay3d', None)
+                info['metadata']['replay3d_unavailable'] = '原存档的精确三维附件缺失或不匹配；只保留二维轨迹。'
+                result['replay3d'] = 'unavailable'
         path.with_suffix('.json').write_text(json.dumps(info, ensure_ascii=False, allow_nan=False) + '\n',
                                              encoding='utf-8')
         result.update(trajectory='trajectory.npz', frames=frames, episodes=episodes, scene=scene,

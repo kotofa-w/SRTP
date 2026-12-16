@@ -19,6 +19,7 @@ import numpy as np
 
 from .live_session import LIVE_CUBE_SIDES, LiveSession, PERIOD, read_commands
 from .simulation import get_scene_path
+from .replay3d import copy_scene
 
 
 HEADER = struct.Struct('<IIQd')
@@ -140,6 +141,13 @@ def prepare(output, mode, *, benchmark=False, session_output=None, tool='claw'):
     staged_manifest = output / 'manifest.json.tmp'
     staged_manifest.write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf-8')
     staged_manifest.replace(output / 'manifest.json')
+    if not benchmark:
+        # Windows releases the portable transfer directory immediately after
+        # loading the live viewport. Keep one independent template in WSL
+        # before announcing ready; recordings can then hard-link its assets.
+        archive = session.output / 'replay-template'
+        copy_scene(output, archive, manifest, link=True)
+        session.replay_source = (archive, manifest)
     # The generated source XML contains an absolute upstream include; it is not a
     # bundle dependency and must never be copied to the Windows consumer.
     if session_output is None:

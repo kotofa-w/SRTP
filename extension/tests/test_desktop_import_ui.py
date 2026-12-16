@@ -6,6 +6,7 @@ from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
 from time import monotonic, sleep
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
@@ -114,9 +115,15 @@ class DesktopImportUI(unittest.TestCase):
         self.wait_for(lambda: bool(self.page.selected) and not self.window.busy)
         self.assertFalse(self.page.actions["train"].isVisible())
         self.assertFalse(self.page.actions["evaluate"].isVisible())
-        self.assertIn("没有关联轨迹", self.page.trajectory.currentText())
+        self.assertFalse(self.page.trajectory_input.isVisible())
+        self.assertIn("没有关联轨迹", self.page.trajectory_info.text())
         self.assertTrue(self.page.actions["rollout"].isVisible())
         self.assertTrue(self.page.actions["rollout"].isEnabled())
+        self.assertEqual(self.page.actions["rollout"].text(), "用此模型试跑")
+        self.assertEqual(self.page.model_replay.text(), "回放模型试跑")
+        self.assertTrue(self.page.model_replay.isVisible())
+        self.assertFalse(self.page.model_replay.isEnabled())
+        self.assertIn("先用此模型试跑", self.page.model_replay.toolTip())
         self.page.actions["rollout"].click()
         self.wait_for(lambda: bool(self.desk.requests) and not self.window.busy)
         self.assertEqual(self.desk.requests[-1], {"action": "rollout", "record_id": self.page.selected})
@@ -136,3 +143,170 @@ class DesktopImportUI(unittest.TestCase):
         self.desk.busy = True
         self.page.render(self.desk.state())
         self.assertFalse(self.page.import_button.isEnabled())
+
+    @staticmethod
+    def library_samples(n=1200):
+        rows = [
+            dict(id=f"20261214-210000-{i:08d}", label="键盘采集 2026-12-14 21:00", source="keyboard",
+                 saved_at="2026-12-14T21:00:00", created_at="2026-12-14T21:00:00",
+                 status="completed", live_session_id="live-many", trajectory=f"runs/capture-{i}.npz",
+                 files={}, results={}) for i in range(n)
+        ]
+        rows[0]["label"] += " · 尾部旧轨迹"
+        legacy = dict(id="20261213-210000-abc01234", label="旧版试采", saved_at="2026-12-13T21:00:00",
+                      status="completed", trajectory="old/legacy.npz", files={}, results={})
+        selection = dict(id="20261216-211000-abcd1234", label="多初态推物 · 模拟 44+40", source="scripted",
+                         scene="push", created_at="2026-12-16T21:10:00", status="completed",
+                         tool={"name": "plate"}, trajectory="combined.npz",
+                         files={"model": "bc.pt", "rollout_trajectory": "rollout.npz",
+                                "rollout": "rollout.json"},
+                         results={"training": {}, "rollout": {"auto_stop": {"task_passed": False}}},
+                         review_export={"records": [dict(id=rows[0]["id"], label=rows[0]["label"]),
+                                                    dict(id="missing-source", label="已迁出的原回合")]})
+        model = dict(id="20261216-210000-abcd7890", label="多初态推物 · 模拟 44+40", source="imported",
+                     created_at="2026-12-16T21:00:00", status="completed", tool={"name": "plate"},
+                     files={"model": "imported/model.pt"}, results={}, imported={"kind": "model"})
+        dataset = dict(id="20261216-210001-abcd7891", label="LeRobot 数据集", status="completed",
+                       trajectory="imported/trajectory.npz", files={}, results={},
+                       imported={"kind": "dataset"})
+        unknown = dict(id="20261216-210002-abcd7892", label="回合选集 · 标题不能作为来源证据", status="completed",
+                       trajectory="imported/unknown.npz", files={}, results={}, imported={"kind": "record"})
+        return rows + [legacy, selection, model, dataset, unknown]
+
+    def catalog(self, current=None, recent=()):
+        module = sys.modules["desktop_records"]
+        status = sys.modules["desktop_experiment"]._status
+        dialogue = module.RecordLibrary(self.window, self.library_samples(), current=current,
+                                        recent=recent, status_text=status)
+        self.addCleanup(dialogue.close)
+        return dialogue
+
+    def test_catalog_large_results_and_exact_identity(self):
+        dialog = self.catalog()
+        catalog = dialog.catalog
+        cap = catalog.matches(group="capture")
+        self.assertEqual(len(cap), 1201)
+        self.assertEqual(sum(x.subgroup == "native:live-many" for x in cap), 1200)
+        self.assertEqual(sum(x.subgroup.startswith("date:") for x in cap), 1)
+        duplicates = catalog.matches("多初态推物")
+        self.assertEqual({x.group for x in duplicates}, {"experiment", "asset"})
+        self.assertEqual(len({x.key for x in duplicates}), 2)
+        self.assertEqual(len(catalog.matches(capability="model", tool="plate")), 2)
+        tried = catalog.matches(capability="trial", tool="plate", status="unmet")
+        self.assertEqual(len(tried), 1)
+        related = catalog.related(tried[0])
+        self.assertTrue(any(key == cap[-2].key for _, key, detail in related if not detail))
+        self.assertIn(("来源回合 · 已迁出的原回合（原记录未入库）", None, None), related)
+        dialog.group.setCurrentIndex(dialog.group.findData("capture"))
+        self.assertIn("1201 条记录", dialog.note.text())
+        self.assertFalse(dialog.tree.topLevelItem(0).child(0).isExpanded())
+        self.assertTrue(dialog.more.isVisibleTo(dialog))
+        self.assertEqual(len(catalog.matches("尾部旧轨迹", group="capture")), 1)
+        self.assertEqual(catalog.matches("尾部旧轨迹", group="capture")[0].key, "20261214-210000-00000000")
+
+    def test_catalog_keyboard_and_current_restore(self):
+        from PySide6.QtCore import Qt
+        from PySide6.QtTest import QTest
+        dialog = self.catalog(current="20261216-211000-abcd1234")
+        dialog.show()
+        self.app.processEvents()
+        self.assertTrue(dialog.tree.topLevelItem(0).text(0).startswith("当前 · "))
+        dialog.search.setText("20261214-210000-00000000")
+        QTest.keyClick(dialog.search, Qt.Key.Key_Return)
+        self.assertEqual(dialog.selection, ("20261214-210000-00000000", None))
+        dialog = self.catalog()
+        dialog.show()
+        dialog.search.setText("无匹配记录xyz")
+        QTest.qWait(180)
+        self.assertFalse(dialog.choose_button.isEnabled())
+        QTest.keyClick(dialog.search, Qt.Key.Key_Escape)
+        self.assertIsNone(dialog.selection)
+
+    def test_page_does_not_select_latest_on_refresh_and_persists_only_explicit(self):
+        self.desk.records = self.library_samples(3)
+        self.page.settings.remove("experiment/record")
+        self.page.settings.remove("experiment/recent-records")
+        self.page.render(self.desk.state())
+        self.assertEqual(self.page.selected, "")
+        self.assertTrue(self.page.trajectory_input.isVisible())
+        self.assertEqual(self.page.record.text(), "打开记录库…")
+        self.assertFalse(self.page.record_current.isVisible())
+        self.assertEqual(self.page.actions["trial"].text(), "在独立窗口试录")
+        chosen = "20261216-211000-abcd1234"
+
+        def activate(dialog):
+            dialog.selection = (chosen, None)
+            return 1
+
+        with patch.object(sys.modules["desktop_records"].RecordLibrary, "exec", activate):
+            self.page.record.click()
+        self.assertEqual(self.page.selected, chosen)
+        self.assertEqual(self.page.settings.value("experiment/record"), chosen)
+        self.assertFalse(self.page.trajectory_input.isVisible())
+        self.assertTrue(self.page.record_current.isVisible())
+        self.assertEqual(self.page.record.text(), "切换记录…")
+        self.assertEqual(self.page.record_current.text(), "当前：多初态推物 · 模拟 44+40")
+        latest = dict(self.desk.records[-1], id="20261217-000000-12345678")
+        self.desk.records.insert(0, latest)
+        self.page.render(self.desk.state())
+        self.assertEqual(self.page.selected, chosen)
+        with patch.object(sys.modules["desktop_records"].RecordLibrary, "exec", lambda dialog: 0):
+            self.page.record.click()
+        self.assertEqual(self.page.selected, chosen)
+        self.page.new_button.click()
+        self.assertEqual(self.page.selected, "")
+        self.assertEqual(self.page.record.text(), "打开记录库…")
+        self.assertFalse(self.page.record_current.isVisible())
+        self.assertIn(chosen, self.page.recent)
+        self.assertTrue(self.page.trajectory_input.isVisible())
+        self.assertFalse(self.desk.requests)
+
+    def test_existing_trial_names_and_replay_appears_only_once_available(self):
+        record = self.library_samples(1)[-4]
+        self.desk.records = [record]
+        self.page.render(self.desk.state())
+        self.page.select_record(record["id"])
+        self.wait_for(lambda: self.page.selected == record["id"] and not self.window.busy)
+        self.assertTrue(self.page.model_replay.isEnabled())
+        self.assertEqual(self.page.status.text(), "试跑已完成")
+        module = sys.modules["desktop_experiment"]
+        self.assertIn(("固定起点试跑是否达标", "未通过"), list(module._metrics(record["results"])))
+        self.assertEqual(self.page.actions["rollout"].text(), "用此模型试跑")
+        self.assertEqual(self.page.model_replay.text(), "回放模型试跑")
+        self.assertEqual(self.page.detail.findChild(sys.modules["desktop_experiment"].QPushButton,
+                                                  "record_product_trajectory").text(), "回放实验记录")
+        with patch.object(self.page, "_replay") as replay:
+            self.page.model_replay.click()
+        replay.assert_called_once_with(self.page.records[record["id"]], True)
+        self.assertFalse(self.desk.requests)
+
+
+    def test_capture_and_review_action_labels(self):
+        capture = self.window.capture
+        capture.tick.stop()
+        capture.refresh()
+        self.assertEqual(capture.scene_name.text(), "夹爪 · 推物（80 mm 方块）")
+        self.assertEqual(capture.scene.text(), "切换到夹持（30 mm 方块）")
+        self.assertEqual(capture.buttons["continue"].text(), "从当前位置录新一段")
+        self.assertEqual(capture.buttons["replay"].text(), "回看")
+        self.desk.live = SimpleNamespace(exited=False, record_id=None,
+                                         snapshot=lambda: {"state": {"phase": "ready"}})
+        try:
+            capture.refresh()
+            self.assertEqual(capture.buttons["replay"].text(), "关闭仿真并回看")
+        finally:
+            self.desk.live = None
+        capture.refresh()
+        self.assertEqual(capture.buttons["replay"].text(), "回看")
+
+        review = self.window.pages.widget(1)
+        self.assertEqual(review.custom.text(), "选择要导出的回合")
+        self.assertEqual(review.export.text(), "导出所有已保留回合（0）")
+        review.sessions = {"session-label-test": {"records": []}}
+        review.update_selection()
+        review.custom.click()
+        self.assertEqual(review.custom.text(), "退出回合选择")
+        self.assertEqual(review.export.text(), "导出已选回合（0）")
+        buttons = {button.text() for button in review.replay.findChildren(
+            sys.modules["desktop_experiment"].QPushButton)}
+        self.assertTrue({"取消全选", "清除循环范围"}.issubset(buttons))

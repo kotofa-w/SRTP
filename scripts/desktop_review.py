@@ -113,7 +113,7 @@ class ReviewPage(QWidget):
         self.session.setMaximumWidth(420)
         bar.addWidget(self.session, 3)
         bar.addStretch(1)
-        self.custom = _button(bar, "自定义选集", self.update_selection)
+        self.custom = _button(bar, "选择要导出的回合", self.update_selection)
         self.custom.setCheckable(True)
         self.custom.setStyleSheet("QPushButton:checked{border-color:#b9185e; color:#b9185e}")
         self.status = _label(page, "", "notice")
@@ -326,7 +326,7 @@ class ReviewPage(QWidget):
     def update_selection(self):
         custom = self.custom.isChecked()
         self.custom.setEnabled(bool(self.sessions))
-        self.custom.setText("退出自定义选集" if custom else "自定义选集")
+        self.custom.setText("退出回合选择" if custom else "选择要导出的回合")
         self.table.setColumnHidden(0, not custom)
         self.select_all.setVisible(custom)
         self.clear.setVisible(custom)
@@ -340,9 +340,9 @@ class ReviewPage(QWidget):
         kept = counts["keep"]
         self.select_all.setEnabled(0 < kept <= LIMIT)
         self.clear.setEnabled(selected > 0)
-        self.export.setText(f"导出已选回合（{selected}）" if custom else f"导出全部保留（{kept}）")
+        self.export.setText(f"导出已选回合（{selected}）" if custom else f"导出所有已保留回合（{kept}）")
         self.export.setEnabled(not self.busy and 0 < (selected if custom else kept) <= LIMIT)
-        self.note.setText(f"本会话保留 {kept} 段，超过单次导出上限 {LIMIT} 段。请使用自定义选集。" if kept > LIMIT else
+        self.note.setText(f"本会话保留 {kept} 段，超过单次导出上限 {LIMIT} 段。请先选择要导出的回合。" if kept > LIMIT else
                           "按采集顺序合并，每次最多 100 段。" if kept else "将回合标为「保留」后即可导出。")
 
     def mark(self, record, choice, index):

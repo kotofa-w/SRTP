@@ -201,7 +201,8 @@ def export_lerobot(npz_path, root, *, source=None):
     np.testing.assert_allclose(actions, arrays['actions'], rtol=1e-6, atol=1e-6)
     with roundtrip_info.open('x', encoding='utf-8') as output:
         output.write(json.dumps({**info, 'source': source, 'metadata': {
-            **(info.get('metadata') or {}), 'tool': restored_tool}}, indent=2) + '\n')
+            **{key: value for key, value in (info.get('metadata') or {}).items()
+               if key != 'replay3d'}, 'tool': restored_tool}}, indent=2) + '\n')
     with roundtrip.open('xb') as output:
         np.savez_compressed(output, srtp_tool_json=tool_marker(restored_tool),
                             **{**arrays, 'states':states, 'actions':actions})

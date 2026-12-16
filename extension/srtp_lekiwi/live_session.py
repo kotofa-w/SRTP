@@ -18,6 +18,7 @@ import numpy as np
 
 from .data import append_final_frame, check_trajectory_path, save_trajectory
 from .pushing import prepare_push_scene
+from .replay3d import snapshot_pose, write_pose_replay
 from .simulation import GRASP_CUBE_SIDE_M, PUSH_CUBE_SIDE_M, Simulation
 from .teleoperation import KeyboardController
 from .tools import resolve_tool
@@ -98,6 +99,8 @@ class LiveSession:
         self.lease_stop_ms = None
         self.capture = None
         self.rows = []
+        self.pose_rows = []
+        self.replay_source = None
         self.capture_path = None
         self.recording_origin = None
         self.input_events = self.key_events = self.gamepad_events = 0
@@ -281,6 +284,16 @@ class LiveSession:
         observation['timestamp'] -= self.recording_origin
         return observation
 
+    def _record_sample(self, action):
+        rows = len(self.rows)
+        append_final_frame(self.rows, self.observation(), action)
+        if self.replay_source is not None:
+            pose = snapshot_pose(self.sim.data)
+            if len(self.rows) == rows:
+                self.pose_rows[-1] = pose
+            else:
+                self.pose_rows.append(pose)
+
     def start_recording(self, output, *, reset=False, start_id=None):
         if self.phase != 'ready':
             raise ValueError('A recording is already in progress')
@@ -300,7 +313,9 @@ class LiveSession:
         self.initial_state = self.sim.get_observation()['state'].tolist()
         self.scripted = False
         self.input_events = self.key_events = self.gamepad_events = 0
-        self.rows = [(self.observation(), self.sim.action.copy())]
+        self.rows = []
+        self.pose_rows = []
+        self._record_sample(self.sim.action.copy())
         self.capture = None
         self.error = None
         self.phase = 'recording'
@@ -313,7 +328,7 @@ class LiveSession:
         self.phase = 'saving'
         if self.notify:
             self.notify()
-        append_final_frame(self.rows, self.observation(), self.sim.action.copy())
+        self._record_sample(self.sim.action.copy())
         try:
             source = ('keyboard-gamepad' if self.key_events else 'gamepad') if self.gamepad_events else 'keyboard'
             if self.scripted:
@@ -334,8 +349,11 @@ class LiveSession:
             # empty and allows another save of the same in-memory recording.
             with tempfile.TemporaryDirectory(dir=self.capture_path.parent.parent) as directory:
                 staged = Path(directory) / 'capture'
-                save_trajectory(staged / self.capture_path.name, self.rows,
-                                source=source, metadata=metadata)
+                trajectory = staged / self.capture_path.name
+                save_trajectory(trajectory, self.rows, source=source, metadata=metadata)
+                if self.replay_source is not None:
+                    model, manifest = self.replay_source
+                    write_pose_replay(trajectory, self.pose_rows, model, manifest)
                 staged.rename(self.capture_path.parent)
         except Exception:
             # Keep rows available for diagnosis; never overwrite a partial product.
@@ -347,6 +365,7 @@ class LiveSession:
             'frames': len(self.rows), 'seconds': self.rows[-1][0]['timestamp'],
         }
         self.rows = []
+        self.pose_rows = []
         self.recording_origin = None
         self.phase = 'ready'
         self.error = None
@@ -517,7 +536,7 @@ class LiveSession:
             setattr(self.keyboard.arm, name + '_cmd', float(value))
         if self.phase == 'recording':
             self.scripted |= scripted
-            append_final_frame(self.rows, self.observation(), action)
+            self._record_sample(action)
         # 33/33/34 one-millisecond steps preserve the existing 30-fps export contract.
         before = round(self.step_index / 30 / self.sim.model.opt.timestep)
         self.step_index += 1

@@ -4,7 +4,7 @@
 根目录：D:/Agent/Chatgpt/SRTP；Git 分支 `codex/desktop-preview`；版本以 `git rev-parse HEAD` 为准。
 
 排除可再生的 __pycache__、pyc、egg-info 和 .venv，以及 CLI 隔离运行包 work/studio-zh-supervision/repair/runtime/、原始任务会话日志 work/antigravity-runs/、独立 Studio 上游源码与构建目录 work/studio-native-zh/、实验台查看器缓存 work/experiment-desk-runtime/ 和隔离预览运行目录 work/desktop/。不扫描 WSL 外部源码、运行数据和模型目录。
-本索引共 456 个路径，以下为路径清单。
+本索引共 469 个路径，以下为路径清单。
 
 此索引面向本机工作区，也列出本地阶段产物。公开仓库实际检出的文件范围以 `git ls-files` 为准。
 
@@ -200,6 +200,10 @@
 | docs/mujoco_zh/06_PROGRAMMING_C.md | .md |
 | docs/mujoco_zh/07_PLUGINS.md | .md |
 | docs/mujoco_zh/LICENSE | 无扩展名 |
+| docs/NATIVE_DATA_AND_REPLAY.md | .md |
+| docs/images/native-import-menu.png | .png |
+| docs/images/native-replay-zh.png | .png |
+| docs/images/web-replay-zh.png | .png |
 | evidence/lekiwi/bridge-host.log | .log |
 | evidence/lekiwi/bridge-run/bridge-host.json | .json |
 | evidence/lekiwi/bridge-run/scene.xml | .xml |
@@ -381,6 +385,12 @@
 | extension/srtp_lekiwi/simulation.py | .py |
 | extension/srtp_lekiwi/teleoperation.py | .py |
 | extension/srtp_lekiwi/tools.py | .py |
+| extension/srtp_lekiwi/import_assets.py | .py |
+| extension/srtp_lekiwi/import_model.py | .py |
+| extension/srtp_lekiwi/replay_labels.py | .py |
+| extension/tests/test_desktop_import_ui.py | .py |
+| extension/tests/test_desktop_replay.py | .py |
+| extension/tests/test_import_assets.py | .py |
 | patches/mujoco-studio-native-4.0.1-zh/NotoSansSC-OFL.txt | .txt |
 | patches/mujoco-studio-native-4.0.1-zh/SrtpStudioZh.ttf | .ttf |
 | patches/mujoco-studio-native-4.0.1-zh/studio-zh.patch | .patch |
@@ -429,6 +439,9 @@
 | scripts/启动SRTP网页版.cmd | .cmd |
 | scripts/启动SRTP实验台.cmd | .cmd |
 | scripts/启动SRTP实验台.cmd - 快捷方式.lnk | .lnk |
+| scripts/desktop_replay.py | .py |
+| scripts/experiment-desk-replay.html | .html |
+| scripts/experiment-desk-replay.js | .js |
 | work/bridge-smoke.py | .py |
 | work/push_search.py | .py |
 | work/studio-zh-supervision/agy-output.jsonl | .jsonl |

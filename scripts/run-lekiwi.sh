@@ -20,7 +20,7 @@ if [ "${1:-}" = live-session ]; then
   exec "$repo/.venv/bin/python" -u -m srtp_lekiwi.live_session "$@"
 fi
 case "${1:-}" in
-  review-view|review-batch)
+  review-view|review-batch|import-assets)
     review_module="${1//-/_}"
     shift
     exec "$repo/.venv/bin/python" -m "srtp_lekiwi.$review_module" "$@"

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>轨迹回看 · SRTP</title>
+<style>
+:root{color-scheme:light;font:14px system-ui,"Microsoft YaHei","Noto Sans CJK SC",sans-serif;color:#1c2938;background:#f7f9fc}
+body{margin:0;padding:10px 12px}button,select,input{font:inherit;accent-color:#ab1551}
+button,select{border:1px solid #bccad6;border-radius:6px;padding:4px 8px;background:#fff;color:#1c2938}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid #9d1452;outline-offset:2px}
+button[aria-pressed="true"]{background:#fce9f0;border-color:#9d1452;color:#8d1649;font-weight:700}
+button:disabled{opacity:.5}a{color:#913451}
+h1,h2,p{margin:0}h1{font-size:17px}h2{font-size:14px}
+header,.row,.legend,.bar{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+header{justify-content:space-between;margin-bottom:8px}.bar{margin:6px 0}.panel{min-width:0;border:1px solid #d5e0e8;background:white;border-radius:8px;padding:7px 8px}
+main{display:grid;grid-template-columns:minmax(200px, .82fr) minmax(285px, 1.18fr);gap:8px}
+canvas{display:block;width:100%;height:213px;touch-action:none;background:#fcfdff}
+.legend{align-content:flex-start;margin:5px 0}.legend label{white-space:nowrap;font-size:.87em}.legend input{vertical-align:middle}
+.map-key{font-size:12px;color:#455770;margin-top:3px}.legend .value{font-variant-numeric:tabular-nums}
+input[type=range]{flex:1;min-width:120px}output,.status{font-variant-numeric:tabular-nums}
+.hint,small{color:#4f6275}.status{color:#8f294b}.chart-key{display:block;margin-top:3px}.scale{font-size:12px;color:#4f6275}
+@media(max-width:590px){main{grid-template-columns:1fr}canvas{height:145px}}
+</style>
+<body>
+<header><h1>轨迹回看 <small id="tool"></small></h1><a id="rerun" hidden target="_blank" rel="noopener">用 Rerun 打开（英文界面）</a></header>
+<p id="status" class="status" role="status">正在读取已保存的回合…</p>
+<div id="player" hidden>
+  <main>
+    <section class="panel">
+      <div class="row"><h2>俯视轨迹</h2><small>世界坐标（m）</small><button id="reset-map">重置视角</button></div>
+      <canvas id="map" aria-label="底盘、朝向和方块的俯视轨迹"></canvas>
+      <p class="map-key"><span style="color:#167ac6">● 底盘中心／箭头为航向</span>　<span style="color:#c8463a">● 方块中心</span></p>
+    </section>
+    <section class="panel">
+      <div class="row"><div id="groups" class="row" aria-label="信号分组"></div><button id="reset-plot">复位曲线</button></div>
+      <canvas id="plot" aria-label="当前分组的录制信号曲线"></canvas>
+      <div id="legend" class="legend" aria-label="勾选要显示的信号"></div>
+      <small class="chart-key">信号原单位见图例；图中曲线各自缩放，不比较纵向幅度。点击定位，滚轮缩放，按住 Shift 拖动平移。</small>
+    </section>
+  </main>
+  <div class="bar">
+    <button id="start" title="回到第一帧">回到开头</button>
+    <button id="prev" aria-label="上一帧">上一帧</button>
+    <button id="play">播放</button>
+    <button id="next" aria-label="下一帧">下一帧</button>
+    <label>倍速 <select id="rate"><option>.25</option><option>.5</option><option selected>1</option><option>1.5</option><option>2</option></select></label>
+    <label>横轴 <select id="axis"><option value="time">录制时间</option><option value="frame">帧序号</option></select></label>
+    <label><input id="loop" type="checkbox"> 循环播放</label>
+  </div>
+  <div class="row"><input id="seek" type="range" min="0" value="0" aria-label="定位回放帧"><output id="position" for="seek"></output></div>
+  <small>只播放记录的状态和动作，不会重新运行物理；原始轨迹与字段名不变。</small>
+</div>
+<script type="module" src="/experiment-desk-replay.js"></script>
+</body>
+</html>

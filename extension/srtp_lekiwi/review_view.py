@@ -15,6 +15,7 @@ import rerun.blueprint as rrb
 
 from .simulation import ACTION_NAMES, STATE_NAMES
 from .data import trajectory_tool
+from .replay_labels import web_groups
 
 
 def export_replay(dataset: Path, output: Path):
@@ -52,7 +53,7 @@ def export_replay(dataset: Path, output: Path):
         'full_3d_reconstruction': False,
     }
     output.mkdir(parents=True, exist_ok=True)
-    destinations = [output / 'replay.rrd', output / 'replay.json']
+    destinations = [output / 'replay.rrd', output / 'replay.json', output / 'replay-signals.json']
     if any(path.exists() for path in destinations):
         raise FileExistsError('Replay outputs already exist; choose a new output directory')
     blueprint = rrb.Horizontal(
@@ -107,8 +108,16 @@ def export_replay(dataset: Path, output: Path):
         manifest.write_text(json.dumps(metadata, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
         # Same-filesystem hard links publish completed files without overwriting
         # an existing export, even if another process exported concurrently.
+        # The browser-native player uses the same unrounded samples as the RRD.
+        signal_path = Path(temporary) / 'replay-signals.json'
+        with signal_path.open('w', encoding='utf-8') as stream:
+            json.dump({'version': 1, 'tool': tool, 'elapsed_s': elapsed.tolist(),
+                       'states': states.tolist(), 'actions': actions.tolist(),
+                       'groups': web_groups(STATE_NAMES, ACTION_NAMES)}, stream,
+                      ensure_ascii=False, separators=(',', ':'), allow_nan=False)
         os.link(rrd, destinations[0])
         os.link(manifest, destinations[1])
+        os.link(signal_path, destinations[2])
     return metadata
 
 

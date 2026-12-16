@@ -7,6 +7,7 @@ import os
 import re
 import socket
 import subprocess
+import tempfile
 import threading
 import time
 import uuid
@@ -15,7 +16,7 @@ from datetime import datetime
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path, PurePosixPath
-from shutil import copyfileobj
+from shutil import copyfileobj, rmtree
 from urllib.error import URLError
 from urllib.parse import parse_qs
 from urllib.request import ProxyHandler, build_opener
@@ -41,6 +42,8 @@ OUTPUT_LABELS = {
     "trial_log": "试采报告", "evaluate_log": "评价日志",
     "export_log": "导出日志", "train_log": "训练日志",
     "replay": "状态回看", "replay_log": "回看日志", "batch_report": "回合选集与来源",
+    "import_report": "导入来源", "source_record": "原实验记录（只读副本）", "rollout": "闭环验证报告",
+    "rollout_trajectory": "闭环轨迹", "rollout_log": "闭环日志",
 }
 RECORD_ID = re.compile(r"\d{8}-\d{6}-[0-9a-f]{8}")
 
@@ -116,7 +119,8 @@ class Desk:
         """Find finalized input trajectories with their provenance sidecars."""
         patterns = ("*/demonstrations.npz", "*/trajectory.npz",
                     "human-trials/*/trajectory.npz", "*/episode-*/trajectory.npz",
-                    "experiment-desk/*/trial-*/trajectory.npz")
+                    "experiment-desk/*/trial-*/trajectory.npz",
+                    "experiment-desk/*/imported/trajectory.npz")
         paths = sorted({path for pattern in patterns for path in self.runs.glob(pattern)})
         for path in paths:
             if not path.is_file() or not path.with_suffix(".json").is_file():
@@ -143,12 +147,97 @@ class Desk:
                 "id": relative_path,
                 "label": label,
                 "source": source,
-                "scene": scene or ("push" if source == "scripted" else None),
+                "scene": scene or ("push" if source == "scripted" and path.parent.name != "imported" else None),
                 "frames": metadata.get("frames"),
                 "episodes": metadata.get("episodes", 1),
                 "parameters": metadata.get("metadata", {}),
                 "speeds_m_s": metadata.get("speeds_m_s"),
             }
+
+    def import_source(self, path):
+        path = Path(path)
+        if not path.is_absolute() or not path.exists():
+            raise ValueError("请选择本机已有的文件或目录。")
+        shares = (rf"\\wsl.localhost\{DISTRO}", rf"\\wsl$\{DISTRO}")
+        if path.drive.casefold() in {share.casefold() for share in shares}:
+            return str(PurePosixPath("/", *path.parts[1:]))
+        if os.name != "nt":
+            return str(path)
+        if not re.fullmatch(r"[A-Za-z]:", path.drive):
+            raise ValueError("请从 Windows 本地磁盘或当前 WSL 发行版选择材料。")
+        return self.wsl_value("wslpath", "-a", path.as_posix())
+
+    def import_artifact(self, path, kind):
+        """Validate and copy a desktop-picked SRTP artifact; do not alter the source."""
+        if kind not in ("trajectory", "dataset", "model", "record"):
+            raise ValueError("未知导入类型。")
+        now = datetime.now().astimezone()
+        key = now.strftime("%Y%m%d-%H%M%S-") + uuid.uuid4().hex[:8]
+        parent = self.manifest(key).parent
+        with self.lock:
+            if self.active or self.closing or self.live_active():
+                raise RuntimeError("实验台正忙；请结束当前操作后再导入。")
+            self.active = key
+        try:
+            source = self.import_source(path)
+            with tempfile.TemporaryDirectory(prefix=".import-", dir=self.root) as temporary:
+                staged = Path(temporary) / "imported"
+                staged.mkdir()
+                proc = subprocess.run(
+                    [*self.wsl, "env", "HF_HUB_OFFLINE=1", "HF_DATASETS_OFFLINE=1",
+                     "HF_HUB_DISABLE_TELEMETRY=1", "bash", self.run_script, "import-assets",
+                     "--kind", kind, "--source", source, "--output", self.linux_path(staged)],
+                    capture_output=True, encoding="utf-8", errors="replace",
+                    creationflags=subprocess.CREATE_NO_WINDOW,
+                )
+                if proc.returncode:
+                    lines = proc.stderr.strip().splitlines()
+                    detail = lines[-1] if lines else f"导入处理退出码为 {proc.returncode}"
+                    raise ValueError(detail[:1000])
+                info = load_json(staged / "import.json")
+                relative = "imported/trajectory.npz" if info.get("trajectory") else None
+                record = {
+                    "id": key, "created_at": now.isoformat(timespec="seconds"),
+                    "label": "导入 · " + info["label"], "source": info.get("source", "imported"),
+                    "scene": info.get("scene"), "tool": info["tool"],
+                    "trajectory": (parent / relative).relative_to(self.runs).as_posix() if relative else None,
+                    "trajectory_metadata": load_json(staged / "trajectory.json") if relative else None,
+                    "imported": {"kind": kind, "filename": info["filename"]},
+                    "params": parameters(info.get("params", {})), "status": "completed", "stage": None,
+                    "last_action": "import", "error": None, "results": {},
+                    "files": {"import_report": "imported/import.json"},
+                }
+                if relative:
+                    record["files"]["trajectory"] = relative
+                if info.get("model"):
+                    record["files"]["model"] = "imported/model.pt"
+                if info.get("source_manifest"):
+                    record["files"]["source_record"] = "imported/source-record.json"
+                parent.mkdir()
+                try:
+                    staged.rename(parent / "imported")
+                    self.save(record)
+                except OSError:
+                    rmtree(parent, ignore_errors=True)
+                    raise
+            return key
+        finally:
+            with self.lock:
+                self.active = None
+
+    def artifact_path(self, record_id, product):
+        """Resolve an existing product of one managed record, never a source path."""
+        manifest = self.manifest(record_id)
+        name = load_json(manifest).get("files", {}).get(product)
+        if not isinstance(name, str) or not name or "\\" in name or ":" in name:
+            raise ValueError("该记录没有可用产物。")
+        relative = PurePosixPath(name)
+        if relative.is_absolute() or ".." in relative.parts:
+            raise ValueError("产物路径不在实验记录中。")
+        path = manifest.parent.joinpath(*relative.parts)
+        if not path.is_file() or not path.resolve().is_relative_to(manifest.parent.resolve()):
+            raise ValueError("该记录的产物文件不存在。")
+        return path
 
     def manifest(self, record_id):
         """Locate a desk record using only IDs generated by the desk."""
@@ -507,18 +596,25 @@ class Desk:
     def start(self, request):
         """Start one experiment operation and return its persistent record ID."""
         action = request.get("action")
-        if action not in ("trial", "evaluate", "train", "pipeline"):
+        if action not in ("trial", "evaluate", "train", "pipeline", "rollout"):
             raise ValueError("未知操作。")
         with self.lock:
             if self.active or self.closing or self.live_active():
                 raise RuntimeError("实验台正忙，请等当前操作结束。")
             if request.get("record_id"):
                 record = load_json(self.manifest(request["record_id"]))
-                if action == "trial" or not record["trajectory"]:
-                    raise ValueError("该记录没有可用轨迹，请重新试采或选择已有轨迹。")
-                if not (self.runs / record["trajectory"]).is_file():
-                    raise ValueError("原始轨迹不存在。")
+                if action == "rollout":
+                    if record.get("scene") == "grasp":
+                        raise ValueError("闭环验证只支持推物场景。")
+                    self.artifact_path(record["id"], "model")
+                else:
+                    if action == "trial" or not record["trajectory"]:
+                        raise ValueError("该记录没有可用轨迹，请重新试采或选择已有轨迹。")
+                    if not (self.runs / record["trajectory"]).is_file():
+                        raise ValueError("原始轨迹不存在。")
             else:
+                if action == "rollout":
+                    raise ValueError("请选择已有模型的实验记录。")
                 params = parameters(request)
                 entry = None
                 if action != "trial":
@@ -550,6 +646,8 @@ class Desk:
         try:
             if action == "trial":
                 self.trial(record)
+            elif action == "rollout":
+                self.rollout(record)
             else:
                 if action in ("evaluate", "pipeline"):
                     self.step(record, "evaluate", "evaluation")
@@ -616,6 +714,30 @@ class Desk:
             record["files"]["trajectory"] = trajectory.relative_to(parent).as_posix()
             record["trajectory_metadata"] = metadata
         return output
+
+    def rollout(self, record):
+        """Run the repository's fixed-start push evaluation on a known checkpoint."""
+        checkpoint = self.artifact_path(record["id"], "model")
+        parent, attempt = self.attempt(record, "rollout")
+        output = attempt / "result"
+        log_path = attempt / "run.log"
+        record["files"]["rollout_log"] = log_path.relative_to(parent).as_posix()
+        self.save(record)
+        params = record["params"]
+        with log_path.open("xb") as log:
+            command = [*self.wsl, "env", "HF_HUB_OFFLINE=1", "HF_DATASETS_OFFLINE=1",
+                       "bash", self.run_script, "rollout",
+                       "--checkpoint", self.linux_path(checkpoint), "--output", self.linux_path(output),
+                       "--target-distance", str(params["target_distance"]),
+                       "--lateral-tolerance", str(params["lateral_tolerance"])]
+            result = subprocess.run(command, stdout=log, stderr=subprocess.STDOUT,
+                                    creationflags=subprocess.CREATE_NO_WINDOW)
+        report, trajectory = output / "rollout.json", output / "trajectory.npz"
+        if result.returncode or not report.is_file() or not trajectory.is_file():
+            raise RuntimeError("闭环验证未正常完成，请查看运行日志。")
+        record["files"].update(rollout=report.relative_to(parent).as_posix(),
+                               rollout_trajectory=trajectory.relative_to(parent).as_posix())
+        record["results"]["rollout"] = load_json(report)
 
     def step(self, record, stage, product):
         """Run the project's original CLI and read its durable result."""
@@ -735,9 +857,32 @@ class RequestHandler(BaseHTTPRequestHandler):
                 self.send_bytes((SCRIPTS / "experiment-desk-live.js").read_bytes(),
                                 "text/javascript; charset=utf-8")
             elif preview_route:
-                self.send_bytes((SCRIPTS / "experiment-desk-preview.html").read_bytes(),
-                                "text/html; charset=utf-8", embeddable=True,
-                                isolated_preview=isolated_preview)
+                options = parse_qs(query, keep_blank_values=True)
+                if "record" in options and options.get("viewer") == ["rerun"]:
+                    try:
+                        ensure_viewer()
+                    except (OSError, RuntimeError):
+                        self.send_json({"error": "英文 Rerun 查看器尚未准备好，请返回中文回看。"},
+                                       HTTPStatus.SERVICE_UNAVAILABLE)
+                        return
+                page = ("experiment-desk-replay.html" if "record" in options and options.get("viewer") != ["rerun"]
+                        else "experiment-desk-preview.html")
+                self.send_bytes((SCRIPTS / page).read_bytes(), "text/html; charset=utf-8",
+                                embeddable=True, isolated_preview=isolated_preview)
+            elif self.path == "/experiment-desk-replay.js":
+                self.send_bytes((SCRIPTS / "experiment-desk-replay.js").read_bytes(),
+                                "text/javascript; charset=utf-8")
+            elif signals := re.fullmatch(r"/live/replay-data/([0-9]{8}-[0-9]{6}-[a-f0-9]{8})\.json", self.path):
+                with desk.lock:
+                    data_path = desk.review.replay_signals(signals[1])
+                with data_path.open("rb") as stream:
+                    self.send_response(HTTPStatus.OK)
+                    self.send_header("Content-Type", "application/json; charset=utf-8")
+                    self.send_header("Content-Length", str(os.fstat(stream.fileno()).st_size))
+                    self.send_header("Cache-Control", "no-store")
+                    self.send_header("X-Content-Type-Options", "nosniff")
+                    self.end_headers()
+                    copyfileobj(stream, self.wfile)
             elif replay := re.fullmatch(r"/live/replay/([^/]+)\.rrd", self.path):
                 with desk.lock:
                     path = desk.review.replay_file(replay[1])

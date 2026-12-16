@@ -8,11 +8,8 @@ import threading
 import uuid
 from datetime import datetime
 
-from experiment_desk_live import ensure_viewer
-
-
 REVIEW_VALUES = {"pending", "keep", "exclude"}
-REPLAY_VERSION = 2
+REPLAY_VERSION = 3
 
 
 def record_tool(record):
@@ -70,6 +67,10 @@ class ReviewDesk:
             raise FileNotFoundError
         return self.desk.root / record_id / path
 
+    def replay_signals(self, record_id):
+        """Resolve only the fixed Chinese-player sidecar next to a registered RRD."""
+        return self.replay_file(record_id).with_name("replay-signals.json")
+
     def state(self):
         """Project review and export manifests into the browser workspace."""
         with self.desk.lock:
@@ -122,7 +123,7 @@ class ReviewDesk:
                 replay_url = None
                 if replay_state == "ready":
                     try:
-                        if self.replay_file(record_id).is_file():
+                        if self.replay_file(record_id).is_file() and self.replay_signals(record_id).is_file():
                             replay_url = f"/live/preview?record={record_id}"
                     except (OSError, ValueError):
                         pass
@@ -164,7 +165,8 @@ class ReviewDesk:
                 if request.get("session_id", record["live_session_id"]) != record["live_session_id"]:
                     raise ValueError("回合不属于所选采集会话。")
                 try:
-                    if self.replay_file(record["id"]).is_file():
+                    if (self.replay_file(record["id"]).is_file()
+                            and self.replay_signals(record["id"]).is_file()):
                         return record["id"]
                 except FileNotFoundError:
                     pass
@@ -257,11 +259,10 @@ class ReviewDesk:
 
     def build_replay(self, record, output):
         """Prepare one immutable RRD from the captured state and action arrays."""
-        ensure_viewer()
         path = self.desk.runs / record["trajectory"]
         self.call("review-view", output, "--dataset", self.desk.linux_path(path))
         replay = output / "replay.rrd"
-        if not replay.is_file():
+        if not replay.is_file() or not (output / "replay-signals.json").is_file():
             raise RuntimeError("回看文件未生成。")
         with self.desk.lock:
             manifest = self.desk.manifest(record["id"])

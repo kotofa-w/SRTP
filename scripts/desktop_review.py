@@ -1,24 +1,15 @@
 """Native review of recorded trajectories and local experiment exports."""
 
 from functools import partial
-import json
-from pathlib import Path
-import sys
 
-import numpy as np
-from PySide6.QtCore import QElapsedTimer, QPointF, Qt, QTimer
-from PySide6.QtGui import QColor, QPainter, QPen, QPolygonF
+from PySide6.QtCore import Qt, QTimer
 from PySide6.QtWidgets import (
     QAbstractItemView, QCheckBox, QComboBox, QFrame, QHBoxLayout, QHeaderView,
-    QLabel, QPushButton, QScrollArea, QSlider, QTableWidget, QToolButton, QVBoxLayout, QWidget,
+    QLabel, QPushButton, QScrollArea, QTableWidget, QToolButton, QVBoxLayout, QWidget,
 )
 
-
-from experiment_desk_review import record_tool, tool_label
-
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'extension'))
-from srtp_lekiwi.data import trajectory_tool
-from srtp_lekiwi.tools import resolve_tool
+from desktop_replay import EpisodeReplay, load_record_replay
+from experiment_desk_review import tool_label
 
 
 LABELS = {"pending": "待审核", "keep": "保留", "exclude": "排除"}
@@ -79,78 +70,17 @@ def _cell(widget):
     return cell
 
 
+def _capture_replay(desk, key):
+    data = load_record_replay(desk, desk.review.capture(key))
+    if len(data.episodes) != 1:
+        raise ValueError("单窗采集回看必须是一段完整回合。")
+    return data
+
+
 def _trajectory(desk, key):
-    record = desk.review.capture(key)
-    path = desk.runs / record["trajectory"]
-    sidecar = path.with_suffix(".json")
-    info = json.loads(sidecar.read_text(encoding="utf-8")) if sidecar.is_file() else {}
-    with np.load(path, allow_pickle=False) as data:
-        if trajectory_tool(info, data) != resolve_tool(record_tool(record)).to_dict():
-            raise ValueError("回看轨迹与实验记录的末端配置不一致。")
-        states, actions, times = (np.asarray(data[name], dtype=float)
-                                  for name in ("states", "actions", "timestamps"))
-        count = len(states)
-        if (not count or states.shape != (count, 15) or actions.shape != (count, 9)
-                or times.shape != (count,) or np.any(np.diff(times) < 0)
-                or not all(np.isfinite(a).all() for a in (states, actions, times))):
-            raise ValueError("回合帧数、时间戳或状态与动作数据无效。")
-        if "episode_index" in data:
-            episodes = data["episode_index"]
-            if episodes.shape != (count,) or np.unique(episodes).size != 1:
-                raise ValueError("请选择一个完整回合。")
-    return states, actions, times - times[0]
-
-
-class TopView(QWidget):
-    """Recorded XY positions, using equal scales and world Y pointing up."""
-
-    def __init__(self):
-        super().__init__()
-        self.setMinimumSize(280, 230)
-        self.paths = []
-
-    def load(self, states):
-        self.paths = []
-        if states is not None:
-            points = states[:, [6, 7, 9, 10]].reshape(-1, 2)
-            self.center = (points.max(0) + points.min(0)) / 2
-            self.span = np.ptp(points, axis=0) + .32
-            self.yaw = states[:, 8]
-            self.paths = [states[:, 6:8], states[:, 9:11]]
-            self.index = 0
-        self.update()
-
-    def paintEvent(self, event):
-        if not self.paths:
-            return
-        painter = QPainter(self)
-        painter.setRenderHint(QPainter.RenderHint.Antialiasing)
-        scale = min(self.width() / self.span[0], (self.height() - 24) / self.span[1])
-        for i, (path, color, name) in enumerate(zip(
-                self.paths, ('#3ca0ff', '#f55a46'), ('底盘中心', '方块中心'))):
-            painter.setPen(QColor(color))
-            painter.drawText(12 + i * 108, 18, '●  ' + name)
-            # Rerun shows the whole path with the current position superimposed.
-            samples = path[::max(1, len(path) // 500)]
-            xy = (np.vstack((samples, path[-1], path[self.index])) - self.center) * [scale, -scale]
-            xy += [self.width() / 2, self.height() / 2 + 12]
-            trail = QColor(color)
-            trail.setAlpha(100)
-            painter.setPen(QPen(trail, 2))
-            painter.drawPolyline(QPolygonF([QPointF(x, y) for x, y in xy[:-1]]))
-            painter.setPen(QPen(QColor(color), 2))
-            painter.setBrush(QColor(color))
-            painter.save()
-            painter.translate(*xy[-1])
-            radius = max(4., (.025 if i == 0 else .02) * scale)
-            painter.drawEllipse(QPointF(), radius, radius)
-            if i == 0:
-                painter.rotate(-float(np.degrees(self.yaw[self.index])))
-                tip = .12 * scale
-                painter.drawLine(QPointF(), QPointF(tip, 0))
-                painter.drawPolygon(QPolygonF([QPointF(tip, 0), QPointF(tip - 8, 4), QPointF(tip - 8, -4)]))
-            painter.restore()
-        painter.end()
+    """Compatibility helper used by existing offline review checks."""
+    episode = _capture_replay(desk, key).episodes[0]
+    return episode.states, episode.actions, episode.elapsed
 
 
 class ReviewPage(QWidget):
@@ -159,7 +89,8 @@ class ReviewPage(QWidget):
         self.desk, self.submit = desk, submit
         self.sessions, self.records, self.checks = {}, [], {}
         self.busy = False
-        self.track = self.replay_id = self.requested = None
+        self.replay_id = self.requested = None
+        self.replay_request = 0
         self.history_state = None
         self.open_files = set()
         layout = QVBoxLayout(self)
@@ -247,24 +178,16 @@ class ReviewPage(QWidget):
         head = _row(layout)
         self.preview_title = _label(head, "", "", 1)
         self.preview_title.setStyleSheet("font-weight:600")
+        _button(head, "重新读取", self.reload_track, "compact")
         _button(head, "关闭回看", self.reset_track, "compact")
-        bottom = _row(layout)
-        self.map = TopView()
-        bottom.addWidget(self.map, 1)
-        self.signals = _label(bottom, "", "", 1)
-        self.signals.setWordWrap(True)
-        self.signals.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
-        timeline = _row(layout)
-        self.play = _button(timeline, "播放", self.toggle, "compact")
-        self.slider = QSlider(Qt.Orientation.Horizontal)
-        timeline.addWidget(self.slider, 1)
-        self.position = _label(timeline, "", "muted")
-        self.timer = QTimer(self)
-        self.timer.setInterval(30)
-        self.clock = QElapsedTimer()
-        self.timer.timeout.connect(self.tick)
-        self.slider.sliderPressed.connect(self.stop)
-        self.slider.valueChanged.connect(self.frame)
+        self.replay = EpisodeReplay(self.preview)
+        layout.addWidget(self.replay)
+        self.map, self.signals, self.position = self.replay.map, self.replay.signals, self.replay.position
+
+    @property
+    def track(self):
+        ep = self.replay.episode
+        return (ep.states, ep.actions, ep.elapsed) if ep is not None else None
 
     def focus_capture(self, session_id, record_id=None):
         self.requested = session_id, record_id
@@ -568,71 +491,41 @@ class ReviewPage(QWidget):
         expand(toggle.isChecked())
 
     def reset_track(self):
-        self.stop()
-        self.track = self.replay_id = None
-        self.map.load(None)
+        self.replay_request += 1
+        self.replay_id = None
+        self.replay.clear()
         self.preview.hide()
 
-    def load(self, key):
-        def loaded(track):
-            if key not in self.checks:
+    def reload_track(self):
+        if self.replay_id is not None:
+            self.load(self.replay_id, force=True)
+
+    def load(self, key, _checked=False, *, force=False):
+        if self.replay_id == key and not force and self.track is not None:
+            self.scroll.ensureWidgetVisible(self.preview, 0, 12)
+            return
+        self.replay_request += 1
+        request = self.replay_request
+
+        def loaded(data):
+            if self.replay_request != request or key not in self.checks:
                 return
-            self.stop()
             self.replay_id = key
             record = next(r for r in self.records if r["id"] == key)
             self.preview_title.setText(f"回看 · {tool_label(record)} · {record['label']} · {LABELS[record['review']]}")
-            self.replay_plate = resolve_tool(record_tool(record)).name == "plate"
-            self.track = track
-            self.map.load(track[0])
-            self.slider.setRange(0, len(track[2]) - 1)
-            self.slider.setValue(0)
-            self.play.setEnabled(len(track[2]) > 1)
-            self.frame(0)
+            self.replay.load(data)
             self.preview.show()
             QTimer.singleShot(0, self, lambda: self.scroll.ensureWidgetVisible(self.preview, 0, 12))
 
-        self.submit(lambda: _trajectory(self.desk, key), loaded)
+        self.submit(lambda: _capture_replay(self.desk, key), loaded)
 
     def frame(self, index):
-        if self.track is None:
-            return
-        states, actions, times = self.track
-        self.map.index = index
-        self.map.update()
-        state, action = states[index], actions[index]
-        delta = (state[9:12] - states[0, 9:12]) * 1000
-        self.position.setText(f"{index + 1} / {len(times)} 帧    {times[index]:.2f} / {times[-1]:.2f} s")
-        joints = state[:5] if self.replay_plate else state[:6]
-        label = "关节（°，刚性推板）" if self.replay_plate else "关节与夹爪（°）"
-        self.signals.setText(
-            f"方块位移（mm）   X {delta[0]:+.1f}     Y {delta[1]:+.1f}     Z {delta[2]:+.1f}\n"
-            f"底盘位置（m）   X {state[6]:.3f}     Y {state[7]:.3f}     航向 {np.degrees(state[8]):.1f}°\n"
-            f"底盘指令   X {action[6]:+.3f} m/s     Y {action[7]:+.3f} m/s     转向 {action[8]:+.1f} °/s\n"
-            f"{label}   " + "    ".join(f"{x:.1f}" for x in joints))
+        self.replay.seek(index)
 
     def stop(self):
-        self.timer.stop()
-        self.play.setText("播放")
+        self.replay.stop()
 
     def hideEvent(self, event):
-        self.stop()
+        self.replay.stop()
         self.poll.stop()
         super().hideEvent(event)
-
-    def toggle(self):
-        if self.timer.isActive():
-            self.stop()
-            return
-        if self.slider.value() == self.slider.maximum():
-            self.slider.setValue(0)
-        self.origin = self.track[2][self.slider.value()]
-        self.clock.start()
-        self.timer.start()
-        self.play.setText("暂停")
-
-    def tick(self):
-        elapsed = self.origin + self.clock.elapsed() / 1000
-        index = int(np.searchsorted(self.track[2], elapsed, side="right")) - 1
-        self.slider.setValue(index)
-        if index == self.slider.maximum():
-            self.stop()

@@ -294,7 +294,7 @@ class ReviewPage(QWidget):
             choice.activated.connect(partial(self.mark, record, choice))
             self.table.setCellWidget(i, 3, _cell(choice))
             replay = QPushButton("回看")
-            replay.clicked.connect(partial(self.load, key))
+            replay.clicked.connect(partial(self._open_replay, key))
             self.table.setCellWidget(i, 4, _cell(replay))
             self.table.setRowHeight(i, 67)
             if key in expanded:
@@ -432,11 +432,12 @@ class ReviewPage(QWidget):
             actions.addStretch()
             key = item["record_id"]
             if item["dataset_ready"] and not item["trained"] and state != "running":
-                text = "重试评价与训练" if state in ("failed", "interrupted") else "评价并训练"
-                train = _button(actions, text, partial(self.train, key), "compact")
+                text = "去训练页重试" if state in ("failed", "interrupted") else "前往训练"
+                train = _button(actions, text, lambda checked=False, k=key: self.window().show_experiment(k), "compact")
                 train.setEnabled(not self.busy)
                 train.setStyleSheet("QPushButton:enabled{color:#b9185e; font-weight:600}")
-            detail = _button(actions, "查看实验记录", lambda checked=False, k=key: self.window().show_experiment(k), "compact")
+            detail = _button(actions, "查看实验记录",
+                             lambda checked=False, k=key: self.window().show_saved_record(k), "compact")
             detail.setToolTip(key)
             self.build_files(box, actions, item)
             if item.get("error"):
@@ -489,6 +490,12 @@ class ReviewPage(QWidget):
         toggle.setCheckable(True)
         toggle.setChecked(key in self.open_files)
         expand(toggle.isChecked())
+
+    def _open_replay(self, key, _checked=False):
+        if hasattr(self.window(), "show_replay"):
+            self.window().show_replay(key)
+        else:
+            self.load(key)
 
     def reset_track(self):
         self.replay_request += 1

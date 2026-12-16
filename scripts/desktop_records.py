@@ -244,6 +244,10 @@ QTreeWidget#libraryRows, QFrame#libraryEmpty { background:#fff; border:1px solid
   padding:3px 0; outline:0; }
 QTreeWidget#libraryLinks { background:transparent; border:none; outline:0; }
 QFrame#libraryDetails { background:white; border:1px solid #dfe2e6; border-radius:10px; }
+QLabel#recordImportNotice { color:#183c57; background:#e6f2fc; border:1px solid #b9daf7;
+  border-radius:6px; padding:7px 10px; font-size:13px; }
+QLabel#recordImportError { color:#a82d29; background:#fff1ef; border:1px solid #e2aea8;
+  border-radius:6px; padding:7px 10px; font-size:13px; }
 """
 
 
@@ -343,7 +347,8 @@ def _flat_list(name):
 
 class RecordLibrary(QDialog):
     """Choose an existing record explicitly; browsing never changes jobs or files."""
-    def __init__(self, parent, records, *, current=None, recent=(), status_text):
+    def __init__(self, parent, records, *, current=None, recent=(), status_text,
+                 importer=None, import_options=()):
         super().__init__(parent)
         self.setObjectName("recordLibrary")
         self.setWindowTitle("实验记录库")
@@ -352,6 +357,8 @@ class RecordLibrary(QDialog):
         self.setMinimumSize(630, 460)
         self.resize(min(1130, max(630, space.width() - 40)), min(735, max(460, space.height() - 52)))
         self.catalog = RecordCatalog(records, status_text)
+        self.status_text = status_text
+        self.import_running = False
         self.current = current if current in self.catalog.by_id else None
         self.recent = tuple(dict.fromkeys(key for key in recent if key in self.catalog.by_id))
         self.current_group = ("recent" if self.current or self.recent else "experiment"
@@ -437,6 +444,26 @@ class RecordLibrary(QDialog):
             self.filter_actions[key] = actions
         self.filter_button.setMenu(self.filter_menu)
         toolbar.addWidget(self.filter_button)
+        self.import_button = _quiet_button("导入…")
+        self.import_button.setObjectName("recordLibraryImport")
+        self.import_button.setAccessibleName("导入实验记录、数据集或模型")
+        self.import_button.setToolTip("从本机导入已有资料；不会覆盖原文件或自动运行实验。")
+        self.import_menu = QMenu(self.import_button)
+        self.import_menu.setObjectName("recordLibraryImportMenu")
+        if importer:
+            for kind, label in import_options:
+                action = self.import_menu.addAction(label)
+                action.setData(kind)
+                action.triggered.connect(lambda checked=False, selected=kind: (
+                    importer(self, selected) if not self.import_running else None))
+        self.import_button.setMenu(self.import_menu)
+        toolbar.addWidget(self.import_button)
+        self.import_button.setVisible(bool(importer and import_options))
+        self.import_note = _plain_label(name="recordImportNotice")
+        self.import_note.setWordWrap(True)
+        self.import_note.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Preferred)
+        self.import_note.hide()
+        content.addWidget(self.import_note)
 
         bar = QHBoxLayout()
         bar.setSpacing(8)
@@ -526,7 +553,8 @@ class RecordLibrary(QDialog):
         buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Open | QDialogButtonBox.StandardButton.Cancel)
         self.choose_button = buttons.button(QDialogButtonBox.StandardButton.Open)
         self.choose_button.setObjectName("primary")
-        buttons.button(QDialogButtonBox.StandardButton.Cancel).setText("取消")
+        self.cancel_button = buttons.button(QDialogButtonBox.StandardButton.Cancel)
+        self.cancel_button.setText("取消")
         for button in buttons.buttons():
             button.setDefault(False)
             button.setAutoDefault(False)
@@ -539,6 +567,48 @@ class RecordLibrary(QDialog):
         self.search.installEventFilter(self)
         self.render()
         self.search.setFocus()
+
+    def import_message(self, message, *, error=False):
+        self.import_note.setObjectName("recordImportError" if error else "recordImportNotice")
+        self.import_note.style().unpolish(self.import_note)
+        self.import_note.style().polish(self.import_note)
+        self.import_note.setToolTip(message)
+        self.import_note.setText(message if len(message) <= 240 else message[:237] + "…")
+        self.import_note.setVisible(bool(message))
+
+    def set_import_running(self, running):
+        self.import_running = running
+        self.import_button.setEnabled(not running)
+        self.cancel_button.setEnabled(not running)
+        self._preview(self.tree.currentItem())
+
+    def reject(self):
+        # Import has committed user-picked input to an ongoing worker; don't destroy its callback target.
+        if not self.import_running:
+            super().reject()
+
+    def reveal_import(self, records, key):
+        self.catalog = RecordCatalog(records, self.status_text)
+        entry = self.catalog.by_id.get(key)
+        if entry is None:
+            self.render()
+            return False
+        self.search.clear()
+        self.current_group = entry.group
+        self.session = entry.subgroup if entry.group == "capture" else None
+        self.nav_buttons[self.current_group].setChecked(True)
+        self.preview_key = key
+        self._clear_filters()
+        if not self.tree.currentItem():
+            # Imported manifests can be old or mixed with a long session. The new row must remain visible.
+            relevant = self.catalog.matches(group=self.current_group, session=self.session)
+            self.preview_key = key
+            self.limit = max(PAGE, next(i for i, item in enumerate(relevant, 1) if item.key == key))
+            self.render()
+        selected = self.tree.currentItem()
+        if selected:
+            self.tree.scrollToItem(selected)
+        return bool(selected and self.preview_key == key)
 
     def _set_filter(self, field, value):
         self.filters[field] = value
@@ -697,7 +767,7 @@ class RecordLibrary(QDialog):
         target = node.data(0, ROLE) if node else None
         has_session = bool(node and node.data(0, SESSION_ROLE))
         self.choose_button.setText("查看回合" if has_session else "打开记录")
-        self.choose_button.setEnabled(bool(target or has_session))
+        self.choose_button.setEnabled(not self.import_running and bool(target or has_session))
         self.preview_key = target[0] if target else None
         self.details.clear()
         entry = self.catalog.by_id.get(self.preview_key)
@@ -770,7 +840,7 @@ class RecordLibrary(QDialog):
             self._enter_session(node) or self._accept_target(node)
 
     def _accept_target(self, node):
-        if node and (target := node.data(0, ROLE)):
+        if not self.import_running and node and (target := node.data(0, ROLE)):
             self.selection = tuple(target)
             self.accept()
             return True

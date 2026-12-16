@@ -8,7 +8,7 @@ import numpy as np
 from PySide6.QtCore import QElapsedTimer, QPointF, QRectF, Qt, QTimer, Signal
 from PySide6.QtGui import QColor, QKeySequence, QPainter, QPen, QPolygonF, QShortcut
 from PySide6.QtWidgets import (
-    QCheckBox, QComboBox, QHBoxLayout, QLabel, QPushButton, QSlider, QSplitter,
+    QBoxLayout, QCheckBox, QComboBox, QHBoxLayout, QLabel, QPushButton, QSlider, QSplitter,
     QStackedWidget, QToolTip, QVBoxLayout, QWidget,
 )
 
@@ -44,7 +44,7 @@ def load_replay(path, expected_tool=None, *, recorded=True):
     if sidecar.is_symlink() or (sidecar.exists() and not sidecar.is_file()):
         raise ValueError("轨迹来源文件无效。")
     info = json.loads(sidecar.read_text(encoding="utf-8")) if sidecar.is_file() else {}
-    with np.load(path, allow_pickle=False) as data:
+    with path.open('rb') as stream, np.load(stream, allow_pickle=False) as data:
         tool = trajectory_tool(info, data)
         if expected_tool is not None and tool != resolve_tool(expected_tool).to_dict():
             raise ValueError("回看轨迹和记录的末端不一致。")
@@ -459,10 +459,11 @@ def _combo(layout, entries, label):
 
 class EpisodeReplay(QWidget):
     """Shared replay with independent view controls and the same sample cursor throughout."""
-    def __init__(self, parent=None):
+    def __init__(self, parent=None, *, adaptive=False):
         super().__init__(parent)
         from PySide6.QtWidgets import QDoubleSpinBox, QGridLayout
 
+        self.adaptive = adaptive
         self.data = self.episode = None
         self.index = self.origin = 0
         self.view3d = self.container3d = None
@@ -495,7 +496,7 @@ class EpisodeReplay(QWidget):
         chooser.addWidget(self.skip)
         self.skip.toggled.connect(self._play_clock_changed)
 
-        splitter = QSplitter(Qt.Orientation.Horizontal)
+        splitter = self.splitter = QSplitter(Qt.Orientation.Horizontal)
         self.box.addWidget(splitter, 1)
         side = QWidget()
         left = QVBoxLayout(side)
@@ -531,6 +532,8 @@ class EpisodeReplay(QWidget):
         map_layout = QVBoxLayout(top)
         map_layout.setContentsMargins(0, 0, 0, 0)
         self.map = ReplayMap()
+        if adaptive:
+            self.map.setMinimumSize(220, 165)
         map_layout.addWidget(self.map, 1)
         map_buttons = QHBoxLayout()
         map_layout.addLayout(map_buttons)
@@ -559,6 +562,8 @@ class EpisodeReplay(QWidget):
         self.key_box = QGridLayout()
         curves.addLayout(self.key_box)
         self.plot = ReplayPlot()
+        if adaptive:
+            self.plot.setMinimumSize(330, 166)
         self.plot.seek.connect(self.seek)
         curves.addWidget(self.plot, 1)
         splitter.addWidget(right)
@@ -570,8 +575,15 @@ class EpisodeReplay(QWidget):
         self.signals.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
         self.box.addWidget(self.signals)
 
+        self.timeline_layout = QBoxLayout(QBoxLayout.Direction.LeftToRight)
+        if self.adaptive:
+            self.box.insertLayout(2, self.timeline_layout)
+        else:
+            self.box.addLayout(self.timeline_layout)
         timeline = QHBoxLayout()
-        self.box.addLayout(timeline)
+        scrub = QHBoxLayout()
+        self.timeline_layout.addLayout(timeline)
+        self.timeline_layout.addLayout(scrub, 1)
         self.home_button = _button(timeline, "首帧", lambda: self.seek(0))
         self.prev_button = _button(timeline, "上一帧", lambda: self.step(-1), "Ctrl+←")
         self.play = _button(timeline, "播放", self.toggle, "Ctrl+空格")
@@ -581,18 +593,28 @@ class EpisodeReplay(QWidget):
         self.slider.setAccessibleName("回放位置")
         self.slider.sliderPressed.connect(self.stop)
         self.slider.valueChanged.connect(self._slider_changed)
-        timeline.addWidget(self.slider, 1)
+        scrub.addWidget(self.slider, 1)
         self.position = QLabel()
         self.position.setObjectName("muted")
-        timeline.addWidget(self.position)
+        scrub.addWidget(self.position)
         self.jump = QDoubleSpinBox()
         self.jump.setAccessibleName("跳转至时间或帧")
         self.jump.setKeyboardTracking(False)
         self.jump.editingFinished.connect(self._jump)
-        timeline.addWidget(self.jump)
+        scrub.addWidget(self.jump)
 
         loops = QHBoxLayout()
-        self.box.addLayout(loops)
+        if adaptive:
+            loop_options = QWidget()
+            loop_options.setLayout(loops)
+            loops.setContentsMargins(0, 0, 0, 0)
+            loop_options.hide()
+            toggle = _button(self.box, "循环与区间", lambda opened: loop_options.setVisible(opened))
+            toggle.setCheckable(True)
+            toggle.setObjectName("compact")
+            self.box.addWidget(loop_options)
+        else:
+            self.box.addLayout(loops)
         loops.addWidget(QLabel("循环"))
         self.loop = _combo(loops, (("关闭", "off"), ("全回合", "all"), ("选定片段", "range")), "循环方式")
         self.loop.currentIndexChanged.connect(self._play_clock_changed)
@@ -939,6 +961,16 @@ class EpisodeReplay(QWidget):
     def stop(self):
         self.timer.stop()
         self.play.setText("播放")
+
+    def resizeEvent(self, event):
+        super().resizeEvent(event)
+        if self.adaptive and hasattr(self, "timeline_layout"):
+            tight = event.size().width() < 725
+            self.timeline_layout.setDirection(QBoxLayout.Direction.TopToBottom if tight
+                                              else QBoxLayout.Direction.LeftToRight)
+            stack = event.size().width() < 645
+            if stack != (self.splitter.orientation() == Qt.Orientation.Vertical):
+                self.splitter.setOrientation(Qt.Orientation.Vertical if stack else Qt.Orientation.Horizontal)
 
     def showEvent(self, event):
         super().showEvent(event)

@@ -498,9 +498,13 @@ class CapturePage(QWidget):
             return
 
         def navigate():
-            page = self.window().pages.widget(1)
-            page.focus_capture(self.saved_session, record_id if name == 'replay' else None)
-            self.window().select(1)
+            window = self.window()
+            if name == 'replay' and hasattr(window, 'show_replay'):
+                window.show_replay(record_id)
+            else:
+                page = window.pages.widget(1)
+                page.focus_capture(self.saved_session, record_id if name == 'replay' else None)
+                window.select(1)
         if self.desk.live:
             self.action('close', after=navigate)
         else:

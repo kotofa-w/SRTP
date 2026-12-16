@@ -14,6 +14,8 @@ work/desktop/.venv/Scripts/python.exe -B scripts/desktop_desk.py
 
 [原生窗口](../scripts/desktop_desk.py) 复用 Desk 的会话、审核、评价和训练逻辑。通过 [NativeWorker](../scripts/desktop_worker.py) 让 WSL 持有仿真，Windows 处理输入及 MuJoCo 绘制。原生姿态流目标为 60 Hz，数据采样仍为 30 Hz。审核按记录状态回放 XY 轨迹、方块位移和关节读数。输入端写入 metadata.input，示范质量仍需人工确认。[操作顺序](../HANDOVER.md#从这里接手)
 
+新增原生页面、弹窗和控件前，先核对[原生工作台界面规则](../AGENTS.md#原生工作台界面)，复用主界面的 Qt 方案。
+
 ### 网页版 V28
 
 先退出原生端，再双击 [启动SRTP网页版.cmd](../scripts/启动SRTP网页版.cmd)。它使用现有 Windows Python 3 和 WSL Ubuntu-24.04，打开仅本机可访问的 `http://127.0.0.1:48766`。同一实例运行时再次双击会打开它的页面。

@@ -17,6 +17,7 @@ from PySide6.QtWidgets import (QApplication, QBoxLayout, QDialog, QFileDialog, Q
 from desktop_capture import CapturePage
 from desktop_review import ReviewPage
 from desktop_experiment import TrainingPage
+from desktop_playback import PlaybackPage
 from desktop_navigation import Navigation, line_icon
 from desktop_worker import NativeWorker
 
@@ -75,6 +76,7 @@ ICONS = (
     'M6 3h12q3 0 3 3v12q0 3-3 3H6q-3 0-3-3V6q0-3 3-3ZM7 12l3 3 7-7',
     'M3 3v18h18M8 16v-5m5 5V5m5 11V8',
     'M12 2v10M6 5a9 9 0 1 0 12 0',
+    'M5 5l3 3-3 3M8 8a7 7 0 1 1-2 6m5-5 5 3-5 3z',
 )
 
 
@@ -133,12 +135,16 @@ class Window(QMainWindow):
         self.pages = QStackedWidget()
         self.body.addWidget(self.pages, 1)
         self.capture = CapturePage(desk, self.submit, self.notify)
+        self.training = TrainingPage(desk, self.submit)
+        self.experiment_context = self.training.context
+        self.playback = PlaybackPage(desk, self.submit, self.experiment_context,
+                                     library_factory=self.training._record_library)
         self.nav = []
-        for i, (label, page) in enumerate([
-                ('采集', self.capture), ('审核与导出', ReviewPage(desk, self.submit)),
-                ('实验与结果', TrainingPage(desk, self.submit))]):
+        for i, (label, page, symbol) in enumerate([
+                ('采集', self.capture, 1), ('审核与导出', ReviewPage(desk, self.submit), 2),
+                ('训练', self.training, 3), ('回看', self.playback, 5)]):
             self.pages.addWidget(page)
-            button = Navigation(icon(i+1), '  ' + label)
+            button = Navigation(icon(symbol), '  ' + label)
             button.setObjectName('nav')
             button.setAccessibleName(label)
             button.setIconSize(QSize(21, 21))
@@ -210,7 +216,15 @@ class Window(QMainWindow):
     def show_experiment(self, record_id):
         self.select(2, record_id=record_id)
 
-    def select(self, index, *, record_id=None, remember=True):
+    def show_saved_record(self, record_id):
+        self.select(3, record_id=record_id)
+
+    def show_replay(self, record_id, *, rollout=False):
+        self.select(3, record_id=record_id, replay_file="rollout" if rollout else "recorded")
+
+    def select(self, index, *, record_id=None, replay_file=None, remember=True):
+        if not 0 <= index < self.pages.count():
+            return False
         current = self.pages.currentIndex()
         if self.busy or (current == 0 and index != 0 and self.desk.live_capture):
             self.notify('请先结束并保存当前回合。' if self.desk.live_capture else '正在处理，请稍候。')
@@ -227,11 +241,26 @@ class Window(QMainWindow):
         self.notify('')
         self.pages.setCurrentIndex(index)
         page = self.pages.currentWidget()
-        if record_id is not None:
-            page.select_record(record_id)
+        if page in (self.training, self.playback):
+            if record_id is not None and page is self.playback and replay_file is not None:
+                page.request(record_id, rollout=replay_file == "rollout")
+            elif record_id is not None:
+                self.experiment_context.select_record(record_id)
+            self.experiment_context.set_active(True)
         else:
+            self.experiment_context.set_active(False)
             page.refresh()
         return True
+
+    def open_record_product(self, record_id, product):
+        """Open the explicit existing library detail, through the original artifact validation."""
+        record = self.experiment_context.records.get(record_id) or {}
+        url = f"/api/artifact/{record_id}/{product}"
+        item = next((item for item in record.get("artifacts", []) if item.get("url") == url), None)
+        if item is None:
+            self.notify("该记录的产物已不可用，请刷新后重试。", error=True)
+        elif not self.open_artifact(record_id, item):
+            self.notify("正在读取其他资料，请稍后再打开产物。")
 
     def open_artifact(self, record_id, artifact):
         def load():
@@ -277,7 +306,7 @@ class Window(QMainWindow):
                     with path.open('rb') as source, Path(destination).open('xb') as output:
                         copyfileobj(source, output)
                 self.submit(copy, lambda _: self.notify('已保存到 ' + destination))
-        self.submit(load, display)
+        return self.submit(load, display)
 
     def submit(self, work, done, quiet=False):
         if self.busy:
@@ -321,6 +350,9 @@ class Window(QMainWindow):
                 self.close()
             self.submit(lambda: self.desk.live_action(dict(action='close')), closed)
         else:
+            self.experiment_context.set_active(False)
+            self.playback.replay.stop()
+            self.status_timer.stop()
             self.capture.tick.stop()
             self.capture.commands.shutdown(wait=False, cancel_futures=True)
             self.pool.shutdown(wait=False)

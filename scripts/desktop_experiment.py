@@ -4,12 +4,13 @@ from functools import partial
 from importlib import import_module
 from pathlib import Path
 
-from PySide6.QtCore import Qt, QSettings, QSignalBlocker, QTimer
-from PySide6.QtWidgets import (QComboBox, QDialog, QFileDialog, QFrame, QGridLayout, QHBoxLayout,
-                               QLabel, QLineEdit, QMenu, QPushButton, QScrollArea, QSizePolicy,
+from PySide6.QtCore import Qt, QSettings, QSignalBlocker
+from PySide6.QtWidgets import (QBoxLayout, QComboBox, QFileDialog, QFrame, QGridLayout, QHBoxLayout,
+                               QLabel, QLineEdit, QPushButton, QScrollArea, QSizePolicy,
                                QTreeWidget, QTreeWidgetItem, QVBoxLayout, QWidget)
 
-from desktop_records import RECENT_LIMIT, RecordLibrary, has_record_product
+from desktop_records import RecordLibrary, has_record_product
+from desktop_experiment_state import RecordContext, replay_products, training_actions
 from experiment_desk_review import tool_label
 
 backend = import_module("experiment-desk")
@@ -81,11 +82,14 @@ def _next(record):
         if record.get("stage") in ("export", "train"):
             return "train", "可重试导出或训练，已完成的步骤会复用。"
     results = record.get("results", {})
+    if (record.get("review_export") and "dataset" in results
+            and "evaluation" not in results and "training" not in results):
+        return "pipeline", "可先评价再训练；已导出的选集会复用。"
     if "evaluation" not in results:
         return "evaluate", "下一步可评价这条轨迹。"
     if "training" not in results:
         return "train", "下一步可继续 GPU 训练。" if "dataset" in results else "下一步可导出数据集并训练。"
-    return None, "报告和模型已可在右侧打开或下载。"
+    return None, "可在「回看」查看已保存的轨迹、报告与模型。"
 
 
 def _time(value):
@@ -252,77 +256,77 @@ class TrainingPage(QWidget):
     def __init__(self, desk, submit):
         super().__init__()
         self.desk, self.submit = desk, submit
-        self.records = {}
-        self.trajectories = {}
-        self.state = None
         self.settings = QSettings("SRTP", "ExperimentDesk")
-        self.requested = self.settings.value("experiment/record", "")
-        self.remember_request = False
-        recent = self.settings.value("experiment/recent-records", [])
-        if isinstance(recent, str):
-            recent = [recent]
-        self.recent = [key for key in recent or () if isinstance(key, str)][:RECENT_LIMIT]
-        self.selected = None
+        self.context = RecordContext(desk, submit, settings=self.settings, parent=self)
+        self.previous_record = None
         self.started = None
-        self.poll = QTimer(self, interval=2000)
-        self.poll.timeout.connect(lambda: self.submit(self.desk.state, self.render, quiet=True))
+        self.draft = None
         layout = _stack(self)
-        layout.addWidget(_label("实验与结果", "pageTitle"))
+        layout.addWidget(_label("训练", "pageTitle"))
+        layout.addWidget(_label("选择轨迹评价与训练，或用已有模型试跑。点击明确的运行按钮才会启动作业。", "muted", True))
         self.scroll = QScrollArea()
         self.scroll.setWidgetResizable(True)
         self.scroll.setFrameShape(QFrame.Shape.NoFrame)
         layout.addWidget(self.scroll)
         content = QWidget()
         self.scroll.setWidget(content)
-        row = QHBoxLayout(content)
-        row.setContentsMargins(0, 0, 0, 0)
-        row.setSpacing(20)
-        left = _panel(row, 42)
-        left.parentWidget().setMinimumWidth(306)
-        left.parentWidget().setMaximumWidth(390)
+        self.row = QVBoxLayout(content)
+        self.row.setContentsMargins(0, 0, 0, 0)
+        self.row.setSpacing(14)
+        left = _panel(self.row, 1)
+        self.controls_card = left.parentWidget()
+        self.controls_card.setMaximumWidth(910)
         self._controls(left)
-        self.right = _panel(row, 58)
+        self.results_card = QWidget()
+        left.addWidget(self.results_card)
+        self.right = _stack(self.results_card)
         heading = QHBoxLayout()
         self.right.addLayout(heading)
-        heading.addWidget(_label("状态与结果", "heading"))
+        heading.addWidget(_label("当前状态", "muted"))
         self.status = _label("尚未选择", "status")
         heading.addWidget(self.status)
         heading.addStretch()
         self.model_tools = QWidget()
         model = _stack(self.model_tools)
-        model.addWidget(_label("模型试跑", "heading"))
-        actions = QHBoxLayout()
-        model.addLayout(actions)
-        actions.addWidget(self.actions["rollout"])
-        actions.addWidget(self.model_replay)
+        model.addWidget(self.model_replay)
         self.model_note = _label("", "muted", True)
         model.addWidget(self.model_note)
         self.right.addWidget(self.model_tools)
         self.model_tools.hide()
         self.detail = QWidget()
         self.right.addWidget(self.detail)
-        self.right.addWidget(_label("离线平面评价与训练误差用于检查数据和学习链路，不能证明策略闭环成功。"
-                                    "脚本轨迹会保留脚本来源标注。", "muted", True))
-        self._show_record(None)
+        self.row.addStretch()
+        self.context.changed.connect(self._context_changed)
+        self._context_changed()
+
+    @property
+    def records(self):
+        return self.context.records
+
+    @property
+    def trajectories(self):
+        return self.context.trajectories
+
+    @property
+    def state(self):
+        return self.context.state
+
+    @property
+    def selected(self):
+        return self.context.selected
+
+    @property
+    def recent(self):
+        return list(self.context.recent)
 
     def _controls(self, left):
         heading = QHBoxLayout()
-        heading.addWidget(_label("运行实验", "heading"), 1)
-        self.new_button = QPushButton("新建")
+        heading.addWidget(_label("准备训练或试跑", "heading"), 1)
+        self.new_button = QPushButton("新建实验")
         self.new_button.setObjectName("compact")
         self.new_button.setAccessibleName("新建实验")
         self.new_button.clicked.connect(self._new)
         heading.addWidget(self.new_button)
-        self.import_button = QPushButton("导入…")
-        self.import_button.setObjectName("compact")
-        self.import_button.setAccessibleName("导入实验记录、数据集或模型")
-        self.import_button.setToolTip("从本机导入并校验文件。不会覆盖原文件或自动运行实验。")
-        self.import_menu = QMenu(self.import_button)
-        for kind, (title, _) in IMPORTS.items():
-            entry = self.import_menu.addAction(title)
-            entry.triggered.connect(partial(self._choose_import, kind))
-        self.import_button.setMenu(self.import_menu)
-        heading.addWidget(self.import_button)
         left.addLayout(heading)
         left.addWidget(_label("实验记录"))
         self.record_current = _label("", "muted", True)
@@ -338,7 +342,7 @@ class TrainingPage(QWidget):
         left.addWidget(self.record_note)
         self.trajectory_input = QWidget()
         left.addWidget(self.trajectory_input)
-        self.trajectory = _combo(_stack(self.trajectory_input), "输入轨迹或选集")
+        self.trajectory = _combo(_stack(self.trajectory_input), "选择训练轨迹")
         self.trajectory_info = _label("", "muted", True)
         left.addWidget(self.trajectory_info)
         self.advanced, body = _disclosure(left, "高级操作")
@@ -355,21 +359,27 @@ class TrainingPage(QWidget):
             grid.addWidget(_label(title), i // 2 * 2, i % 2)
             grid.addWidget(field, i // 2 * 2 + 1, i % 2)
         self.next_step = _label("", "muted", True)
-        left.addWidget(self.next_step)
-        secondary = QHBoxLayout()
+        left.insertWidget(left.indexOf(self.advanced), self.next_step)
+        self.primary_actions = QVBoxLayout()
+        left.insertLayout(left.indexOf(self.advanced), self.primary_actions)
+        self.secondary_actions = QVBoxLayout()
+        body.addLayout(self.secondary_actions)
         self.actions = {}
-        for action, title, parent in [
-            ("trial", "在独立窗口试录", body),
-            ("pipeline", "评价 → 导出 → GPU 训练", left),
-            ("evaluate", "只评价", secondary), ("train", "导出并 GPU 训练", secondary),
+        for action, title in [
+            ("trial", "在独立窗口试录"), ("pipeline", "评价 → 导出 → GPU 训练"),
+            ("evaluate", "只评价"), ("train", "导出并 GPU 训练"), ("rollout", "用此模型试跑"),
         ]:
             button = self.actions[action] = QPushButton(title)
             button.clicked.connect(partial(self._run, action))
-            parent.addWidget(button)
-        left.addLayout(secondary)
-        self.actions["rollout"] = QPushButton("用此模型试跑", self)
-        self.actions["rollout"].clicked.connect(partial(self._run, "rollout"))
-        self.model_replay = QPushButton("回放模型试跑", self)
+            self.secondary_actions.addWidget(button)
+        self.actions['trial'].setToolTip('启动独立的键盘试采仿真；不是查看已有记录。')
+        self.actions['evaluate'].setToolTip('启动对已选轨迹的离线评价，不训练模型。')
+        self.actions['train'].setToolTip('启动 GPU 训练；如需要，先导出数据集。')
+        self.actions['pipeline'].setToolTip('启动评价、数据集导出和 GPU 训练作业。')
+        self.actions['rollout'].setToolTip('使用已有模型启动一次固定起点仿真，不重新训练。')
+        self.model_replay = QPushButton("去回看结果", self)
+        self.model_replay.setObjectName("compact")
+        self.model_replay.setToolTip("在回看页打开已保存的轨迹，不启动作业。")
         self.model_replay.setObjectName("record_product_rollout_trajectory")
         self.model_replay.clicked.connect(self._replay_model)
         self.model_replay.hide()
@@ -383,86 +393,100 @@ class TrainingPage(QWidget):
         self.trajectory.currentIndexChanged.connect(self._sync)
         self._sync()
 
-    def _choose_import(self, kind, checked=False):
+    def _choose_import(self, library, kind):
+        if not self.state or self.state["busy"]:
+            library.import_message("实验台正忙，请结束当前操作后再导入。", error=True)
+            return
         title, file_filter = IMPORTS[kind]
         if kind == "dataset":
-            path = QFileDialog.getExistingDirectory(self, "选择包含 meta/info.json 和 meta/srtp_tool.json 的 LeRobot 数据集目录")
+            path = QFileDialog.getExistingDirectory(
+                library, "选择包含 meta/info.json 和 meta/srtp_tool.json 的 LeRobot 数据集目录")
         else:
             prompt = {
                 "record": "选择已有实验的 record.json 或选集 batch.json（请保留相邻产物）",
                 "trajectory": "选择轨迹 NPZ（同名 JSON 放在旁边）",
                 "model": "选择本项目兼容的 BC 模型",
-            }.get(kind, "导入" + title)
-            path, _ = QFileDialog.getOpenFileName(self, prompt, "", file_filter)
+            }[kind]
+            path, _ = QFileDialog.getOpenFileName(library, prompt, "", file_filter)
         if not path:
             return
 
         def load():
-            key = self.desk.import_artifact(Path(path), kind)
-            return key, self.desk.state()
+            try:
+                key = self.desk.import_artifact(Path(path), kind)
+            except Exception as exc:
+                # Report worker failures inside the modal, not behind it.
+                return None, None, str(exc) or type(exc).__name__
+            try:
+                return key, self.desk.state(), None
+            except Exception:
+                # The file was already accepted; do not tell the user to import it twice.
+                return key, None, None
 
-        def selected(result):
-            self.requested, state = result
-            self.remember_request = True
-            self.render(state)
-            self.message.setText("已导入 · " + title + "。请从当前记录查看产物或选择后续动作。")
-            self.message.show()
+        def finished(outcome):
+            key, state, problem = outcome
+            library.set_import_running(False)
+            if problem is not None:
+                library.import_message("导入失败 · " + problem, error=True)
+                return
+            if state is not None:
+                self.render(state)  # Retain the active experiment, its recents and new-experiment input.
+                if library.reveal_import(state["records"], key):
+                    library.import_message("已导入并定位 · " + title + "。尚未切换当前记录。")
+                    return
+            library.import_message("已导入，但暂未刷新到列表。请重新打开记录库查找，不必重复导入。")
 
-        if not self.submit(load, selected):
-            self.message.setText("正在刷新，请稍后重试。")
-            self.message.show()
-
-    def showEvent(self, event):
-        super().showEvent(event)
-        self.poll.start()
-
-    def hideEvent(self, event):
-        self.poll.stop()
-        super().hideEvent(event)
+        library.set_import_running(True)
+        library.import_message("正在校验并导入资料，请稍候。")
+        if not self.submit(load, finished, quiet=True):
+            library.set_import_running(False)
+            library.import_message("正在处理其他操作，请稍后重试。", error=True)
 
     def refresh(self):
-        self.submit(self.desk.state, self.render)
+        return self.context.refresh()
 
     def select_record(self, record_id):
-        self.requested = record_id
-        self.remember_request = True
-        self.refresh()
+        self.context.select_record(record_id)
+
+    def _record_library(self, parent=None):
+        return RecordLibrary(self if parent is None else parent, list(self.records.values()),
+                             current=self.selected, recent=self.recent, status_text=_status,
+                             importer=self._choose_import,
+                             import_options=tuple((kind, title) for kind, (title, _) in IMPORTS.items()))
 
     def _choose_record(self):
-        dialog = RecordLibrary(self, list(self.records.values()), current=self.selected,
-                               recent=self.recent, status_text=_status)
+        dialog = self._record_library()
         if dialog.exec() and dialog.selection:
             key, detail = dialog.selection
             if key in self.records:
-                self._select(key, remember=True)
-                if detail:
-                    target = (self.model_replay if detail == "rollout_trajectory" else
-                              self.detail.findChild(QPushButton, "record_product_" + detail))
-                    if target is not None and target.isVisible():
-                        self.scroll.ensureWidgetVisible(target)
-                        target.setFocus()
+                self.context.select_record(key)
+                if detail in ("trajectory", "rollout_trajectory"):
+                    self._replay(self.records[key], detail == "rollout_trajectory")
+                elif detail:
+                    self.window().open_record_product(key, detail)
             else:
                 self.message.setText("记录已不可用，请打开记录库重新选择。")
                 self.message.show()
         dialog.deleteLater()
 
     def _new(self):
-        self._select("", remember=True)
+        self.context.clear()
         self.trajectory.setCurrentIndex(0)
+        self.trajectory.setFocus(Qt.FocusReason.OtherFocusReason)
 
     def _replay_model(self):
-        if record := self.records.get(self.selected):
-            self._replay(record, True)
+        if record := self.context.current:
+            original, trial = replay_products(record)
+            if original or trial:
+                self._replay(record, trial)
 
     def render(self, state):
-        if self.state == state and self.requested is None:
-            return
-        self.state = state
-        self.records = {r["id"]: r for r in state["records"]}
-        self.trajectories = {t["id"]: t for t in state["trajectories"]}
-        selected = self.requested if self.requested is not None else self.selected
-        remember = self.remember_request
-        self.requested, self.remember_request = None, False
+        self.context.apply_snapshot(state)
+
+    def _select(self, key, *, remember=False):
+        self.context.select_record(key, remember=remember)
+
+    def _context_changed(self):
         entries = [("", "选择轨迹" if self.trajectories else "暂无轨迹")]
         for key, trajectory in self.trajectories.items():
             name = trajectory.get("label") or key
@@ -470,21 +494,15 @@ class TrainingPage(QWidget):
                 name = f"{name} · {_source(trajectory)}"
             entries.append((key, f"{tool_label(trajectory)} · {name}"))
         _options(self.trajectory, entries, self.trajectory.currentData())
-        self._select(selected, remember=remember)
-
-    def _select(self, key, *, remember=False):
-        record = self.records.get(key)
-        key = key if record else ""
-        if remember:
-            self.settings.setValue("experiment/record", key)
-            if key:
-                self.recent = [key, *[previous for previous in self.recent if previous != key]][:RECENT_LIMIT]
-                self.settings.setValue("experiment/recent-records", self.recent)
-        if key != self.selected:
-            self.selected = key
+        record = self.context.current
+        key = self.selected
+        if key != self.previous_record:
+            if self.previous_record == "" and key:
+                self.draft = {name:field.text() for name,field in self.fields.items()}
+            self.previous_record = key
             self.message.hide()
             self.scroll.verticalScrollBar().setValue(0)
-            params = (record or {}).get("params") or {}
+            params = ((record or {}).get("params") or {}) if key else (self.draft or {})
             for name, field in self.fields.items():
                 field.setText(str(params.get(name, backend.DEFAULTS[name])))
         title = (record.get("label") or key) if record else ""
@@ -494,7 +512,7 @@ class TrainingPage(QWidget):
         action = "切换记录…" if record else "打开记录库…"
         self.record.setText(action)
         self.record.setAccessibleName(action)
-        self.record.setToolTip("打开实验记录库")
+        self.record.setToolTip("查找并打开既有实验及其结果；外部资料也从记录库导入。")
         if self.started and self.started[0] == key and record and record["status"] == "running":
             self.message.setText("试采已启动，请在打开的终端中操作。" if self.started[1] == "trial" else "任务已启动，结果将自动更新。")
             self.message.show()
@@ -503,18 +521,21 @@ class TrainingPage(QWidget):
             self.message.hide()
         self._sync()
         self._show_record(record)
+        self.results_card.setVisible(bool(record))
 
     def _sync(self):
         record = self.records.get(self.selected)
         trajectory = self.trajectories.get(self.trajectory.currentData())
-        self.trajectory.setToolTip(self.trajectory.currentText())
+        self.trajectory.setToolTip(
+            f"{self.trajectory.currentText()}\n为新实验选择评价或训练数据，不打开旧实验。")
         if _imported(record):
             note = "已从本机导入。保留原始类型和末端，不等于已完成新的实验。"
         elif not record:
-            note = "独立窗口试采在高级操作中。"
+            note = ""
         else:
             note = "当前记录已关联轨迹与参数。" if record.get("trajectory") else "当前记录没有关联轨迹。"
         self.record_note.setText(note)
+        self.record_note.setVisible(bool(note))
         self.trajectory_input.setVisible(not record)
         self.copy.setVisible(bool(record and record.get("params") and record.get("trajectory")))
         self.trial_note.setVisible(not record)
@@ -528,9 +549,20 @@ class TrainingPage(QWidget):
             info = " / ".join(filter(None, [_source(trajectory), tool_label(trajectory), SCENES.get(scene, scene),
                                             f"{trajectory.get('episodes', '—')} 段 · {trajectory.get('frames', '—')} 帧"]))
         else:
-            info = "请选择用于评价或训练的轨迹。" if self.trajectories else "暂无可用轨迹，可先启动键盘试采。"
+            info = ""
         self.trajectory_info.setText(info)
+        self.trajectory_info.setVisible(bool(info))
+        allowed = training_actions(None if self.context.selection_pending or self.context.unavailable_record else self.state,
+                                   record, trajectory)
         primary, note = _next(record)
+        if self.context.selection_pending:
+            note = "正在读取所选记录…"
+        elif self.context.unavailable_record:
+            note = "记录不可用，请从记录库重新选择。"
+        elif not (record or trajectory):
+            note = "从记录库继续已有实验或导入资料；新建时从轨迹下拉框选择输入。"
+        elif record and record.get("status") == "running":
+            note = "当前作业正在运行，不会自动开始下一步。"
         self.next_step.setText(note)
         self.next_step.setVisible(bool(note))
         results = (record or {}).get("results", {})
@@ -538,23 +570,26 @@ class TrainingPage(QWidget):
         evaluate = not record or (ready and "evaluation" not in results)
         train = not record or (ready and "training" not in results)
         rollout = bool(record and has_record_product(record, "model") and record.get("scene") != "grasp")
-        replay = bool(record and has_record_product(record, "rollout_trajectory"))
+        replay = any(replay_products(record))
         self.actions["train"].setText("GPU 训练" if "dataset" in results else "导出并 GPU 训练")
         self.actions["pipeline"].setText("评价 → GPU 训练" if "dataset" in results else "评价 → 导出 → GPU 训练")
-        idle = bool(self.state and not self.state["busy"])
-        self.import_button.setEnabled(idle)
+        busy = bool(self.state and self.state.get("busy"))
         if hasattr(self, "model_tools"):
-            self.model_tools.setVisible(rollout or replay)
-            self.model_replay.setVisible(rollout or replay)
-            self.model_replay.setEnabled(replay and idle)
-            hint = ("固定初态推物仿真。回放仅播放已保存的试跑轨迹。"
-                    if replay else "先用此模型试跑，再回放生成的轨迹。")
-            self.model_replay.setToolTip(hint)
-            self.model_note.setText(hint)
+            self.model_tools.setVisible(replay)
+            self.model_replay.setVisible(replay)
+            self.model_replay.setEnabled(replay)
+            self.model_note.setText("只读取已保存的轨迹，不启动仿真。")
         visible = dict(trial=not record, pipeline=evaluate and train, evaluate=evaluate, train=train, rollout=rollout)
+        primary = primary if primary is not None and allowed[primary] and visible[primary] else None
+        self.record.setObjectName("primary" if not busy and primary is None and not record else "")
+        self.record.style().unpolish(self.record)
+        self.record.style().polish(self.record)
         for action, button in self.actions.items():
+            target = self.primary_actions if action == primary else self.secondary_actions
+            if target.indexOf(button) == -1:
+                target.addWidget(button)
             button.setVisible(visible[action])
-            button.setEnabled(idle and visible[action] and (ready or action in ("trial", "rollout")))
+            button.setEnabled(allowed[action] and visible[action])
             button.setObjectName("primary" if action == primary else "")
             button.style().unpolish(button)
             button.style().polish(button)
@@ -565,11 +600,18 @@ class TrainingPage(QWidget):
         for key, value in record["params"].items():
             if key in self.fields:
                 self.fields[key].setText(str(value))
-        self.trajectory.setCurrentIndex(max(0, self.trajectory.findData(record.get("trajectory"))))
-        self.message.setText("已带入原记录参数，修改后可新建实验。")
+        index = self.trajectory.findData(record.get("trajectory"))
+        self.trajectory.setCurrentIndex(max(0, index))
+        self.message.setText("已带入原记录参数，修改后可新建实验。" if index > 0 else
+                             "已带入原参数；原轨迹不在新建列表，请重新选择。")
         self.message.show()
 
     def _run(self, action):
+        if self.context.selection_pending or self.context.unavailable_record:
+            return
+        if not training_actions(self.state, self.context.current,
+                                self.trajectories.get(self.trajectory.currentData())).get(action):
+            return
         request = dict(action=action)
         if self.selected:
             request["record_id"] = self.selected
@@ -594,7 +636,8 @@ class TrainingPage(QWidget):
 
         def started(key):
             self.started = key, action
-            self.select_record(key)
+            self.context.select_record(key)
+            self.context.refresh()
 
         if not self.submit(lambda: self.desk.start(request), started):
             self.message.setText("正在刷新，请稍后重试。")
@@ -608,24 +651,25 @@ class TrainingPage(QWidget):
         old.deleteLater()
         layout = _stack(self.detail)
         if not record:
-            layout.addWidget(_label("可从左侧「导入…」打开已有实验记录、轨迹、数据集或模型。"
+            layout.addWidget(_label("可在「实验记录库」导入外部资料或打开已保存记录。"
                                     "新运行的轨迹、评价、数据集与模型会关联到对应记录。", "muted", True))
             return
+        if record.get("error"):
+            layout.addWidget(_label(record["error"], "error", True))
+        _, summary = _disclosure(layout, "展开来源、参数与指标")
         grid = QGridLayout()
         grid.setColumnStretch(1, 1)
-        layout.addLayout(grid)
+        summary.addLayout(grid)
         for i, (title, value) in enumerate(_summary(record)):
             grid.addWidget(_label(title, "muted"), i, 0, Qt.AlignmentFlag.AlignTop)
             grid.addWidget(_label(value, wrap=True), i, 1)
-        if error := record.get("error"):
-            layout.addWidget(_label(error, "error", True))
-        layout.addWidget(_label("运行结果", "heading"))
+        summary.addWidget(_label("运行指标", "heading"))
         metrics = list(_metrics(record.get("results", {})))
         if not metrics:
-            layout.addWidget(_label(("已关联轨迹，" if record.get("trajectory") else "") + "尚无评价或训练结果。", "muted", True))
+            summary.addWidget(_label(("已关联轨迹，" if record.get("trajectory") else "") + "尚无评价或训练结果。", "muted", True))
         else:
             cards = QGridLayout()
-            layout.addLayout(cards)
+            summary.addLayout(cards)
             for i, (title, value) in enumerate(metrics):
                 card = QFrame()
                 card.setStyleSheet("QFrame#metric {background:#f7f9fc; border-radius:7px}")
@@ -636,34 +680,17 @@ class TrainingPage(QWidget):
                 stack.addWidget(_label(value, "heading", True))
                 stack.addWidget(_label(title, "muted", True))
                 cards.addWidget(card, i // 2, i % 2)
-        _episodes(layout, record)
-        self._artifacts(layout, record)
+        _episodes(summary, record)
+        summary.addWidget(_label("离线评价与训练误差不能证明闭环或实体表现。", "muted", True))
+        self._artifacts(summary, record)
 
     def _replay(self, record, rollout=False):
-        from desktop_replay import EpisodeReplay, load_record_replay
-
-        def loaded(data):
-            dialog = QDialog(self)
-            dialog.setWindowTitle("回放模型试跑" if rollout else "回放实验记录")
-            dialog.resize(1000, 700)
-            replay = EpisodeReplay(dialog)
-            QVBoxLayout(dialog).addWidget(replay)
-            replay.load(data)
-            dialog.finished.connect(replay.clear)
-            dialog.exec()
-            dialog.deleteLater()
-
-        self.submit(lambda: load_record_replay(self.desk, record, rollout=rollout), loaded)
+        self.window().show_replay(record["id"], rollout=rollout)
 
     def _artifacts(self, layout, record):
         layout.addWidget(_label("报告与产物", "heading"))
         folder = QPushButton("打开产物目录")
         key = record["id"]
-        if record.get("trajectory"):
-            replay = QPushButton("回放实验记录")
-            replay.setObjectName("record_product_trajectory")
-            replay.clicked.connect(partial(self._replay, record, False))
-            layout.addWidget(replay)
         folder.clicked.connect(lambda: self.submit(lambda: self.desk.open_folder(key), lambda _: None))
         layout.addWidget(folder)
         if not record.get("artifacts"):

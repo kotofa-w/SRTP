@@ -4,13 +4,7 @@
 
 ## SRTP 实验台
 
-默认双击 [启动SRTP实验台.cmd](../scripts/启动SRTP实验台.cmd)。Windows 使用 Python 3.13，项目根目录首次安装执行以下 PowerShell 命令。已有可用环境时跳过。
-
-```powershell
-py -3.13 -m venv work/desktop/.venv
-work/desktop/.venv/Scripts/python.exe -m pip install mujoco==3.3.6 PySide6-Essentials==6.12.1 psutil==7.2.2
-work/desktop/.venv/Scripts/python.exe -B scripts/desktop_desk.py
-```
+首次使用先按 [从零安装](INSTALL.md) 配置 Windows Python 3.13 和 WSL 物理环境。已有环境双击 [启动SRTP实验台.cmd](../scripts/启动SRTP实验台.cmd)。需要排查启动输出时，在项目根目录用 `.\work\desktop\.venv\Scripts\python.exe -B scripts/desktop_desk.py` 启动。
 
 [原生窗口](../scripts/desktop_desk.py) 复用 Desk 的会话、审核、评价和训练逻辑。通过 [NativeWorker](../scripts/desktop_worker.py) 让 WSL 持有仿真，Windows 处理输入及 MuJoCo 绘制。原生姿态流目标为 60 Hz，数据采样仍为 30 Hz。审核按记录状态回放 XY 轨迹、方块位移和关节读数。输入端写入 metadata.input，示范质量仍需人工确认。[操作顺序](../HANDOVER.md#从这里接手)
 
@@ -18,7 +12,7 @@ work/desktop/.venv/Scripts/python.exe -B scripts/desktop_desk.py
 
 ### 网页版 V28
 
-先退出原生端，再双击 [启动SRTP网页版.cmd](../scripts/启动SRTP网页版.cmd)。它使用现有 Windows Python 3 和 WSL Ubuntu-24.04，打开仅本机可访问的 `http://127.0.0.1:48766`。同一实例运行时再次双击会打开它的页面。
+先退出原生端，再双击 [启动SRTP网页版.cmd](../scripts/启动SRTP网页版.cmd)。它使用Windows Python 3.13 和装有可选完整依赖的 WSL Ubuntu 24.04，打开仅本机可访问的 `http://127.0.0.1:48766`。同一实例运行时再次双击会打开它的页面。
 
 页面顶部可跳转到「采集」「审核与导出」「实验与结果」，浏览器后退可返回上一处。状态会继续刷新，正在查看的实验记录保持选中。实验台保存后会使目录缓存立即失效。其他程序新增或删除的记录在缓存过期和下一轮刷新后显示，服务端目录缓存最长 10 秒。
 
@@ -155,7 +149,7 @@ JSON 的 `source=keyboard` 表示输入接口，`metadata.operator_verified=fals
 取得启动器打印的目录后，将以下 `TRIAL_DIR` 替换为完整 Linux 路径，在 Windows 终端评价本段轨迹：
 
 ```bat
-wsl.exe -d Ubuntu-24.04 --exec bash /mnt/d/Agent/Chatgpt/SRTP/scripts/run-lekiwi.sh evaluate --dataset TRIAL_DIR/trajectory.npz --output TRIAL_DIR/evaluation
+wsl.exe -d Ubuntu-24.04 --exec bash .//scripts/run-lekiwi.sh evaluate --dataset TRIAL_DIR/trajectory.npz --output TRIAL_DIR/evaluation
 ```
 
 评价目录需未包含旧报告。当前门槛仍是前进至少 5 cm、采样横向偏移不超过 2 cm，属于暂定工程基线。
@@ -163,7 +157,7 @@ wsl.exe -d Ubuntu-24.04 --exec bash /mnt/d/Agent/Chatgpt/SRTP/scripts/run-lekiwi
 可重复的自动检查（不生成或宣称人工示范）：
 
 ```bat
-wsl.exe -d Ubuntu-24.04 --exec env PYTHONPATH=/home/kotofa/projects/lekiwi/packages/lekiwi_teleoperate /home/kotofa/projects/lekiwi/.venv/bin/python /mnt/d/Agent/Chatgpt/SRTP/scripts/check-lekiwi-trial.py
+wsl.exe -d Ubuntu-24.04 --exec env PYTHONPATH=<linux-home>/projects/lekiwi/packages/lekiwi_teleoperate <linux-home>/projects/lekiwi/.venv/bin/python .//scripts/check-lekiwi-trial.py
 ```
 
 证据 `evidence/lekiwi/trial-entry-20261117/final-check.json` 覆盖初态一致、首帧目标、按键过期/空格停止、防覆盖、中断时间戳和脚本推物回归。`terminal-check.json` 为 PTY 自动输入的 Q/Ctrl-C 图形入口检查（各 12 帧，均不是人工示范）；`cli-smoke.log` 为两秒限时窗口检查。检查用轨迹位于 WSL 的 `runs/trial-terminal-check-20261117` 和 `runs/trial-entry-check-20261117`，与 `human-trials` 分开；纯回归临时目录已自动删除。
@@ -181,9 +175,9 @@ wsl.exe -d Ubuntu-24.04 --exec env PYTHONPATH=/home/kotofa/projects/lekiwi/packa
 以下以 Windows CMD 为例，全部保存在本地，不登录或上传 Hugging Face Hub。执行前先完成学习依赖安装。
 
 ```bat
-wsl.exe -d Ubuntu-24.04 --exec bash /mnt/d/Agent/Chatgpt/SRTP/scripts/run-lekiwi.sh collect --output /home/kotofa/projects/srtp-lekiwi/runs/collect-01
-wsl.exe -d Ubuntu-24.04 --exec bash /mnt/d/Agent/Chatgpt/SRTP/scripts/run-lekiwi.sh dataset --dataset /home/kotofa/projects/srtp-lekiwi/runs/collect-01/demonstrations.npz --output /home/kotofa/projects/srtp-lekiwi/runs/export-01
-wsl.exe -d Ubuntu-24.04 --exec bash /mnt/d/Agent/Chatgpt/SRTP/scripts/run-lekiwi.sh train --dataset /home/kotofa/projects/srtp-lekiwi/runs/export-01/lerobot-roundtrip.npz --output /home/kotofa/projects/srtp-lekiwi/runs/train-01
+wsl.exe -d Ubuntu-24.04 --exec bash .//scripts/run-lekiwi.sh collect --output <linux-home>/projects/srtp-lekiwi/runs/collect-01
+wsl.exe -d Ubuntu-24.04 --exec bash .//scripts/run-lekiwi.sh dataset --dataset <linux-home>/projects/srtp-lekiwi/runs/collect-01/demonstrations.npz --output <linux-home>/projects/srtp-lekiwi/runs/export-01
+wsl.exe -d Ubuntu-24.04 --exec bash .//scripts/run-lekiwi.sh train --dataset <linux-home>/projects/srtp-lekiwi/runs/export-01/lerobot-roundtrip.npz --output <linux-home>/projects/srtp-lekiwi/runs/train-01
 ```
 
 `dataset` 写 `--output/lerobot`，创建 LeRobot v3 state-only 数据，`use_videos=False`。来源默认从NPZ同名JSON sidecar的`source`读取，缺失时为`unspecified`。转换后重载并比对状态/动作，再输出 `lerobot-roundtrip.npz` 和本地指标。`local/srtp-lekiwi` 是数据元标识；代码不调用 `push_to_hub`。已验收产物为 `~/projects/srtp-lekiwi/runs/dataset-verified/lerobot`；对应roundtrip实际用于训练。
@@ -193,7 +187,7 @@ wsl.exe -d Ubuntu-24.04 --exec bash /mnt/d/Agent/Chatgpt/SRTP/scripts/run-lekiwi
 直接使用学习模块时可显式指定CPU、步数等参数。以下在 Ubuntu 终端执行：
 
 ```bash
-PYTHONPATH=/mnt/d/Agent/Chatgpt/SRTP/extension ~/projects/lekiwi/.venv/bin/python -m srtp_lekiwi.learning demo.npz outputs/bc-test --device cpu --steps 200
+PYTHONPATH=.//extension ~/projects/lekiwi/.venv/bin/python -m srtp_lekiwi.learning demo.npz outputs/bc-test --device cpu --steps 200
 ```
 
 至少两个episode时才按episode留出验证集，标准化仅使用训练集；单episode指标标为 `training-only`。保存后重新加载权重与归一化参数，并核对同批输入输出。指标记录训练/验证误差、用时、设备、PyTorch/CUDA版本及重载误差；CPU运行不能标记GPU通过。没有人为设置“loss必须下降”或模型效果门槛。

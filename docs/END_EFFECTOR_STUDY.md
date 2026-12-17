@@ -24,8 +24,8 @@
 ```bash
 export PYTHONPATH="$PWD/extension:$LEKIWI_ROOT/packages/lekiwi_sim:$LEKIWI_ROOT/packages/lekiwi_teleoperate"
 export OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
-python scripts/check-lekiwi-effector-study.py --output /tmp/srtp-effector-smoke --jobs 2 --smoke
-python scripts/check-lekiwi-effector-study.py --output /tmp/srtp-effector-study --jobs 4
+python scripts/check-lekiwi-effector-study.py --output <temp-run> --jobs 2 --smoke
+python scripts/check-lekiwi-effector-study.py --output <temp-run> --jobs 4
 ```
 
 - `protocol.json` 有模型指纹、轴向指令、格点、求解器版本和源字节校验；`episodes.csv` 保存每条成功和失败；`summary.json` 回算分母、成对变化、分层以及消融；`traces.json` 是固定选定条件的抽样时程，不替代逐试次计数。
@@ -67,8 +67,8 @@ python scripts/check-lekiwi-effector-study.py --output /tmp/srtp-effector-study 
 - **浅凹形状：**三块平面近似中央面和两侧向前的浅翼，不是光滑弧面或实物，接触接缝是模型假设。刚板 6/18、浅凹形 8/18；两次转好都是 ±70 mm、0°、60 mm/s 的边缘样本，前进多约 1.8 mm。这个原型单次峰值可达 4.12 N，不能据此认为它优于浮动板、可跨物体泛化或该直接制作。
 
 ```bash
-python scripts/check-lekiwi-effector-concepts.py --output /tmp/srtp-effector-concepts \
-  --baseline /tmp/srtp-effector-study/episodes.csv --jobs 2
+python scripts/check-lekiwi-effector-concepts.py --output <temp-run> \
+  --baseline <temp-run>/episodes.csv --jobs 2
 ```
 
 代码只生成当前工作目录内的研究 MJCF；不用也不更改原生夹爪、刚板、浮动板正式注册表。`concept_episodes.json` 留存全部 36 条，含每个未达标样本。
@@ -85,6 +85,6 @@ python scripts/check-lekiwi-effector-concepts.py --output /tmp/srtp-effector-con
 一项随步长跨过 50 mm，另一项在 0.25 ms 时也只差约 0.07 mm。**这不支持把低峰值解释为“运输更准”，也不支持把两次临界差解释为刚板的稳健优势。** 没有把整套网格都以更细时步重做，不把复核结果换算成新的总体通过数。完整记录在 `threshold_readback.json`。
 
 ```bash
-python scripts/check-lekiwi-effector-boundary.py --output /tmp/srtp-effector-boundary \
-  --baseline /tmp/srtp-effector-study/episodes.csv --jobs 3
+python scripts/check-lekiwi-effector-boundary.py --output <temp-run> \
+  --baseline <temp-run>/episodes.csv --jobs 3
 ```

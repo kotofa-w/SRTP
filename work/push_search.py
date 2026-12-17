@@ -2,7 +2,7 @@ from pathlib import Path
 import mujoco
 import numpy as np
 from srtp_lekiwi.simulation import Simulation
-s = Simulation(Path('/mnt/d/Agent/Chatgpt/SRTP/work/push_search'))
+s = Simulation(Path(__file__).resolve().parent / 'local-evidence' / 'push_search')
 s.step(.5)
 m,d=s.model,s.data
 tip=m.geom('fixed_jaw_pad_1').id

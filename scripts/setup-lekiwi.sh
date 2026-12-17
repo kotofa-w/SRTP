@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 export PATH="$HOME/.local/bin:$PATH"
-export UV_CACHE_DIR="$HOME/.cache/uv"
+export UV_CACHE_DIR="${UV_CACHE_DIR:-$HOME/.cache/uv}"
 export UV_HTTP_TIMEOUT=30
 export UV_HTTP_RETRIES=1
 export UV_SYSTEM_CERTS=true
@@ -16,29 +16,29 @@ if ! command -v uv >/dev/null; then
   rm -f "$installer"
 fi
 uv --version
-mkdir -p "$HOME/projects"
-if [ ! -e "$HOME/projects/lekiwi" ]; then
-  git clone https://github.com/Ekumen-OS/lekiwi.git "$HOME/projects/lekiwi"
-  git -C "$HOME/projects/lekiwi" checkout --detach "${LEKIWI_REF:-32cf6a69eb320cc22620cdaa529e35f20fc12b1f}"
-fi
-cd "$HOME/projects/lekiwi"
+repo="${LEKIWI_ROOT:-$HOME/projects/lekiwi}"
+runtime="${SRTP_LEKIWI_ROOT:-$HOME/projects/srtp-lekiwi}"
 expected="${LEKIWI_REF:-32cf6a69eb320cc22620cdaa529e35f20fc12b1f}"
+if [[ "$repo" != /* || "$runtime" != /* ]]; then
+  printf 'LEKIWI_ROOT and SRTP_LEKIWI_ROOT must be absolute WSL/Linux paths.\n' >&2
+  exit 2
+fi
+if [ ! -e "$repo" ]; then
+  mkdir -p -- "$(dirname -- "$repo")"
+  git clone https://github.com/Ekumen-OS/lekiwi.git "$repo"
+  git -C "$repo" checkout --detach "$expected"
+fi
+cd "$repo"
 if [ "$(git rev-parse HEAD)" != "$expected" ]; then
-  echo "Existing checkout differs from LEKIWI_REF=$expected; inspect it before installing." >&2
+  echo "Existing checkout differs from LEKIWI_REF=$expected; use another LEKIWI_ROOT or inspect the checkout." >&2
   exit 1
 fi
-git remote -v
-git rev-parse HEAD
-git status --short
-printf '\n--- package requirements ---\n'
-cat packages/lekiwi_sim/pyproject.toml
-cat packages/lekiwi_teleoperate/pyproject.toml
-find . -name AGENTS.md -not -path './.git/*' -print
 if [ ! -x .venv/bin/python ]; then
   uv venv --python 3.12 .venv
 fi
-# Install the small physics layer first; the pinned LeRobot/GPU stack follows.
-mapfile -t physics < <(python3 - <<'PY'
+mkdir -p -- "$runtime/runs"
+# Install only the physics layer. Learning/CUDA are optional.
+mapfile -t physics < <(.venv/bin/python - <<'PY'
 import tomllib
 lock = tomllib.load(open('uv.lock', 'rb'))
 for package in lock['package']:
@@ -48,3 +48,5 @@ PY
 )
 uv pip install --python .venv/bin/python "${physics[@]}"
 uv pip install --python .venv/bin/python --no-deps -e packages/lekiwi_sim
+.venv/bin/python -c 'from lekiwi_sim.standalone_mujoco_sim import get_scene_path; from pathlib import Path; assert Path(get_scene_path()).is_file()'
+printf 'LeKiwi physics ready. From the SRTP source directory, run: bash scripts/smoke-lekiwi.sh\n'

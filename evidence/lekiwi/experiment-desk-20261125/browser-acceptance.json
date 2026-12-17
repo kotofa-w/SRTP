@@ -14,17 +14,17 @@
     "physical_contact_verified": null
   },
   "export": {
-    "root": "/home/kotofa/projects/srtp-lekiwi/runs/experiment-desk/20261125-141504-ba834095/export-46dc8764/lerobot",
+    "root": "<linux-home>/projects/srtp-lekiwi/runs/experiment-desk/20261125-141504-ba834095/export-46dc8764/lerobot",
     "frames": 702,
     "episodes": 3,
     "source": "scripted",
     "readback_matches": true,
     "uploaded": false,
-    "roundtrip_npz": "/home/kotofa/projects/srtp-lekiwi/runs/experiment-desk/20261125-141504-ba834095/export-46dc8764/lerobot-roundtrip.npz"
+    "roundtrip_npz": "<linux-home>/projects/srtp-lekiwi/runs/experiment-desk/20261125-141504-ba834095/export-46dc8764/lerobot-roundtrip.npz"
   },
   "training": {
-    "dataset": "/home/kotofa/projects/srtp-lekiwi/runs/experiment-desk/20261125-141504-ba834095/export-46dc8764/lerobot-roundtrip.npz",
-    "model": "/home/kotofa/projects/srtp-lekiwi/runs/experiment-desk/20261125-141504-ba834095/train-1518c5c0/bc/bc_model.pt",
+    "dataset": "<linux-home>/projects/srtp-lekiwi/runs/experiment-desk/20261125-141504-ba834095/export-46dc8764/lerobot-roundtrip.npz",
+    "model": "<linux-home>/projects/srtp-lekiwi/runs/experiment-desk/20261125-141504-ba834095/train-1518c5c0/bc/bc_model.pt",
     "status": "holdout",
     "device": "cuda",
     "gpu_verified": true,

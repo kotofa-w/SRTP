@@ -5,7 +5,7 @@
     "frames": 226,
     "evaluation": {
       "protocol": "straight-push-world-x-v1",
-      "dataset": "/home/kotofa/projects/srtp-lekiwi/runs/experiment-desk/20261202-152634-ca34b7c1/export-e06be59e/selected.npz",
+      "dataset": "<linux-home>/projects/srtp-lekiwi/runs/experiment-desk/20261202-152634-ca34b7c1/export-e06be59e/selected.npz",
       "dataset_sha256": "00918d836c229d699c38ad81723b400c176f795651a1018394d9be54eb0cea67",
       "source": "keyboard",
       "target_distance_m": 0.05,
@@ -63,8 +63,8 @@
       "scope": "Sampled planar kinematics only; no contact, force, policy success or generalization claim."
     },
     "training": {
-      "dataset": "/home/kotofa/projects/srtp-lekiwi/runs/experiment-desk/20261202-152634-ca34b7c1/export-e06be59e/lerobot-roundtrip.npz",
-      "model": "/home/kotofa/projects/srtp-lekiwi/runs/experiment-desk/20261202-152634-ca34b7c1/train-7a346b46/bc/bc_model.pt",
+      "dataset": "<linux-home>/projects/srtp-lekiwi/runs/experiment-desk/20261202-152634-ca34b7c1/export-e06be59e/lerobot-roundtrip.npz",
+      "model": "<linux-home>/projects/srtp-lekiwi/runs/experiment-desk/20261202-152634-ca34b7c1/train-7a346b46/bc/bc_model.pt",
       "status": "holdout",
       "device": "cuda",
       "gpu_verified": true,
@@ -139,20 +139,20 @@
       }
     ],
     "hashes": {
-      "/home/kotofa/projects/srtp-lekiwi/runs/experiment-desk/20261202-145452-ad59513c/trial-20261202-1454-01/trajectory.npz": "f655c165d51e8ef259288eaa6ae5887d0a855506480452f7bb172faa2acf9636",
-      "/home/kotofa/projects/srtp-lekiwi/runs/experiment-desk/20261202-145512-5cc19aab/trial-20261202-1455-02/trajectory.npz": "488e982326a12171e25fb070dc186a4aa300c1d6343139254c136e5fc65de29e",
-      "/home/kotofa/projects/srtp-lekiwi/runs/experiment-desk/20261202-152634-ca34b7c1/export-e06be59e/batch.json": "16dc74555f90c4a916949de09e5478b4e31a15733e862b398cab217fa8725d90",
-      "/home/kotofa/projects/srtp-lekiwi/runs/experiment-desk/20261202-152634-ca34b7c1/export-e06be59e/lerobot/data/chunk-000/file-000.parquet": "feef9c30acd52bbeca146de0d920675a6f2b562d3e8be3b25ffc7bc79455f0b4",
-      "/home/kotofa/projects/srtp-lekiwi/runs/experiment-desk/20261202-152634-ca34b7c1/export-e06be59e/lerobot/meta/episodes/chunk-000/file-000.parquet": "0142f41aa57bf86909bfce5f981ae2013e338073f4af063a203df7716563d023",
-      "/home/kotofa/projects/srtp-lekiwi/runs/experiment-desk/20261202-152634-ca34b7c1/export-e06be59e/lerobot/meta/info.json": "4e42ef77f0e8204ae3f440312f616a8ee267ba93e9456143385149fd70f8e536",
-      "/home/kotofa/projects/srtp-lekiwi/runs/experiment-desk/20261202-152634-ca34b7c1/export-e06be59e/lerobot/meta/stats.json": "ab4c79dfb84a6e7b980ea931284d9e1c5cf52a499d8e54c90ca446ac38437179",
-      "/home/kotofa/projects/srtp-lekiwi/runs/experiment-desk/20261202-152634-ca34b7c1/export-e06be59e/lerobot/meta/tasks.parquet": "f1e1e9eea8bf6f3f2188564332a9d0e6c68c092d88c34b9af99e44f01dc6f13b",
-      "/home/kotofa/projects/srtp-lekiwi/runs/experiment-desk/20261202-152634-ca34b7c1/export-e06be59e/lerobot-roundtrip.npz": "00918d836c229d699c38ad81723b400c176f795651a1018394d9be54eb0cea67",
-      "/home/kotofa/projects/srtp-lekiwi/runs/experiment-desk/20261202-152634-ca34b7c1/export-e06be59e/lerobot.json": "4f8d912a9677456e7ef323f0355a8fdef476d87e48c9d371de98c376866d6e72",
-      "/home/kotofa/projects/srtp-lekiwi/runs/experiment-desk/20261202-152634-ca34b7c1/export-e06be59e/run.log": "2fd1315d52532a3b6b2fc65d5194464c87ad771f345a7c94cb69d7e888c1200e",
-      "/home/kotofa/projects/srtp-lekiwi/runs/experiment-desk/20261202-152634-ca34b7c1/export-e06be59e/selected.json": "986ff8fa1639e8b77c1bbfa6a03883da25d715910f735ea43540346f224759be",
-      "/home/kotofa/projects/srtp-lekiwi/runs/experiment-desk/20261202-152634-ca34b7c1/export-e06be59e/selected.npz": "00918d836c229d699c38ad81723b400c176f795651a1018394d9be54eb0cea67",
-      "/home/kotofa/projects/srtp-lekiwi/runs/experiment-desk/20261202-152634-ca34b7c1/export-e06be59e/selection.json": "8c7c88d70539ccd8d796a44b60beea8fb6c69076cf9db74daa6156b555f3a9c7"
+      "<runs>/experiment-desk/20261202-145452-ad59513c/trial-20261202-1454-01/trajectory.npz": "f655c165d51e8ef259288eaa6ae5887d0a855506480452f7bb172faa2acf9636",
+      "<runs>/experiment-desk/20261202-145512-5cc19aab/trial-20261202-1455-02/trajectory.npz": "488e982326a12171e25fb070dc186a4aa300c1d6343139254c136e5fc65de29e",
+      "<runs>/experiment-desk/20261202-152634-ca34b7c1/export-e06be59e/batch.json": "16dc74555f90c4a916949de09e5478b4e31a15733e862b398cab217fa8725d90",
+      "<runs>/experiment-desk/20261202-152634-ca34b7c1/export-e06be59e/lerobot/data/chunk-000/file-000.parquet": "feef9c30acd52bbeca146de0d920675a6f2b562d3e8be3b25ffc7bc79455f0b4",
+      "<runs>/experiment-desk/20261202-152634-ca34b7c1/export-e06be59e/lerobot/meta/episodes/chunk-000/file-000.parquet": "0142f41aa57bf86909bfce5f981ae2013e338073f4af063a203df7716563d023",
+      "<runs>/experiment-desk/20261202-152634-ca34b7c1/export-e06be59e/lerobot/meta/info.json": "4e42ef77f0e8204ae3f440312f616a8ee267ba93e9456143385149fd70f8e536",
+      "<runs>/experiment-desk/20261202-152634-ca34b7c1/export-e06be59e/lerobot/meta/stats.json": "ab4c79dfb84a6e7b980ea931284d9e1c5cf52a499d8e54c90ca446ac38437179",
+      "<runs>/experiment-desk/20261202-152634-ca34b7c1/export-e06be59e/lerobot/meta/tasks.parquet": "f1e1e9eea8bf6f3f2188564332a9d0e6c68c092d88c34b9af99e44f01dc6f13b",
+      "<runs>/experiment-desk/20261202-152634-ca34b7c1/export-e06be59e/lerobot-roundtrip.npz": "00918d836c229d699c38ad81723b400c176f795651a1018394d9be54eb0cea67",
+      "<runs>/experiment-desk/20261202-152634-ca34b7c1/export-e06be59e/lerobot.json": "4f8d912a9677456e7ef323f0355a8fdef476d87e48c9d371de98c376866d6e72",
+      "<runs>/experiment-desk/20261202-152634-ca34b7c1/export-e06be59e/run.log": "2fd1315d52532a3b6b2fc65d5194464c87ad771f345a7c94cb69d7e888c1200e",
+      "<runs>/experiment-desk/20261202-152634-ca34b7c1/export-e06be59e/selected.json": "986ff8fa1639e8b77c1bbfa6a03883da25d715910f735ea43540346f224759be",
+      "<runs>/experiment-desk/20261202-152634-ca34b7c1/export-e06be59e/selected.npz": "00918d836c229d699c38ad81723b400c176f795651a1018394d9be54eb0cea67",
+      "<runs>/experiment-desk/20261202-152634-ca34b7c1/export-e06be59e/selection.json": "8c7c88d70539ccd8d796a44b60beea8fb6c69076cf9db74daa6156b555f3a9c7"
     },
     "unchanged_compared_to_before": true,
     "created_directories": [

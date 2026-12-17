@@ -2,7 +2,7 @@
 
 **怎样让移动机械臂把方块直推 5 厘米，并在目标附近停稳？** 这个项目用 MuJoCo 模拟 LeKiwi 全向底盘、机械臂与可替换末端。操作者可以示范一次推物，回看动作，筛选可用回合，再训练模型，让它在新的仿真中根据每一帧状态选择下一步动作。
 
-**首次用：**[跟着图解跑一遍](docs/QUICKSTART_ZH.md)　·　**已装好：**[直接启动](#启动)　·　**只看数据：**[直线推物的实验结果](#直线推物的实验结果)
+**首次用：**[从零下载与安装](docs/INSTALL.md) / [跟着图解跑一遍](docs/QUICKSTART_ZH.md)　·　**已装好：**[直接启动](#启动)　·　**只看数据：**[直线推物的实验结果](#直线推物的实验结果)
 
 [记录库、导入与回放](docs/NATIVE_DATA_AND_REPLAY.md#从实验记录库找到已有资料) · [变更日志](CHANGELOG.md) · [当前状态](02_STATUS.md) · [评价协议](docs/EVALUATION.md) · [连续推物研究与复跑](docs/RESEARCH_ROADMAP.md)
 
@@ -56,11 +56,9 @@ Windows 原生实验台采用 MuJoCo 视口，默认进入 80 mm 推物；V28 �
 
 ## 启动
 
-先克隆仓库或下载并解压源码。请在 Windows 本地执行脚本，点击 GitHub 文件链接只会打开源码。
+先按[从零安装](docs/INSTALL.md)从 Git 克隆或解压源码，运行无界面检查，再选装 Windows 原生界面或学习依赖。**基础仿真不需要 CUDA、旧模型或维护者的本机文件。**
 
-1. 首次按[图解中的配置命令](docs/QUICKSTART_ZH.md#1-启动先确认当前场景和末端)准备 Windows Python 3.13、WSL2 Ubuntu 24.04 和 LeKiwi 运行目录。
-2. 按[原生环境说明](docs/DEVELOPMENT.md#srtp-实验台)安装 Windows 依赖。双击 [启动SRTP实验台.cmd](scripts/启动SRTP实验台.cmd) 打开原生客户端。需要 V28 时先退出原生客户端，再用 [启动SRTP网页版.cmd](scripts/启动SRTP网页版.cmd)。
-3. 第一次只做一次短试录：在「采集」确认场景和末端，打开仿真，等画面更新后点动、保存。关闭仿真后去「审核与导出」回看这一段；确认可回看后，再录正式示范、导出选集并训练。[首批采集步骤](HANDOVER.md#直线推物首批采集)
+已有环境：双击 [启动SRTP实验台.cmd](scripts/启动SRTP实验台.cmd)。第一次只在「采集」打开仿真、短点动和保存，再到「回看」确认新记录可打开。[具体操作和截图](docs/QUICKSTART_ZH.md)。
 
 ## 直线推物的实验结果
 
@@ -98,7 +96,9 @@ Windows 原生实验台采用 MuJoCo 视口，默认进入 80 mm 推物；V28 �
 这部分走独立的 WSL 命令行，不改变原生实验台、V28 网页或现有模型。先按[阶段二至五的复跑说明](docs/RESEARCH_ROADMAP.md)准备 LeKiwi 环境，再选择复跑任务；例如：
 
 ~~~bash
-PYTHONPATH=extension python scripts/check-lekiwi-continuous.py /tmp/srtp-t3-smoke --task T3 --seed 0
+out=$(mktemp -d)
+PYTHONPATH=extension "${LEKIWI_ROOT:-$HOME/projects/lekiwi}/.venv/bin/python" \
+  scripts/check-lekiwi-continuous.py "$out/t3" --task T3 --seed 0
 ~~~
 
 | 阶段 | 能做什么 | 已验证到哪一步 |
@@ -119,4 +119,4 @@ PYTHONPATH=extension python scripts/check-lekiwi-continuous.py /tmp/srtp-t3-smok
 - [评价协议](docs/EVALUATION.md)和[后续研究建议](docs/LEKIWI_NEXT_STEPS.md)记录当前推物指标与后续验证路线。
 - [MuJoCo 3.3.6 中文译编](docs/mujoco_zh/00_OVERVIEW.md)、[Studio WebViewer 汉化补丁](docs/MUJOCO_STUDIO_ZH_PATCH.md)、[Codex 机器人技能包](codex-robotics-skills/README.md)提供独立的工具与参考资料。
 
-运行数据、数据集与模型保存在原机 WSL 的 `~/projects/srtp-lekiwi/runs/`。公开仓库同步源码、文档和小型验收证据，目录导航见[文件索引](04_FILE_INDEX.md)。
+运行数据、数据集与模型默认保存在当前用户的 WSL/Linux 目录 `~/projects/srtp-lekiwi/runs/`。公开仓库同步源码、文档和小型验收证据，目录导航见[文件索引](04_FILE_INDEX.md)。

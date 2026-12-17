@@ -22,9 +22,9 @@
 在已安装 LeKiwi/MuJoCo 的项目 Python 环境，从仓库根目录运行：
 
 ```bash
-PYTHONPATH=extension python scripts/check-lekiwi-continuous.py /tmp/srtp-continuous-01
-PYTHONPATH=extension python scripts/check-lekiwi-continuous.py /tmp/srtp-t3-smoke --task T3 --seed 0
-PYTHONPATH=extension python scripts/check-lekiwi-continuous.py /tmp/srtp-t3-smoke/t3-seed-0 --recheck
+PYTHONPATH=extension python scripts/check-lekiwi-continuous.py <temp-run>
+PYTHONPATH=extension python scripts/check-lekiwi-continuous.py <temp-run> --task T3 --seed 0
+PYTHONPATH=extension python scripts/check-lekiwi-continuous.py <temp-run>/t3-seed-0 --recheck
 ```
 
 选择新的输出文件夹。程序只写该次结果；默认六个任务各三个实际回合。非零退出仅表示执行错误，不把“不达标”混成程序错误。`benchmark.json` 保留全部尝试，含判据失败与无法执行的项；每一回合有 `report.json`、项目兼容的 `trajectory.npz` 与 `trajectory.json`、以及保留全精度姿态、速度、实测对象轨迹、动作与接触的 `telemetry.npz`。`--recheck` 对照文件摘要，从已保存的物理量重算指标，不跑仿真。主报告以 m、s、° 表示；另含末端完整配置、参考轨迹、种子、时间步和控制方式。

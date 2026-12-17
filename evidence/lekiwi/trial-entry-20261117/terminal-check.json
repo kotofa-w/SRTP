@@ -9,7 +9,7 @@
       "termination": "q",
       "operator_verified": false,
       "planar_target_met": false,
-      "trajectory": "/home/kotofa/projects/srtp-lekiwi/runs/trial-terminal-check-20261117/q/probe.npz",
+      "trajectory": "<linux-home>/projects/srtp-lekiwi/runs/trial-terminal-check-20261117/q/probe.npz",
       "nonzero_keyboard_action": true,
       "strictly_increasing_timestamps": true,
       "final_base_command_zero": true
@@ -21,7 +21,7 @@
       "termination": "keyboard_interrupt",
       "operator_verified": false,
       "planar_target_met": false,
-      "trajectory": "/home/kotofa/projects/srtp-lekiwi/runs/trial-terminal-check-20261117/interrupt/probe.npz",
+      "trajectory": "<linux-home>/projects/srtp-lekiwi/runs/trial-terminal-check-20261117/interrupt/probe.npz",
       "nonzero_keyboard_action": true,
       "strictly_increasing_timestamps": true,
       "final_base_command_zero": true

@@ -14,7 +14,7 @@
 旧功能验证检查点已清空。下列路径仅为历史示例。在项目 WSL 的 Bash 中，先指定实际新检查点路径；每次生成新的运行目录：
 
 ```bash
-repo=/mnt/d/Agent/Chatgpt/SRTP
+repo=./
 runs="$HOME/projects/srtp-lekiwi/runs"
 checkpoint="$runs/training-verified/bc/bc_model.pt"
 pilot=$(mktemp -d "$runs/straight-pilot.XXXXXX")

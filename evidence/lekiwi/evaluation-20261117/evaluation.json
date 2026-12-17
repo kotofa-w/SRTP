@@ -1,6 +1,6 @@
 {
   "protocol": "straight-push-world-x-v1",
-  "dataset": "/home/kotofa/projects/srtp-lekiwi/runs/scripted-collection/demonstrations.npz",
+  "dataset": "<linux-home>/projects/srtp-lekiwi/runs/scripted-collection/demonstrations.npz",
   "dataset_sha256": "2f459899b96f24ad7e5fdf95d58d6c5be29b4eccb7bd6330ba3dde28ec4de546",
   "source": "scripted",
   "target_distance_m": 0.05,

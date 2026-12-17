@@ -58,7 +58,7 @@
     "y.vel",
     "theta.vel"
   ],
-  "trajectory": "/home/kotofa/projects/srtp-lekiwi/runs/push-visual/trajectory.npz",
+  "trajectory": "<linux-home>/projects/srtp-lekiwi/runs/push-visual/trajectory.npz",
   "object_qpos_changes_after_initialization": 0,
   "external_forces_applied": false
 }

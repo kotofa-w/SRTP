@@ -139,13 +139,13 @@
   "export_id": "20261202-130141-216bc343",
   "excluded_trajectory_sha256": "5ef024c82a130925778871f88866596fbff871638e19c6c9e85e0b1dd9e3fa2c",
   "dataset": {
-    "root": "/home/kotofa/projects/srtp-lekiwi/runs/experiment-desk/20261202-130141-216bc343/export-0f8b781d/lerobot",
+    "root": "<linux-home>/projects/srtp-lekiwi/runs/experiment-desk/20261202-130141-216bc343/export-0f8b781d/lerobot",
     "frames": 146,
     "episodes": 2,
     "source": "keyboard",
     "readback_matches": true,
     "uploaded": false,
-    "roundtrip_npz": "/home/kotofa/projects/srtp-lekiwi/runs/experiment-desk/20261202-130141-216bc343/export-0f8b781d/lerobot-roundtrip.npz"
+    "roundtrip_npz": "<linux-home>/projects/srtp-lekiwi/runs/experiment-desk/20261202-130141-216bc343/export-0f8b781d/lerobot-roundtrip.npz"
   },
   "ordered_export": [
     {

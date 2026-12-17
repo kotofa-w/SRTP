@@ -6,7 +6,7 @@
 
 本页的 1.0.5 补丁和一键开关适用于浏览器中的 Studio WebViewer。Windows 独立 MuJoCo Studio 入口为桌面 srtp 文件夹的「25 启动 MuJoCo Studio」，其汉化进度见 [当前状态](../02_STATUS.md)。
 
-反重力完成菜单翻译模块和启动接入，Codex完成审查、字体整理、缺陷修正及独立关键检验。正式包为项目根目录 `codex-robotics-skills.zip`；项目安装入口为 `.agents/skills/mujoco-studio-web/`，与维护源 `codex-robotics-skills/skills/mujoco-studio-web/` 一致。
+反重力完成菜单翻译模块和启动接入，Codex完成审查、字体整理、缺陷修正及独立关键检验。源码位于 [codex-robotics-skills/](../codex-robotics-skills/)，另有从相同源码导出的 [ZIP](../codex-robotics-skills.zip)；项目安装入口为 `.agents/skills/mujoco-studio-web/`，与维护源 `codex-robotics-skills/skills/mujoco-studio-web/` 一致。
 
 已覆盖Python层File/Simulation/View/Help、Quit、保存/重置配置和窗口开关，以及Options/Inspector、物理/渲染/可见性/可视化、噪声/关节/控制/传感器/监视/状态等窗口和侧栏标题。主菜单末尾语言项在中文与英文之间切换，未知标签原样保留；示例面板的English only/Show Chinese仍独立控制示例文字。
 

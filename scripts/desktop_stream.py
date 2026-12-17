@@ -3,6 +3,7 @@ from pathlib import Path
 import hashlib
 from io import TextIOBase
 import json
+import os
 import struct
 import subprocess
 import sys
@@ -17,16 +18,23 @@ ROOT = Path(__file__).resolve().parents[1]
 RUNTIME = ROOT / 'work' / 'desktop'
 
 
-def mounted(path):
-    return '/mnt/' + path.drive[0].lower() + path.as_posix()[2:]
+def mounted(path, launcher):
+    """Resolve the selected distro's real mount root instead of assuming /mnt."""
+    value = subprocess.check_output(
+        [*launcher, 'wslpath', '-a', path.as_posix()],
+        encoding='utf-8', timeout=20, creationflags=subprocess.CREATE_NO_WINDOW,
+    ).strip()
+    if not value.startswith('/'):
+        raise RuntimeError('Cannot resolve the Windows path inside the selected WSL distribution.')
+    return value
 
 
 def start_source(directory, args, *, wsl=None, project=None, session_output=None):
     script = ('repo="${LEKIWI_ROOT:-$HOME/projects/lekiwi}"; export PYTHONPATH="$1/extension:$repo/packages/lekiwi_teleoperate"; '
               'shift; exec "$repo/.venv/bin/python" -Bu -m srtp_lekiwi.desktop_source "$@"')
-    launcher = wsl or ['wsl.exe', '-d', 'Ubuntu-24.04', '--exec']
+    launcher = wsl or ['wsl.exe', '-d', os.environ.get('SRTP_WSL_DISTRO') or 'Ubuntu-24.04', '--exec']
     cmd = [*launcher, 'bash', '-c', script, 'desktop',
-           project or mounted(ROOT), '--output', mounted(directory), '--mode', args.mode,
+           project or mounted(ROOT, launcher), '--output', mounted(directory, launcher), '--mode', args.mode,
            '--tool', getattr(args, 'tool', 'claw')]
     if profile := getattr(args, 'tool_spec', None):
         cmd.extend(['--tool-spec', profile])

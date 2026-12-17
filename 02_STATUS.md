@@ -1,6 +1,6 @@
 # 当前状态
 
-2026-12-17（Asia/Hong_Kong）｜[公开仓库](https://github.com/kotofa-w/SRTP) 已发布阶段一 175acc7；阶段二至五是其后的独立云端研究候选，未推送到公开版本。原生历史性能数字仍仅对应各自被记录的版本。
+2026-12-17（Asia/Hong_Kong）｜[公开仓库](https://github.com/kotofa-w/SRTP) 已发布阶段一 175acc7；阶段二至五的独立仿真研究和复跑入口已随 0d5b52d 合入 main，不改变原生实验台或 V28 的默认工作流。原生历史性能数字仍仅对应各自被记录的版本。
 
 **默认使用 [Windows 原生实验台](scripts/启动SRTP实验台.cmd)。** [V28 网页版](scripts/启动SRTP网页版.cmd) 作备用。切换前先保存并退出当前端。两端共享 WSL 数据，互斥运行。[启动与恢复](HANDOVER.md#从这里接手) · [项目范围](01_PROJECT.md) · [文件索引](04_FILE_INDEX.md)
 

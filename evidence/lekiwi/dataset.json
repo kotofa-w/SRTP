@@ -1,9 +1,9 @@
 {
-  "root": "/home/kotofa/projects/srtp-lekiwi/runs/dataset-verified/lerobot",
+  "root": "<linux-home>/projects/srtp-lekiwi/runs/dataset-verified/lerobot",
   "frames": 702,
   "episodes": 3,
   "source": "scripted",
   "readback_matches": true,
   "uploaded": false,
-  "roundtrip_npz": "/home/kotofa/projects/srtp-lekiwi/runs/dataset-verified/lerobot-roundtrip.npz"
+  "roundtrip_npz": "<linux-home>/projects/srtp-lekiwi/runs/dataset-verified/lerobot-roundtrip.npz"
 }

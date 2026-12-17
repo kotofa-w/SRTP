@@ -6,7 +6,7 @@
 
 先确认[当前状态](02_STATUS.md)，再按下列步骤启动 Windows 原生实验台。[公开 main](https://github.com/kotofa-w/SRTP/tree/main) · [功能总览](README.md) · [图解快速上手](docs/QUICKSTART_ZH.md) · [项目材料撰写说明](docs/DEVELOPMENT.md#项目材料撰写说明)
 
-1. 双击 [启动SRTP实验台.cmd](scripts/启动SRTP实验台.cmd) 或原快捷方式。默认推物 80 mm；需要夹持 30 mm 时先在「采集 → 场景与末端」应用场景。点击「打开单窗仿真」。首次部署见[环境与入口](docs/DEVELOPMENT.md#srtp-实验台)。
+1. 双击 [启动SRTP实验台.cmd](scripts/启动SRTP实验台.cmd) 。默认推物 80 mm；需要夹持 30 mm 时先在「采集 → 场景与末端」应用场景。点击「打开单窗仿真」。首次部署见[从零安装](docs/INSTALL.md)。
 2. 从右侧「键位图」查看键盘和 Xbox One 映射。中键环绕、滚轮缩放、Home 复位视角。Xbox 手柄松开 LB 后回中再按住 LB 使能，RB 切机械臂，X 微调，B 撤控。画面中断、失焦或暂停后手动重新取控。
 3. 「结束并保存」后可另录一段。整批完成后关闭仿真，在「审核与导出」按回合标记、选段和导出；回合的「回看」进入专用回看页。导出的选集可直接「前往训练」。保存出错时保留窗口并重试。
 4. 备用 [启动SRTP网页版.cmd](scripts/启动SRTP网页版.cmd) 仍提供 V28，详见[网页说明](docs/DEVELOPMENT.md#网页版-v28)。两端共用实验目录和本地端口，切换前在当前端退出实验台。仅关闭浏览器标签会保留网页服务。

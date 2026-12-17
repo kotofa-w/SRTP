@@ -27,7 +27,7 @@ from desktop_tool_context import encode_tool_spec, resolve_tool
 
 
 SCRIPTS = Path(__file__).resolve().parent
-DISTRO = "Ubuntu-24.04"
+DISTRO = os.environ.get("SRTP_WSL_DISTRO") or "Ubuntu-24.04"
 HOST = "127.0.0.1"
 PORT = 48766
 IDENTITY = str(SCRIPTS)
@@ -87,7 +87,7 @@ class Desk:
             *self.linux_runs.parts[1:]
         )
         if not self.linux_runs.is_absolute() or not self.runs.is_dir():
-            raise RuntimeError("找不到 LeKiwi 的 WSL 运行目录。")
+            raise RuntimeError("找不到 WSL 运行目录。请用同一个发行版和用户执行 bash scripts/setup-lekiwi.sh，详见 docs/INSTALL.md。")
         self.root = self.runs / "experiment-desk"
         self.root.mkdir(exist_ok=True)
         self.lock = threading.RLock()
@@ -824,7 +824,7 @@ class Desk:
                         "roundtrip": "lerobot-roundtrip.npz"}
         else:
             source = parent / record["files"]["roundtrip"]
-            options = ["--seed", str(param["seed"])]
+            options = ["--seed", str(param["seed"]), "--device", os.environ.get("SRTP_TRAIN_DEVICE") or "cuda"]
             products = {"training": "bc/training_metrics.json", "model": "bc/bc_model.pt"}
         log_path = output / "run.log"
         record["files"][stage + "_log"] = log_path.relative_to(parent).as_posix()

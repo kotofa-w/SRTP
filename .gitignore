@@ -7,3 +7,16 @@ work/antigravity-runs/
 /work/studio-native-zh/
 /work/experiment-desk-runtime/
 /work/desktop/
+
+# Machine-local configuration and generated output
+/.env
+/.env.*
+!/.env.example
+*.local.json
+*.local.ps1
+*.lnk
+MUJOCO_LOG.TXT
+*.log
+/work/studio-zh-supervision/
+/runs/
+/work/local-evidence/

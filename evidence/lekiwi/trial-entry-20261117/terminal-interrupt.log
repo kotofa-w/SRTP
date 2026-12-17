@@ -1,4 +1,4 @@
 CLI TELEOP: WASD move, ZX turn, GT/YH/UJ/IK/OL/P; arm, RF speed, Q exit. Keep focus in the terminal.
 TELEOP_READY: keep keyboard focus in the terminal; Q saves and exits.
-TRAJECTORY_SAVED: /home/kotofa/projects/srtp-lekiwi/runs/trial-terminal-check-20261117/interrupt/probe.npz
+TRAJECTORY_SAVED: <linux-home>/projects/srtp-lekiwi/runs/trial-terminal-check-20261117/interrupt/probe.npz
 VIEWER_CLOSED_CLEANLY

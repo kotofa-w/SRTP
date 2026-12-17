@@ -1300,7 +1300,7 @@
       }
     },
     "identity": {
-      "project": "D:\\Agent\\Chatgpt\\SRTP\\scripts",
+      "project": "./\\scripts",
       "version": 12
     },
     "counts": {

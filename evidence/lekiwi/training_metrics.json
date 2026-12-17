@@ -1,6 +1,6 @@
 {
-  "dataset": "/home/kotofa/projects/srtp-lekiwi/runs/dataset-verified/lerobot-roundtrip.npz",
-  "model": "/home/kotofa/projects/srtp-lekiwi/runs/training-verified/bc/bc_model.pt",
+  "dataset": "<linux-home>/projects/srtp-lekiwi/runs/dataset-verified/lerobot-roundtrip.npz",
+  "model": "<linux-home>/projects/srtp-lekiwi/runs/training-verified/bc/bc_model.pt",
   "status": "holdout",
   "device": "cuda",
   "gpu_verified": true,

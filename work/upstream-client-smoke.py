@@ -9,7 +9,8 @@ import sys
 import time
 import traceback
 
-OUT = Path('/mnt/d/Agent/Chatgpt/SRTP/evidence/lekiwi')
+OUT = Path(__file__).resolve().parent / 'local-evidence'
+OUT.mkdir(exist_ok=True)
 OUT.mkdir(parents=True, exist_ok=True)
 result = {'host': 'unmodified lekiwi_sim_host', 'address': '127.0.0.1', 'passed': False,
           'configured_timestep': float(os.environ.get('TIMESTEP', '.001'))}

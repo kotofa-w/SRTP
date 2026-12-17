@@ -72,7 +72,7 @@
 Windows 终端运行；每次选择尚未包含 `evaluation.json` 的输出目录：
 
 ```bat
-wsl.exe -d Ubuntu-24.04 --exec bash /mnt/d/Agent/Chatgpt/SRTP/scripts/run-lekiwi.sh evaluate --dataset /home/kotofa/projects/srtp-lekiwi/runs/scripted-collection/demonstrations.npz --output /home/kotofa/projects/srtp-lekiwi/runs/evaluation-new --target-distance 0.05 --lateral-tolerance 0.02
+wsl.exe -d Ubuntu-24.04 --exec bash .//scripts/run-lekiwi.sh evaluate --dataset <linux-home>/projects/srtp-lekiwi/runs/scripted-collection/demonstrations.npz --output <linux-home>/projects/srtp-lekiwi/runs/evaluation-new --target-distance 0.05 --lateral-tolerance 0.02
 ```
 
 报告写入 `--output/evaluation.json`，保留输入绝对路径、SHA-256、参数、数据来源和逐 episode 指标；输出存在时报错。不会启动仿真、训练或网络上传。
@@ -80,7 +80,7 @@ wsl.exe -d Ubuntu-24.04 --exec bash /mnt/d/Agent/Chatgpt/SRTP/scripts/run-lekiwi
 最小回归检查使用现有 WSL 环境，覆盖直线、偏离后回归、回退、时间异常、非有限值、维度错误、episode 交错及防覆盖：
 
 ```bat
-wsl.exe -d Ubuntu-24.04 --exec /home/kotofa/projects/lekiwi/.venv/bin/python /mnt/d/Agent/Chatgpt/SRTP/scripts/check-lekiwi-evaluation.py
+wsl.exe -d Ubuntu-24.04 --exec <linux-home>/projects/lekiwi/.venv/bin/python .//scripts/check-lekiwi-evaluation.py
 ```
 
 ## 已有数据的基线结果
@@ -117,7 +117,7 @@ wsl.exe -d Ubuntu-24.04 --exec /home/kotofa/projects/lekiwi/.venv/bin/python /mn
 `rollout` 使用现有训练检查点，在无界面的 MuJoCo 实例中从共享推物初态启动。每个控制周期读取刚生成的仿真状态，用训练时保存的归一化参数做 CPU 推理，并经现有动作限幅推进物理。指定尚不存在的输出目录：
 
 ```bash
-bash /mnt/d/Agent/Chatgpt/SRTP/scripts/run-lekiwi.sh rollout \
+bash .//scripts/run-lekiwi.sh rollout \
   --checkpoint ~/projects/srtp-lekiwi/runs/training-verified/bc/bc_model.pt \
   --output ~/projects/srtp-lekiwi/runs/rollout-new
 ```

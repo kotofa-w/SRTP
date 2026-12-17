@@ -1,21 +1,24 @@
-param(
+﻿param(
     [ValidateRange(1, 600)][int]$Seconds = 30,
     [string]$RunDir,
     [switch]$NoPrompt,
-    [ValidateNotNullOrEmpty()][string]$Distro = 'Ubuntu-24.04',
+    [string]$Distro = $env:SRTP_WSL_DISTRO,
     [ValidatePattern('^[a-z][a-z0-9_]{0,31}$')][string]$Tool = 'claw',
     [ValidatePattern('^[A-Za-z0-9_=-]*$')][string]$ToolSpec = ''
 )
 
 $ErrorActionPreference = 'Stop'
+if ([string]::IsNullOrWhiteSpace($Distro)) { $Distro = 'Ubuntu-24.04' }
 $trialId = 'trial-' + (Get-Date -Format 'yyyyMMdd-HHmmss') + '-' + [guid]::NewGuid().ToString('N').Substring(0, 6)
 if ([string]::IsNullOrWhiteSpace($RunDir)) {
-    $RunDir = '/home/kotofa/projects/srtp-lekiwi/runs/human-trials/' + $trialId
+    $runRoot = & wsl.exe -d $Distro --exec bash -c 'printf "%s" "${SRTP_LEKIWI_ROOT:-$HOME/projects/srtp-lekiwi}/runs"'
+    if ($LASTEXITCODE -ne 0 -or -not $runRoot) { throw 'Cannot resolve the SRTP run directory in WSL.' }
+    $RunDir = ($runRoot -join "`n").TrimEnd('/') + '/human-trials/' + $trialId
 }
 if (-not $RunDir.StartsWith('/') -or $RunDir -match '[\r\n\\]') {
     throw 'RunDir must be an absolute WSL path.'
 }
-$linuxScript = & wsl.exe -d $Distro --exec wslpath -a -u (Join-Path $PSScriptRoot 'run-lekiwi.sh')
+$linuxScript = & wsl.exe -d $Distro --exec wslpath -a ((Join-Path $PSScriptRoot 'run-lekiwi.sh').Replace('\', '/'))
 if ($LASTEXITCODE -ne 0 -or -not $linuxScript) {
     throw 'Cannot resolve the LeKiwi launch script inside WSL.'
 }

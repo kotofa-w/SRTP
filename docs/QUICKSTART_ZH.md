@@ -8,28 +8,7 @@
 
 ## 1. 启动：先确认当前场景和末端
 
-已有可用环境可直接启动。新装先确保 Windows 有 Python 3.13，并已安装 WSL2 Ubuntu 24.04。分别在 WSL 和 PowerShell 打开**同一个仓库根目录**，不要复制别人电脑上的盘符或用户名。
-
-<details>
-<summary>首次配置命令</summary>
-
-WSL 的 Ubuntu Bash：
-
-```bash
-bash scripts/setup-lekiwi.sh
-mkdir -p "${SRTP_LEKIWI_ROOT:-$HOME/projects/srtp-lekiwi}/runs"
-```
-
-Windows PowerShell：
-
-```powershell
-py -3.13 -m venv .\work\desktop\.venv
-.\work\desktop\.venv\Scripts\python.exe -m pip install mujoco==3.3.6 PySide6-Essentials==6.12.1 psutil==7.2.2
-```
-
-只做点动、录像和原生俯视回看不必先装 CUDA。要导出 LeRobot 数据集或训练，再按[学习依赖安装说明](ENVIRONMENT.md#安装复现与代理)配置 WSL。注意把其中的示例路径换成你的项目路径。
-
-</details>
+首次使用先按[从零安装](INSTALL.md)准备物理环境和 Windows 依赖。只做点动、录像和原生回看不必装 CUDA。要导出 LeRobot 数据或训练，再按[可选完整依赖](INSTALL.md#4-可选完整依赖)准备 CPU 或 CUDA。
 
 双击 [启动SRTP实验台.cmd](../scripts/启动SRTP实验台.cmd)，默认推物 80 mm 与原装夹爪。需要换刚性/柔顺推板或改夹持场景时，从「采集 → 场景与末端」选择并应用，再点「打开单窗仿真」。夹持只用原装夹爪，推板没有开合键；具体参数和启动参数见[场景与末端](END_EFFECTORS.md#原生实验台场景与末端)。
 
@@ -71,7 +50,7 @@ py -3.13 -m venv .\work\desktop\.venv
 
 ## 4. 评价与训练：用报告检查数据，再拿模型跑仿真
 
-在「全部导出记录」对刚生成的选集点「前往训练」。在「训练」确认当前数据，再明确开始评价或导出训练；从审核切过去本身不会发起任务。原生界面的训练按钮走项目现有 GPU 训练流程；没有配置 CUDA 时可用下节脚本的 CPU 入口进行流程复测。
+在「全部导出记录」对刚生成的选集点「前往训练」。在「训练」确认当前数据，再明确开始评价或导出训练；从审核切过去本身不会发起任务。原生界面默认走 CUDA；没有配置 CUDA 时按[安装指南](INSTALL.md#4-可选完整依赖)设置 CPU 训练，或用下节的命令行。
 
 ![Windows 原生实验页：实验记录、运行按钮和状态与结果区域](images/native-training.png)
 

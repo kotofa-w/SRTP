@@ -3,7 +3,7 @@ setlocal
 cd /d "%~dp0"
 set "native=%~dp0..\work\desktop\.venv\Scripts\pythonw.exe"
 if not exist "%native%" (
-    echo Native environment not found. See docs\DEVELOPMENT.md or use the web launcher.
+    echo Native environment not found. Run scripts\setup-desktop.ps1 from PowerShell. See docs\INSTALL.md.
     pause
     exit /b 1
 )

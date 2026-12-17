@@ -191,7 +191,7 @@ def main():
             module = importlib.util.module_from_spec(spec)
             spec.loader.exec_module(module)
             assert module.DESK_VERSION == 28, "Requires the V28 baseline"
-            linux_root = subprocess.check_output(["wsl.exe", "-d", module.DISTRO, "--exec", "mktemp", "-d", "/tmp/srtp-v28-input.XXXXXXXX"], text=True).strip()
+            linux_root = subprocess.check_output(["wsl.exe", "-d", module.DISTRO, "--exec", "mktemp", "-d", "<temp-run>"], text=True).strip()
             subprocess.run(["wsl.exe", "-d", module.DISTRO, "--exec", "mkdir", linux_root+"/runs"], check=True)
             os.environ["SRTP_LEKIWI_ROOT"] = linux_root
             os.environ["SRTP_LIVE_TRACE"] = "1"
@@ -222,7 +222,7 @@ def main():
         raise
     finally:
         if linux_root:
-            assert linux_root.startswith("/tmp/srtp-v28-input.") and "/" not in linux_root[5:]
+            assert linux_root.startswith("<temp-run>") and "/" not in linux_root[5:]
             cleaned = subprocess.run(["wsl.exe", "-d", "Ubuntu-24.04", "--exec", "rm", "-r", "--", linux_root])
             report["isolated_runtime_removed"] = cleaned.returncode == 0
         shutil.rmtree(scratch)

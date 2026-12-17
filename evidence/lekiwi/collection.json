@@ -7,7 +7,7 @@
     0.045,
     0.05
   ],
-  "npz": "/home/kotofa/projects/srtp-lekiwi/runs/scripted-collection/demonstrations.npz",
+  "npz": "<linux-home>/projects/srtp-lekiwi/runs/scripted-collection/demonstrations.npz",
   "minimum_push_m": 0.06553654692885516,
   "scope": "fixed-pose scripted pipeline demonstration; not human demonstrations or generalization evidence"
 }

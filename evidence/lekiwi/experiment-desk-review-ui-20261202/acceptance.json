@@ -76,13 +76,13 @@
     }
   ],
   "dataset": {
-    "root": "/home/kotofa/projects/srtp-lekiwi/runs/experiment-desk/20261202-152634-ca34b7c1/export-e06be59e/lerobot",
+    "root": "<linux-home>/projects/srtp-lekiwi/runs/experiment-desk/20261202-152634-ca34b7c1/export-e06be59e/lerobot",
     "frames": 226,
     "episodes": 2,
     "source": "keyboard",
     "readback_matches": true,
     "uploaded": false,
-    "roundtrip_npz": "/home/kotofa/projects/srtp-lekiwi/runs/experiment-desk/20261202-152634-ca34b7c1/export-e06be59e/lerobot-roundtrip.npz"
+    "roundtrip_npz": "<linux-home>/projects/srtp-lekiwi/runs/experiment-desk/20261202-152634-ca34b7c1/export-e06be59e/lerobot-roundtrip.npz"
   },
   "followup": {
     "record_id": "20261202-153302-5ab4bfaf",

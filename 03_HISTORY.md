@@ -418,7 +418,7 @@ WSL 的 `~/projects/srtp-lekiwi/runs/failure-fill-20261216/` 保留 generate.py�
 ## 2026-12-03 · Rerun 0.39.0 只读兼容验证
 
 - 用独立桌台和官方固定版网页包读取现有 0.26.2 实时流。活动 frame 确实推进，背景与蓝图标题可见，但新版坐标轴箭头遮挡机器人。独立静态页面可打开旧 0.26.2 RRD。实验台继续使用已验收的 0.26.2，未验证 600 MB 限额的真实回收效果。
-- 首次隔离台探测未等 HTTP 端口就绪，增加等待后通过。尝试从 WSL 复制旧 RRD 时文本桥的 CR 污染文件名，改用准确文件字节后静态加载通过。只保留版本验证产物和在用资源，未发现符合旧文件删除条件的成果。[日志、结论和截图](work/experiment-desk-runtime/overnight-tools/rerun-0.39.0-smoke-summary.md)
+- 首次隔离台探测未等 HTTP 端口就绪，增加等待后通过。尝试从 WSL 复制旧 RRD 时文本桥的 CR 污染文件名，改用准确文件字节后静态加载通过。只保留版本验证产物和在用资源，未发现符合旧文件删除条件的成果。[日志、结论和截图](evidence/lekiwi/rerun-webviewer-v12-20261203.json)
 
 ## 2026-12-03 · 226 帧选集结果溯源与 GPU 验收
 
@@ -535,7 +535,6 @@ WSL 的 `~/projects/srtp-lekiwi/runs/failure-fill-20261216/` 保留 generate.py�
 
 ## 2026-11-19 · 增加Windows一键汉化启动开关
 
-- 用户确认两个双击入口方式。反重力实现start-studiod.ps1的Localization On/Off/Default及开启/关闭汉化CMD；主会话独立执行检查，修正默认用户目录空格引号，采用Test-Path与显式移除保证缺省环境恢复，不写持久环境。
 - 初次受限环境的TemporaryDirectory权限导致夹具自身失败，正常Windows环境复验；首轮含空格默认路径确实拆错，缺省恢复原检查只记录空值不足以证明存在性，补强存在性取证并修正后，8项真实PS/CMD加记录子程序检查全部通过。失败记录保留，无实际浏览器/仿真服务启动。
 - 1.0.5源/项目安装54文件与正式ZIP62文件一致。入口、模式与默认工作区见docs/MUJOCO_STUDIO_ZH_PATCH.md；证据one-click-acceptance.json。模型和测试均退出，临时夹具清理，保留复现脚本与失败证据；未删除其他方向成果。
 
@@ -559,19 +558,16 @@ WSL 的 `~/projects/srtp-lekiwi/runs/failure-fill-20261216/` 保留 generate.py�
 - 用户要求根据社区经验修复。子Agent只读检索社区，主会话独立核对官方清单与CHANGELOG：缓存“latest”过期，本机1.4.10漏过1.4.11/1.5.0的结束原因/超时退出修复、1.5.8连接修复及1.5.10退避策略。
 - 下载官方Windows1.5.11到项目隔离目录并校验SHA-512；新增集中配置和任务入口，直写日志并严格拒绝超时/空回复/错误结束原因。没有采用未经证实的HTTP/2开关或二进制补丁。
 - 新版High实测完整回复SRTP_CALL_OK，118.57秒；一秒有意超时实测CLI退出3/ERROR/print_timeout，封装正确报告未完成。旧版真实错误日志及新版partial边界判定通过。global-config、cli-settings、agentapi哈希一致，其他项目旧程序保留。
-- 记录与入口见 docs/MUJOCO_STUDIO_CALL_AUDIT.md；证据 evidence/studio-zh-community-20261118/runtime-repair.json。两个检查进程均退出，无服务/保活。清理本次临时配置备份，保留hash与必要失败证据；运行包/原始任务日志已排除Git。汉化原型尚未实施。
 
 ## 2026-11-18 · 反重力调用审计与结论修正
 
 - 用户提供额度截图（Gemini周/5小时均98%剩余），要求根据记录核对调用。确认同CLI入口、正确模型解析、成功认证/具体命令/会话续接；原调用不是始终失败，Medium在503后仍继续执行步骤。保留原始记录并修正此前过度概括，未改写失败为成功。
 - 两次新的High纯回复检查分别90秒、3分钟超时，CLI却退出0且SUCCESS、空回复、usage0；修正诊断结果判定，要求实际回复及stderr无内部超时。首测禁用slash导致mode警告，去掉后复测仍超时；不据此解释历史503。不做第三次同类重试，进程均退出。
-- 证据与边界见 docs/MUJOCO_STUDIO_CALL_AUDIT.md、work/studio-zh-supervision/call-audit/。本轮未实施汉化或改全局配置；保留诊断入口与必要失败证据，无其他旧成果清理。
 
 ## 2026-11-18 · 反重力汉化原型调用受模型容量阻塞
 
 - 用户继续并明确允许本次临时放行具体项目检查和测试命令。反重力在会话级settings下执行精确只读命令成功，退出0；未改全局权限。
 - High完成资料/源码检查后连续两次503无容量；停止并同会话改Medium续接，仍503，按重试限制停止。本轮无补丁交付，不把权限验证或探针当作界面汉化完成。临时脚本覆盖错误按工具提示修正；主会话哈希检查大小写差异统一后通过，未改受检文件。
-- 主会话核对默认字体中文字形、Python字体接口与全局文件哈希；32个全局相关文件及反重力配置不变。所有本轮进程停止，临时许可与探针清理，必要日志保留。详见 work/studio-zh-supervision/implementation-report.md、evidence/studio-zh-community-20261118/delegation-check.json。
 
 ## 2026-11-18 · Studio 汉化社区资料与委派前置
 
@@ -718,7 +714,6 @@ WSL 的 `~/projects/srtp-lekiwi/runs/failure-fill-20261216/` 保留 generate.py�
 ## 2026-11-15 · 同步 WSL2 状态与 Ubuntu 版本决策
 
 - 用户要求修正状态及 ROS 使用说明中的旧 WSL1/无 WSLg 描述，并明确“就是用24.04版本”。项目环境基线记录为现有 Ubuntu 24.04（WSL2）+ ROS 2 Jazzy，不新增 Ubuntu 22.04。
-- 复用本会话已有迁移和只读检查：内核 `6.18.54.1-microsoft-standard-WSL2`，默认用户 kotofa，systemd 正常；WSLg、DISPLAY 与 WAYLAND_DISPLAY 已存在；nvidia-smi 可识别 RTX 5060 Laptop。SageMath 迁移后启动及一次计算通过。没有把这些结果改写为 RViz、仿真渲染或 PyTorch CUDA 已通过。
 - 原 ROS 通信、dpkg 与中文字体验收保留 11 月 12 日的时间边界；WSL1 修复脚本保留为历史审查材料，明确不用于当前 WSL2 初始化。
 - 原位更新项目决策、唯一状态及使用说明，文件路径清单未变化。仅核对文档中的当前状态、版本决策与已有文件引用；没有重跑安装、图形程序、服务或全量回归。
 - 清理核对：没有新增文件或具备充分替代依据的独立旧版本；安装与修复证据保留。
@@ -730,7 +725,6 @@ WSL 的 `~/projects/srtp-lekiwi/runs/failure-fill-20261216/` 保留 generate.py�
 - 操作：按项目协作规范新建 `AGENTS.md` 和 `01_PROJECT.md` 至 `04_FILE_INDEX.md`，未移动或覆盖文件。
 - 验证：受控扫描项目文件，核对 5 个文件与索引清单一致，并检查本地 Markdown 引用目标存在。
 - 结果：文件库初始化完成；业务范围与技术路线待确认，无业务功能验证结论。
-- 检索说明：首次查找指南时，候选目录 `D:/Agent/Chatgpt/guides` 不存在；随后定位并读取 `C:/Users/123/.codex/guides/project-collaboration.md`，未影响写入。
 - 清理：无旧文件、被替代版本或需保留的临时运行产物。
 
 ## 2026-11-12 · ROS 2 环境安装（进行中）
@@ -738,14 +732,14 @@ WSL 的 `~/projects/srtp-lekiwi/runs/failure-fill-20261216/` 保留 generate.py�
 - 用户确认沿用 WSL，并要求非必要内容不放 C 盘。现有 Ubuntu 24.04.5 的 BasePath 位于 D 盘，已含简体中文语言包；未移动现有环境。
 - 配对版本采用 ROS 2 Jazzy。官方文档页面访问被 Anubis 拒绝；官方文档搜索结果确认 Jazzy 支持 Ubuntu Noble 24.04。
 - 失败与处理：沙箱内 WSL 查询返回 E_ACCESSDENIED，沙箱外读取成功；ROS 官方 HTTPS 源证书主机名不匹配，GitHub raw 下载超时，Windows 直取密钥同样失败。改用可连通的清华 ROS 源及中科大 rosdistro 密钥镜像，apt 签名校验通过，未禁用证书或签名检查。
-- 安装计划：42 个包升级、1261 个新增、0 个删除，下载 882 MB，新增占用约 3536 MB。脚本和安装日志位于本项目 scripts/ 与 evidence/ros2-install/。
+- 安装计划：42 个包升级、1261 个新增、0 个删除，下载 882 MB，新增占用约 3536 MB。脚本和安装日志位于本项目 scripts/ 与 （安装原始日志不随公开版分发）。
 - 环境边界：WSL 列表及实际 4.4.0 内核指向 WSL 1，注册项 Version 为 2，存在标记差异；无 WSLg 和显示环境变量。未转换 WSL，未安装完整 Linux 桌面，图形窗口待后续配置。
 
 ## 2026-11-12 · ROS 2 安装完成与验证
 
 - 安装末尾 systemd-sysusers 出现 `Failed to take /etc/passwd lock: Invalid argument`，7 个包未配置；显式 --root=/ 及随后 dpkg 配置未解决，未继续重复同类重试。
 - 采用仅对修复进程启用的 LD_PRELOAD，将不支持且返回 EINVAL 的 OFD 锁回退为 POSIX 锁；真实执行账号与包配置，没有跳过维护脚本或替换系统二进制。结果为 REPAIR_COMPLETE，dpkg 审计无输出，临时 .so 已删除。源码和修复日志保留以便审查。
-- 以 kotofa 用户运行真实 C++ 发布／Python 订阅，收到 Hello World 消息，结果 TALKER_LISTENER_PASS。语言为 zh_CN.UTF-8，中文字体匹配 Noto Sans CJK SC；ros2 CLI、软件包清单检查通过。
+- 以 测试用户 用户运行真实 C++ 发布／Python 订阅，收到 Hello World 消息，结果 TALKER_LISTENER_PASS。语言为 zh_CN.UTF-8，中文字体匹配 Noto Sans CJK SC；ros2 CLI、软件包清单检查通过。
 - 交互终端能定位 /opt/ros/jazzy/bin/ros2。外层命令中的变量回显被调用链提前展开，不以该回显判定环境变量值；以验证脚本中的 ROS_DISTRO=jazzy 为准。
 - 安装与验证进程已退出。图形显示环境、硬件和跨设备通信未验证；完整中文桌面与 WSL 转换未执行。说明、状态及索引已更新；无被替代旧文件可清理。
 
@@ -754,7 +748,7 @@ WSL 的 `~/projects/srtp-lekiwi/runs/failure-fill-20261216/` 保留 generate.py�
 
 已清理可重建缓存 24 份，共 253,878 字节。逐项复核原路径已不存在，保留的对应源码、工程和证据已核对。
 
-本轮清单、执行回执与保留依据见 `C:\Users\123\Documents\Codex\2026-10-29\bian\outputs\2026-12-04`。
+本轮清单、执行回执与保留依据见 `<windows-home>\Documents\Codex\2026-10-29\bian\outputs\2026-12-04`。
 
 ---
 
@@ -836,7 +830,7 @@ WSL 的 `~/projects/srtp-lekiwi/runs/failure-fill-20261216/` 保留 generate.py�
 - **已交付基础**：已在 [docs/MUJOCO_3_COMPLEMENTARY_ZH.md](docs/MUJOCO_3_COMPLEMENTARY_ZH.md) 中完成了 Python 绑定、`MjSpec` 和 3.x 求解器核心特性的翻译与整理。
 
 #### 2. 汉化产物存放路径规范
-- 汉化产物统一存放在：`D:/Agent/Chatgpt/SRTP/docs/mujoco_zh/`
+- 汉化产物统一存放在：`.//docs/mujoco_zh/`
 - 目录结构规划：
   ```text
   docs/mujoco_zh/
@@ -874,7 +868,7 @@ WSL 的 `~/projects/srtp-lekiwi/runs/failure-fill-20261216/` 保留 generate.py�
 你现在接手了 MuJoCo 3.3.6 官方文档的系统性中文汉化与本地化工程。
 
 【项目根目录与环境】
-1. 项目路径：D:/Agent/Chatgpt/SRTP
+1. 项目路径：./
 2. 目标版本：MuJoCo 3.3.6（Google DeepMind 官方开源新版）
 3. 官方真源：https://mujoco.readthedocs.io/
 4. 汉化输出目录：`docs/mujoco_zh/`（若不存在请创建）
@@ -1057,7 +1051,7 @@ WSL 的 `~/projects/srtp-lekiwi/runs/failure-fill-20261216/` 保留 generate.py�
 - **实时预览降负载**。采用 MuJoCo 刚性组与 Rerun 父子变换，42 个几何体共用 11 个动态位姿。两组各约 6 分钟的本机 Edge＋WSL 对照中，预览间隔超过 150 ms 的次数由 228 降到 16，最差窗口 P95 从 534.3 ms 降到 128.1 ms，最多落后由 448 降到 40 个仿真步。物理和录制仍按原 30 Hz 配置。[两组原始数据](evidence/lekiwi/live-preview-performance-20261203.json)
 - **输入与启动**。松开 LB 时立即采样，避免吞掉新按键。画面落后超过 30 步时撤控并提示追赶，Node 隔离及前台 Edge 实机检查通过。WSL 内部独占创建会话日志，已随新版完成实际启动。Xbox 实体设备仍待实测。
 - **原回合与训练归属可追溯**。结果表显示选集来源与实际训练或验证归属。原 226 帧选集完成 RTX 5060 的 200 步训练，68 帧验证、158 帧训练，模型重载误差 0，重开浏览器可访问模型和报告。两段均未达到暂定推物条件。14 个源与原导出文件哈希一致，新增评价和训练结果已挂回原选集。[验收](evidence/lekiwi/experiment-desk-training-20261203.json)
-- **Rerun 0.39.0 隔离验证**。可接收 0.26.2 实时流并打开既有 RRD。实时窗口新增坐标轴箭头遮挡机器人，尚不适合直接替换。已传入内存限额，实际长时回收待测。随后已隔离修正坐标轴和构图并通过版本 12 正式预览短测。[验证记录与截图](work/experiment-desk-runtime/overnight-tools/rerun-0.39.0-smoke-summary.md)
+- **Rerun 0.39.0 隔离验证**。可接收 0.26.2 实时流并打开既有 RRD。实时窗口新增坐标轴箭头遮挡机器人，尚不适合直接替换。已传入内存限额，实际长时回收待测。随后已隔离修正坐标轴和构图并通过版本 12 正式预览短测。[验证记录与截图](evidence/lekiwi/rerun-webviewer-v12-20261203.json)
 - **后续诊断入口**。12-04 03:14 已自动恢复。当前可重复的实机验收完成，9 分钟窄测未遇可拆分的故障。停止自动重试，原聊天续跑已移除。异常再次出现时，复用 overnight-tools/v14-lease-wire-split 同标签诊断保留实时样本。现场测试进程、端口和临时 WSL 目录均已清理，保活已撤销。
 
 ### 接手摘要
@@ -1096,7 +1090,7 @@ WSL 的 `~/projects/srtp-lekiwi/runs/failure-fill-20261216/` 保留 generate.py�
 - **首先读取**：`HANDOVER.md`、`01_PROJECT.md`、本文件、`docs/MUJOCO_3_COMPLEMENTARY_ZH.md`；实际操作按 `docs/DEVELOPMENT.md`，历史见 `03_HISTORY.md`。
 - **交付技能包**：维护源 `codex-robotics-skills/`，正式包 `codex-robotics-skills.zip`。Web 技能含 Windows MuJoCo 4.0.1 的 Python 菜单和侧栏汉化。LeKiwi 实验台使用自己的 Rerun 预览，独立窗口试采仍可通过 WSLg 启动。
 - **项目级技能**：已升级1.0.5，`.agents/skills/mujoco-studio-web`与维护源54文件一致，正式ZIP62文件一致。汉化界面及退出恢复复用1.0.4已通过证据；新双击入口及失败环境恢复8项检查通过。无运行测试服务。
-- **代码与数据**：Windows 维护源 `D:/Agent/Chatgpt/SRTP/extension/srtp_lekiwi`；运行脚本 `scripts/run-lekiwi.sh` 同步到 WSL `~/projects/srtp-lekiwi`；上游源码和虚拟环境在 `~/projects/lekiwi`。既有 3 段脚本轨迹为 `~/projects/srtp-lekiwi/runs/scripted-collection/demonstrations.npz`，评价结果为 `evidence/lekiwi/evaluation-20261117/evaluation.json`。
+- **代码与数据**：Windows 维护源 `.//extension/srtp_lekiwi`；运行脚本 `scripts/run-lekiwi.sh` 同步到 WSL `~/projects/srtp-lekiwi`；上游源码和虚拟环境在 `~/projects/lekiwi`。既有 3 段脚本轨迹为 `~/projects/srtp-lekiwi/runs/scripted-collection/demonstrations.npz`，评价结果为 `evidence/lekiwi/evaluation-20261117/evaluation.json`。
 - **已完成与边界**：WSLg 显示、控制、终端键盘输入、物理接触推物、RTX 5060 CUDA、本地 LeRobot 数据及最小行为克隆均有实际证据；3 段脚本轨迹满足暂定平面评价条件，但不是人工专家示范或策略成功率。原版上游 host 未完整通过，已验证的是本项目兼容桥接。
 - **恢复建议**：先按 [接手说明](HANDOVER.md#从这里接手) 在实验台开展人工试采。验收选集 `20261126-014834-1c65df52` 供检查既有产物，当前无须重跑导出或训练。原交互终端入口仍可使用。
 - **操作边界**：优先 CLI/Python，数据与模型只保存在本地；不自动上传或改上游锁文件。主项目已建立 Git，`main` 跟踪私有远端 `kotofa-w/SRTP`；项目目录外的 WSL 数据和模型未包含在备份中。前次有界检查和评价命令均已退出，未安排常驻服务；本次新增的技能包与压缩包均已生成并索引。
@@ -1199,11 +1193,10 @@ WSL 的 `~/projects/srtp-lekiwi/runs/failure-fill-20261216/` 保留 generate.py�
 ### 既有环境基线
 
 - 文件库初始化完成；目标、状态、历史、索引与规则入口已建立。
-- 沿用现有 Ubuntu-24.04（实际版本 24.04.5 LTS），默认用户 kotofa；存储位于 `D:/Agent/Chatgpt/工作空间迁移/work/archive-route/wsl/Ubuntu`。
 - 现有发行版已于 11 月 14 日完成 WSL2 转换，随后实际检查内核为 `6.18.54.1-microsoft-standard-WSL2`，PID 1 为 systemd。
 - WSLg 目录存在，`DISPLAY=:0`、`WAYLAND_DISPLAY=wayland-0`。WSL 内 nvidia-smi 识别 RTX 5060 Laptop GPU，显存 8151 MiB、驱动 617.14；这是显示环境与 GPU 可见性检查，不是应用渲染或 CUDA 计算验收。
 - 安装 ros-jazzy-desktop、ros-dev-tools、简体中文语言包和 Noto CJK 字体。ROS 位于 `/opt/ros/jazzy`，随现有 Ubuntu 存在 D 盘。
-- 用户 Bash 自动加载 ROS；11 月 12 日真实 C++ talker 与 Python listener 通信通过，原记录见 `evidence/ros2-install/`；11 月 16 日迁移后复验见上方本阶段记录。
+- 用户 Bash 自动加载 ROS；11 月 12 日真实 C++ talker 与 Python listener 通信通过，原记录见 `（安装原始日志不随公开版分发）`；11 月 16 日迁移后复验见上方本阶段记录。
 - 11 月 12 日安装期间的 WSL1 systemd 文件锁错误已修复，当时 dpkg 审计无待配置包；临时兼容库已删除，修复源码及日志保留。
 - WSL2 迁移后 SageMath 10.9 的启动与一次因式分解已通过，原归档数据库与 Sage 启动文件的校验值保持一致。该验证属于共享环境迁移，不代表 SRTP 仿真已运行。
 
@@ -1235,24 +1228,20 @@ WSL 的 `~/projects/srtp-lekiwi/runs/failure-fill-20261216/` 保留 generate.py�
 - 已查询反重力模型并派发 Gemini 3.8 Flash High；无交互 command 权限被拒后无代码交付，未绕过或扩大权限。会话 ID 与结果见资料说明和 sources.json。
 - 本机 Python MuJoCo 为 4.0.1；原始 WebViewer 成功打开，原生菜单与底层面板为英文；Control API shutdown 返回 200。未改全局环境/WSL，无新补丁、Git 提交或上传。
 - 当前 5 小时剩余 22%、周剩余 50%（阶段开始读数）；没有使用重置额度。远端 Git 查询遇 Schannel 凭据错误，未确认当前远端差异，本地任务开始时干净。
-- 证据：evidence/studio-zh-community-20261118/sources.json；委派原始日志在 work/studio-zh-supervision/。下一阶段首个动作是解决反重力无交互命令授权方式，并在隔离副本验证 CJK 字体接入；不自动重放被拒命令。
 - 清理核对：仅收回本次临时测试场景和检索中间文件；既有技能包、文档、失败证据与成果保留，未发现可确认符合旧版本清理条件的额外文件。
 
 ### 2026-11-18 · 反重力临时许可验证与容量失败收尾
 
 - 已完成：会话级精确命令许可实跑退出0；全局反重力配置和Studio全局32个相关文件哈希不变。
 - 未完成：字体接入、菜单汉化、语言切换、补丁运行和撤销验收；没有修改技能维护源/部署镜像/ZIP。
-- 失败：High两次503无容量，同会话改Medium仍503，按重试限制停止。临时脚本覆盖错误已处理；主会话哈希校验大小写格式差异已修正。证据见 evidence/studio-zh-community-20261118/delegation-check.json。
 - 进程：本轮High/Medium均已退出，未启动新测试服务器，无保活。临时settings文件与可再生探针已清理，全局权限未改。
 - 额度：五小时窗口自然重置后剩余100%、周48%（进入原型前读数），未使用reset credit；停止原因是外部模型容量。
-- 恢复：先读 work/studio-zh-supervision/implementation-report.md；容量恢复后续接240db338-82b4-4234-8da9-332e960ff705，直接推进字体原型。用户本次具体命令授权持续有效，不重复询问；每次仅生成随进程生效的许可。
 - 清理：仅删除本次可再生探针与临时许可文件；旧成果、源码与必要失败日志保留，无可确认符合替代清理条件的其他文件。
 
 ### 2026-11-18 · 用户额度截图后的调用审计
 
 - 截图显示反重力Gemini周/5小时额度各98%剩余；历史错误无额度耗尽证据，不能把503容量与账号额度混同。
 - 程序入口、模型解析、登录、临时权限与会话续接均有有效记录。Medium报503后仍有agent_response及write_file步骤；前次“持续不可用/尚无实现步骤”的概括已在审计中修正，补丁仍未产出。
-- 两次新建High纯回复检查（90秒、3分钟）均内部print timeout，退出0/SUCCESS、空回复、无工具事件；不能据SUCCESS判断通过。原始日志与结果在 work/studio-zh-supervision/call-audit/，结论见 docs/MUJOCO_STUDIO_CALL_AUDIT.md。
 - 本轮首测参数组合有mode被忽略警告，去掉该组合后复测仍超时；没有依据归因为参数组合或额度。历史另有EOF，具体上游/传输/客户端因素尚未隔离，不做第三次同类调用。
 - 两次诊断进程均自然退出，无测试服务、无保活。恢复首个动作是取得一次真实回复成功，再以已授权的临时具体命令续接补丁原型；不重复询问授权。
 - 清理核对：诊断入口、结果和失败日志为本次可复现证据，保留；既有成果没有新增可确认替代关系，不删除。
@@ -1260,10 +1249,8 @@ WSL 的 `~/projects/srtp-lekiwi/runs/failure-fill-20261216/` 保留 generate.py�
 ### 2026-11-18 · 按官方与社区记录修复调用
 
 - 原因依据：本地“latest”缓存为10月29日，实际调用1.4.10且禁用自动更新；官方当前Windows清单为1.5.11。官方后续版本明确修复超时假成功、失效HTTP/2连接和部分代理慢响应问题。
-- 实现：任务隔离目录安装1.5.11并核对官方SHA-512；新增 scripts/run-antigravity-task.py 与集中运行配置。直接落盘原始日志，检查进程退出、finished_reason、stderr超时/AGY_ERROR、拒绝动作及非空回复；不自动重放任务。
 - 验证：真实High调用118.57秒完整返回SRTP_CALL_OK，无工具/超时；1秒有意超时返回CLI退出3、ERROR、finished_reason=print_timeout，调用入口正确返回未完成。旧版真实超时日志、新版partial样例及正常/错误回复判定检查通过。
 - 范围：只切换本项目任务入口，未覆盖共享Agent协作旧程序；global-config、cli-settings、agentapi三个文件哈希不变。没有删配置、重登录或修改全局网络。此次成功不证明历史所有停顿均有同一原因。
-- 证据：evidence/studio-zh-community-20261118/runtime-repair.json；说明 docs/MUJOCO_STUDIO_CALL_AUDIT.md。原始运行日志在Git排除的 work/antigravity-runs/，运行包在排除的 repair/runtime/。
 - 进程与恢复：两个检查进程均退出，无常驻服务/保活。下一步直接用新入口及已授权临时settings续接反重力字体/菜单原型；不要再直接使用旧CLI路径，不重跑已通过目录许可测试。
 - 清理：删除本次确认无变动的临时全局配置备份副本；保留校验值、官方清单、旧失败证据与共享旧程序（仍供其他入口使用）。无其他可确认符合替代清理条件的旧文件。
 
@@ -1304,4 +1291,4 @@ WSL 的 `~/projects/srtp-lekiwi/runs/failure-fill-20261216/` 保留 generate.py�
 
 - `codex-robotics-skills-studio-zh-preview.zip` 已退役。
 
-精确清单、替代证据与回执见 `C:\Users\123\Documents\Codex\2026-10-29\bian\outputs\2026-12-01`。
+精确清单、替代证据与回执见 `<windows-home>\Documents\Codex\2026-10-29\bian\outputs\2026-12-01`。

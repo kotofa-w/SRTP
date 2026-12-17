@@ -4,7 +4,7 @@
   "frames": 75,
   "evaluation": {
     "protocol": "straight-push-world-x-v1",
-    "dataset": "/home/kotofa/projects/srtp-lekiwi/runs/experiment-desk/20261126-014834-1c65df52/export-59122a5c/selected.npz",
+    "dataset": "<linux-home>/projects/srtp-lekiwi/runs/experiment-desk/20261126-014834-1c65df52/export-59122a5c/selected.npz",
     "dataset_sha256": "fceaebcdb4867937aeb541634f65dbe23cc936b0c76fed80daa95cbd441b4523",
     "source": "keyboard",
     "target_distance_m": 0.05,
@@ -62,8 +62,8 @@
     "scope": "Sampled planar kinematics only; no contact, force, policy success or generalization claim."
   },
   "training": {
-    "dataset": "/home/kotofa/projects/srtp-lekiwi/runs/experiment-desk/20261126-014834-1c65df52/export-59122a5c/lerobot-roundtrip.npz",
-    "model": "/home/kotofa/projects/srtp-lekiwi/runs/experiment-desk/20261126-014834-1c65df52/train-9af8a43e/bc/bc_model.pt",
+    "dataset": "<linux-home>/projects/srtp-lekiwi/runs/experiment-desk/20261126-014834-1c65df52/export-59122a5c/lerobot-roundtrip.npz",
+    "model": "<linux-home>/projects/srtp-lekiwi/runs/experiment-desk/20261126-014834-1c65df52/train-9af8a43e/bc/bc_model.pt",
     "status": "holdout",
     "device": "cuda",
     "gpu_verified": true,

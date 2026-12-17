@@ -1,5 +1,0 @@
-用户新需求：为已交付MuJoCo Studio汉化补丁添加一键开关。用户已明确选择两个可双击入口：开启汉化启动、关闭原生汉化启动；原有运行时语言按钮与示例独立开关保留。你负责实现，Codex主会话审查与测试。
-只编辑维护源 codex-robotics-skills/skills/mujoco-studio-web/scripts/ 下3个文件：start-studiod.ps1（现有）、开启汉化.cmd（新增）、关闭汉化.cmd（新增）。不改其他文件，不改部署镜像/ZIP/文档/状态/版本，不执行命令、不调用子agent或浏览器。只用文件读取和编辑工具。约5分钟内交付。
-PowerShell启动器追加参数 [ValidateSet('Default','On','Off')][string]$Localization='Default'，兼容现有参数及默认行为。仅在调用Python守护进程期间临时设置MUJOCO_STUDIO_ZH：On=1，Off=0，Default保持调用者环境；必须finally恢复原先存在的值或缺省状态，失败也恢复。不写用户/系统持久环境。保留Python退出码以便CMD在失败时显示，不使用dangerously-skip或ExecutionPolicy Bypass。不要更改MuJoCo依赖安装逻辑或其他无关代码。
-两个CMD正文只用ASCII（文件名中文）。使用pwsh -NoProfile -File "%~dp0start-studiod.ps1"，分别固定 -Localization On/Off。带参时将%*传给PowerShell，供-WorkspaceDir/-NoBrowser/-Port等沿用；无参数双击时明确默认工作区 "%USERPROFILE%\mujoco_studio_default"，避免在技能脚本目录生成场景。所有路径引用要正确支持空格。失败时pause便于查看错误，并返回原始错误码；成功不额外pause。不加入额外通用包装层或配置持久化。
-提交最终回复列出实际3个文件、参数用法和行为即可，不写新的报告文件。请直接实现，不重复环境枚举或研究。

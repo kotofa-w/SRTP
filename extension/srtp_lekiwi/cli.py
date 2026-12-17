@@ -1,6 +1,7 @@
 import argparse
 import json
 import math
+import os
 from pathlib import Path
 import time
 from contextlib import nullcontext
@@ -46,6 +47,7 @@ def main():
                         help='Rollout only: signed initial cube shift on world Y, in meters')
     parser.add_argument('--record', type=Path)
     parser.add_argument('--seed', type=int, default=0)
+    parser.add_argument('--device', choices=('cpu', 'cuda'), help='Training only (default cuda)')
     parser.add_argument('--show', action='store_true', help='Show physical pushing in the WSLg viewer')
     parser.add_argument('--input', choices=['terminal','window'], default='terminal')
     parser.add_argument('--scene', choices=['default', 'push'], default='default',
@@ -53,6 +55,8 @@ def main():
     parser.add_argument('--target-distance', type=float, default=.05, help='World +X progress target in meters')
     parser.add_argument('--lateral-tolerance', type=float, default=.02, help='Maximum world-Y deviation in meters')
     args = parser.parse_args()
+    if args.device and args.mode != 'train':
+        parser.error('--device requires train')
     if args.tool_spec:
         try:
             spec = decode_tool_spec(args.tool_spec)
@@ -126,7 +130,7 @@ def main():
             contact_window_steps=args.contact_window_steps,
             initial_object_y_offset_m=args.initial_object_y_offset_m), indent=2))
         return
-    args.output = args.output or Path.home()/'projects'/'srtp-lekiwi'/'runs'
+    args.output = args.output or Path(os.environ.get('SRTP_LEKIWI_ROOT') or Path.home()/'projects'/'srtp-lekiwi')/'runs'
     args.output.mkdir(parents=True, exist_ok=True)
     if args.mode == 'evaluate':
         from .evaluation import evaluate
@@ -172,7 +176,7 @@ def main():
         from .learning import train
         if args.dataset is None:
             parser.error('--dataset is required')
-        print(json.dumps(train(args.dataset, args.output/'bc', seed=args.seed), indent=2))
+        print(json.dumps(train(args.dataset, args.output/'bc', device=args.device or 'cuda', seed=args.seed), indent=2))
         return
     if args.mode == 'check':
         results = control_check(args.output/'control-check', tool=args.tool)

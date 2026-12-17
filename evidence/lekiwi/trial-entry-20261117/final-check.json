@@ -68,7 +68,7 @@
       "y.vel",
       "theta.vel"
     ],
-    "trajectory": "/tmp/srtp-trial-o33slu20/push-regression/trajectory.npz",
+    "trajectory": "<temp-run>/push-regression/trajectory.npz",
     "object_qpos_changes_after_initialization": 0,
     "external_forces_applied": false
   }

@@ -10,7 +10,8 @@ import traceback
 
 from lerobot.robots.lekiwi import LeKiwiClient, LeKiwiClientConfig
 
-output = Path('/mnt/d/Agent/Chatgpt/SRTP/evidence/lekiwi')
+output = Path(__file__).resolve().parent / 'local-evidence'
+output.mkdir(exist_ok=True)
 result = {'passed': False, 'protocol': 'official LeKiwiClient; adapted state-only host'}
 host = client = None
 try:

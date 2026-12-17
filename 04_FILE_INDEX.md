@@ -4,7 +4,7 @@
 
 首次安装见 [从零安装](docs/INSTALL.md)。项目范围见 [01_PROJECT.md](01_PROJECT.md)，当前成果见 [02_STATUS.md](02_STATUS.md)，操作接手见 [HANDOVER.md](HANDOVER.md)。`evidence/` 是精简和脱敏的历史仿真证据，不是新部署的依赖条件。运行数据、环境缓存、模型、快捷方式和宿主日志默认不入库。
 
-当前清单 458 项。
+当前清单 466 项。
 
 | 相对路径 | 类型 |
 | --- | --- |
@@ -171,6 +171,14 @@
 | docs/images/native-trial-review.png | .png |
 | docs/images/rollout-flow.svg | .svg |
 | docs/images/web-replay-zh.png | .png |
+| docs/images/workbench-flow.svg | .svg |
+| docs/images/workbench/workbench-capture.png | .png |
+| docs/images/workbench/workbench-import.png | .png |
+| docs/images/workbench/workbench-library.png | .png |
+| docs/images/workbench/workbench-playback.png | .png |
+| docs/images/workbench/workbench-review.png | .png |
+| docs/images/workbench/workbench-scene.png | .png |
+| docs/images/workbench/workbench-training.png | .png |
 | docs/mujoco_zh/00_OVERVIEW.md | .md |
 | docs/mujoco_zh/01_MODELING.md | .md |
 | docs/mujoco_zh/02_XML_REFERENCE.md | .md |

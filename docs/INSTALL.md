@@ -45,7 +45,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\setup-desktop.
 
 若 `wsl --list --quiet` 显示 Ubuntu 发行版名称不同，先在 **同一个 PowerShell** 设置 `$env:SRTP_WSL_DISTRO = "你的发行版名"`，再运行安装脚本并用 `& ".\scripts\启动SRTP实验台.cmd"` 启动。默认发行版可以直接双击该脚本。不要使用来自别的电脑的 Windows 快捷方式。Linux 自定义目录若也要传给 Windows 启动的 WSL，给 Windows 会话设置同名环境变量，并通过 [WSLENV](https://learn.microsoft.com/windows/wsl/filesystems#share-environment-variables-between-windows-and-wsl-with-wslenv) 传向 WSL，不要依赖交互式 Bash 的启动文件。
 
-首次在原生端「采集」打开仿真，短点动、保存并到「回看」查看即可。图示见 [操作手册](QUICKSTART_ZH.md)。若提示找不到 WSL 运行目录，确认使用同一个 WSL 发行版和 Linux 用户完成第 2 步，并从相同目录启动。若原生渲染失败，先完成第 2 步的无界面验证再排查 Windows 显卡/OpenGL。不要同时运行原生和 V28。
+首次在原生端「采集」打开仿真，短点动、保存并到「回看」查看即可。图示见 [当前界面图解](QUICKSTART_ZH.md)；找旧资料请从「训练 → 切换记录…」或「回看 → 切换回看记录…」打开同一记录库。若提示找不到 WSL 运行目录，确认使用同一个 WSL 发行版和 Linux 用户完成第 2 步，并从相同目录启动。若原生渲染失败，先完成第 2 步的无界面验证再排查 Windows 显卡/OpenGL。不要同时运行原生和 V28。
 
 ## 4. 可选完整依赖
 

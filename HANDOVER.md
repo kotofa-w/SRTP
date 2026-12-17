@@ -4,7 +4,7 @@
 
 ## 从这里接手
 
-先确认[当前状态](02_STATUS.md)，再按下列步骤启动 Windows 原生实验台。[公开 main](https://github.com/kotofa-w/SRTP/tree/main) · [功能总览](README.md) · [图解快速上手](docs/QUICKSTART_ZH.md) · [项目材料撰写说明](docs/DEVELOPMENT.md#项目材料撰写说明)
+先确认[当前状态](02_STATUS.md)，再按下列步骤启动 Windows 原生实验台。[公开 main](https://github.com/kotofa-w/SRTP/tree/main) · [功能总览](README.md) · [当前界面图解](docs/QUICKSTART_ZH.md) · [项目材料撰写说明](docs/DEVELOPMENT.md#项目材料撰写说明)
 
 1. 双击 [启动SRTP实验台.cmd](scripts/启动SRTP实验台.cmd) 。默认推物 80 mm；需要夹持 30 mm 时先在「采集 → 场景与末端」应用场景。点击「打开单窗仿真」。首次部署见[从零安装](docs/INSTALL.md)。
 2. 从右侧「键位图」查看键盘和 Xbox One 映射。中键环绕、滚轮缩放、Home 复位视角。Xbox 手柄松开 LB 后回中再按住 LB 使能，RB 切机械臂，X 微调，B 撤控。画面中断、失焦或暂停后手动重新取控。

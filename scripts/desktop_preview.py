@@ -18,6 +18,7 @@ from PySide6.QtCore import Qt, QTimer, QEvent
 from PySide6.QtGui import QGuiApplication, QSurfaceFormat, QOpenGLContext, QImage, QKeyEvent
 from PySide6.QtOpenGL import QOpenGLWindow
 
+from desktop_render_backend import record_context, record_context_failure
 from desktop_stalls import benchmark_stats, stats
 from desktop_tool_context import tool_names
 from desktop_stream import RUNTIME, Source, start_source
@@ -171,6 +172,13 @@ class Preview(QOpenGLWindow):
         self.dirty = True
 
     def initializeGL(self):
+        try:
+            self._initialize_gl()
+        except Exception:
+            record_context_failure()
+            raise
+
+    def _initialize_gl(self):
         setup = clock()
         if sys.platform == 'win32':
             self.prepare_swap_chain()
@@ -180,8 +188,10 @@ class Preview(QOpenGLWindow):
             self.m.vis.global_.offheight = round(self.height()*self.devicePixelRatio())
             self.m.vis.quality.offsamples = 0
         self.context_mj = mj.MjrContext(self.m, mj.mjtFontScale.mjFONTSCALE_100)
-        self.meta = dict(renderer=GL.glGetString(GL.GL_RENDERER).decode(),
-                         gl=GL.glGetString(GL.GL_VERSION).decode(),
+        vendor, renderer, version = (GL.glGetString(key).decode(errors="replace")
+                                     for key in (GL.GL_VENDOR, GL.GL_RENDERER, GL.GL_VERSION))
+        backend = record_context(vendor, renderer, version)
+        self.meta = dict(renderer=renderer, gl=version, gl_vendor=vendor, render_backend=backend["effective"],
                          screen_hz=self.screen().refreshRate(), scale=self.devicePixelRatio(),
                          swap_interval=QOpenGLContext.currentContext().format().swapInterval(),
                          mode=self.args.mode, tool=self.source.info['tool'], live=self.args.live, mujoco=mj.__version__,

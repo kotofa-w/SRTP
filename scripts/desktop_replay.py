@@ -708,11 +708,27 @@ class EpisodeReplay(QWidget):
             status = "三维姿态或场景校验失败，仍可看顶视轨迹和曲线。"
         elif self.data.pose is None:
             status = "此记录没有完整三维姿态，保留顶视轨迹和曲线。"
+        elif self._uses_cpu_view():
+            status = "CPU 三维使用归档姿态，播放可能跳帧，暂停后对齐所选帧；不重新运行仿真。"
         else:
             status = "同一帧同步三维姿态、顶视和曲线；不重新运行仿真。"
         self.info.setText(f"{tag} · {tool} · {self.count} 帧"
                           + (f" · {gaps} 处明显采样空档（黄色虚线）" if gaps else "")
                           + f"｜{status}")
+
+    def _uses_cpu_view(self):
+        from desktop_render_backend import renderer_status
+        if self.view3d is not None:
+            return getattr(self.view3d, 'wsl_cpu_view', False)
+        return renderer_status().get('launch') == 'cpu'
+
+    def _present_3d(self, index):
+        if self.view3d is None:
+            return
+        if self._uses_cpu_view():
+            self.view3d.present(index, playing=self.timer.isActive())
+        else:
+            self.view3d.present(index)
 
     def _choose_3d(self, enabled):
         option = self.view_choice.model().item(0)
@@ -727,7 +743,7 @@ class EpisodeReplay(QWidget):
         self.view_stack.setCurrentIndex(index)
         if index == 0:
             if self.view3d is not None:
-                self.view3d.present(self.index)
+                self._present_3d(self.index)
             else:
                 QTimer.singleShot(0, self, self._mount_3d)
 
@@ -737,13 +753,19 @@ class EpisodeReplay(QWidget):
             return
         view = None
         try:
-            from desktop_replay3d import ReplayViewport
-            view = ReplayViewport(self.data.pose)
+            from desktop_render_backend import renderer_status
+            if renderer_status().get('launch') == 'cpu':
+                from desktop_cpu_view import CpuReplayViewport
+                view = CpuReplayViewport(self.data.pose)
+            else:
+                from desktop_replay3d import ReplayViewport
+                view = ReplayViewport(self.data.pose)
             self.view3d = view
             view.failed_render.connect(lambda: self._gl_error(view), Qt.ConnectionType.QueuedConnection)
             self.container3d = view.make_container()
             self.gl_layout.addWidget(self.container3d)
-            view.present(self.index)
+            self._present_3d(self.index)
+            self._update_info()
         except Exception:
             if view is not None and self.container3d is None:
                 view.dispose()
@@ -755,6 +777,9 @@ class EpisodeReplay(QWidget):
         if origin is not None and origin is not self.view3d:
             return
         self.gl_failed = True
+        if self._uses_cpu_view():
+            from desktop_render_backend import record_context_failure
+            record_context_failure()
         self._dispose_3d()
         self._choose_3d(False)
         self._update_info()
@@ -857,7 +882,7 @@ class EpisodeReplay(QWidget):
         self.map.update()
         self.plot.update()
         if self.view3d is not None and self.view_choice.currentData() == "3d":
-            self.view3d.present(i)
+            self._present_3d(i)
         elapsed = self.episode.elapsed
         pos = i if self.frame_axis else round(self.axis_scale * elapsed[i] / elapsed[-1]) if elapsed[-1] else 0
         self.slider.blockSignals(True)
@@ -962,6 +987,8 @@ class EpisodeReplay(QWidget):
     def stop(self):
         self.timer.stop()
         self.play.setText("播放")
+        if self.view3d is not None and self._uses_cpu_view():
+            self._present_3d(self.index)
 
     def resizeEvent(self, event):
         super().resizeEvent(event)

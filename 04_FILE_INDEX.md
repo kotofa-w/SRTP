@@ -2,9 +2,9 @@
 
 范围：当前公开源码检出的 Git 跟踪文件。复制位置、Windows 盘符、WSL 用户、工作目录及本地数据不属于这个索引。版本以 GitHub 提交记录为准；下载 ZIP 不需要本地 Git。
 
-首次安装见 [从零安装](docs/INSTALL.md)。项目范围见 [01_PROJECT.md](01_PROJECT.md)，当前成果见 [02_STATUS.md](02_STATUS.md)，操作接手见 [HANDOVER.md](HANDOVER.md)。`evidence/` 是精简和脱敏的历史仿真证据，不是新部署的依赖条件。运行数据、环境缓存、模型、快捷方式和宿主日志默认不入库。
+首次安装见 [从零安装](docs/INSTALL.md)。项目范围见 [01_PROJECT.md](01_PROJECT.md)，当前成果见 [02_STATUS.md](02_STATUS.md)，操作接手见 [HANDOVER.md](HANDOVER.md)。`evidence/` 收录脱敏的仿真证据与[少量命令行复验样本](evidence/public-research/README.md)，不是部署依赖或工作台导入包。除明确列入发布清单的项目生成样本外，运行数据、环境缓存、模型、快捷方式和宿主日志不入库。
 
-当前清单 466 项。
+当前清单 526 项。
 
 | 相对路径 | 类型 |
 | --- | --- |
@@ -62,8 +62,8 @@
 | .agents/skills/mujoco-studio-web/scripts/studiod/templates/web/standby.html | .html |
 | .agents/skills/mujoco-studio-web/scripts/关闭汉化.cmd | .cmd |
 | .agents/skills/mujoco-studio-web/scripts/开启汉化.cmd | .cmd |
-| .gitattributes | — |
-| .gitignore | — |
+| .gitattributes | 无后缀 |
+| .gitignore | 无后缀 |
 | 01_PROJECT.md | .md |
 | 02_STATUS.md | .md |
 | 03_HISTORY.md | .md |
@@ -153,11 +153,18 @@
 | docs/MUJOCO_STUDIO_ZH_PATCH.md | .md |
 | docs/MUJOCO_STUDIO_ZH_RESEARCH.md | .md |
 | docs/NATIVE_DATA_AND_REPLAY.md | .md |
+| docs/NATIVE_WORKBENCH_SETTINGS.md | .md |
+| docs/OFFLINE_FLOW_MATCHING.md | .md |
 | docs/QUICKSTART_ZH.md | .md |
 | docs/RESEARCH_ROADMAP.md | .md |
 | docs/STRAIGHT_PUSH_PILOT.md | .md |
+| docs/T5_FORMAL_ASSESSMENT.md | .md |
 | docs/TIGHT_TURN_REFINEMENT.md | .md |
 | docs/VISION_BENCHMARK.md | .md |
+| docs/VISION_CONTACT.md | .md |
+| docs/VISION_CONTACT_RECOVERY.md | .md |
+| docs/VISION_CONTACT_SHADOW.md | .md |
+| docs/VISION_SHADOW_QUALIFICATION.md | .md |
 | docs/images/native-claw-capture.png | .png |
 | docs/images/native-import-menu.png | .png |
 | docs/images/native-plate-capture.png | .png |
@@ -172,12 +179,15 @@
 | docs/images/rollout-flow.svg | .svg |
 | docs/images/web-replay-zh.png | .png |
 | docs/images/workbench-flow.svg | .svg |
+| docs/images/workbench/workbench-capture-cpu.png | .png |
 | docs/images/workbench/workbench-capture.png | .png |
 | docs/images/workbench/workbench-import.png | .png |
 | docs/images/workbench/workbench-library.png | .png |
+| docs/images/workbench/workbench-playback-cpu.png | .png |
 | docs/images/workbench/workbench-playback.png | .png |
 | docs/images/workbench/workbench-review.png | .png |
 | docs/images/workbench/workbench-scene.png | .png |
+| docs/images/workbench/workbench-settings.png | .png |
 | docs/images/workbench/workbench-training.png | .png |
 | docs/mujoco_zh/00_OVERVIEW.md | .md |
 | docs/mujoco_zh/01_MODELING.md | .md |
@@ -187,7 +197,7 @@
 | docs/mujoco_zh/05_COMPUTATION.md | .md |
 | docs/mujoco_zh/06_PROGRAMMING_C.md | .md |
 | docs/mujoco_zh/07_PLUGINS.md | .md |
-| docs/mujoco_zh/LICENSE | — |
+| docs/mujoco_zh/LICENSE | 无后缀 |
 | evidence/lekiwi/bridge-host.log | .log |
 | evidence/lekiwi/bridge-run/bridge-host.json | .json |
 | evidence/lekiwi/bridge-smoke.json | .json |
@@ -307,6 +317,7 @@
 | evidence/lekiwi/ros-talker.log | .log |
 | evidence/lekiwi/setup.log | .log |
 | evidence/lekiwi/straight-push-rollout-20261208.json | .json |
+| evidence/lekiwi/t5-formal-assessment-20261217.json | .json |
 | evidence/lekiwi/tight-turn-refinement-20261217.json | .json |
 | evidence/lekiwi/tool-stage1-cloud-20261216.json | .json |
 | evidence/lekiwi/training.log | .log |
@@ -351,7 +362,36 @@
 | evidence/lekiwi/viewer.log | .log |
 | evidence/lekiwi/vision-actual-20261217.png | .png |
 | evidence/lekiwi/vision-benchmark-20261217.json | .json |
+| evidence/lekiwi/vision-contact-20261217.json | .json |
+| evidence/lekiwi/vision-contact-recovery-20261217.json | .json |
+| evidence/lekiwi/vision-contact-shadow-20261217.json | .json |
 | evidence/lekiwi/vision-opposite-20261217.png | .png |
+| evidence/lekiwi/vision-shadow-qualification-20261217.json | .json |
+| evidence/public-research/README.md | .md |
+| evidence/public-research/manifest.json | .json |
+| evidence/public-research/t5-pair/baseline/t5-seed-27011/report.json | .json |
+| evidence/public-research/t5-pair/baseline/t5-seed-27011/telemetry.npz | .npz |
+| evidence/public-research/t5-pair/baseline/t5-seed-27011/trajectory.json | .json |
+| evidence/public-research/t5-pair/baseline/t5-seed-27011/trajectory.npz | .npz |
+| evidence/public-research/t5-pair/candidate/t5-seed-27011/report.json | .json |
+| evidence/public-research/t5-pair/candidate/t5-seed-27011/telemetry.npz | .npz |
+| evidence/public-research/t5-pair/candidate/t5-seed-27011/trajectory.json | .json |
+| evidence/public-research/t5-pair/candidate/t5-seed-27011/trajectory.npz | .npz |
+| evidence/public-research/vision/contact-input/pilot-11-normal/frames.jsonl | .jsonl |
+| evidence/public-research/vision/contact-input/pilot-11-retreat/frames.jsonl | .jsonl |
+| evidence/public-research/vision/contact-input/pilot-21-normal/frames.jsonl | .jsonl |
+| evidence/public-research/vision/contact-input/pilot-21-retreat/frames.jsonl | .jsonl |
+| evidence/public-research/vision/contact-input/test-31-normal/frames.jsonl | .jsonl |
+| evidence/public-research/vision/contact-input/test-31-retreat/frames.jsonl | .jsonl |
+| evidence/public-research/vision/contact-input/test-41-normal/frames.jsonl | .jsonl |
+| evidence/public-research/vision/contact-input/test-41-retreat/frames.jsonl | .jsonl |
+| evidence/public-research/vision/contact-input/test-51-normal/frames.jsonl | .jsonl |
+| evidence/public-research/vision/contact-input/test-51-retreat/frames.jsonl | .jsonl |
+| evidence/public-research/vision/contact-input/test-61-normal/frames.jsonl | .jsonl |
+| evidence/public-research/vision/contact-input/test-61-retreat/frames.jsonl | .jsonl |
+| evidence/public-research/vision/margin-calibration-input/qualified.json | .json |
+| evidence/public-research/vision/margin-calibration-input/scheduled-jobs.jsonl | .jsonl |
+| evidence/public-research/vision/margin-calibration-input/simulation/telemetry.npz | .npz |
 | evidence/studio-zh-community-20261118/baseline.json | .json |
 | evidence/studio-zh-community-20261118/final-acceptance.json | .json |
 | evidence/studio-zh-community-20261118/font-precheck.jpg | .jpg |
@@ -370,6 +410,7 @@
 | extension/srtp_lekiwi/data.py | .py |
 | extension/srtp_lekiwi/desktop_source.py | .py |
 | extension/srtp_lekiwi/evaluation.py | .py |
+| extension/srtp_lekiwi/flow_offline.py | .py |
 | extension/srtp_lekiwi/import_assets.py | .py |
 | extension/srtp_lekiwi/import_model.py | .py |
 | extension/srtp_lekiwi/kinematics.py | .py |
@@ -390,13 +431,21 @@
 | extension/srtp_lekiwi/tool_profiles.json | .json |
 | extension/srtp_lekiwi/tools.py | .py |
 | extension/srtp_lekiwi/vision_benchmark.py | .py |
+| extension/srtp_lekiwi/vision_contact.py | .py |
+| extension/srtp_lekiwi/vision_contact_recovery.py | .py |
+| extension/srtp_lekiwi/vision_contact_shadow.py | .py |
+| extension/srtp_lekiwi/vision_shadow_optimization.py | .py |
+| extension/tests/test_desktop_control_intent.py | .py |
+| extension/tests/test_desktop_cpu_view.py | .py |
 | extension/tests/test_desktop_experiment_state.py | .py |
 | extension/tests/test_desktop_import_ui.py | .py |
 | extension/tests/test_desktop_playback.py | .py |
 | extension/tests/test_desktop_replay.py | .py |
 | extension/tests/test_desktop_scene_ui.py | .py |
+| extension/tests/test_desktop_settings.py | .py |
 | extension/tests/test_desktop_source.py | .py |
 | extension/tests/test_desktop_stalls.py | .py |
+| extension/tests/test_flow_offline.py | .py |
 | extension/tests/test_import_assets.py | .py |
 | extension/tests/test_kinematics.py | .py |
 | extension/tests/test_learning_features.py | .py |
@@ -407,6 +456,10 @@
 | extension/tests/test_tool_mjcf.py | .py |
 | extension/tests/test_tools.py | .py |
 | extension/tests/test_vision_benchmark.py | .py |
+| extension/tests/test_vision_contact.py | .py |
+| extension/tests/test_vision_contact_recovery.py | .py |
+| extension/tests/test_vision_contact_shadow.py | .py |
+| extension/tests/test_vision_shadow_optimization.py | .py |
 | patches/mujoco-studio-native-4.0.1-zh/NotoSansSC-OFL.txt | .txt |
 | patches/mujoco-studio-native-4.0.1-zh/SrtpStudioZh.ttf | .ttf |
 | patches/mujoco-studio-native-4.0.1-zh/studio-zh.patch | .patch |
@@ -424,6 +477,7 @@
 | scripts/check-lekiwi-grasp.py | .py |
 | scripts/check-lekiwi-kinematics.py | .py |
 | scripts/check-lekiwi-rollout.py | .py |
+| scripts/check-lekiwi-t5-formal.py | .py |
 | scripts/check-lekiwi-tight-turn.py | .py |
 | scripts/check-lekiwi-tools.py | .py |
 | scripts/check-lekiwi-trial.py | .py |
@@ -431,6 +485,9 @@
 | scripts/check-ros2-communication.sh | .sh |
 | scripts/collect-lekiwi-evidence.py | .py |
 | scripts/desktop_capture.py | .py |
+| scripts/desktop_cpu_renderer.py | .py |
+| scripts/desktop_cpu_transport.py | .py |
+| scripts/desktop_cpu_view.py | .py |
 | scripts/desktop_desk.py | .py |
 | scripts/desktop_experiment.py | .py |
 | scripts/desktop_experiment_state.py | .py |
@@ -440,10 +497,12 @@
 | scripts/desktop_playback.py | .py |
 | scripts/desktop_preview.py | .py |
 | scripts/desktop_records.py | .py |
+| scripts/desktop_render_backend.py | .py |
 | scripts/desktop_replay.py | .py |
 | scripts/desktop_replay3d.py | .py |
 | scripts/desktop_review.py | .py |
 | scripts/desktop_scene_config.py | .py |
+| scripts/desktop_settings.py | .py |
 | scripts/desktop_stalls.py | .py |
 | scripts/desktop_stream.py | .py |
 | scripts/desktop_tool_context.py | .py |
@@ -468,14 +527,10 @@
 | scripts/setup-lekiwi.sh | .sh |
 | scripts/smoke-lekiwi.sh | .sh |
 | scripts/start-lekiwi-trial.ps1 | .ps1 |
+| scripts/tests/test_desktop_cpu_transport.py | .py |
 | scripts/verify-ros2.sh | .sh |
 | scripts/启动SRTP实验台.cmd | .cmd |
 | scripts/启动SRTP网页版.cmd | .cmd |
 | work/bridge-smoke.py | .py |
 | work/push_search.py | .py |
 | work/upstream-client-smoke.py | .py |
-
-### 离线续研
-
-- [视觉和 TCP 接触判别](docs/VISION_CONTACT.md)及[云端汇总](evidence/lekiwi/vision-contact-20261217.json)
-- [刚性推板条件流匹配和直接回归](docs/OFFLINE_FLOW_MATCHING.md)

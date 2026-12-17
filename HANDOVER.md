@@ -11,6 +11,11 @@
 3. 「结束并保存」后可另录一段。整批完成后关闭仿真，在「审核与导出」按回合标记、选段和导出；回合的「回看」进入专用回看页。导出的选集可直接「前往训练」。保存出错时保留窗口并重试。
 4. 备用 [启动SRTP网页版.cmd](scripts/启动SRTP网页版.cmd) 仍提供 V28，详见[网页说明](docs/DEVELOPMENT.md#网页版-v28)。两端共用实验目录和本地端口，切换前在当前端退出实验台。仅关闭浏览器标签会保留网页服务。
 
+## 设置和独立研究入口
+
+- 左侧退出项上方打开[设置](docs/NATIVE_WORKBENCH_SETTINGS.md)。保存后下次启动生效，渲染设备以实际检测为准。
+- [T5 配对复跑](docs/T5_FORMAL_ASSESSMENT.md)仅改可选 T5 候选；不要将正式原基线、历史五对和新留出八对合并记分。[视觉失检恢复](docs/VISION_CONTACT_RECOVERY.md)、[影子观察](docs/VISION_CONTACT_SHADOW.md)和[采样时序](docs/VISION_SHADOW_QUALIFICATION.md)不发送控制指令。[复验目录](evidence/public-research/README.md)含输入文件、来源说明和校验清单；不会导入或改写已有记录。
+
 ## 隔离复跑阶段二至五
 
 在含研究改动的独立源码上，用 [已配置的 WSL LeKiwi Python](docs/ENVIRONMENT.md) 和全新输出目录。各阶段开关、依赖和数据说明见 [研究路线与入口](docs/RESEARCH_ROADMAP.md)：末端对照、运动学补偿、T1–T6连续推物、方向码视觉。

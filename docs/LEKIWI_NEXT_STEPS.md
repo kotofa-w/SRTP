@@ -16,7 +16,6 @@ $python = 'work/desktop/.venv/Scripts/python.exe'
 & $python -B scripts/desktop_preview.py --hidden --benchmark --report work/desktop/local.json
 & $python -B scripts/desktop_preview.py --hidden --live --benchmark --report work/desktop/live.json
 & $python -B scripts/desktop_preview.py --input-test --report work/desktop/native-input.json
-python -B scripts/benchmark-v28-input.py --output work/desktop/v28-input.json
 wsl.exe -d Ubuntu-24.04 --exec bash -c 'export PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$PWD/extension:$HOME/projects/lekiwi/packages/lekiwi_teleoperate"; "$HOME/projects/lekiwi/.venv/bin/python" -m unittest discover -v -s extension/tests -p test_desktop_source.py'
 ```
 
@@ -27,6 +26,8 @@ wsl.exe -d Ubuntu-24.04 --exec bash -c 'export PYTHONDONTWRITEBYTECODE=1 PYTHONP
 若有停顿，先查看 `long_gaps`。其中 `at` 是从开始播放起的秒数，前 10 秒为预热。`phase_max_ms` 记录该间隔内各步骤单次最长用时，`draw_submit` 已包括场景更新、渲染、复制和提交，不能把各项相加。渲染调用超过 50 ms 时另记 `render_thread_cpu`，用于区分线程计算与等待，Windows 的 CPU 计时粒度使它可能略大于墙钟耗时。实时报告还给出接收频率和最长接收间隔。
 
 需要手动查看时，运行 `& $python -B scripts/desktop_preview.py --live`。默认推物，夹持加 `--mode grasp`。中键拖动环绕，滚轮缩放，Home 恢复视角，Esc 退出。自动运动只用于预览，录制仍用 V28。地面反射关闭，保留阴影。[推物](../evidence/lekiwi/desktop-push.png) · [夹持](../evidence/lekiwi/desktop-grasp.png)
+
+以下是旧版延迟对照的历史口径。保留的 `benchmark-v28-input.py` 依赖历史 Git 提交、Windows Edge/Playwright 和旧查看器缓存；它不是当前公开 ZIP 的安装或验收入口，当前版没有复验这条旧诊断。
 
 延迟对照复用同一组 40 次 W/S 交替按键，夹持场景，预热 10 秒。网页脚本使用装有 Playwright 的系统 Python、本机 Edge 及已有 V28 查看器缓存，隔离解压 `fd13db7`。两端都用 Windows 单调时钟，从派发按键计时。网页测到整周期命令回报和查看器时间线通知，原生测到首个受影响的半周期回执和对应的缓冲区交换。两者的终点不同，不能据此推算显示器端到端延迟。
 

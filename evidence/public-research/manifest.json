@@ -1,0 +1,514 @@
+{
+  "format_version": 1,
+  "scope": "synthetic MuJoCo only; no real robot, human, runtime/account records, raw repo state or trained model",
+  "data_groups": {
+    "t5": {
+      "directory": "t5-pair",
+      "provenance": "Frozen T5 independent pair, seed 27011 (largest candidate endpoint error of eight), 90 deg / 160 mm; original vs existing TerminalTrim, no early stop.",
+      "source_archive_sha256": "2dbe8afa0e7741af4009e912fb611c7c1a3412647e1e1486d474ab0e9327cf33"
+    },
+    "vision_recovery": {
+      "directory": "vision/contact-input",
+      "provenance": "Public-source simulation recovery experiment, 4 pilot and 8 test episodes, prior calibrated rendered RGB pose estimates + same-frame MuJoCo TCP and scoring truth; original example image_sample names retained but illustrative images not bundled.",
+      "source_archive_sha256": "cc03c469421c84adad48c94eb0a92340a1906b5650f8ef8f0eaa6460e20facc6"
+    },
+    "vision_calibration": {
+      "directory": "vision/margin-calibration-input",
+      "provenance": "6 Hz /640x480 offsamples 0 /Mesa cap4 prior seed31; 114 scheduled jobs, 99 clear accepted, inputs for fixed margin study (not raw RGB or portability claim).",
+      "source_archive_sha256": "ccf24637a23740409666dc315ac42e84ce73cbe6c6825563208a89bd6404dc17"
+    }
+  },
+  "excluded": [
+    "personal logs or account/configuration data",
+    "credentials",
+    "model weight files or pickle data",
+    "upstream RT assets/CAD/mesh/MJB and machine-specific model exports",
+    "full duplicate experimental histories"
+  ],
+  "files": {
+    "t5-pair/baseline/t5-seed-27011/report.json": {
+      "sha256": "158e11c4c367ce48204ed3b6dbbbc4f4cf3525ab36b0da09eede2641193e1d34",
+      "bytes": 4752,
+      "source": "t5"
+    },
+    "t5-pair/baseline/t5-seed-27011/trajectory.json": {
+      "sha256": "08e01480055b399964676d65fe0e8f5d7a0805d5d9ba85f67696b1cbbb1f17ef",
+      "bytes": 2775,
+      "source": "t5"
+    },
+    "t5-pair/baseline/t5-seed-27011/trajectory.npz": {
+      "sha256": "ecad1c8a419a0f834c3c68683e663ad4a9f597f124ffd3241bc9e94ea7adb883",
+      "bytes": 47057,
+      "source": "t5",
+      "srtp_tool_json": {
+        "shape": [],
+        "dtype": "<U198"
+      },
+      "states": {
+        "shape": [
+          568,
+          15
+        ],
+        "dtype": "float32"
+      },
+      "actions": {
+        "shape": [
+          568,
+          9
+        ],
+        "dtype": "float32"
+      },
+      "timestamps": {
+        "shape": [
+          568
+        ],
+        "dtype": "float64"
+      },
+      "episode_index": {
+        "shape": [
+          568
+        ],
+        "dtype": "int64"
+      },
+      "object_quat": {
+        "shape": [
+          568,
+          4
+        ],
+        "dtype": "float32"
+      }
+    },
+    "t5-pair/baseline/t5-seed-27011/telemetry.npz": {
+      "sha256": "2a9c7d1608e55be7f72c80d619768d8bf443695eeac77494c150345ecf49fddf",
+      "bytes": 451817,
+      "source": "t5",
+      "timestamps": {
+        "shape": [
+          568
+        ],
+        "dtype": "float64"
+      },
+      "states": {
+        "shape": [
+          568,
+          15
+        ],
+        "dtype": "float64"
+      },
+      "actions": {
+        "shape": [
+          568,
+          9
+        ],
+        "dtype": "float64"
+      },
+      "object_quat": {
+        "shape": [
+          568,
+          4
+        ],
+        "dtype": "float64"
+      },
+      "qpos": {
+        "shape": [
+          568,
+          23
+        ],
+        "dtype": "float64"
+      },
+      "qvel": {
+        "shape": [
+          568,
+          21
+        ],
+        "dtype": "float64"
+      },
+      "tcp_world": {
+        "shape": [
+          568,
+          4,
+          4
+        ],
+        "dtype": "float64"
+      },
+      "tool_contact": {
+        "shape": [
+          18900
+        ],
+        "dtype": "bool"
+      },
+      "non_tool_contact": {
+        "shape": [
+          18900
+        ],
+        "dtype": "bool"
+      },
+      "contact_offset_m": {
+        "shape": [
+          18900
+        ],
+        "dtype": "float64"
+      },
+      "control_compute_ms": {
+        "shape": [
+          567
+        ],
+        "dtype": "float64"
+      },
+      "reference_xy": {
+        "shape": [
+          241,
+          2
+        ],
+        "dtype": "float64"
+      },
+      "reference_yaw": {
+        "shape": [
+          241
+        ],
+        "dtype": "float64"
+      }
+    },
+    "t5-pair/candidate/t5-seed-27011/report.json": {
+      "sha256": "9f9e290e515d31343cf21915405577c24d23cfbbaef6d3d150c7dce8a0c2a31d",
+      "bytes": 4275,
+      "source": "t5"
+    },
+    "t5-pair/candidate/t5-seed-27011/trajectory.json": {
+      "sha256": "b207e729377bc5397c691e15ec69c74f227e4ef1370d489e1256ac5bc5b8f202",
+      "bytes": 2321,
+      "source": "t5"
+    },
+    "t5-pair/candidate/t5-seed-27011/trajectory.npz": {
+      "sha256": "67d6e85d111173c014df26686eca82efc2939def9f9db7a9606540e31e032316",
+      "bytes": 47098,
+      "source": "t5",
+      "srtp_tool_json": {
+        "shape": [],
+        "dtype": "<U198"
+      },
+      "states": {
+        "shape": [
+          568,
+          15
+        ],
+        "dtype": "float32"
+      },
+      "actions": {
+        "shape": [
+          568,
+          9
+        ],
+        "dtype": "float32"
+      },
+      "timestamps": {
+        "shape": [
+          568
+        ],
+        "dtype": "float64"
+      },
+      "episode_index": {
+        "shape": [
+          568
+        ],
+        "dtype": "int64"
+      },
+      "object_quat": {
+        "shape": [
+          568,
+          4
+        ],
+        "dtype": "float32"
+      }
+    },
+    "t5-pair/candidate/t5-seed-27011/telemetry.npz": {
+      "sha256": "1ba004781d5d828a395ab7157b6c7b9a732185ab25cb532cedbc16e71c14fe17",
+      "bytes": 454339,
+      "source": "t5",
+      "timestamps": {
+        "shape": [
+          568
+        ],
+        "dtype": "float64"
+      },
+      "states": {
+        "shape": [
+          568,
+          15
+        ],
+        "dtype": "float64"
+      },
+      "actions": {
+        "shape": [
+          568,
+          9
+        ],
+        "dtype": "float64"
+      },
+      "object_quat": {
+        "shape": [
+          568,
+          4
+        ],
+        "dtype": "float64"
+      },
+      "qpos": {
+        "shape": [
+          568,
+          23
+        ],
+        "dtype": "float64"
+      },
+      "qvel": {
+        "shape": [
+          568,
+          21
+        ],
+        "dtype": "float64"
+      },
+      "tcp_world": {
+        "shape": [
+          568,
+          4,
+          4
+        ],
+        "dtype": "float64"
+      },
+      "tool_contact": {
+        "shape": [
+          18900
+        ],
+        "dtype": "bool"
+      },
+      "non_tool_contact": {
+        "shape": [
+          18900
+        ],
+        "dtype": "bool"
+      },
+      "contact_offset_m": {
+        "shape": [
+          18900
+        ],
+        "dtype": "float64"
+      },
+      "control_compute_ms": {
+        "shape": [
+          567
+        ],
+        "dtype": "float64"
+      },
+      "reference_xy": {
+        "shape": [
+          241,
+          2
+        ],
+        "dtype": "float64"
+      },
+      "reference_yaw": {
+        "shape": [
+          241
+        ],
+        "dtype": "float64"
+      }
+    },
+    "vision/contact-input/pilot-11-normal/frames.jsonl": {
+      "sha256": "5940875be3c219bcfcd2fa491255d6067fa4f435bd3a80a6e57ee315755b0f12",
+      "bytes": 62716,
+      "source": "vision_recovery",
+      "rows": 95,
+      "unmasked_frames": 95,
+      "masked_observations": 0
+    },
+    "vision/contact-input/pilot-11-retreat/frames.jsonl": {
+      "sha256": "678e8950d4685946f2da817843de08551c548c523522dbbc90b76af4f3b6e2db",
+      "bytes": 62663,
+      "source": "vision_recovery",
+      "rows": 95,
+      "unmasked_frames": 95,
+      "masked_observations": 0
+    },
+    "vision/contact-input/pilot-21-normal/frames.jsonl": {
+      "sha256": "bb9d370d2ff1d2d466067025dcf8ce435af6f2264085f5caaca057e9b26bb18b",
+      "bytes": 62626,
+      "source": "vision_recovery",
+      "rows": 95,
+      "unmasked_frames": 95,
+      "masked_observations": 0
+    },
+    "vision/contact-input/pilot-21-retreat/frames.jsonl": {
+      "sha256": "af3cce7aef76c660bc28d2ba639aaae41e3148b4e84aecfaef3f6eab14f82e5e",
+      "bytes": 62642,
+      "source": "vision_recovery",
+      "rows": 95,
+      "unmasked_frames": 95,
+      "masked_observations": 0
+    },
+    "vision/contact-input/test-31-normal/frames.jsonl": {
+      "sha256": "4f894fc5f34a09ad9a12510ac4b3812dea34b7d884755f3b0fc973ebd7d08370",
+      "bytes": 71121,
+      "source": "vision_recovery",
+      "rows": 110,
+      "unmasked_frames": 95,
+      "masked_observations": 15
+    },
+    "vision/contact-input/test-31-retreat/frames.jsonl": {
+      "sha256": "238d61433244c91dd775a54d6d5cabf129715e015eb863401f1d2dfc2756b899",
+      "bytes": 71072,
+      "source": "vision_recovery",
+      "rows": 110,
+      "unmasked_frames": 95,
+      "masked_observations": 15
+    },
+    "vision/contact-input/test-41-normal/frames.jsonl": {
+      "sha256": "d4bcc07bef0b5c85f94a53b296bde65bfa3233290b9b37eab92f0d5a4465ad28",
+      "bytes": 71214,
+      "source": "vision_recovery",
+      "rows": 110,
+      "unmasked_frames": 95,
+      "masked_observations": 15
+    },
+    "vision/contact-input/test-41-retreat/frames.jsonl": {
+      "sha256": "5d649609c282d3f64d4f6a70e42e8224826373b9084420153b59d13be2017e68",
+      "bytes": 71118,
+      "source": "vision_recovery",
+      "rows": 110,
+      "unmasked_frames": 95,
+      "masked_observations": 15
+    },
+    "vision/contact-input/test-51-normal/frames.jsonl": {
+      "sha256": "475caf3bef7b4f1f235823a4cf56652862410d002e0c2ac179dde0f30bdab16c",
+      "bytes": 71213,
+      "source": "vision_recovery",
+      "rows": 110,
+      "unmasked_frames": 95,
+      "masked_observations": 15
+    },
+    "vision/contact-input/test-51-retreat/frames.jsonl": {
+      "sha256": "f0856a384d0372ab4b5c13caa82d1c6eeeb63076e33fd49538a780bdcd812fce",
+      "bytes": 71117,
+      "source": "vision_recovery",
+      "rows": 110,
+      "unmasked_frames": 95,
+      "masked_observations": 15
+    },
+    "vision/contact-input/test-61-normal/frames.jsonl": {
+      "sha256": "2ef3cb8e139d2e8b5a7afdfe0ebc3cfdb7d5f3cc5680e557249fd3e4b9803fee",
+      "bytes": 71181,
+      "source": "vision_recovery",
+      "rows": 110,
+      "unmasked_frames": 95,
+      "masked_observations": 15
+    },
+    "vision/contact-input/test-61-retreat/frames.jsonl": {
+      "sha256": "6e44d2e0a9d1550d3a3c401e6212ff64494c20da71021b0e1b28eb1c2036f051",
+      "bytes": 71104,
+      "source": "vision_recovery",
+      "rows": 110,
+      "unmasked_frames": 95,
+      "masked_observations": 15
+    },
+    "vision/margin-calibration-input/scheduled-jobs.jsonl": {
+      "sha256": "339367c5d40f43ad50d56d9c0b9095040fe979bf9a8e7b3ad0ecf2e2b0945153",
+      "bytes": 58529,
+      "source": "vision_calibration",
+      "rows": 114
+    },
+    "vision/margin-calibration-input/qualified.json": {
+      "sha256": "6d59c264c9088a167cf554864ce9c86f333892cbad8c2b4e45a243b65f18a8e6",
+      "bytes": 3960,
+      "source": "vision_calibration"
+    },
+    "vision/margin-calibration-input/simulation/telemetry.npz": {
+      "sha256": "91f4db48da12e4603ecc1a6b7a8e67b765fe9e6c589cbaffcae56b4f69524a94",
+      "bytes": 429277,
+      "source": "vision_calibration",
+      "timestamps": {
+        "shape": [
+          568
+        ],
+        "dtype": "float64"
+      },
+      "states": {
+        "shape": [
+          568,
+          15
+        ],
+        "dtype": "float64"
+      },
+      "actions": {
+        "shape": [
+          568,
+          9
+        ],
+        "dtype": "float64"
+      },
+      "object_quat": {
+        "shape": [
+          568,
+          4
+        ],
+        "dtype": "float64"
+      },
+      "qpos": {
+        "shape": [
+          568,
+          22
+        ],
+        "dtype": "float64"
+      },
+      "qvel": {
+        "shape": [
+          568,
+          20
+        ],
+        "dtype": "float64"
+      },
+      "tcp_world": {
+        "shape": [
+          568,
+          4,
+          4
+        ],
+        "dtype": "float64"
+      },
+      "tool_contact": {
+        "shape": [
+          18900
+        ],
+        "dtype": "bool"
+      },
+      "non_tool_contact": {
+        "shape": [
+          18900
+        ],
+        "dtype": "bool"
+      },
+      "contact_offset_m": {
+        "shape": [
+          18900
+        ],
+        "dtype": "float64"
+      },
+      "control_compute_ms": {
+        "shape": [
+          567
+        ],
+        "dtype": "float64"
+      },
+      "reference_xy": {
+        "shape": [
+          241,
+          2
+        ],
+        "dtype": "float64"
+      },
+      "reference_yaw": {
+        "shape": [
+          241
+        ],
+        "dtype": "float64"
+      }
+    }
+  }
+}

@@ -1,0 +1,218 @@
+{
+  "protocol": "srtp-contact-shadow-v1",
+  "scope": "offline/live wall-paced MuJoCo only, visual block pose plus exact simulated TCP, no commands",
+  "seed": 31,
+  "occlusion_windows_s": [
+    [
+      5.0,
+      5.8
+    ],
+    [
+      11.0,
+      11.5
+    ],
+    [
+      15.0,
+      16.0
+    ]
+  ],
+  "runs": [
+    {
+      "protocol": "srtp-contact-shadow-v1",
+      "sample_hz_requested": 5,
+      "control_hz_requested": 30,
+      "tick_n": 568,
+      "tick_over_one_nominal_period": 8,
+      "tick_lateness_ms": {
+        "median_ms": 0.1379875,
+        "p95_ms": 12.418246299999993,
+        "max_ms": 71.307386
+      },
+      "max_age_ms": 300.0,
+      "sim_span_s": 18.900000000000727,
+      "consumer_wall_span_s": 18.900110207,
+      "cold_calibration_wall_ms": 2309.395444,
+      "calibration_rms_px": 0.20724327352064434,
+      "sample_n": 95,
+      "counts_by_disposition": {
+        "valid": 83,
+        "pose_unavailable": 11,
+        "completed_without_tick_before_exit": 1
+      },
+      "image_conditions": {
+        "clear": {
+          "sampled": 84,
+          "valid": 83,
+          "rendered": 84,
+          "detected": 84,
+          "completed_without_tick_before_exit": 1
+        },
+        "blocked": {
+          "sampled": 11,
+          "pose_unavailable": 11,
+          "rendered": 11,
+          "detected": 0
+        }
+      },
+      "render_ms": {
+        "median_ms": 137.411804,
+        "p95_ms": 165.8486342,
+        "max_ms": 191.976886
+      },
+      "pose_gap_ms": {
+        "median_ms": 9.992203,
+        "p95_ms": 23.782196099999997,
+        "max_ms": 37.977506
+      },
+      "capture_to_worker_output_ms": {
+        "median_ms": 151.733258,
+        "p95_ms": 189.2141536,
+        "max_ms": 223.902673
+      },
+      "accepted_capture_to_consumer_ms": {
+        "median_ms": 166.651257,
+        "p95_ms": 203.5182227,
+        "max_ms": 233.418836
+      },
+      "known_ticks": 14,
+      "unknown_ticks": 554,
+      "online_events": {},
+      "recovery": [
+        {
+          "start_sim_s": 5.0,
+          "end_sim_s": 5.8,
+          "first_new_valid_tick_sim_s": 5.933000000000483,
+          "acquired_tick_sim_s": null,
+          "wait_from_first_valid_ms": null
+        },
+        {
+          "start_sim_s": 11.0,
+          "end_sim_s": 11.5,
+          "first_new_valid_tick_sim_s": 11.76699999999864,
+          "acquired_tick_sim_s": 12.932999999997994,
+          "wait_from_first_valid_ms": 1166.930862
+        },
+        {
+          "start_sim_s": 15.0,
+          "end_sim_s": 16.0,
+          "first_new_valid_tick_sim_s": 16.33299999999759,
+          "acquired_tick_sim_s": null,
+          "wait_from_first_valid_ms": null
+        }
+      ],
+      "bit_exact_physics_vs_unpaced_baseline": {
+        "timestamps": true,
+        "qpos": true,
+        "qvel": true,
+        "actions": true,
+        "tool_contact": true,
+        "non_tool_contact": true
+      }
+    },
+    {
+      "protocol": "srtp-contact-shadow-v1",
+      "sample_hz_requested": 10,
+      "control_hz_requested": 30,
+      "tick_n": 568,
+      "tick_over_one_nominal_period": 325,
+      "tick_lateness_ms": {
+        "median_ms": 101.3665795,
+        "p95_ms": 944.3430465,
+        "max_ms": 1031.829121
+      },
+      "max_age_ms": 300.0,
+      "sim_span_s": 18.900000000000727,
+      "consumer_wall_span_s": 19.796068003,
+      "cold_calibration_wall_ms": 921.79209,
+      "calibration_rms_px": 0.20724327352064434,
+      "sample_n": 190,
+      "counts_by_disposition": {
+        "valid": 97,
+        "superseded_before_render": 64,
+        "stale_result": 15,
+        "pose_unavailable": 12,
+        "superseded_after_completion": 1,
+        "completed_without_tick_before_exit": 1
+      },
+      "image_conditions": {
+        "clear": {
+          "sampled": 167,
+          "valid": 97,
+          "rendered": 112,
+          "detected": 112,
+          "superseded_before_render": 55,
+          "stale_result": 13,
+          "superseded_after_completion": 1,
+          "completed_without_tick_before_exit": 1
+        },
+        "blocked": {
+          "sampled": 23,
+          "superseded_before_render": 9,
+          "pose_unavailable": 12,
+          "rendered": 14,
+          "detected": 0,
+          "stale_result": 2
+        }
+      },
+      "render_ms": {
+        "median_ms": 132.942627,
+        "p95_ms": 227.24968375,
+        "max_ms": 333.574252
+      },
+      "pose_gap_ms": {
+        "median_ms": 9.878286,
+        "p95_ms": 22.646517,
+        "max_ms": 71.524816
+      },
+      "capture_to_worker_output_ms": {
+        "median_ms": 203.0437785,
+        "p95_ms": 329.33773475,
+        "max_ms": 542.246322
+      },
+      "accepted_capture_to_consumer_ms": {
+        "median_ms": 205.387002,
+        "p95_ms": 267.0053008,
+        "max_ms": 290.45072
+      },
+      "known_ticks": 57,
+      "unknown_ticks": 511,
+      "online_events": {},
+      "recovery": [
+        {
+          "start_sim_s": 5.0,
+          "end_sim_s": 5.8,
+          "first_new_valid_tick_sim_s": 6.000000000000505,
+          "acquired_tick_sim_s": 6.700000000000739,
+          "wait_from_first_valid_ms": 698.191767
+        },
+        {
+          "start_sim_s": 11.0,
+          "end_sim_s": 11.5,
+          "first_new_valid_tick_sim_s": 11.899999999998567,
+          "acquired_tick_sim_s": 12.766999999998086,
+          "wait_from_first_valid_ms": 879.357916
+        },
+        {
+          "start_sim_s": 15.0,
+          "end_sim_s": 16.0,
+          "first_new_valid_tick_sim_s": 16.432999999997712,
+          "acquired_tick_sim_s": null,
+          "wait_from_first_valid_ms": null
+        }
+      ],
+      "bit_exact_physics_vs_unpaced_baseline": {
+        "timestamps": true,
+        "qpos": true,
+        "qvel": true,
+        "actions": true,
+        "tool_contact": true,
+        "non_tool_contact": true
+      }
+    }
+  ],
+  "version": {
+    "mujoco": "3.3.6",
+    "opencv": "4.11.0",
+    "numpy": "2.3.3"
+  }
+}

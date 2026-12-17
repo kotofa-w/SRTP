@@ -1,0 +1,1747 @@
+{
+  "protocol": "srtp-t5-formal-assessment-v1",
+  "base_commit": "7e197751e0e00ee3fd765d7ced6fa91f482c82da",
+  "criteria": {
+    "endpoint_m": 0.02,
+    "orientation_deg": 10.0,
+    "path_rms_m": 0.02,
+    "minimum_coverage": 0.9,
+    "minimum_contact_fraction": 0.45,
+    "terminal_speed_m_s": 0.015
+  },
+  "groups": {
+    "formal_suite": {
+      "attempts_per_arm": 18,
+      "passes": {
+        "baseline": 15,
+        "candidate": 18
+      },
+      "non_T5_pairwise_exact_n": 15,
+      "cases": [
+        {
+          "task": "T1",
+          "seed": 0,
+          "arm": "baseline",
+          "passed": true,
+          "failure_reasons": [],
+          "initial_perturbation": {
+            "object_xy_offset_m": [
+              0.0,
+              0.0
+            ],
+            "object_yaw_offset_deg": 0.0,
+            "initial_robot_contacts": []
+          },
+          "cutoff_kind": "controller_stop",
+          "cutoff": {
+            "time_s": 4.833000000000116,
+            "position_error_m": 0.0021105428274016645,
+            "abs_yaw_error_deg": 0.013662726747152812
+          },
+          "last_time_s": 5.733000000000416,
+          "endpoint_mm": 0.48946899460730825,
+          "end_yaw_deg": 0.01838457702234714,
+          "path_rms_mm": 0.022584702996744147,
+          "coverage": 0.9902356082017496,
+          "terminal_speed_mm_s": 1.0148004271781723,
+          "geometric_contact_fraction": 0.9992982456140351,
+          "longest_dropout_ms": 1.0,
+          "non_tool_contact_steps": 0,
+          "command_body_xy_jerk_rms_m_s3": 1.0451792840544198,
+          "measured_object_jerk_rms_m_s3": 0.2774232018474456
+        },
+        {
+          "task": "T1",
+          "seed": 0,
+          "arm": "candidate",
+          "passed": true,
+          "failure_reasons": [],
+          "initial_perturbation": {
+            "object_xy_offset_m": [
+              0.0,
+              0.0
+            ],
+            "object_yaw_offset_deg": 0.0,
+            "initial_robot_contacts": []
+          },
+          "cutoff_kind": "controller_stop",
+          "cutoff": {
+            "time_s": 4.833000000000116,
+            "position_error_m": 0.0021105428274016645,
+            "abs_yaw_error_deg": 0.013662726747152812
+          },
+          "last_time_s": 5.733000000000416,
+          "endpoint_mm": 0.48946899460730825,
+          "end_yaw_deg": 0.01838457702234714,
+          "path_rms_mm": 0.022584702996744147,
+          "coverage": 0.9902356082017496,
+          "terminal_speed_mm_s": 1.0148004271781723,
+          "geometric_contact_fraction": 0.9992982456140351,
+          "longest_dropout_ms": 1.0,
+          "non_tool_contact_steps": 0,
+          "command_body_xy_jerk_rms_m_s3": 1.0451792840544198,
+          "measured_object_jerk_rms_m_s3": 0.2774232018474456
+        },
+        {
+          "task": "T1",
+          "seed": 1,
+          "arm": "baseline",
+          "passed": true,
+          "failure_reasons": [],
+          "initial_perturbation": {
+            "object_xy_offset_m": [
+              0.0,
+              0.00011821624700256682
+            ],
+            "object_yaw_offset_deg": 2.702782177955612,
+            "initial_robot_contacts": []
+          },
+          "cutoff_kind": "controller_stop",
+          "cutoff": {
+            "time_s": 4.800000000000105,
+            "position_error_m": 0.0021362292178460887,
+            "abs_yaw_error_deg": 0.7708295407719072
+          },
+          "last_time_s": 5.700000000000405,
+          "endpoint_mm": 0.9296903618250726,
+          "end_yaw_deg": 0.7509202807015082,
+          "path_rms_mm": 0.4567720541453433,
+          "coverage": 0.9919648734793087,
+          "terminal_speed_mm_s": 0.9833798255894678,
+          "geometric_contact_fraction": 0.9996534996534997,
+          "longest_dropout_ms": 1.0,
+          "non_tool_contact_steps": 0,
+          "command_body_xy_jerk_rms_m_s3": 1.1286336254174094,
+          "measured_object_jerk_rms_m_s3": 0.4924057765148903
+        },
+        {
+          "task": "T1",
+          "seed": 1,
+          "arm": "candidate",
+          "passed": true,
+          "failure_reasons": [],
+          "initial_perturbation": {
+            "object_xy_offset_m": [
+              0.0,
+              0.00011821624700256682
+            ],
+            "object_yaw_offset_deg": 2.702782177955612,
+            "initial_robot_contacts": []
+          },
+          "cutoff_kind": "controller_stop",
+          "cutoff": {
+            "time_s": 4.800000000000105,
+            "position_error_m": 0.0021362292178460887,
+            "abs_yaw_error_deg": 0.7708295407719072
+          },
+          "last_time_s": 5.700000000000405,
+          "endpoint_mm": 0.9296903618250726,
+          "end_yaw_deg": 0.7509202807015082,
+          "path_rms_mm": 0.4567720541453433,
+          "coverage": 0.9919648734793087,
+          "terminal_speed_mm_s": 0.9833798255894678,
+          "geometric_contact_fraction": 0.9996534996534997,
+          "longest_dropout_ms": 1.0,
+          "non_tool_contact_steps": 0,
+          "command_body_xy_jerk_rms_m_s3": 1.1286336254174094,
+          "measured_object_jerk_rms_m_s3": 0.4924057765148903
+        },
+        {
+          "task": "T1",
+          "seed": 2,
+          "arm": "baseline",
+          "passed": true,
+          "failure_reasons": [],
+          "initial_perturbation": {
+            "object_xy_offset_m": [
+              0.0,
+              -0.002383878657506836
+            ],
+            "object_yaw_offset_deg": -1.2090531395152602,
+            "initial_robot_contacts": []
+          },
+          "cutoff_kind": "controller_stop",
+          "cutoff": {
+            "time_s": 4.767000000000094,
+            "position_error_m": 0.002529500747841461,
+            "abs_yaw_error_deg": 2.750303001472447
+          },
+          "last_time_s": 5.667000000000394,
+          "endpoint_mm": 1.319792511552531,
+          "end_yaw_deg": 2.727417970936058,
+          "path_rms_mm": 2.2129800465699105,
+          "coverage": 0.9876715946180195,
+          "terminal_speed_mm_s": 0.9845539116881751,
+          "geometric_contact_fraction": 1.0,
+          "longest_dropout_ms": 0.0,
+          "non_tool_contact_steps": 0,
+          "command_body_xy_jerk_rms_m_s3": 1.1173012927904642,
+          "measured_object_jerk_rms_m_s3": 0.4777067168007847
+        },
+        {
+          "task": "T1",
+          "seed": 2,
+          "arm": "candidate",
+          "passed": true,
+          "failure_reasons": [],
+          "initial_perturbation": {
+            "object_xy_offset_m": [
+              0.0,
+              -0.002383878657506836
+            ],
+            "object_yaw_offset_deg": -1.2090531395152602,
+            "initial_robot_contacts": []
+          },
+          "cutoff_kind": "controller_stop",
+          "cutoff": {
+            "time_s": 4.767000000000094,
+            "position_error_m": 0.002529500747841461,
+            "abs_yaw_error_deg": 2.750303001472447
+          },
+          "last_time_s": 5.667000000000394,
+          "endpoint_mm": 1.319792511552531,
+          "end_yaw_deg": 2.727417970936058,
+          "path_rms_mm": 2.2129800465699105,
+          "coverage": 0.9876715946180195,
+          "terminal_speed_mm_s": 0.9845539116881751,
+          "geometric_contact_fraction": 1.0,
+          "longest_dropout_ms": 0.0,
+          "non_tool_contact_steps": 0,
+          "command_body_xy_jerk_rms_m_s3": 1.1173012927904642,
+          "measured_object_jerk_rms_m_s3": 0.4777067168007847
+        },
+        {
+          "task": "T2",
+          "seed": 0,
+          "arm": "baseline",
+          "passed": true,
+          "failure_reasons": [],
+          "initial_perturbation": {
+            "object_xy_offset_m": [
+              0.0,
+              0.0
+            ],
+            "object_yaw_offset_deg": 0.0,
+            "initial_robot_contacts": []
+          },
+          "cutoff_kind": "controller_stop",
+          "cutoff": {
+            "time_s": 8.000000000000728,
+            "position_error_m": 0.0076985474402572725,
+            "abs_yaw_error_deg": 0.28962670635600557
+          },
+          "last_time_s": 8.90000000000023,
+          "endpoint_mm": 5.96903274993695,
+          "end_yaw_deg": 0.2894345019589916,
+          "path_rms_mm": 0.16661790420901204,
+          "coverage": 0.960238122054211,
+          "terminal_speed_mm_s": 1.118019009045036,
+          "geometric_contact_fraction": 0.9981872116018458,
+          "longest_dropout_ms": 1.0,
+          "non_tool_contact_steps": 0,
+          "command_body_xy_jerk_rms_m_s3": 0.8604997278341224,
+          "measured_object_jerk_rms_m_s3": 1.28473852930193
+        },
+        {
+          "task": "T2",
+          "seed": 0,
+          "arm": "candidate",
+          "passed": true,
+          "failure_reasons": [],
+          "initial_perturbation": {
+            "object_xy_offset_m": [
+              0.0,
+              0.0
+            ],
+            "object_yaw_offset_deg": 0.0,
+            "initial_robot_contacts": []
+          },
+          "cutoff_kind": "controller_stop",
+          "cutoff": {
+            "time_s": 8.000000000000728,
+            "position_error_m": 0.0076985474402572725,
+            "abs_yaw_error_deg": 0.28962670635600557
+          },
+          "last_time_s": 8.90000000000023,
+          "endpoint_mm": 5.96903274993695,
+          "end_yaw_deg": 0.2894345019589916,
+          "path_rms_mm": 0.16661790420901204,
+          "coverage": 0.960238122054211,
+          "terminal_speed_mm_s": 1.118019009045036,
+          "geometric_contact_fraction": 0.9981872116018458,
+          "longest_dropout_ms": 1.0,
+          "non_tool_contact_steps": 0,
+          "command_body_xy_jerk_rms_m_s3": 0.8604997278341224,
+          "measured_object_jerk_rms_m_s3": 1.28473852930193
+        },
+        {
+          "task": "T2",
+          "seed": 1,
+          "arm": "baseline",
+          "passed": true,
+          "failure_reasons": [],
+          "initial_perturbation": {
+            "object_xy_offset_m": [
+              0.0,
+              0.00011821624700256682
+            ],
+            "object_yaw_offset_deg": 2.702782177955612,
+            "initial_robot_contacts": []
+          },
+          "cutoff_kind": "controller_stop",
+          "cutoff": {
+            "time_s": 7.967000000000747,
+            "position_error_m": 0.0078565178279578,
+            "abs_yaw_error_deg": 1.0485007498367411
+          },
+          "last_time_s": 8.867000000000248,
+          "endpoint_mm": 6.133701815058687,
+          "end_yaw_deg": 1.0466188591201329,
+          "path_rms_mm": 0.791966008268302,
+          "coverage": 0.9594935187813897,
+          "terminal_speed_mm_s": 1.1038444642230572,
+          "geometric_contact_fraction": 0.9977022813064172,
+          "longest_dropout_ms": 1.0,
+          "non_tool_contact_steps": 0,
+          "command_body_xy_jerk_rms_m_s3": 0.9052237564279304,
+          "measured_object_jerk_rms_m_s3": 1.3874187372925253
+        },
+        {
+          "task": "T2",
+          "seed": 1,
+          "arm": "candidate",
+          "passed": true,
+          "failure_reasons": [],
+          "initial_perturbation": {
+            "object_xy_offset_m": [
+              0.0,
+              0.00011821624700256682
+            ],
+            "object_yaw_offset_deg": 2.702782177955612,
+            "initial_robot_contacts": []
+          },
+          "cutoff_kind": "controller_stop",
+          "cutoff": {
+            "time_s": 7.967000000000747,
+            "position_error_m": 0.0078565178279578,
+            "abs_yaw_error_deg": 1.0485007498367411
+          },
+          "last_time_s": 8.867000000000248,
+          "endpoint_mm": 6.133701815058687,
+          "end_yaw_deg": 1.0466188591201329,
+          "path_rms_mm": 0.791966008268302,
+          "coverage": 0.9594935187813897,
+          "terminal_speed_mm_s": 1.1038444642230572,
+          "geometric_contact_fraction": 0.9977022813064172,
+          "longest_dropout_ms": 1.0,
+          "non_tool_contact_steps": 0,
+          "command_body_xy_jerk_rms_m_s3": 0.9052237564279304,
+          "measured_object_jerk_rms_m_s3": 1.3874187372925253
+        },
+        {
+          "task": "T2",
+          "seed": 2,
+          "arm": "baseline",
+          "passed": true,
+          "failure_reasons": [],
+          "initial_perturbation": {
+            "object_xy_offset_m": [
+              0.0,
+              -0.002383878657506836
+            ],
+            "object_yaw_offset_deg": -1.2090531395152602,
+            "initial_robot_contacts": []
+          },
+          "cutoff_kind": "controller_stop",
+          "cutoff": {
+            "time_s": 8.000000000000728,
+            "position_error_m": 0.007404450426005981,
+            "abs_yaw_error_deg": 1.0380621689506646
+          },
+          "last_time_s": 8.90000000000023,
+          "endpoint_mm": 5.701227138717025,
+          "end_yaw_deg": 1.0322698335740543,
+          "path_rms_mm": 1.7552337652976735,
+          "coverage": 0.9623329282160386,
+          "terminal_speed_mm_s": 1.0974819439344197,
+          "geometric_contact_fraction": 0.9986930240156837,
+          "longest_dropout_ms": 2.0,
+          "non_tool_contact_steps": 0,
+          "command_body_xy_jerk_rms_m_s3": 0.8859385892425953,
+          "measured_object_jerk_rms_m_s3": 1.4812958362776278
+        },
+        {
+          "task": "T2",
+          "seed": 2,
+          "arm": "candidate",
+          "passed": true,
+          "failure_reasons": [],
+          "initial_perturbation": {
+            "object_xy_offset_m": [
+              0.0,
+              -0.002383878657506836
+            ],
+            "object_yaw_offset_deg": -1.2090531395152602,
+            "initial_robot_contacts": []
+          },
+          "cutoff_kind": "controller_stop",
+          "cutoff": {
+            "time_s": 8.000000000000728,
+            "position_error_m": 0.007404450426005981,
+            "abs_yaw_error_deg": 1.0380621689506646
+          },
+          "last_time_s": 8.90000000000023,
+          "endpoint_mm": 5.701227138717025,
+          "end_yaw_deg": 1.0322698335740543,
+          "path_rms_mm": 1.7552337652976735,
+          "coverage": 0.9623329282160386,
+          "terminal_speed_mm_s": 1.0974819439344197,
+          "geometric_contact_fraction": 0.9986930240156837,
+          "longest_dropout_ms": 2.0,
+          "non_tool_contact_steps": 0,
+          "command_body_xy_jerk_rms_m_s3": 0.8859385892425953,
+          "measured_object_jerk_rms_m_s3": 1.4812958362776278
+        },
+        {
+          "task": "T3",
+          "seed": 0,
+          "arm": "baseline",
+          "passed": true,
+          "failure_reasons": [],
+          "initial_perturbation": {
+            "object_xy_offset_m": [
+              0.0,
+              0.0
+            ],
+            "object_yaw_offset_deg": 0.0,
+            "initial_robot_contacts": []
+          },
+          "cutoff_kind": "controller_stop",
+          "cutoff": {
+            "time_s": 7.467000000000995,
+            "position_error_m": 0.007105986071773947,
+            "abs_yaw_error_deg": 0.6805135636991284
+          },
+          "last_time_s": 8.367000000000525,
+          "endpoint_mm": 5.736607688535698,
+          "end_yaw_deg": 0.6909015326800569,
+          "path_rms_mm": 3.2810509894615665,
+          "coverage": 0.9610943784321601,
+          "terminal_speed_mm_s": 0.9137149325835761,
+          "geometric_contact_fraction": 0.9969286359530262,
+          "longest_dropout_ms": 1.0,
+          "non_tool_contact_steps": 0,
+          "command_body_xy_jerk_rms_m_s3": 1.533386262671417,
+          "measured_object_jerk_rms_m_s3": 0.8098279248957
+        },
+        {
+          "task": "T3",
+          "seed": 0,
+          "arm": "candidate",
+          "passed": true,
+          "failure_reasons": [],
+          "initial_perturbation": {
+            "object_xy_offset_m": [
+              0.0,
+              0.0
+            ],
+            "object_yaw_offset_deg": 0.0,
+            "initial_robot_contacts": []
+          },
+          "cutoff_kind": "controller_stop",
+          "cutoff": {
+            "time_s": 7.467000000000995,
+            "position_error_m": 0.007105986071773947,
+            "abs_yaw_error_deg": 0.6805135636991284
+          },
+          "last_time_s": 8.367000000000525,
+          "endpoint_mm": 5.736607688535698,
+          "end_yaw_deg": 0.6909015326800569,
+          "path_rms_mm": 3.2810509894615665,
+          "coverage": 0.9610943784321601,
+          "terminal_speed_mm_s": 0.9137149325835761,
+          "geometric_contact_fraction": 0.9969286359530262,
+          "longest_dropout_ms": 1.0,
+          "non_tool_contact_steps": 0,
+          "command_body_xy_jerk_rms_m_s3": 1.533386262671417,
+          "measured_object_jerk_rms_m_s3": 0.8098279248957
+        },
+        {
+          "task": "T3",
+          "seed": 1,
+          "arm": "baseline",
+          "passed": true,
+          "failure_reasons": [],
+          "initial_perturbation": {
+            "object_xy_offset_m": [
+              0.0,
+              0.00011821624700256682
+            ],
+            "object_yaw_offset_deg": 2.702782177955612,
+            "initial_robot_contacts": []
+          },
+          "cutoff_kind": "controller_stop",
+          "cutoff": {
+            "time_s": 7.467000000000995,
+            "position_error_m": 0.00718875609558054,
+            "abs_yaw_error_deg": 1.4388760128354545
+          },
+          "last_time_s": 8.367000000000525,
+          "endpoint_mm": 5.8263642604911,
+          "end_yaw_deg": 1.4243186550625013,
+          "path_rms_mm": 3.0077350564360485,
+          "coverage": 0.961383921805787,
+          "terminal_speed_mm_s": 0.9025353565531452,
+          "geometric_contact_fraction": 0.9973180761666368,
+          "longest_dropout_ms": 1.0,
+          "non_tool_contact_steps": 0,
+          "command_body_xy_jerk_rms_m_s3": 1.6553243723496145,
+          "measured_object_jerk_rms_m_s3": 0.8108211211345933
+        },
+        {
+          "task": "T3",
+          "seed": 1,
+          "arm": "candidate",
+          "passed": true,
+          "failure_reasons": [],
+          "initial_perturbation": {
+            "object_xy_offset_m": [
+              0.0,
+              0.00011821624700256682
+            ],
+            "object_yaw_offset_deg": 2.702782177955612,
+            "initial_robot_contacts": []
+          },
+          "cutoff_kind": "controller_stop",
+          "cutoff": {
+            "time_s": 7.467000000000995,
+            "position_error_m": 0.00718875609558054,
+            "abs_yaw_error_deg": 1.4388760128354545
+          },
+          "last_time_s": 8.367000000000525,
+          "endpoint_mm": 5.8263642604911,
+          "end_yaw_deg": 1.4243186550625013,
+          "path_rms_mm": 3.0077350564360485,
+          "coverage": 0.961383921805787,
+          "terminal_speed_mm_s": 0.9025353565531452,
+          "geometric_contact_fraction": 0.9973180761666368,
+          "longest_dropout_ms": 1.0,
+          "non_tool_contact_steps": 0,
+          "command_body_xy_jerk_rms_m_s3": 1.6553243723496145,
+          "measured_object_jerk_rms_m_s3": 0.8108211211345933
+        },
+        {
+          "task": "T3",
+          "seed": 2,
+          "arm": "baseline",
+          "passed": true,
+          "failure_reasons": [],
+          "initial_perturbation": {
+            "object_xy_offset_m": [
+              0.0,
+              -0.002383878657506836
+            ],
+            "object_yaw_offset_deg": -1.2090531395152602,
+            "initial_robot_contacts": []
+          },
+          "cutoff_kind": "controller_stop",
+          "cutoff": {
+            "time_s": 7.400000000000973,
+            "position_error_m": 0.007569072413669298,
+            "abs_yaw_error_deg": 1.0783870761941747
+          },
+          "last_time_s": 8.300000000000562,
+          "endpoint_mm": 6.119804593651358,
+          "end_yaw_deg": 1.0742844340449058,
+          "path_rms_mm": 2.9063247842076665,
+          "coverage": 0.9588367049783714,
+          "terminal_speed_mm_s": 0.9352895147863038,
+          "geometric_contact_fraction": 0.9974642274950191,
+          "longest_dropout_ms": 2.0,
+          "non_tool_contact_steps": 0,
+          "command_body_xy_jerk_rms_m_s3": 1.4983591104597889,
+          "measured_object_jerk_rms_m_s3": 0.8574504467920779
+        },
+        {
+          "task": "T3",
+          "seed": 2,
+          "arm": "candidate",
+          "passed": true,
+          "failure_reasons": [],
+          "initial_perturbation": {
+            "object_xy_offset_m": [
+              0.0,
+              -0.002383878657506836
+            ],
+            "object_yaw_offset_deg": -1.2090531395152602,
+            "initial_robot_contacts": []
+          },
+          "cutoff_kind": "controller_stop",
+          "cutoff": {
+            "time_s": 7.400000000000973,
+            "position_error_m": 0.007569072413669298,
+            "abs_yaw_error_deg": 1.0783870761941747
+          },
+          "last_time_s": 8.300000000000562,
+          "endpoint_mm": 6.119804593651358,
+          "end_yaw_deg": 1.0742844340449058,
+          "path_rms_mm": 2.9063247842076665,
+          "coverage": 0.9588367049783714,
+          "terminal_speed_mm_s": 0.9352895147863038,
+          "geometric_contact_fraction": 0.9974642274950191,
+          "longest_dropout_ms": 2.0,
+          "non_tool_contact_steps": 0,
+          "command_body_xy_jerk_rms_m_s3": 1.4983591104597889,
+          "measured_object_jerk_rms_m_s3": 0.8574504467920779
+        },
+        {
+          "task": "T4",
+          "seed": 0,
+          "arm": "baseline",
+          "passed": true,
+          "failure_reasons": [],
+          "initial_perturbation": {
+            "object_xy_offset_m": [
+              0.0,
+              0.0
+            ],
+            "object_yaw_offset_deg": 0.0,
+            "initial_robot_contacts": []
+          },
+          "cutoff_kind": "controller_stop",
+          "cutoff": {
+            "time_s": 11.799999999998622,
+            "position_error_m": 0.003724070129786529,
+            "abs_yaw_error_deg": 7.986687630449909
+          },
+          "last_time_s": 12.699999999998123,
+          "endpoint_mm": 4.269758981864053,
+          "end_yaw_deg": 8.550899709531453,
+          "path_rms_mm": 5.341606588776073,
+          "coverage": 1.0,
+          "terminal_speed_mm_s": 0.7988182226280321,
+          "geometric_contact_fraction": 0.9966558573165788,
+          "longest_dropout_ms": 2.0,
+          "non_tool_contact_steps": 0,
+          "command_body_xy_jerk_rms_m_s3": 2.170454774610482,
+          "measured_object_jerk_rms_m_s3": 0.8737096833723642
+        },
+        {
+          "task": "T4",
+          "seed": 0,
+          "arm": "candidate",
+          "passed": true,
+          "failure_reasons": [],
+          "initial_perturbation": {
+            "object_xy_offset_m": [
+              0.0,
+              0.0
+            ],
+            "object_yaw_offset_deg": 0.0,
+            "initial_robot_contacts": []
+          },
+          "cutoff_kind": "controller_stop",
+          "cutoff": {
+            "time_s": 11.799999999998622,
+            "position_error_m": 0.003724070129786529,
+            "abs_yaw_error_deg": 7.986687630449909
+          },
+          "last_time_s": 12.699999999998123,
+          "endpoint_mm": 4.269758981864053,
+          "end_yaw_deg": 8.550899709531453,
+          "path_rms_mm": 5.341606588776073,
+          "coverage": 1.0,
+          "terminal_speed_mm_s": 0.7988182226280321,
+          "geometric_contact_fraction": 0.9966558573165788,
+          "longest_dropout_ms": 2.0,
+          "non_tool_contact_steps": 0,
+          "command_body_xy_jerk_rms_m_s3": 2.170454774610482,
+          "measured_object_jerk_rms_m_s3": 0.8737096833723642
+        },
+        {
+          "task": "T4",
+          "seed": 1,
+          "arm": "baseline",
+          "passed": true,
+          "failure_reasons": [],
+          "initial_perturbation": {
+            "object_xy_offset_m": [
+              0.0,
+              0.00011821624700256682
+            ],
+            "object_yaw_offset_deg": 2.702782177955612,
+            "initial_robot_contacts": []
+          },
+          "cutoff_kind": "controller_stop",
+          "cutoff": {
+            "time_s": 11.799999999998622,
+            "position_error_m": 0.0035699738982562885,
+            "abs_yaw_error_deg": 7.602918931647921
+          },
+          "last_time_s": 12.699999999998123,
+          "endpoint_mm": 4.250587735521681,
+          "end_yaw_deg": 8.133292994196248,
+          "path_rms_mm": 5.254251810791199,
+          "coverage": 1.0,
+          "terminal_speed_mm_s": 0.823838647650701,
+          "geometric_contact_fraction": 0.9970783800120895,
+          "longest_dropout_ms": 1.0,
+          "non_tool_contact_steps": 0,
+          "command_body_xy_jerk_rms_m_s3": 2.166812845003132,
+          "measured_object_jerk_rms_m_s3": 0.8360141717766301
+        },
+        {
+          "task": "T4",
+          "seed": 1,
+          "arm": "candidate",
+          "passed": true,
+          "failure_reasons": [],
+          "initial_perturbation": {
+            "object_xy_offset_m": [
+              0.0,
+              0.00011821624700256682
+            ],
+            "object_yaw_offset_deg": 2.702782177955612,
+            "initial_robot_contacts": []
+          },
+          "cutoff_kind": "controller_stop",
+          "cutoff": {
+            "time_s": 11.799999999998622,
+            "position_error_m": 0.0035699738982562885,
+            "abs_yaw_error_deg": 7.602918931647921
+          },
+          "last_time_s": 12.699999999998123,
+          "endpoint_mm": 4.250587735521681,
+          "end_yaw_deg": 8.133292994196248,
+          "path_rms_mm": 5.254251810791199,
+          "coverage": 1.0,
+          "terminal_speed_mm_s": 0.823838647650701,
+          "geometric_contact_fraction": 0.9970783800120895,
+          "longest_dropout_ms": 1.0,
+          "non_tool_contact_steps": 0,
+          "command_body_xy_jerk_rms_m_s3": 2.166812845003132,
+          "measured_object_jerk_rms_m_s3": 0.8360141717766301
+        },
+        {
+          "task": "T4",
+          "seed": 2,
+          "arm": "baseline",
+          "passed": true,
+          "failure_reasons": [],
+          "initial_perturbation": {
+            "object_xy_offset_m": [
+              0.0,
+              -0.002383878657506836
+            ],
+            "object_yaw_offset_deg": -1.2090531395152602,
+            "initial_robot_contacts": []
+          },
+          "cutoff_kind": "controller_stop",
+          "cutoff": {
+            "time_s": 11.73299999999866,
+            "position_error_m": 0.0032901942663232236,
+            "abs_yaw_error_deg": 7.616214388648936
+          },
+          "last_time_s": 12.63299999999816,
+          "endpoint_mm": 4.067055601189571,
+          "end_yaw_deg": 8.163185017975973,
+          "path_rms_mm": 5.081960903337866,
+          "coverage": 1.0,
+          "terminal_speed_mm_s": 0.795198804048924,
+          "geometric_contact_fraction": 0.9973614775725593,
+          "longest_dropout_ms": 2.0,
+          "non_tool_contact_steps": 0,
+          "command_body_xy_jerk_rms_m_s3": 2.155889328007934,
+          "measured_object_jerk_rms_m_s3": 0.8730567306092535
+        },
+        {
+          "task": "T4",
+          "seed": 2,
+          "arm": "candidate",
+          "passed": true,
+          "failure_reasons": [],
+          "initial_perturbation": {
+            "object_xy_offset_m": [
+              0.0,
+              -0.002383878657506836
+            ],
+            "object_yaw_offset_deg": -1.2090531395152602,
+            "initial_robot_contacts": []
+          },
+          "cutoff_kind": "controller_stop",
+          "cutoff": {
+            "time_s": 11.73299999999866,
+            "position_error_m": 0.0032901942663232236,
+            "abs_yaw_error_deg": 7.616214388648936
+          },
+          "last_time_s": 12.63299999999816,
+          "endpoint_mm": 4.067055601189571,
+          "end_yaw_deg": 8.163185017975973,
+          "path_rms_mm": 5.081960903337866,
+          "coverage": 1.0,
+          "terminal_speed_mm_s": 0.795198804048924,
+          "geometric_contact_fraction": 0.9973614775725593,
+          "longest_dropout_ms": 2.0,
+          "non_tool_contact_steps": 0,
+          "command_body_xy_jerk_rms_m_s3": 2.155889328007934,
+          "measured_object_jerk_rms_m_s3": 0.8730567306092535
+        },
+        {
+          "task": "T5",
+          "seed": 0,
+          "arm": "baseline",
+          "passed": false,
+          "failure_reasons": [
+            "endpoint",
+            "orientation"
+          ],
+          "initial_perturbation": {
+            "object_xy_offset_m": [
+              0.0,
+              0.0
+            ],
+            "object_yaw_offset_deg": 0.0,
+            "initial_robot_contacts": []
+          },
+          "cutoff_kind": "time_limit",
+          "cutoff": {
+            "time_s": 17.999999999999627,
+            "position_error_m": 0.0351060091937336,
+            "abs_yaw_error_deg": 22.96615385908698
+          },
+          "last_time_s": 18.900000000000727,
+          "endpoint_mm": 36.81376288821655,
+          "end_yaw_deg": 23.383167868852286,
+          "path_rms_mm": 12.697470819874502,
+          "coverage": 1.0,
+          "terminal_speed_mm_s": 0.8972054511820964,
+          "geometric_contact_fraction": 0.9982574060243963,
+          "longest_dropout_ms": 2.0,
+          "non_tool_contact_steps": 0,
+          "command_body_xy_jerk_rms_m_s3": 1.8265962696442113,
+          "measured_object_jerk_rms_m_s3": 0.6572931034748678
+        },
+        {
+          "task": "T5",
+          "seed": 0,
+          "arm": "candidate",
+          "passed": true,
+          "failure_reasons": [],
+          "initial_perturbation": {
+            "object_xy_offset_m": [
+              0.0,
+              0.0
+            ],
+            "object_yaw_offset_deg": 0.0,
+            "initial_robot_contacts": []
+          },
+          "cutoff_kind": "time_limit",
+          "cutoff": {
+            "time_s": 17.999999999999627,
+            "position_error_m": 0.017777544326672518,
+            "abs_yaw_error_deg": 3.718131949857579
+          },
+          "last_time_s": 18.900000000000727,
+          "endpoint_mm": 17.768402348252625,
+          "end_yaw_deg": 3.8063434784622747,
+          "path_rms_mm": 10.505165446018458,
+          "coverage": 1.0,
+          "terminal_speed_mm_s": 0.5188646329419001,
+          "geometric_contact_fraction": 0.9939631565845158,
+          "longest_dropout_ms": 4.0,
+          "non_tool_contact_steps": 0,
+          "command_body_xy_jerk_rms_m_s3": 0.41929156741311957,
+          "measured_object_jerk_rms_m_s3": 0.6683049768987465
+        },
+        {
+          "task": "T5",
+          "seed": 1,
+          "arm": "baseline",
+          "passed": false,
+          "failure_reasons": [
+            "endpoint",
+            "orientation"
+          ],
+          "initial_perturbation": {
+            "object_xy_offset_m": [
+              0.0,
+              0.00011821624700256682
+            ],
+            "object_yaw_offset_deg": 2.702782177955612,
+            "initial_robot_contacts": []
+          },
+          "cutoff_kind": "time_limit",
+          "cutoff": {
+            "time_s": 17.999999999999627,
+            "position_error_m": 0.03537522123397215,
+            "abs_yaw_error_deg": 23.19836162782254
+          },
+          "last_time_s": 18.900000000000727,
+          "endpoint_mm": 37.10137838085679,
+          "end_yaw_deg": 23.617506928787808,
+          "path_rms_mm": 12.77593951846567,
+          "coverage": 1.0,
+          "terminal_speed_mm_s": 0.9049045846082634,
+          "geometric_contact_fraction": 0.9981396502542478,
+          "longest_dropout_ms": 2.0,
+          "non_tool_contact_steps": 0,
+          "command_body_xy_jerk_rms_m_s3": 1.8235200133065046,
+          "measured_object_jerk_rms_m_s3": 0.618716105312022
+        },
+        {
+          "task": "T5",
+          "seed": 1,
+          "arm": "candidate",
+          "passed": true,
+          "failure_reasons": [],
+          "initial_perturbation": {
+            "object_xy_offset_m": [
+              0.0,
+              0.00011821624700256682
+            ],
+            "object_yaw_offset_deg": 2.702782177955612,
+            "initial_robot_contacts": []
+          },
+          "cutoff_kind": "time_limit",
+          "cutoff": {
+            "time_s": 17.999999999999627,
+            "position_error_m": 0.017455929847841344,
+            "abs_yaw_error_deg": 3.766421364793875
+          },
+          "last_time_s": 18.900000000000727,
+          "endpoint_mm": 17.45683097701779,
+          "end_yaw_deg": 3.831192388453277,
+          "path_rms_mm": 10.41370838583204,
+          "coverage": 1.0,
+          "terminal_speed_mm_s": 0.5283530045378433,
+          "geometric_contact_fraction": 0.9934887758898673,
+          "longest_dropout_ms": 5.0,
+          "non_tool_contact_steps": 0,
+          "command_body_xy_jerk_rms_m_s3": 0.4003782799074115,
+          "measured_object_jerk_rms_m_s3": 0.6248443770031065
+        },
+        {
+          "task": "T5",
+          "seed": 2,
+          "arm": "baseline",
+          "passed": false,
+          "failure_reasons": [
+            "endpoint",
+            "orientation"
+          ],
+          "initial_perturbation": {
+            "object_xy_offset_m": [
+              0.0,
+              -0.002383878657506836
+            ],
+            "object_yaw_offset_deg": -1.2090531395152602,
+            "initial_robot_contacts": []
+          },
+          "cutoff_kind": "time_limit",
+          "cutoff": {
+            "time_s": 17.999999999999627,
+            "position_error_m": 0.037056363147257645,
+            "abs_yaw_error_deg": 23.716115179663955
+          },
+          "last_time_s": 18.900000000000727,
+          "endpoint_mm": 38.72018568865626,
+          "end_yaw_deg": 24.07555549356186,
+          "path_rms_mm": 13.172810737453096,
+          "coverage": 1.0,
+          "terminal_speed_mm_s": 0.8993316611356392,
+          "geometric_contact_fraction": 0.9982631350412505,
+          "longest_dropout_ms": 2.0,
+          "non_tool_contact_steps": 0,
+          "command_body_xy_jerk_rms_m_s3": 1.8464587766882654,
+          "measured_object_jerk_rms_m_s3": 0.6745548651041969
+        },
+        {
+          "task": "T5",
+          "seed": 2,
+          "arm": "candidate",
+          "passed": true,
+          "failure_reasons": [],
+          "initial_perturbation": {
+            "object_xy_offset_m": [
+              0.0,
+              -0.002383878657506836
+            ],
+            "object_yaw_offset_deg": -1.2090531395152602,
+            "initial_robot_contacts": []
+          },
+          "cutoff_kind": "time_limit",
+          "cutoff": {
+            "time_s": 17.999999999999627,
+            "position_error_m": 0.01774201656730281,
+            "abs_yaw_error_deg": 3.7521177106369636
+          },
+          "last_time_s": 18.900000000000727,
+          "endpoint_mm": 17.783553928592188,
+          "end_yaw_deg": 3.8461777316925203,
+          "path_rms_mm": 10.52283266624791,
+          "coverage": 1.0,
+          "terminal_speed_mm_s": 0.5062101518894825,
+          "geometric_contact_fraction": 0.9940450344271448,
+          "longest_dropout_ms": 4.0,
+          "non_tool_contact_steps": 0,
+          "command_body_xy_jerk_rms_m_s3": 0.4970093966882739,
+          "measured_object_jerk_rms_m_s3": 0.6936664798047574
+        },
+        {
+          "task": "T6",
+          "seed": 0,
+          "arm": "baseline",
+          "passed": true,
+          "failure_reasons": [],
+          "initial_perturbation": {
+            "object_xy_offset_m": [
+              0.0,
+              0.0
+            ],
+            "object_yaw_offset_deg": 0.0,
+            "initial_robot_contacts": []
+          },
+          "cutoff_kind": "controller_stop",
+          "cutoff": {
+            "time_s": 9.432999999999934,
+            "position_error_m": 0.008416761895011884,
+            "abs_yaw_error_deg": 0.7866154590717606
+          },
+          "last_time_s": 10.332999999999435,
+          "endpoint_mm": 7.210635125121712,
+          "end_yaw_deg": 0.7425700140935483,
+          "path_rms_mm": 3.2088434814429077,
+          "coverage": 0.9733614185246637,
+          "terminal_speed_mm_s": 0.8116021862830806,
+          "geometric_contact_fraction": 0.9970914859862506,
+          "longest_dropout_ms": 1.0,
+          "non_tool_contact_steps": 0,
+          "command_body_xy_jerk_rms_m_s3": 2.4753403881788074,
+          "measured_object_jerk_rms_m_s3": 0.7327187673319773
+        },
+        {
+          "task": "T6",
+          "seed": 0,
+          "arm": "candidate",
+          "passed": true,
+          "failure_reasons": [],
+          "initial_perturbation": {
+            "object_xy_offset_m": [
+              0.0,
+              0.0
+            ],
+            "object_yaw_offset_deg": 0.0,
+            "initial_robot_contacts": []
+          },
+          "cutoff_kind": "controller_stop",
+          "cutoff": {
+            "time_s": 9.432999999999934,
+            "position_error_m": 0.008416761895011884,
+            "abs_yaw_error_deg": 0.7866154590717606
+          },
+          "last_time_s": 10.332999999999435,
+          "endpoint_mm": 7.210635125121712,
+          "end_yaw_deg": 0.7425700140935483,
+          "path_rms_mm": 3.2088434814429077,
+          "coverage": 0.9733614185246637,
+          "terminal_speed_mm_s": 0.8116021862830806,
+          "geometric_contact_fraction": 0.9970914859862506,
+          "longest_dropout_ms": 1.0,
+          "non_tool_contact_steps": 0,
+          "command_body_xy_jerk_rms_m_s3": 2.4753403881788074,
+          "measured_object_jerk_rms_m_s3": 0.7327187673319773
+        },
+        {
+          "task": "T6",
+          "seed": 1,
+          "arm": "baseline",
+          "passed": true,
+          "failure_reasons": [],
+          "initial_perturbation": {
+            "object_xy_offset_m": [
+              0.0,
+              0.00011821624700256682
+            ],
+            "object_yaw_offset_deg": 2.702782177955612,
+            "initial_robot_contacts": []
+          },
+          "cutoff_kind": "controller_stop",
+          "cutoff": {
+            "time_s": 9.466999999999915,
+            "position_error_m": 0.008633345966179111,
+            "abs_yaw_error_deg": 0.7906751589193906
+          },
+          "last_time_s": 10.366999999999416,
+          "endpoint_mm": 7.378689861766567,
+          "end_yaw_deg": 0.766918993154119,
+          "path_rms_mm": 3.2625598842667394,
+          "coverage": 0.9726465732384768,
+          "terminal_speed_mm_s": 0.822677197857318,
+          "geometric_contact_fraction": 0.9972207517204871,
+          "longest_dropout_ms": 2.0,
+          "non_tool_contact_steps": 0,
+          "command_body_xy_jerk_rms_m_s3": 2.4687327976933306,
+          "measured_object_jerk_rms_m_s3": 0.7260954719937821
+        },
+        {
+          "task": "T6",
+          "seed": 1,
+          "arm": "candidate",
+          "passed": true,
+          "failure_reasons": [],
+          "initial_perturbation": {
+            "object_xy_offset_m": [
+              0.0,
+              0.00011821624700256682
+            ],
+            "object_yaw_offset_deg": 2.702782177955612,
+            "initial_robot_contacts": []
+          },
+          "cutoff_kind": "controller_stop",
+          "cutoff": {
+            "time_s": 9.466999999999915,
+            "position_error_m": 0.008633345966179111,
+            "abs_yaw_error_deg": 0.7906751589193906
+          },
+          "last_time_s": 10.366999999999416,
+          "endpoint_mm": 7.378689861766567,
+          "end_yaw_deg": 0.766918993154119,
+          "path_rms_mm": 3.2625598842667394,
+          "coverage": 0.9726465732384768,
+          "terminal_speed_mm_s": 0.822677197857318,
+          "geometric_contact_fraction": 0.9972207517204871,
+          "longest_dropout_ms": 2.0,
+          "non_tool_contact_steps": 0,
+          "command_body_xy_jerk_rms_m_s3": 2.4687327976933306,
+          "measured_object_jerk_rms_m_s3": 0.7260954719937821
+        },
+        {
+          "task": "T6",
+          "seed": 2,
+          "arm": "baseline",
+          "passed": true,
+          "failure_reasons": [],
+          "initial_perturbation": {
+            "object_xy_offset_m": [
+              0.0,
+              -0.002383878657506836
+            ],
+            "object_yaw_offset_deg": -1.2090531395152602,
+            "initial_robot_contacts": []
+          },
+          "cutoff_kind": "controller_stop",
+          "cutoff": {
+            "time_s": 9.432999999999934,
+            "position_error_m": 0.00847752505162062,
+            "abs_yaw_error_deg": 2.0485962500459043
+          },
+          "last_time_s": 10.332999999999435,
+          "endpoint_mm": 7.3413317448905335,
+          "end_yaw_deg": 1.9929140296064596,
+          "path_rms_mm": 3.631495254039256,
+          "coverage": 0.9762023013560692,
+          "terminal_speed_mm_s": 0.7933460011847653,
+          "geometric_contact_fraction": 0.9963060686015831,
+          "longest_dropout_ms": 2.0,
+          "non_tool_contact_steps": 0,
+          "command_body_xy_jerk_rms_m_s3": 2.485222537231766,
+          "measured_object_jerk_rms_m_s3": 0.7300840314416451
+        },
+        {
+          "task": "T6",
+          "seed": 2,
+          "arm": "candidate",
+          "passed": true,
+          "failure_reasons": [],
+          "initial_perturbation": {
+            "object_xy_offset_m": [
+              0.0,
+              -0.002383878657506836
+            ],
+            "object_yaw_offset_deg": -1.2090531395152602,
+            "initial_robot_contacts": []
+          },
+          "cutoff_kind": "controller_stop",
+          "cutoff": {
+            "time_s": 9.432999999999934,
+            "position_error_m": 0.00847752505162062,
+            "abs_yaw_error_deg": 2.0485962500459043
+          },
+          "last_time_s": 10.332999999999435,
+          "endpoint_mm": 7.3413317448905335,
+          "end_yaw_deg": 1.9929140296064596,
+          "path_rms_mm": 3.631495254039256,
+          "coverage": 0.9762023013560692,
+          "terminal_speed_mm_s": 0.7933460011847653,
+          "geometric_contact_fraction": 0.9963060686015831,
+          "longest_dropout_ms": 2.0,
+          "non_tool_contact_steps": 0,
+          "command_body_xy_jerk_rms_m_s3": 2.485222537231766,
+          "measured_object_jerk_rms_m_s3": 0.7300840314416451
+        }
+      ]
+    },
+    "heldout": {
+      "attempts_per_arm": 8,
+      "passes": {
+        "baseline": 0,
+        "candidate": 8
+      },
+      "cases": [
+        {
+          "task": "T5",
+          "seed": 27011,
+          "arm": "baseline",
+          "passed": false,
+          "failure_reasons": [
+            "endpoint",
+            "orientation"
+          ],
+          "initial_perturbation": {
+            "object_xy_offset_m": [
+              0.0,
+              -0.001176749357810234
+            ],
+            "object_yaw_offset_deg": 1.2990810847297372,
+            "initial_robot_contacts": []
+          },
+          "cutoff_kind": "time_limit",
+          "cutoff": {
+            "time_s": 17.999999999999627,
+            "position_error_m": 0.03593255606300829,
+            "abs_yaw_error_deg": 23.403381935169122
+          },
+          "last_time_s": 18.900000000000727,
+          "endpoint_mm": 37.59528335459275,
+          "end_yaw_deg": 23.76287869527539,
+          "path_rms_mm": 12.923997522401624,
+          "coverage": 1.0,
+          "terminal_speed_mm_s": 0.9114340686786578,
+          "geometric_contact_fraction": 0.9984459501460807,
+          "longest_dropout_ms": 1.0,
+          "non_tool_contact_steps": 0,
+          "command_body_xy_jerk_rms_m_s3": 1.8242550055655953,
+          "measured_object_jerk_rms_m_s3": 0.576407358470136
+        },
+        {
+          "task": "T5",
+          "seed": 27011,
+          "arm": "candidate",
+          "passed": true,
+          "failure_reasons": [],
+          "initial_perturbation": {
+            "object_xy_offset_m": [
+              0.0,
+              -0.001176749357810234
+            ],
+            "object_yaw_offset_deg": 1.2990810847297372,
+            "initial_robot_contacts": []
+          },
+          "cutoff_kind": "time_limit",
+          "cutoff": {
+            "time_s": 17.999999999999627,
+            "position_error_m": 0.017932040799334463,
+            "abs_yaw_error_deg": 3.775926874830793
+          },
+          "last_time_s": 18.900000000000727,
+          "endpoint_mm": 17.958534393026813,
+          "end_yaw_deg": 3.8415668037643975,
+          "path_rms_mm": 10.592361244113851,
+          "coverage": 1.0,
+          "terminal_speed_mm_s": 0.5110030968676772,
+          "geometric_contact_fraction": 0.9938459625784796,
+          "longest_dropout_ms": 3.0,
+          "non_tool_contact_steps": 0,
+          "command_body_xy_jerk_rms_m_s3": 0.40750283226944584,
+          "measured_object_jerk_rms_m_s3": 0.6185290374508962
+        },
+        {
+          "task": "T5",
+          "seed": 27037,
+          "arm": "baseline",
+          "passed": false,
+          "failure_reasons": [
+            "endpoint",
+            "orientation"
+          ],
+          "initial_perturbation": {
+            "object_xy_offset_m": [
+              0.0,
+              -0.0013643908073342347
+            ],
+            "object_yaw_offset_deg": 1.2018457965089233,
+            "initial_robot_contacts": []
+          },
+          "cutoff_kind": "time_limit",
+          "cutoff": {
+            "time_s": 17.999999999999627,
+            "position_error_m": 0.03644288733457772,
+            "abs_yaw_error_deg": 23.488685436304007
+          },
+          "last_time_s": 18.900000000000727,
+          "endpoint_mm": 38.08040602518973,
+          "end_yaw_deg": 23.875499095635735,
+          "path_rms_mm": 12.970133101194447,
+          "coverage": 1.0,
+          "terminal_speed_mm_s": 0.8801749592690963,
+          "geometric_contact_fraction": 0.9984455636386247,
+          "longest_dropout_ms": 1.0,
+          "non_tool_contact_steps": 0,
+          "command_body_xy_jerk_rms_m_s3": 1.8240803729028974,
+          "measured_object_jerk_rms_m_s3": 0.6563581743335108
+        },
+        {
+          "task": "T5",
+          "seed": 27037,
+          "arm": "candidate",
+          "passed": true,
+          "failure_reasons": [],
+          "initial_perturbation": {
+            "object_xy_offset_m": [
+              0.0,
+              -0.0013643908073342347
+            ],
+            "object_yaw_offset_deg": 1.2018457965089233,
+            "initial_robot_contacts": []
+          },
+          "cutoff_kind": "time_limit",
+          "cutoff": {
+            "time_s": 17.999999999999627,
+            "position_error_m": 0.017901135684402734,
+            "abs_yaw_error_deg": 3.7943987069478475
+          },
+          "last_time_s": 18.900000000000727,
+          "endpoint_mm": 17.916536639768864,
+          "end_yaw_deg": 3.844906981648533,
+          "path_rms_mm": 10.529348317403748,
+          "coverage": 1.0,
+          "terminal_speed_mm_s": 0.51778700615528,
+          "geometric_contact_fraction": 0.9943418516445937,
+          "longest_dropout_ms": 6.0,
+          "non_tool_contact_steps": 0,
+          "command_body_xy_jerk_rms_m_s3": 0.4063429628914193,
+          "measured_object_jerk_rms_m_s3": 0.6885504180229284
+        },
+        {
+          "task": "T5",
+          "seed": 27059,
+          "arm": "baseline",
+          "passed": false,
+          "failure_reasons": [
+            "endpoint",
+            "orientation"
+          ],
+          "initial_perturbation": {
+            "object_xy_offset_m": [
+              0.0,
+              -0.000890623729366392
+            ],
+            "object_yaw_offset_deg": 1.857768205274926,
+            "initial_robot_contacts": []
+          },
+          "cutoff_kind": "time_limit",
+          "cutoff": {
+            "time_s": 17.999999999999627,
+            "position_error_m": 0.036155446372044674,
+            "abs_yaw_error_deg": 23.45340769601618
+          },
+          "last_time_s": 18.900000000000727,
+          "endpoint_mm": 37.77852653076602,
+          "end_yaw_deg": 23.84297935842974,
+          "path_rms_mm": 12.893888442600593,
+          "coverage": 1.0,
+          "terminal_speed_mm_s": 0.8825804761606062,
+          "geometric_contact_fraction": 0.9982608695652174,
+          "longest_dropout_ms": 1.0,
+          "non_tool_contact_steps": 0,
+          "command_body_xy_jerk_rms_m_s3": 1.8268165744415081,
+          "measured_object_jerk_rms_m_s3": 0.6696946355419644
+        },
+        {
+          "task": "T5",
+          "seed": 27059,
+          "arm": "candidate",
+          "passed": true,
+          "failure_reasons": [],
+          "initial_perturbation": {
+            "object_xy_offset_m": [
+              0.0,
+              -0.000890623729366392
+            ],
+            "object_yaw_offset_deg": 1.857768205274926,
+            "initial_robot_contacts": []
+          },
+          "cutoff_kind": "time_limit",
+          "cutoff": {
+            "time_s": 17.999999999999627,
+            "position_error_m": 0.017864633563464287,
+            "abs_yaw_error_deg": 3.780520852819049
+          },
+          "last_time_s": 18.900000000000727,
+          "endpoint_mm": 17.881397960920797,
+          "end_yaw_deg": 3.8588011311880144,
+          "path_rms_mm": 10.529497620988158,
+          "coverage": 1.0,
+          "terminal_speed_mm_s": 0.5257175282878628,
+          "geometric_contact_fraction": 0.9941614906832298,
+          "longest_dropout_ms": 4.0,
+          "non_tool_contact_steps": 0,
+          "command_body_xy_jerk_rms_m_s3": 0.41805068652224475,
+          "measured_object_jerk_rms_m_s3": 0.6544061047856756
+        },
+        {
+          "task": "T5",
+          "seed": 27077,
+          "arm": "baseline",
+          "passed": false,
+          "failure_reasons": [
+            "endpoint",
+            "orientation"
+          ],
+          "initial_perturbation": {
+            "object_xy_offset_m": [
+              0.0,
+              -0.003184020102832392
+            ],
+            "object_yaw_offset_deg": 1.010176094085116,
+            "initial_robot_contacts": []
+          },
+          "cutoff_kind": "time_limit",
+          "cutoff": {
+            "time_s": 17.999999999999627,
+            "position_error_m": 0.03692520936075533,
+            "abs_yaw_error_deg": 23.963893220768277
+          },
+          "last_time_s": 18.900000000000727,
+          "endpoint_mm": 38.56217654207102,
+          "end_yaw_deg": 24.31283092606172,
+          "path_rms_mm": 13.257714819358606,
+          "coverage": 1.0,
+          "terminal_speed_mm_s": 0.8935673891824257,
+          "geometric_contact_fraction": 0.9983219390926041,
+          "longest_dropout_ms": 1.0,
+          "non_tool_contact_steps": 0,
+          "command_body_xy_jerk_rms_m_s3": 1.8288377068749428,
+          "measured_object_jerk_rms_m_s3": 0.6002672783416995
+        },
+        {
+          "task": "T5",
+          "seed": 27077,
+          "arm": "candidate",
+          "passed": true,
+          "failure_reasons": [],
+          "initial_perturbation": {
+            "object_xy_offset_m": [
+              0.0,
+              -0.003184020102832392
+            ],
+            "object_yaw_offset_deg": 1.010176094085116,
+            "initial_robot_contacts": []
+          },
+          "cutoff_kind": "time_limit",
+          "cutoff": {
+            "time_s": 17.999999999999627,
+            "position_error_m": 0.01772719167757179,
+            "abs_yaw_error_deg": 3.8380334523907735
+          },
+          "last_time_s": 18.900000000000727,
+          "endpoint_mm": 17.75833656145445,
+          "end_yaw_deg": 3.911520327132279,
+          "path_rms_mm": 10.595704713994918,
+          "coverage": 1.0,
+          "terminal_speed_mm_s": 0.5312199126502984,
+          "geometric_contact_fraction": 0.9938471100062151,
+          "longest_dropout_ms": 4.0,
+          "non_tool_contact_steps": 0,
+          "command_body_xy_jerk_rms_m_s3": 0.42928818351439285,
+          "measured_object_jerk_rms_m_s3": 0.6099642807749116
+        },
+        {
+          "task": "T5",
+          "seed": 27091,
+          "arm": "baseline",
+          "passed": false,
+          "failure_reasons": [
+            "endpoint",
+            "orientation"
+          ],
+          "initial_perturbation": {
+            "object_xy_offset_m": [
+              0.0,
+              -0.0028166314262589344
+            ],
+            "object_yaw_offset_deg": 2.251714323806814,
+            "initial_robot_contacts": []
+          },
+          "cutoff_kind": "time_limit",
+          "cutoff": {
+            "time_s": 17.999999999999627,
+            "position_error_m": 0.03682741794636989,
+            "abs_yaw_error_deg": 23.883152195170425
+          },
+          "last_time_s": 18.900000000000727,
+          "endpoint_mm": 38.43248880796117,
+          "end_yaw_deg": 24.269933136622225,
+          "path_rms_mm": 13.166622274923313,
+          "coverage": 1.0,
+          "terminal_speed_mm_s": 0.8913817413274758,
+          "geometric_contact_fraction": 0.9982594641636103,
+          "longest_dropout_ms": 1.0,
+          "non_tool_contact_steps": 0,
+          "command_body_xy_jerk_rms_m_s3": 1.8283592665228587,
+          "measured_object_jerk_rms_m_s3": 0.6105055237651188
+        },
+        {
+          "task": "T5",
+          "seed": 27091,
+          "arm": "candidate",
+          "passed": true,
+          "failure_reasons": [],
+          "initial_perturbation": {
+            "object_xy_offset_m": [
+              0.0,
+              -0.0028166314262589344
+            ],
+            "object_yaw_offset_deg": 2.251714323806814,
+            "initial_robot_contacts": []
+          },
+          "cutoff_kind": "time_limit",
+          "cutoff": {
+            "time_s": 17.999999999999627,
+            "position_error_m": 0.01783277283485992,
+            "abs_yaw_error_deg": 3.7871644850011936
+          },
+          "last_time_s": 18.900000000000727,
+          "endpoint_mm": 17.847972024567763,
+          "end_yaw_deg": 3.8801425658015583,
+          "path_rms_mm": 10.591962834225509,
+          "coverage": 1.0,
+          "terminal_speed_mm_s": 0.5100508306951875,
+          "geometric_contact_fraction": 0.9937216385901659,
+          "longest_dropout_ms": 4.0,
+          "non_tool_contact_steps": 0,
+          "command_body_xy_jerk_rms_m_s3": 0.43135865325904915,
+          "measured_object_jerk_rms_m_s3": 0.6738175155310738
+        },
+        {
+          "task": "T5",
+          "seed": 27109,
+          "arm": "baseline",
+          "passed": false,
+          "failure_reasons": [
+            "endpoint",
+            "orientation"
+          ],
+          "initial_perturbation": {
+            "object_xy_offset_m": [
+              0.0,
+              0.001642757134003997
+            ],
+            "object_yaw_offset_deg": -0.13652479002809725,
+            "initial_robot_contacts": []
+          },
+          "cutoff_kind": "time_limit",
+          "cutoff": {
+            "time_s": 17.999999999999627,
+            "position_error_m": 0.034393467756407003,
+            "abs_yaw_error_deg": 22.584873162371817
+          },
+          "last_time_s": 18.900000000000727,
+          "endpoint_mm": 36.050501536223955,
+          "end_yaw_deg": 22.966726769255622,
+          "path_rms_mm": 12.661628154605552,
+          "coverage": 1.0,
+          "terminal_speed_mm_s": 0.892581841821999,
+          "geometric_contact_fraction": 0.9982597886886265,
+          "longest_dropout_ms": 2.0,
+          "non_tool_contact_steps": 0,
+          "command_body_xy_jerk_rms_m_s3": 1.8250039827526685,
+          "measured_object_jerk_rms_m_s3": 0.6493691493001459
+        },
+        {
+          "task": "T5",
+          "seed": 27109,
+          "arm": "candidate",
+          "passed": true,
+          "failure_reasons": [],
+          "initial_perturbation": {
+            "object_xy_offset_m": [
+              0.0,
+              0.001642757134003997
+            ],
+            "object_yaw_offset_deg": -0.13652479002809725,
+            "initial_robot_contacts": []
+          },
+          "cutoff_kind": "time_limit",
+          "cutoff": {
+            "time_s": 17.999999999999627,
+            "position_error_m": 0.017759464427690462,
+            "abs_yaw_error_deg": 3.6981058500342803
+          },
+          "last_time_s": 18.900000000000727,
+          "endpoint_mm": 17.742815233983354,
+          "end_yaw_deg": 3.7684985196683454,
+          "path_rms_mm": 10.66218578064076,
+          "coverage": 1.0,
+          "terminal_speed_mm_s": 0.5282848136941948,
+          "geometric_contact_fraction": 0.9940335612181479,
+          "longest_dropout_ms": 4.0,
+          "non_tool_contact_steps": 0,
+          "command_body_xy_jerk_rms_m_s3": 0.41174733483991793,
+          "measured_object_jerk_rms_m_s3": 0.6572324890599704
+        },
+        {
+          "task": "T5",
+          "seed": 27127,
+          "arm": "baseline",
+          "passed": false,
+          "failure_reasons": [
+            "endpoint",
+            "orientation"
+          ],
+          "initial_perturbation": {
+            "object_xy_offset_m": [
+              0.0,
+              -0.001333644065276598
+            ],
+            "object_yaw_offset_deg": -2.951998901898177,
+            "initial_robot_contacts": []
+          },
+          "cutoff_kind": "time_limit",
+          "cutoff": {
+            "time_s": 17.999999999999627,
+            "position_error_m": 0.03669286669115297,
+            "abs_yaw_error_deg": 23.492706339778174
+          },
+          "last_time_s": 18.900000000000727,
+          "endpoint_mm": 38.341665752859,
+          "end_yaw_deg": 23.889873803069264,
+          "path_rms_mm": 13.062420698535217,
+          "coverage": 1.0,
+          "terminal_speed_mm_s": 0.894822932433127,
+          "geometric_contact_fraction": 0.9982032218091698,
+          "longest_dropout_ms": 1.0,
+          "non_tool_contact_steps": 0,
+          "command_body_xy_jerk_rms_m_s3": 1.8234743713841568,
+          "measured_object_jerk_rms_m_s3": 0.6052322881525649
+        },
+        {
+          "task": "T5",
+          "seed": 27127,
+          "arm": "candidate",
+          "passed": true,
+          "failure_reasons": [],
+          "initial_perturbation": {
+            "object_xy_offset_m": [
+              0.0,
+              -0.001333644065276598
+            ],
+            "object_yaw_offset_deg": -2.951998901898177,
+            "initial_robot_contacts": []
+          },
+          "cutoff_kind": "time_limit",
+          "cutoff": {
+            "time_s": 17.999999999999627,
+            "position_error_m": 0.017082494229843367,
+            "abs_yaw_error_deg": 3.743285223921376
+          },
+          "last_time_s": 18.900000000000727,
+          "endpoint_mm": 17.082538193769697,
+          "end_yaw_deg": 3.825848142969977,
+          "path_rms_mm": 10.29327391606253,
+          "coverage": 1.0,
+          "terminal_speed_mm_s": 0.5232341674971596,
+          "geometric_contact_fraction": 0.9941140024783147,
+          "longest_dropout_ms": 4.0,
+          "non_tool_contact_steps": 0,
+          "command_body_xy_jerk_rms_m_s3": 0.4017163496250336,
+          "measured_object_jerk_rms_m_s3": 0.6165711098836527
+        },
+        {
+          "task": "T5",
+          "seed": 27147,
+          "arm": "baseline",
+          "passed": false,
+          "failure_reasons": [
+            "endpoint",
+            "orientation"
+          ],
+          "initial_perturbation": {
+            "object_xy_offset_m": [
+              0.0,
+              -0.000703573053269904
+            ],
+            "object_yaw_offset_deg": -2.093369181163838,
+            "initial_robot_contacts": []
+          },
+          "cutoff_kind": "time_limit",
+          "cutoff": {
+            "time_s": 17.999999999999627,
+            "position_error_m": 0.035839506468162544,
+            "abs_yaw_error_deg": 23.267113396954432
+          },
+          "last_time_s": 18.900000000000727,
+          "endpoint_mm": 37.47567489728008,
+          "end_yaw_deg": 23.62454722954882,
+          "path_rms_mm": 12.904335120314556,
+          "coverage": 1.0,
+          "terminal_speed_mm_s": 0.9033761651961145,
+          "geometric_contact_fraction": 0.9986972704714641,
+          "longest_dropout_ms": 2.0,
+          "non_tool_contact_steps": 0,
+          "command_body_xy_jerk_rms_m_s3": 1.825038921237892,
+          "measured_object_jerk_rms_m_s3": 0.7098560154544579
+        },
+        {
+          "task": "T5",
+          "seed": 27147,
+          "arm": "candidate",
+          "passed": true,
+          "failure_reasons": [],
+          "initial_perturbation": {
+            "object_xy_offset_m": [
+              0.0,
+              -0.000703573053269904
+            ],
+            "object_yaw_offset_deg": -2.093369181163838,
+            "initial_robot_contacts": []
+          },
+          "cutoff_kind": "time_limit",
+          "cutoff": {
+            "time_s": 17.999999999999627,
+            "position_error_m": 0.017798048638689116,
+            "abs_yaw_error_deg": 3.7556394114730187
+          },
+          "last_time_s": 18.900000000000727,
+          "endpoint_mm": 17.809941423654728,
+          "end_yaw_deg": 3.8275211893062053,
+          "path_rms_mm": 10.561740469008457,
+          "coverage": 1.0,
+          "terminal_speed_mm_s": 0.5113867116363767,
+          "geometric_contact_fraction": 0.9943548387096774,
+          "longest_dropout_ms": 5.0,
+          "non_tool_contact_steps": 0,
+          "command_body_xy_jerk_rms_m_s3": 0.41224731274921117,
+          "measured_object_jerk_rms_m_s3": 0.7269318115664454
+        }
+      ]
+    },
+    "older_1010_1014_reproduced": {
+      "baseline": 0,
+      "terminal": 5
+    }
+  },
+  "status": "research candidate: original 15/18 unchanged; no hardware/vision/early T5 stopping claim",
+  "public_source_sha256_lf": {
+    "scripts/check-lekiwi-tight-turn.py": "5c268bbb6e688b88a03565f30fff5982972dc7ba276893aef1809b41dbf171e4",
+    "extension/srtp_lekiwi/push_tasks.py": "f667532190e2bb956fdd6036f1b4c6d6b105a06c773a5f477cd63bae5f27440f",
+    "extension/srtp_lekiwi/push_metrics.py": "5755bb2a0edb028132bf40169ca6bf74a7b159c36512ea799ca02de6e7e1facb",
+    "extension/srtp_lekiwi/pushing.py": "b534705dd0fa6a368e4deff63ca3d024e46e3c2f040805d7b897197dabaea87c",
+    "extension/srtp_lekiwi/simulation.py": "c7ccdc44fabb6e2c2bca6f309bd91414a2a62a38e1f2845c246d7a53cb3f7355",
+    "extension/srtp_lekiwi/tool_mjcf.py": "ab95746cc76983fb03722edf72099febd23a9b20c210e2dfc02adf0de3312f2c",
+    "extension/srtp_lekiwi/tools.py": "d3e5c865c3f491a565c47e5904aaeebd80250ce3f1f7c80e7a7090988abd3b1f",
+    "extension/srtp_lekiwi/tool_profiles.json": "2325d0cef8a313e3b54df153a871c11a9b4647fc1aadb3801d52339f931ca17b",
+    "scripts/check-lekiwi-t5-formal.py": "59b2f93030945e360d92d4fa12fe2a316c380cee05345e0810d9d566b8a8bcff"
+  },
+  "provenance_note": "Numerical results from the frozen paired simulation with the same controller and evaluator; public artifacts exclude unpublished trace fingerprints. Source checksums are computed on LF-normalized text."
+}

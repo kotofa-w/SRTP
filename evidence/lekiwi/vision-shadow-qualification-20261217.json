@@ -1,0 +1,660 @@
+{
+  "protocol": "srtp-shadow-opt-7p5hz-isolated-v5",
+  "software_scope": "opt-in, non-actuating and offline replayable MuJoCo observation only",
+  "base_commit": "7e197751e0e00ee3fd765d7ced6fa91f482c82da",
+  "executed_module_sha256": "3718d7d74c7a5b0957dcb95ce069c80e166457946e408421da20732893f3301c",
+  "profile": "raster560-floor-isolated-4",
+  "candidate": {
+    "image_size_px": [
+      560,
+      420
+    ],
+    "offsamples": 0,
+    "planar_pose_only": true,
+    "capture_hz": 7.5,
+    "simulated_consumer_hz": 30,
+    "age_cap_ms": 300,
+    "acquire_and_transition_streaks": [
+      2,
+      2
+    ],
+    "gap_mm": 1.0
+  },
+  "thresholds": {
+    "known_steady_min": 0.8,
+    "overrun_rate_max": 0.1,
+    "age_max_ms": 300,
+    "position_p95_mm_max": 2.5,
+    "yaw_p95_deg_max": 2.0,
+    "paired_detection_min": 0.95,
+    "paired_position_degradation_mm_max": 1.0,
+    "paired_yaw_degradation_deg_max": 1.5,
+    "contact_balanced_min": 0.9,
+    "contact_each_recall_min": 0.85
+  },
+  "cloud_egl": {
+    "status": "pilot failed steady known gate; no heldout run",
+    "reference": {
+      "known_ticks_all": [
+        91,
+        568
+      ],
+      "known_ticks_steady": [
+        70,
+        418
+      ],
+      "late_ticks_over_one_period": [
+        2,
+        568
+      ],
+      "capture_outcomes": {
+        "valid": 93,
+        "stale_result": 13,
+        "superseded_before_render": 21,
+        "pose_unavailable": 13,
+        "superseded_after_completion": 1,
+        "completed_without_tick_before_exit": 1
+      },
+      "scheduled_captures": 142,
+      "render_ms": {
+        "median_ms": 138.691737,
+        "p95_ms": 211.075312,
+        "max_ms": 252.273191
+      },
+      "capture_to_result_ms": {
+        "median_ms": 216.630488,
+        "p95_ms": 316.106216,
+        "max_ms": 368.228835
+      },
+      "accepted_age_ms": {
+        "median_ms": 229.366373,
+        "p95_ms": 285.9032461999998,
+        "max_ms": 299.98839
+      },
+      "blocked_images_detected_rendered": [
+        0,
+        14
+      ],
+      "mask_max_unknown_delay_ms": 0.0,
+      "force_contact_each_recall": [
+        1.0,
+        0.9473684210526315
+      ],
+      "force_contact_balanced_accuracy": 0.9736842105263157,
+      "absolute_pose_p95_mm_deg": [
+        0.9344697727272673,
+        0.660679902100674
+      ],
+      "paired_pose_p95_delta_mm_deg": [
+        0.0,
+        0.0
+      ],
+      "paired_detections_attempts": [
+        48,
+        48
+      ],
+      "six_bit_exact_physics_arrays": {
+        "timestamps": true,
+        "qpos": true,
+        "qvel": true,
+        "actions": true,
+        "tool_contact": true,
+        "non_tool_contact": true
+      },
+      "gates": {
+        "bit_exact_physics": true,
+        "causal_valid_time": true,
+        "clear_known_coverage": false,
+        "few_scheduler_overruns": true,
+        "mask_unknown_cap": false,
+        "pose_absolute": true,
+        "pose_paired": true,
+        "contact_balanced_and_classwise": true
+      }
+    },
+    "candidate": {
+      "known_ticks_all": [
+        299,
+        568
+      ],
+      "known_ticks_steady": [
+        265,
+        418
+      ],
+      "late_ticks_over_one_period": [
+        5,
+        568
+      ],
+      "capture_outcomes": {
+        "valid": 120,
+        "pose_unavailable": 17,
+        "stale_result": 2,
+        "superseded_before_render": 2,
+        "completed_without_tick_before_exit": 1
+      },
+      "scheduled_captures": 142,
+      "render_ms": {
+        "median_ms": 94.5970415,
+        "p95_ms": 149.96519074999998,
+        "max_ms": 195.660809
+      },
+      "capture_to_result_ms": {
+        "median_ms": 119.9516395,
+        "p95_ms": 234.824956,
+        "max_ms": 301.384051
+      },
+      "accepted_age_ms": {
+        "median_ms": 133.229857,
+        "p95_ms": 233.50873965,
+        "max_ms": 267.612089
+      },
+      "blocked_images_detected_rendered": [
+        0,
+        17
+      ],
+      "mask_max_unknown_delay_ms": 200.027091,
+      "force_contact_each_recall": [
+        0.9696969696969697,
+        0.9523809523809523
+      ],
+      "force_contact_balanced_accuracy": 0.961038961038961,
+      "absolute_pose_p95_mm_deg": [
+        1.245832129720045,
+        1.046850617752797
+      ],
+      "paired_pose_p95_delta_mm_deg": [
+        0.17898860215561763,
+        0.3485785287953146
+      ],
+      "paired_detections_attempts": [
+        48,
+        48
+      ],
+      "six_bit_exact_physics_arrays": {
+        "timestamps": true,
+        "qpos": true,
+        "qvel": true,
+        "actions": true,
+        "tool_contact": true,
+        "non_tool_contact": true
+      },
+      "gates": {
+        "bit_exact_physics": true,
+        "causal_valid_time": true,
+        "clear_known_coverage": false,
+        "few_scheduler_overruns": true,
+        "mask_unknown_cap": true,
+        "pose_absolute": true,
+        "pose_paired": true,
+        "contact_balanced_and_classwise": true
+      }
+    }
+  },
+  "wsl2_egl": {
+    "status": "qualified on both frozen heldout seeds for observation only",
+    "backend": "Mesa 25.2.8 llvmpipe LLVM20.1.2 CPU software (headless EGL), Ubuntu 24.04 WSL2",
+    "versions": {
+      "mujoco": "3.3.6",
+      "opencv": "4.11.0",
+      "python": "3.12.3",
+      "numpy": "2.3.3"
+    },
+    "pilot_seed": 31,
+    "heldout_seeds": [
+      71,
+      83
+    ],
+    "rows": {
+      "31": {
+        "reference": {
+          "known_ticks_all": [
+            475,
+            568
+          ],
+          "known_ticks_steady": [
+            410,
+            418
+          ],
+          "late_ticks_over_one_period": [
+            0,
+            568
+          ],
+          "capture_outcomes": {
+            "valid": 125,
+            "pose_unavailable": 17
+          },
+          "scheduled_captures": 142,
+          "render_ms": {
+            "median_ms": 43.253979,
+            "p95_ms": 51.07464749999998,
+            "max_ms": 57.317051
+          },
+          "capture_to_result_ms": {
+            "median_ms": 47.2025045,
+            "p95_ms": 55.15141039999998,
+            "max_ms": 61.531244
+          },
+          "accepted_age_ms": {
+            "median_ms": 66.66167,
+            "p95_ms": 66.708443,
+            "max_ms": 66.728317
+          },
+          "blocked_images_detected_rendered": [
+            0,
+            17
+          ],
+          "mask_max_unknown_delay_ms": 133.362083,
+          "force_contact_each_recall": [
+            1.0,
+            0.9565217391304348
+          ],
+          "force_contact_balanced_accuracy": 0.9782608695652174,
+          "absolute_pose_p95_mm_deg": [
+            0.9758233939250326,
+            0.6035713911483624
+          ],
+          "paired_pose_p95_delta_mm_deg": [
+            0.0,
+            0.0
+          ],
+          "paired_detections_attempts": [
+            48,
+            48
+          ],
+          "six_bit_exact_physics_arrays": {
+            "timestamps": true,
+            "qpos": true,
+            "qvel": true,
+            "actions": true,
+            "tool_contact": true,
+            "non_tool_contact": true
+          },
+          "gates": {
+            "bit_exact_physics": true,
+            "causal_valid_time": true,
+            "clear_known_coverage": true,
+            "few_scheduler_overruns": true,
+            "mask_unknown_cap": true,
+            "pose_absolute": true,
+            "pose_paired": true,
+            "contact_balanced_and_classwise": true
+          }
+        },
+        "candidate": {
+          "known_ticks_all": [
+            463,
+            568
+          ],
+          "known_ticks_steady": [
+            404,
+            418
+          ],
+          "late_ticks_over_one_period": [
+            0,
+            568
+          ],
+          "capture_outcomes": {
+            "valid": 125,
+            "pose_unavailable": 17
+          },
+          "scheduled_captures": 142,
+          "render_ms": {
+            "median_ms": 24.8182285,
+            "p95_ms": 27.3788507,
+            "max_ms": 29.381122
+          },
+          "capture_to_result_ms": {
+            "median_ms": 28.3806155,
+            "p95_ms": 31.152207599999997,
+            "max_ms": 33.710905
+          },
+          "accepted_age_ms": {
+            "median_ms": 33.319049,
+            "p95_ms": 33.3693634,
+            "max_ms": 33.823444
+          },
+          "blocked_images_detected_rendered": [
+            0,
+            17
+          ],
+          "mask_max_unknown_delay_ms": 100.011154,
+          "force_contact_each_recall": [
+            0.9705882352941176,
+            0.9565217391304348
+          ],
+          "force_contact_balanced_accuracy": 0.9635549872122762,
+          "absolute_pose_p95_mm_deg": [
+            1.2298789069683573,
+            1.0375244390436191
+          ],
+          "paired_pose_p95_delta_mm_deg": [
+            0.17898860215561763,
+            0.3485785287953146
+          ],
+          "paired_detections_attempts": [
+            48,
+            48
+          ],
+          "six_bit_exact_physics_arrays": {
+            "timestamps": true,
+            "qpos": true,
+            "qvel": true,
+            "actions": true,
+            "tool_contact": true,
+            "non_tool_contact": true
+          },
+          "gates": {
+            "bit_exact_physics": true,
+            "causal_valid_time": true,
+            "clear_known_coverage": true,
+            "few_scheduler_overruns": true,
+            "mask_unknown_cap": true,
+            "pose_absolute": true,
+            "pose_paired": true,
+            "contact_balanced_and_classwise": true
+          }
+        }
+      },
+      "71": {
+        "reference": {
+          "known_ticks_all": [
+            475,
+            568
+          ],
+          "known_ticks_steady": [
+            410,
+            418
+          ],
+          "late_ticks_over_one_period": [
+            0,
+            568
+          ],
+          "capture_outcomes": {
+            "valid": 125,
+            "pose_unavailable": 17
+          },
+          "scheduled_captures": 142,
+          "render_ms": {
+            "median_ms": 42.8072975,
+            "p95_ms": 49.933230099999996,
+            "max_ms": 55.719385
+          },
+          "capture_to_result_ms": {
+            "median_ms": 46.587436,
+            "p95_ms": 54.122986299999994,
+            "max_ms": 59.162821
+          },
+          "accepted_age_ms": {
+            "median_ms": 66.668322,
+            "p95_ms": 66.7180104,
+            "max_ms": 66.749441
+          },
+          "blocked_images_detected_rendered": [
+            0,
+            17
+          ],
+          "mask_max_unknown_delay_ms": 133.342382,
+          "force_contact_each_recall": [
+            1.0,
+            1.0
+          ],
+          "force_contact_balanced_accuracy": 1.0,
+          "absolute_pose_p95_mm_deg": [
+            0.9647935224441085,
+            0.5592586046871559
+          ],
+          "paired_pose_p95_delta_mm_deg": [
+            0.0,
+            0.0
+          ],
+          "paired_detections_attempts": [
+            48,
+            48
+          ],
+          "six_bit_exact_physics_arrays": {
+            "timestamps": true,
+            "qpos": true,
+            "qvel": true,
+            "actions": true,
+            "tool_contact": true,
+            "non_tool_contact": true
+          },
+          "gates": {
+            "bit_exact_physics": true,
+            "causal_valid_time": true,
+            "clear_known_coverage": true,
+            "few_scheduler_overruns": true,
+            "mask_unknown_cap": true,
+            "pose_absolute": true,
+            "pose_paired": true,
+            "contact_balanced_and_classwise": true
+          }
+        },
+        "candidate": {
+          "known_ticks_all": [
+            455,
+            568
+          ],
+          "known_ticks_steady": [
+            394,
+            418
+          ],
+          "late_ticks_over_one_period": [
+            0,
+            568
+          ],
+          "capture_outcomes": {
+            "valid": 125,
+            "pose_unavailable": 17
+          },
+          "scheduled_captures": 142,
+          "render_ms": {
+            "median_ms": 25.2213485,
+            "p95_ms": 27.397993349999997,
+            "max_ms": 29.269533
+          },
+          "capture_to_result_ms": {
+            "median_ms": 28.702796,
+            "p95_ms": 31.05098895,
+            "max_ms": 33.019554
+          },
+          "accepted_age_ms": {
+            "median_ms": 33.308279,
+            "p95_ms": 33.3474056,
+            "max_ms": 33.449778
+          },
+          "blocked_images_detected_rendered": [
+            0,
+            17
+          ],
+          "mask_max_unknown_delay_ms": 99.996063,
+          "force_contact_each_recall": [
+            0.9514563106796117,
+            1.0
+          ],
+          "force_contact_balanced_accuracy": 0.9757281553398058,
+          "absolute_pose_p95_mm_deg": [
+            1.232866188015151,
+            1.0088229819853645
+          ],
+          "paired_pose_p95_delta_mm_deg": [
+            0.21192796496809663,
+            0.4584800656426954
+          ],
+          "paired_detections_attempts": [
+            48,
+            48
+          ],
+          "six_bit_exact_physics_arrays": {
+            "timestamps": true,
+            "qpos": true,
+            "qvel": true,
+            "actions": true,
+            "tool_contact": true,
+            "non_tool_contact": true
+          },
+          "gates": {
+            "bit_exact_physics": true,
+            "causal_valid_time": true,
+            "clear_known_coverage": true,
+            "few_scheduler_overruns": true,
+            "mask_unknown_cap": true,
+            "pose_absolute": true,
+            "pose_paired": true,
+            "contact_balanced_and_classwise": true
+          }
+        }
+      },
+      "83": {
+        "reference": {
+          "known_ticks_all": [
+            475,
+            568
+          ],
+          "known_ticks_steady": [
+            410,
+            418
+          ],
+          "late_ticks_over_one_period": [
+            0,
+            568
+          ],
+          "capture_outcomes": {
+            "valid": 125,
+            "pose_unavailable": 17
+          },
+          "scheduled_captures": 142,
+          "render_ms": {
+            "median_ms": 42.681824,
+            "p95_ms": 50.91240209999997,
+            "max_ms": 57.901549
+          },
+          "capture_to_result_ms": {
+            "median_ms": 46.588092,
+            "p95_ms": 54.46436474999997,
+            "max_ms": 61.484143
+          },
+          "accepted_age_ms": {
+            "median_ms": 66.669006,
+            "p95_ms": 66.7206462,
+            "max_ms": 66.730314
+          },
+          "blocked_images_detected_rendered": [
+            0,
+            17
+          ],
+          "mask_max_unknown_delay_ms": 133.362663,
+          "force_contact_each_recall": [
+            1.0,
+            0.9130434782608695
+          ],
+          "force_contact_balanced_accuracy": 0.9565217391304348,
+          "absolute_pose_p95_mm_deg": [
+            0.9550850138653235,
+            0.6323419691789685
+          ],
+          "paired_pose_p95_delta_mm_deg": [
+            0.0,
+            0.0
+          ],
+          "paired_detections_attempts": [
+            48,
+            48
+          ],
+          "six_bit_exact_physics_arrays": {
+            "timestamps": true,
+            "qpos": true,
+            "qvel": true,
+            "actions": true,
+            "tool_contact": true,
+            "non_tool_contact": true
+          },
+          "gates": {
+            "bit_exact_physics": true,
+            "causal_valid_time": true,
+            "clear_known_coverage": true,
+            "few_scheduler_overruns": true,
+            "mask_unknown_cap": true,
+            "pose_absolute": true,
+            "pose_paired": true,
+            "contact_balanced_and_classwise": true
+          }
+        },
+        "candidate": {
+          "known_ticks_all": [
+            459,
+            568
+          ],
+          "known_ticks_steady": [
+            394,
+            418
+          ],
+          "late_ticks_over_one_period": [
+            0,
+            568
+          ],
+          "capture_outcomes": {
+            "valid": 125,
+            "pose_unavailable": 17
+          },
+          "scheduled_captures": 142,
+          "render_ms": {
+            "median_ms": 24.8764555,
+            "p95_ms": 26.771413,
+            "max_ms": 31.232003
+          },
+          "capture_to_result_ms": {
+            "median_ms": 28.35906,
+            "p95_ms": 30.4806108,
+            "max_ms": 35.147982
+          },
+          "accepted_age_ms": {
+            "median_ms": 33.319683,
+            "p95_ms": 33.3648998,
+            "max_ms": 66.655733
+          },
+          "blocked_images_detected_rendered": [
+            0,
+            17
+          ],
+          "mask_max_unknown_delay_ms": 100.026094,
+          "force_contact_each_recall": [
+            0.9607843137254902,
+            0.9130434782608695
+          ],
+          "force_contact_balanced_accuracy": 0.9369138959931799,
+          "absolute_pose_p95_mm_deg": [
+            1.1730178848920243,
+            0.917364548853349
+          ],
+          "paired_pose_p95_delta_mm_deg": [
+            0.16513586338137087,
+            0.22981247193105336
+          ],
+          "paired_detections_attempts": [
+            48,
+            48
+          ],
+          "six_bit_exact_physics_arrays": {
+            "timestamps": true,
+            "qpos": true,
+            "qvel": true,
+            "actions": true,
+            "tool_contact": true,
+            "non_tool_contact": true
+          },
+          "gates": {
+            "bit_exact_physics": true,
+            "causal_valid_time": true,
+            "clear_known_coverage": true,
+            "few_scheduler_overruns": true,
+            "mask_unknown_cap": true,
+            "pose_absolute": true,
+            "pose_paired": true,
+            "contact_balanced_and_classwise": true
+          }
+        }
+      }
+    }
+  }
+}

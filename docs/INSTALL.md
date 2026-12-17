@@ -1,6 +1,6 @@
 # 从零安装 SRTP
 
-源码不包含个人实验记录、数据集、模型权重，也不依赖维护者的盘符、用户目录或代理。先跑一次不需要显卡的仿真，再按需配置界面和训练。
+源码与小型复验资料不依赖维护者的盘符、用户目录、代理或私人运行记录。先跑一次不需要显卡的仿真，再按需配置界面和训练；复验样本仅供研究命令行使用，不是安装依赖，也不是工作台导入包。
 
 | 你要做什么 | 最少环境 |
 | --- | --- |
@@ -45,7 +45,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\setup-desktop.
 
 若 `wsl --list --quiet` 显示 Ubuntu 发行版名称不同，先在 **同一个 PowerShell** 设置 `$env:SRTP_WSL_DISTRO = "你的发行版名"`，再运行安装脚本并用 `& ".\scripts\启动SRTP实验台.cmd"` 启动。默认发行版可以直接双击该脚本。不要使用来自别的电脑的 Windows 快捷方式。Linux 自定义目录若也要传给 Windows 启动的 WSL，给 Windows 会话设置同名环境变量，并通过 [WSLENV](https://learn.microsoft.com/windows/wsl/filesystems#share-environment-variables-between-windows-and-wsl-with-wslenv) 传向 WSL，不要依赖交互式 Bash 的启动文件。
 
-首次在原生端「采集」打开仿真，短点动、保存并到「回看」查看即可。图示见 [当前界面图解](QUICKSTART_ZH.md)；找旧资料请从「训练 → 切换记录…」或「回看 → 切换回看记录…」打开同一记录库。若提示找不到 WSL 运行目录，确认使用同一个 WSL 发行版和 Linux 用户完成第 2 步，并从相同目录启动。若原生渲染失败，先完成第 2 步的无界面验证再排查 Windows 显卡/OpenGL。不要同时运行原生和 V28。
+首次在原生端「采集」打开仿真，短点动、保存并到「回看」查看即可。图示见 [当前界面图解](QUICKSTART_ZH.md)；找旧资料请从「训练 → 切换记录…」或「回看 → 切换回看记录…」打开同一记录库。若提示找不到 WSL 运行目录，确认使用同一个 WSL 发行版和 Linux 用户完成第 2 步，并从相同目录启动。在退出项上方的[工作台设置](NATIVE_WORKBENCH_SETTINGS.md)选择渲染方式，保存后下次启动才生效。默认自动选择 Windows 原生渲染；若要明确选择 CPU 软件三维渲染，需要第 2 步同一 WSL 发行版内有可用的 MuJoCo EGL 软件渲染环境，工作台会区分请求和实际后端。渲染方式不决定训练设备。若原生渲染失败，先完成第 2 步的无界面验证再排查 Windows 显卡/OpenGL。不要同时运行原生和 V28。
 
 ## 4. 可选完整依赖
 
@@ -59,4 +59,4 @@ bash scripts/install-lekiwi-learning.sh --cpu
 
 CPU 模式可用命令行 `train --device cpu`；用原生或 V28 的按钮训练前，在启动两者的 **Windows PowerShell** 运行 `$env:SRTP_TRAIN_DEVICE = "cpu"`，再从该窗口启动脚本。未设置时保留原有 CUDA 训练行为；Python 解释器/驱动不符合时不要把它当作基础仿真失败。CPU 模式也安装网页版预览需要的 Rerun；启用 V28 还需要首次下载 npm 的已校验查看器资源。先退出原生端，再运行 [启动SRTP网页版.cmd](../scripts/启动SRTP网页版.cmd)。
 
-初次部署不需要仓库历史里的任何本机日志、代理配置、修复任务、ROS 2 安装或旧模型。实验数据用自己的环境生成或从可信来源导入。旧证据提供历史口径，不能直接替代自己的验收。
+初次部署不需要仓库历史里的任何本机日志、代理配置、修复任务、ROS 2 安装或旧模型。实验数据用自己的环境生成或从可信来源导入。公开的[最小复验样本](../evidence/public-research/README.md)单独取用，无需放入个人运行目录。旧证据提供历史口径，不能直接替代自己的验收。

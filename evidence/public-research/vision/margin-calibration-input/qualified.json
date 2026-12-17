@@ -1,0 +1,159 @@
+{
+  "protocol": "srtp-shadow-opt-6hz-v2",
+  "seed": 31,
+  "profile": "full-no-msaa-4",
+  "timed": {
+    "protocol": "srtp-contact-shadow-v1",
+    "sample_hz_requested": 6,
+    "control_hz_requested": 30,
+    "tick_n": 568,
+    "tick_over_one_nominal_period": 0,
+    "tick_lateness_ms": {
+      "median_ms": 0.1335025,
+      "p95_ms": 1.6748895499999992,
+      "max_ms": 18.374344
+    },
+    "max_age_ms": 300.0,
+    "sim_span_s": 18.900000000000727,
+    "consumer_wall_span_s": 18.900125286,
+    "cold_calibration_wall_ms": 896.287864,
+    "calibration_rms_px": 0.46888501613636724,
+    "sample_n": 114,
+    "counts_by_disposition": {
+      "valid": 99,
+      "pose_unavailable": 14,
+      "completed_without_tick_before_exit": 1
+    },
+    "image_conditions": {
+      "clear": {
+        "sampled": 100,
+        "valid": 99,
+        "rendered": 100,
+        "detected": 100,
+        "completed_without_tick_before_exit": 1
+      },
+      "blocked": {
+        "sampled": 14,
+        "pose_unavailable": 14,
+        "rendered": 14,
+        "detected": 0
+      }
+    },
+    "render_ms": {
+      "median_ms": 56.3104295,
+      "p95_ms": 81.16255129999998,
+      "max_ms": 124.991683
+    },
+    "pose_gap_ms": {
+      "median_ms": 6.9355925,
+      "p95_ms": 14.980067499999997,
+      "max_ms": 28.504867
+    },
+    "capture_to_worker_output_ms": {
+      "median_ms": 65.806453,
+      "p95_ms": 106.89583704999993,
+      "max_ms": 159.253788
+    },
+    "accepted_capture_to_consumer_ms": {
+      "median_ms": 67.876088,
+      "p95_ms": 133.26228609999998,
+      "max_ms": 177.442716
+    },
+    "known_ticks": 403,
+    "unknown_ticks": 165,
+    "online_events": {
+      "onset": 5,
+      "loss": 4
+    },
+    "recovery": [
+      {
+        "start_sim_s": 5.0,
+        "end_sim_s": 5.8,
+        "first_new_valid_tick_sim_s": 5.933000000000483,
+        "acquired_tick_sim_s": 6.100000000000539,
+        "wait_from_first_valid_ms": 166.663008
+      },
+      {
+        "start_sim_s": 11.0,
+        "end_sim_s": 11.5,
+        "first_new_valid_tick_sim_s": 11.73299999999866,
+        "acquired_tick_sim_s": 11.899999999998567,
+        "wait_from_first_valid_ms": 162.701855
+      },
+      {
+        "start_sim_s": 15.0,
+        "end_sim_s": 16.0,
+        "first_new_valid_tick_sim_s": 16.26699999999751,
+        "acquired_tick_sim_s": 16.39999999999767,
+        "wait_from_first_valid_ms": 133.335994
+      }
+    ]
+  },
+  "render_profile": {
+    "size_px": [
+      640,
+      480
+    ],
+    "llvmpipe_threads_setting": 4,
+    "actual_model_egl_offsamples": 0
+  },
+  "gap_margin_mm": 1.15,
+  "quality": {
+    "accepted_clear_pose_frames": 99,
+    "position_p95_mm": 1.5448416034805705,
+    "yaw_p95_deg": 0.9237657587110193,
+    "accepted_contact_counts": {
+      "tp": 67,
+      "tn": 18,
+      "fp": 1,
+      "fn": 13
+    },
+    "same_images_ablation_fixed_1mm": {
+      "tp": 55,
+      "tn": 18,
+      "fp": 1,
+      "fn": 25
+    },
+    "masked_false_contact": 0,
+    "contact_recall": [
+      0.8375,
+      0.9473684210526315
+    ],
+    "contact_balanced_accuracy": 0.8924342105263158,
+    "startup_exclusion_s": 1.0,
+    "last_steady_s": 18.4,
+    "post_mask_clear_exclusion_s": 0.4,
+    "steady_clear_n": 418,
+    "steady_known_n": 363,
+    "tick_faults": [],
+    "mask_unknown_latency": [
+      {
+        "begin_sim_s": 5.0,
+        "end_sim_s": 5.8,
+        "first_unknown_delay_ms": 99.997894,
+        "known_after_first_unknown": 0
+      },
+      {
+        "begin_sim_s": 11.0,
+        "end_sim_s": 11.5,
+        "first_unknown_delay_ms": 233.426832,
+        "known_after_first_unknown": 0
+      },
+      {
+        "begin_sim_s": 15.0,
+        "end_sim_s": 16.0,
+        "first_unknown_delay_ms": 0.0,
+        "known_after_first_unknown": 4
+      }
+    ],
+    "source_deadline_receipts_monotonic": true
+  },
+  "physics": {
+    "timestamps": true,
+    "qpos": true,
+    "qvel": true,
+    "actions": true,
+    "tool_contact": true,
+    "non_tool_contact": true
+  }
+}

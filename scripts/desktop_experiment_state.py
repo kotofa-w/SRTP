@@ -2,6 +2,7 @@
 from PySide6.QtCore import QObject, QSettings, QTimer, Signal
 
 from desktop_records import RECENT_LIMIT, has_record_product
+from desktop_settings import restore_last_record
 
 
 RECORD_KEY = "experiment/record"
@@ -44,7 +45,8 @@ class RecordContext(QObject):
         super().__init__(parent)
         self.desk, self.submit = desk, submit
         self.settings = QSettings("SRTP", "ExperimentDesk") if settings is None else settings
-        previous = self.settings.value(RECORD_KEY, "")
+        self.restore_last = restore_last_record(self.settings)
+        previous = self.settings.value(RECORD_KEY, "") if self.restore_last else ""
         stored = self.settings.value(RECENT_KEY, [])
         if isinstance(stored, str):
             stored = [stored]
@@ -138,7 +140,7 @@ class RecordContext(QObject):
         self.selected = key
         if not remember:
             return
-        if self.settings.value(RECORD_KEY, "") != key:
+        if self.restore_last and self.settings.value(RECORD_KEY, "") != key:
             self.settings.setValue(RECORD_KEY, key)
         if key:
             recent = tuple(dict.fromkeys((key, *self.recent)))[:RECENT_LIMIT]

@@ -129,7 +129,7 @@ class NativePlayback(unittest.TestCase):
     def test_distinct_pages_and_narrow_first_actions(self):
         self._choose_training()
         self.assertEqual([b.accessibleName() for b in self.window.nav],
-                         ["采集", "审核与导出", "训练", "回看"])
+                         ["采集", "审核与导出", "训练", "回看", "设置"])
         self.assertEqual(self.train.record.objectName(), "primary")
         self.assertTrue(self.train.record.isVisible())
         self.assertFalse(self.train.results_card.isVisible())

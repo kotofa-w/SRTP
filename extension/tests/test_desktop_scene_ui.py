@@ -5,6 +5,8 @@ import os
 from pathlib import Path
 import sys
 from threading import RLock
+from time import monotonic
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
@@ -236,9 +238,15 @@ class SceneConfigQt(unittest.TestCase):
         dialog.close()
         self.capture.buttons["reset"].click()
         self.assertEqual(self.desk.requests[-1]["start_id"], START_NEW)
+        # The real continuation requires a mounted, fresh view. This test
+        # verifies the request and does not start a renderer or simulation.
+        self.capture.view = SimpleNamespace(
+            last_pose=(1, 2), presented=monotonic(), render_error=None,
+            camera=None, reset_camera=lambda: None,
+            source=SimpleNamespace(generation=1, sample=lambda _: (1, 2)))
         self.capture.action("continue")
-        self.assertEqual(self.desk.requests[-1]["action"], "start_and_control")
-        self.assertNotIn("start_id", self.desk.requests[-1])
+        request = next(item for item in self.desk.requests if item["action"] == "start_and_control")
+        self.assertNotIn("start_id", request)
 
     def test_invalid_inertia_shows_error_and_retains_scene(self):
         dialog = self.open()

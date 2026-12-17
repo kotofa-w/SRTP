@@ -4,11 +4,11 @@
 
 **首次用：**[从零下载与安装](docs/INSTALL.md) / [跟着图解跑一遍](docs/QUICKSTART_ZH.md)　·　**已装好：**[直接启动](#启动)　·　**只看数据：**[直线推物的实验结果](#直线推物的实验结果)
 
-[记录库、导入与回放](docs/NATIVE_DATA_AND_REPLAY.md#从实验记录库找到已有资料) · [变更日志](CHANGELOG.md) · [当前状态](02_STATUS.md) · [评价协议](docs/EVALUATION.md) · [连续推物研究与复跑](docs/RESEARCH_ROADMAP.md)
+[记录库、导入与回放](docs/NATIVE_DATA_AND_REPLAY.md#从实验记录库找到已有资料) · [工作台设置](docs/NATIVE_WORKBENCH_SETTINGS.md) · [变更日志](CHANGELOG.md) · [当前状态](02_STATUS.md) · [评价协议](docs/EVALUATION.md) · [连续推物研究与复跑](docs/RESEARCH_ROADMAP.md)
 
-![当前原生实验台的采集入口：左侧四个工作区，右侧打开单窗仿真](docs/images/workbench/workbench-capture.png)
+![当前原生实验台的采集入口：左侧四个工作区和设置入口，右侧打开单窗仿真](docs/images/workbench/workbench-capture.png)
 
-*当前 Qt 工作台的采集入口，仿真尚未启动。截图在 Linux 云端离屏获取，不是 Windows 运行验收。80 mm 是方块边长，50 mm 是当前直线推物实验的目标位移。*
+*当前原生 Qt 工作台的采集入口，仿真尚未启动。80 mm 是方块边长，50 mm 是直线推物的目标位移。图中控件用于定位操作，实际渲染设备以运行时报告为准。*
 
 推物默认用夹爪。关闭仿真后在「采集 → 场景与末端」可选原装夹爪、刚性推板或轴向柔顺推板。旧命令行在原生端启动时加 `--push-tool plate` 仍可选择刚性推板。[切换末端](HANDOVER.md#切换推物末端) · [三末端复现](docs/END_EFFECTORS.md)。下文的 164 段模型及随机测试仅针对夹爪。
 
@@ -30,7 +30,7 @@
 
 *在「采集 → 场景与末端」选择推板。在对话框中点「应用配置」，返回采集页，再点「打开单窗仿真」。对话框顶部是尚未应用的原场景说明；修改不会自动启动仿真。*
 
-Windows 原生实验台采用 MuJoCo 视口，默认进入 80 mm 推物；V28 网页版保留 Rerun 查看器，初始为 30 mm 夹持，推物也只使用夹爪。两端共用 WSL 中的仿真和运行数据，切换前先退出当前实验台。
+Windows 原生实验台采用 MuJoCo 视口，默认进入 80 mm 推物；V28 网页版保留 Rerun 查看器，初始为 30 mm 夹持，推物也只使用夹爪。两端共用 WSL 中的仿真和运行数据，切换前先退出当前实验台。原生端从「退出实验台」上方的齿轮进入[设置](docs/NATIVE_WORKBENCH_SETTINGS.md)，可选择支持的渲染方式和是否恢复上次记录，保存后下次启动生效。
 
 | 环节 | 功能 |
 | --- | --- |
@@ -93,7 +93,7 @@ Windows 原生实验台采用 MuJoCo 视口，默认进入 80 mm 推物；V28 �
 
 ## 连续推物研究（仿真）
 
-离线续研：[视觉和 TCP 接触判别](docs/VISION_CONTACT.md)在留出 T5 仿真中核对无遮挡与遮挡；失检时输出未知。[刚性推板条件流匹配](docs/OFFLINE_FLOW_MATCHING.md)对比脚本示范上的离线动作预测，当前直接回归误差更小。两项均未接入默认控制或实机；本仓库不包含训练数据、模型或完整原始证据包。
+离线续研：[视觉和 TCP 接触判别](docs/VISION_CONTACT.md)在留出 T5 仿真中核对无遮挡与遮挡；失检时输出未知。[刚性推板条件流匹配](docs/OFFLINE_FLOW_MATCHING.md)对比脚本示范上的离线动作预测，当前直接回归误差更小。这些研究均未接入默认控制或实机。公开仓库附有[小型复验样本](evidence/public-research/README.md)：T5 代表性配对、视觉恢复的 12 回合和旧口径校准输入。这些样本仅用于命令行复验，不是实验台导入或回看包；不包含整批原始资料或训练权重。
 
 这部分走独立的 WSL 命令行，不改变原生实验台、V28 网页或现有模型。先按[阶段二至五的复跑说明](docs/RESEARCH_ROADMAP.md)准备 LeKiwi 环境，再选择复跑任务；例如：
 
@@ -107,8 +107,8 @@ PYTHONPATH=extension "${LEKIWI_ROOT:-$HOME/projects/lekiwi}/.venv/bin/python" \
 | --- | --- | --- |
 | Ⅱ · 末端结构 | [配对比较刚性板与轴向柔顺板](docs/END_EFFECTOR_STUDY.md) | 90 对主试验中，刚性 42/90、柔顺 40/90；柔顺板降低了接触峰值，不代表运输成功率更高。 |
 | Ⅲ · 运动学 | [统一坐标、正逆运动学与底盘补偿](docs/KINEMATICS.md) | 在无物块接触的底盘运动配对试验中，补偿降低了 TCP 跟踪误差。 |
-| Ⅳ · 连续推物 | [运行 T1–T6 并查看失败轨迹](docs/CONTINUOUS_PUSH_TASKS.md) | 原基准 15/18，90° 紧转 T5 为 0/3；[固定路径的可选终段改进](docs/TIGHT_TURN_REFINEMENT.md)在另 5 个配对初态中由 0/5 到 5/5，不覆盖原结果。 |
-| Ⅴ · 虚拟相机 | [用渲染图像测位姿、漏检和延迟](docs/VISION_BENCHMARK.md) | 同一条轨迹、95 个采样时点，换机位后检出由 46/95 到 95/95；仅离线估计，没有接管控制。 |
+| Ⅳ · 连续推物 | [运行 T1–T6 并查看失败轨迹](docs/CONTINUOUS_PUSH_TASKS.md) | 原基准保留 15/18，T5 0/3。[只对 T5 启用末段控制的研究候选](docs/T5_FORMAL_ASSESSMENT.md)为 18/18（T5 3/3、新留出 8/8）；其他路线不变，T5 均未提前停车。 |
+| Ⅴ · 虚拟相机 | [用渲染图像测位姿、漏检和延迟](docs/VISION_BENCHMARK.md) | 同一条轨迹换机位后检出由 46/95 到 95/95；新增[失检恢复](docs/VISION_CONTACT_RECOVERY.md)、[影子接触](docs/VISION_CONTACT_SHADOW.md)及[可选采样时序](docs/VISION_SHADOW_QUALIFICATION.md)，不接管控制。 |
 
 以上不是实体机器人、实时视觉闭环或示范学习策略对照的验收。
 
@@ -121,4 +121,4 @@ PYTHONPATH=extension "${LEKIWI_ROOT:-$HOME/projects/lekiwi}/.venv/bin/python" \
 - [评价协议](docs/EVALUATION.md)和[后续研究建议](docs/LEKIWI_NEXT_STEPS.md)记录当前推物指标与后续验证路线。
 - [MuJoCo 3.3.6 中文译编](docs/mujoco_zh/00_OVERVIEW.md)、[Studio WebViewer 汉化补丁](docs/MUJOCO_STUDIO_ZH_PATCH.md)、[Codex 机器人技能包](codex-robotics-skills/README.md)提供独立的工具与参考资料。
 
-运行数据、数据集与模型默认保存在当前用户的 WSL/Linux 目录 `~/projects/srtp-lekiwi/runs/`。公开仓库同步源码、文档和小型验收证据，目录导航见[文件索引](04_FILE_INDEX.md)。
+运行数据、数据集与模型默认保存在当前用户的 WSL/Linux 目录 `~/projects/srtp-lekiwi/runs/`。公开仓库同步源码、文档、验收摘要和[明确列入清单的合成复验样本](evidence/public-research/manifest.json)，目录导航见[文件索引](04_FILE_INDEX.md)。

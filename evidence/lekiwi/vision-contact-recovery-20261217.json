@@ -1,0 +1,459 @@
+{
+  "protocol": "srtp-contact-recovery-v1",
+  "configuration": {
+    "recovery_samples": 2,
+    "transition_samples": 2
+  },
+  "pilot_freeze_sha256": "69ace7af0226fefe92aee385d3482c5988a9b22b28271a63d0bb632d6dcece18",
+  "test_sha256": {
+    "test-31-normal": "4f894fc5f34a09ad9a12510ac4b3812dea34b7d884755f3b0fc973ebd7d08370",
+    "test-31-retreat": "238d61433244c91dd775a54d6d5cabf129715e015eb863401f1d2dfc2756b899",
+    "test-41-normal": "d4bcc07bef0b5c85f94a53b296bde65bfa3233290b9b37eab92f0d5a4465ad28",
+    "test-41-retreat": "5d649609c282d3f64d4f6a70e42e8224826373b9084420153b59d13be2017e68",
+    "test-51-normal": "475caf3bef7b4f1f235823a4cf56652862410d002e0c2ac179dde0f30bdab16c",
+    "test-51-retreat": "f0856a384d0372ab4b5c13caa82d1c6eeeb63076e33fd49538a780bdcd812fce",
+    "test-61-normal": "2ef3cb8e139d2e8b5a7afdfe0ebc3cfdb7d5f3cc5680e557249fd3e4b9803fee",
+    "test-61-retreat": "6e44d2e0a9d1550d3a3c401e6212ff64494c20da71021b0e1b28eb1c2036f051"
+  },
+  "boundary": "offline replay only; actual_rendered_mask uses old paired renders; other modified cases simulate missing samples",
+  "summary": {
+    "clear": {
+      "instant": {
+        "frames": 760,
+        "known": 760,
+        "unknown": 0,
+        "coverage": 1.0,
+        "frame_correct_unknown_not_correct": 0.9947368421052631,
+        "confusion": {
+          "tp": 648,
+          "tn": 108,
+          "fp": 2,
+          "fn": 2,
+          "unknown_contact": 0,
+          "unknown_separation": 0
+        },
+        "gaps": 0,
+        "recovered_gaps": 0,
+        "censored_gaps": 0,
+        "recovery_wait_median_s": null,
+        "recovery_wait_max_s": null,
+        "events": {
+          "loss": {
+            "observable_truth": 6,
+            "unobservable_truth": 0,
+            "emitted": 6,
+            "matched": 4,
+            "unmatched_prediction": 2,
+            "unmatched_observable_truth": 2,
+            "median_delay_s": 0.0
+          },
+          "onset": {
+            "observable_truth": 14,
+            "unobservable_truth": 0,
+            "emitted": 14,
+            "matched": 12,
+            "unmatched_prediction": 2,
+            "unmatched_observable_truth": 2,
+            "median_delay_s": 0.0
+          }
+        }
+      },
+      "gated": {
+        "frames": 760,
+        "known": 734,
+        "unknown": 26,
+        "coverage": 0.9657894736842105,
+        "frame_correct_unknown_not_correct": 0.9631578947368421,
+        "confusion": {
+          "tp": 636,
+          "tn": 96,
+          "fp": 2,
+          "fn": 0,
+          "unknown_contact": 14,
+          "unknown_separation": 12
+        },
+        "gaps": 0,
+        "recovered_gaps": 0,
+        "censored_gaps": 0,
+        "recovery_wait_median_s": null,
+        "recovery_wait_max_s": null,
+        "events": {
+          "loss": {
+            "observable_truth": 6,
+            "unobservable_truth": 0,
+            "emitted": 4,
+            "matched": 4,
+            "unmatched_prediction": 0,
+            "unmatched_observable_truth": 2,
+            "median_delay_s": 0.2000000000000668
+          },
+          "onset": {
+            "observable_truth": 14,
+            "unobservable_truth": 0,
+            "emitted": 12,
+            "matched": 12,
+            "unmatched_prediction": 0,
+            "unmatched_observable_truth": 2,
+            "median_delay_s": 0.19999999999997797
+          }
+        }
+      }
+    },
+    "isolated": {
+      "instant": {
+        "frames": 760,
+        "known": 712,
+        "unknown": 48,
+        "coverage": 0.9368421052631579,
+        "frame_correct_unknown_not_correct": 0.9328947368421052,
+        "confusion": {
+          "tp": 602,
+          "tn": 107,
+          "fp": 2,
+          "fn": 1,
+          "unknown_contact": 47,
+          "unknown_separation": 1
+        },
+        "gaps": 48,
+        "recovered_gaps": 48,
+        "censored_gaps": 0,
+        "recovery_wait_median_s": 0.0,
+        "recovery_wait_max_s": 0.0,
+        "events": {
+          "loss": {
+            "observable_truth": 5,
+            "unobservable_truth": 1,
+            "emitted": 4,
+            "matched": 3,
+            "unmatched_prediction": 1,
+            "unmatched_observable_truth": 2,
+            "median_delay_s": 0.0
+          },
+          "onset": {
+            "observable_truth": 12,
+            "unobservable_truth": 2,
+            "emitted": 10,
+            "matched": 10,
+            "unmatched_prediction": 0,
+            "unmatched_observable_truth": 2,
+            "median_delay_s": 0.0
+          }
+        },
+        "postgap_by_truth_scenario": {
+          "unchanged": {
+            "gaps": 45,
+            "first_sustained_correct_observed": 45,
+            "first_sustained_correct_confirmed_median_s": 0.19999999999997797,
+            "first_sustained_correct_confirmed_max_s": 0.5999999999996675,
+            "false_events_first_three_visible_samples": 0
+          },
+          "other_changes": {
+            "gaps": 2,
+            "first_sustained_correct_observed": 2,
+            "first_sustained_correct_confirmed_median_s": 0.19999999999997797,
+            "first_sustained_correct_confirmed_max_s": 0.19999999999997797,
+            "false_events_first_three_visible_samples": 0
+          },
+          "lost_stays_absent": {
+            "gaps": 1,
+            "first_sustained_correct_observed": 1,
+            "first_sustained_correct_confirmed_median_s": 0.2000000000000668,
+            "first_sustained_correct_confirmed_max_s": 0.2000000000000668,
+            "false_events_first_three_visible_samples": 0
+          }
+        }
+      },
+      "gated": {
+        "frames": 760,
+        "known": 642,
+        "unknown": 118,
+        "coverage": 0.8447368421052631,
+        "frame_correct_unknown_not_correct": 0.8421052631578947,
+        "confusion": {
+          "tp": 545,
+          "tn": 95,
+          "fp": 2,
+          "fn": 0,
+          "unknown_contact": 105,
+          "unknown_separation": 13
+        },
+        "gaps": 48,
+        "recovered_gaps": 48,
+        "censored_gaps": 0,
+        "recovery_wait_median_s": 0.19999999999997797,
+        "recovery_wait_max_s": 0.4000000000001336,
+        "events": {
+          "loss": {
+            "observable_truth": 5,
+            "unobservable_truth": 1,
+            "emitted": 2,
+            "matched": 2,
+            "unmatched_prediction": 0,
+            "unmatched_observable_truth": 3,
+            "median_delay_s": 0.2000000000000668
+          },
+          "onset": {
+            "observable_truth": 12,
+            "unobservable_truth": 2,
+            "emitted": 8,
+            "matched": 8,
+            "unmatched_prediction": 0,
+            "unmatched_observable_truth": 4,
+            "median_delay_s": 0.19999999999997797
+          }
+        },
+        "postgap_by_truth_scenario": {
+          "unchanged": {
+            "gaps": 45,
+            "first_sustained_correct_observed": 45,
+            "first_sustained_correct_confirmed_median_s": 0.39999999999995595,
+            "first_sustained_correct_confirmed_max_s": 0.6000000000002004,
+            "false_events_first_three_visible_samples": 0
+          },
+          "other_changes": {
+            "gaps": 2,
+            "first_sustained_correct_observed": 2,
+            "first_sustained_correct_confirmed_median_s": 0.39999999999995595,
+            "first_sustained_correct_confirmed_max_s": 0.39999999999995595,
+            "false_events_first_three_visible_samples": 0
+          },
+          "lost_stays_absent": {
+            "gaps": 1,
+            "first_sustained_correct_observed": 1,
+            "first_sustained_correct_confirmed_median_s": 0.4000000000001336,
+            "first_sustained_correct_confirmed_max_s": 0.4000000000001336,
+            "false_events_first_three_visible_samples": 0
+          }
+        }
+      }
+    },
+    "variable_burst": {
+      "instant": {
+        "frames": 760,
+        "known": 680,
+        "unknown": 80,
+        "coverage": 0.8947368421052632,
+        "frame_correct_unknown_not_correct": 0.8894736842105263,
+        "confusion": {
+          "tp": 568,
+          "tn": 108,
+          "fp": 2,
+          "fn": 2,
+          "unknown_contact": 80,
+          "unknown_separation": 0
+        },
+        "gaps": 24,
+        "recovered_gaps": 24,
+        "censored_gaps": 0,
+        "recovery_wait_median_s": 0.0,
+        "recovery_wait_max_s": 0.0,
+        "events": {
+          "loss": {
+            "observable_truth": 6,
+            "unobservable_truth": 0,
+            "emitted": 6,
+            "matched": 4,
+            "unmatched_prediction": 2,
+            "unmatched_observable_truth": 2,
+            "median_delay_s": 0.0
+          },
+          "onset": {
+            "observable_truth": 14,
+            "unobservable_truth": 0,
+            "emitted": 14,
+            "matched": 12,
+            "unmatched_prediction": 2,
+            "unmatched_observable_truth": 2,
+            "median_delay_s": 0.0
+          }
+        },
+        "postgap_by_truth_scenario": {
+          "unchanged": {
+            "gaps": 24,
+            "first_sustained_correct_observed": 24,
+            "first_sustained_correct_confirmed_median_s": 0.2000000000000668,
+            "first_sustained_correct_confirmed_max_s": 0.20000000000024443,
+            "false_events_first_three_visible_samples": 0
+          }
+        }
+      },
+      "gated": {
+        "frames": 760,
+        "known": 630,
+        "unknown": 130,
+        "coverage": 0.8289473684210527,
+        "frame_correct_unknown_not_correct": 0.8263157894736842,
+        "confusion": {
+          "tp": 532,
+          "tn": 96,
+          "fp": 2,
+          "fn": 0,
+          "unknown_contact": 118,
+          "unknown_separation": 12
+        },
+        "gaps": 24,
+        "recovered_gaps": 24,
+        "censored_gaps": 0,
+        "recovery_wait_median_s": 0.2000000000000668,
+        "recovery_wait_max_s": 0.20000000000024443,
+        "events": {
+          "loss": {
+            "observable_truth": 6,
+            "unobservable_truth": 0,
+            "emitted": 4,
+            "matched": 4,
+            "unmatched_prediction": 0,
+            "unmatched_observable_truth": 2,
+            "median_delay_s": 0.2000000000000668
+          },
+          "onset": {
+            "observable_truth": 14,
+            "unobservable_truth": 0,
+            "emitted": 12,
+            "matched": 12,
+            "unmatched_prediction": 0,
+            "unmatched_observable_truth": 2,
+            "median_delay_s": 0.19999999999997797
+          }
+        },
+        "postgap_by_truth_scenario": {
+          "unchanged": {
+            "gaps": 24,
+            "first_sustained_correct_observed": 24,
+            "first_sustained_correct_confirmed_median_s": 0.4000000000001336,
+            "first_sustained_correct_confirmed_max_s": 0.8000000000002672,
+            "false_events_first_three_visible_samples": 0
+          }
+        }
+      }
+    },
+    "actual_rendered_mask": {
+      "instant": {
+        "frames": 760,
+        "known": 640,
+        "unknown": 120,
+        "coverage": 0.8421052631578947,
+        "frame_correct_unknown_not_correct": 0.8381578947368421,
+        "confusion": {
+          "tp": 557,
+          "tn": 80,
+          "fp": 2,
+          "fn": 1,
+          "unknown_contact": 92,
+          "unknown_separation": 28
+        },
+        "gaps": 40,
+        "recovered_gaps": 40,
+        "censored_gaps": 0,
+        "recovery_wait_median_s": 0.0,
+        "recovery_wait_max_s": 0.0,
+        "events": {
+          "loss": {
+            "observable_truth": 2,
+            "unobservable_truth": 4,
+            "emitted": 1,
+            "matched": 0,
+            "unmatched_prediction": 1,
+            "unmatched_observable_truth": 2,
+            "median_delay_s": null
+          },
+          "onset": {
+            "observable_truth": 6,
+            "unobservable_truth": 8,
+            "emitted": 5,
+            "matched": 4,
+            "unmatched_prediction": 1,
+            "unmatched_observable_truth": 2,
+            "median_delay_s": 0.0
+          }
+        },
+        "postgap_by_truth_scenario": {
+          "other_changes": {
+            "gaps": 8,
+            "first_sustained_correct_observed": 8,
+            "first_sustained_correct_confirmed_median_s": 0.19999999999997797,
+            "first_sustained_correct_confirmed_max_s": 0.19999999999997797,
+            "false_events_first_three_visible_samples": 0
+          },
+          "unchanged": {
+            "gaps": 28,
+            "first_sustained_correct_observed": 28,
+            "first_sustained_correct_confirmed_median_s": 0.19999999999988916,
+            "first_sustained_correct_confirmed_max_s": 0.20000000000024443,
+            "false_events_first_three_visible_samples": 0
+          },
+          "lost_stays_absent": {
+            "gaps": 4,
+            "first_sustained_correct_observed": 4,
+            "first_sustained_correct_confirmed_median_s": 0.2000000000000668,
+            "first_sustained_correct_confirmed_max_s": 0.2000000000000668,
+            "false_events_first_three_visible_samples": 0
+          }
+        }
+      },
+      "gated": {
+        "frames": 760,
+        "known": 587,
+        "unknown": 173,
+        "coverage": 0.7723684210526316,
+        "frame_correct_unknown_not_correct": 0.7697368421052632,
+        "confusion": {
+          "tp": 517,
+          "tn": 68,
+          "fp": 2,
+          "fn": 0,
+          "unknown_contact": 133,
+          "unknown_separation": 40
+        },
+        "gaps": 40,
+        "recovered_gaps": 40,
+        "censored_gaps": 0,
+        "recovery_wait_median_s": 0.19999999999997797,
+        "recovery_wait_max_s": 0.20000000000024443,
+        "events": {
+          "loss": {
+            "observable_truth": 2,
+            "unobservable_truth": 4,
+            "emitted": 0,
+            "matched": 0,
+            "unmatched_prediction": 0,
+            "unmatched_observable_truth": 2,
+            "median_delay_s": null
+          },
+          "onset": {
+            "observable_truth": 6,
+            "unobservable_truth": 8,
+            "emitted": 4,
+            "matched": 4,
+            "unmatched_prediction": 0,
+            "unmatched_observable_truth": 2,
+            "median_delay_s": 0.2000000000000668
+          }
+        },
+        "postgap_by_truth_scenario": {
+          "other_changes": {
+            "gaps": 8,
+            "first_sustained_correct_observed": 8,
+            "first_sustained_correct_confirmed_median_s": 0.39999999999995595,
+            "first_sustained_correct_confirmed_max_s": 0.39999999999995595,
+            "false_events_first_three_visible_samples": 0
+          },
+          "unchanged": {
+            "gaps": 28,
+            "first_sustained_correct_observed": 28,
+            "first_sustained_correct_confirmed_median_s": 0.3999999999997783,
+            "first_sustained_correct_confirmed_max_s": 0.8000000000002672,
+            "false_events_first_three_visible_samples": 0
+          },
+          "lost_stays_absent": {
+            "gaps": 4,
+            "first_sustained_correct_observed": 4,
+            "first_sustained_correct_confirmed_median_s": 0.4000000000001336,
+            "first_sustained_correct_confirmed_max_s": 0.4000000000001336,
+            "false_events_first_three_visible_samples": 0
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "source": "scripted-continuous-push",
+  "frames": 568,
+  "state_names": [
+    "arm_shoulder_pan.pos",
+    "arm_shoulder_lift.pos",
+    "arm_elbow_flex.pos",
+    "arm_wrist_flex.pos",
+    "arm_wrist_roll.pos",
+    "arm_gripper.pos",
+    "base.x",
+    "base.y",
+    "base.yaw",
+    "object.x",
+    "object.y",
+    "object.z",
+    "x.vel",
+    "y.vel",
+    "theta.vel"
+  ],
+  "action_names": [
+    "arm_shoulder_pan.pos",
+    "arm_shoulder_lift.pos",
+    "arm_elbow_flex.pos",
+    "arm_wrist_flex.pos",
+    "arm_wrist_roll.pos",
+    "arm_gripper.pos",
+    "x.vel",
+    "y.vel",
+    "theta.vel"
+  ],
+  "robot": "upstream LeKiwi MuJoCo",
+  "metadata": {
+    "protocol": "continuous-push-t1-t6-v1",
+    "task": {
+      "key": "T5",
+      "label": "\u8f6c\u5f2f 90\u00b0",
+      "kind": "arc",
+      "length_m": 0.05,
+      "turn_deg": 90.0,
+      "radius_m": 0.16,
+      "entry_m": 0.035,
+      "exit_m": 0.025,
+      "target_xy_m": [
+        0.16,
+        0.08
+      ],
+      "target_yaw_deg": 60.0,
+      "exit_tangent_deg": 35.0
+    },
+    "scene": "push",
+    "tool": {
+      "name": "compliant",
+      "width_m": 0.09,
+      "height_m": 0.05,
+      "thickness_m": 0.008,
+      "mass_kg": 0.08,
+      "friction": 0.8,
+      "profile_sha256": "b8d55a8b676fe334c2b65468b8476dc8e62a4a0a1b3352188f02b736b14f46bd"
+    },
+    "source_scope": "simulation truth feedback; not trained, human, camera, or hardware performance",
+    "controller": "externally supplied controller",
+    "controller_parameters": null,
+    "seed": 27011,
+    "perturbation": {
+      "object_xy_offset_m": [
+        0.0,
+        -0.001176749357810234
+      ],
+      "object_yaw_offset_deg": 1.2990810847297372,
+      "initial_robot_contacts": []
+    },
+    "nominal_world_xy_m": [
+      0.4684579285589338,
+      1.0577454729182994e-06
+    ],
+    "criteria": {
+      "endpoint_m": 0.02,
+      "orientation_deg": 10.0,
+      "path_rms_m": 0.02,
+      "minimum_coverage": 0.9,
+      "minimum_contact_fraction": 0.45,
+      "terminal_speed_m_s": 0.015
+    },
+    "reference_length_m": 0.31132672411558787,
+    "control_target_hz": 30,
+    "max_active_frames": 540,
+    "settle_frames": 27,
+    "cube_side_m": 0.08,
+    "mujoco": "3.3.6",
+    "numpy": "2.3.3",
+    "object_qpos_changes_after_initialization": 0,
+    "external_forces_applied": false
+  }
+}

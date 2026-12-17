@@ -2,6 +2,13 @@
 
 这里只记录使用方式或兼容性发生的变化；实验设置、数值、失败与依据见[项目历史](03_HISTORY.md)，当前验证范围见[当前状态](02_STATUS.md)。日期为变更记录日期，不代表 GitHub 发布标签。
 
+## 2026-12-17 · 工作台设置和独立仿真研究
+
+- 左侧新增[设置](docs/NATIVE_WORKBENCH_SETTINGS.md)，可调节渲染方式和记录恢复。刷新对应的原生 Qt 界面图解。
+- 新增 [T5 可选末段控制的完整配对验证](docs/T5_FORMAL_ASSESSMENT.md)。不覆盖原判据、原正式基线或已发布默认控制。
+- 附[精选仿真复验样本](evidence/public-research/README.md)和校验清单，支持核对 T5 一组严格配对和视觉流程；不自动导入或作为安装依赖。
+- 新增[失检恢复](docs/VISION_CONTACT_RECOVERY.md)、[影子观察](docs/VISION_CONTACT_SHADOW.md)及[采样时序验收](docs/VISION_SHADOW_QUALIFICATION.md)。只读取仿真，不给控制器发动作；时间结果仅对应验证环境。
+
 ## 2026-12-17 · 接触视觉和条件流匹配（离线）
 
 - 新增[视觉和 TCP 接触判别](docs/VISION_CONTACT.md)：仅用 pilot 选阈值，留出遮挡结果单列未知。

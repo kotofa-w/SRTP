@@ -18,6 +18,7 @@ from desktop_review import ReviewPage
 from desktop_experiment import TrainingPage
 from desktop_playback import PlaybackPage
 from desktop_navigation import Navigation, line_icon
+from desktop_settings import SettingsPage, WorkbenchPreferences
 from desktop_worker import NativeWorker
 from desktop_tool_context import resolve_tool, tool_names
 
@@ -77,6 +78,7 @@ ICONS = (
     'M3 3v18h18M8 16v-5m5 5V5m5 11V8',
     'M12 2v10M6 5a9 9 0 1 0 12 0',
     'M5 5l3 3-3 3M8 8a7 7 0 1 1-2 6m5-5 5 3-5 3z',
+    'M10 2h4l.5 2.6 1.7.8 2.3-1.4 2.5 2.5-1.4 2.3.8 1.7 2.6.5v3l-2.6.5-.8 1.7 1.4 2.3-2.5 2.5-2.3-1.4-1.7.8L14 23h-4l-.5-2.6-1.7-.8-2.3 1.4L3 18.5l1.4-2.3-.8-1.7L1 14v-3l2.6-.5.8-1.7L3 6.5 5.5 4l2.3 1.4 1.7-.8L10 2zM15.2 12.5a3.2 3.2 0 1 1-6.4 0 3.2 3.2 0 1 1 6.4 0z',
 )
 
 
@@ -87,9 +89,11 @@ def icon(index):
 class Window(QMainWindow):
     completed = Signal(object, object, bool)
 
-    def __init__(self, desk):
+    def __init__(self, desk, *, preferences=None, render_status=None):
         super().__init__()
         self.desk = desk
+        self.preferences = preferences if preferences is not None else WorkbenchPreferences()
+        self._backend_status = render_status if render_status is not None else lambda: {}
         desk.live_mode = 'push'
         self.pool = ThreadPoolExecutor(1, thread_name_prefix='desk')
         self.busy = False
@@ -117,9 +121,10 @@ class Window(QMainWindow):
         logo.setAlignment(Qt.AlignmentFlag.AlignCenter)
         logo.setPixmap(icon(0).pixmap(QSize(21, 21), self.devicePixelRatioF()))
         title.addWidget(logo)
-        brand = QLabel('SRTP 实验台')
-        brand.setObjectName('brand')
-        title.addWidget(brand)
+        self.brand = QLabel('SRTP 实验台')
+        self.brand.setObjectName('brand')
+        self.brand.setAccessibleName('SRTP 实验台')
+        title.addWidget(self.brand)
         self.menu.addLayout(title)
         self.menu.addSpacing(22)
         content = QFrame()
@@ -159,6 +164,17 @@ class Window(QMainWindow):
         self.connection.setWordWrap(True)
         self.menu.addWidget(self.connection)
         self.menu.addSpacing(8)
+        self.settings_page = SettingsPage(self.preferences, self._render_status, self._settings_busy)
+        self.settings_index = self.pages.addWidget(self.settings_page)
+        self.settings_button = Navigation(icon(6), '  设置')
+        self.settings_button.setObjectName('nav')
+        self.settings_button.setAccessibleName('设置')
+        self.settings_button.setToolTip('工作台设置')
+        self.settings_button.setIconSize(QSize(21, 21))
+        self.settings_button.setCheckable(True)
+        self.settings_button.clicked.connect(lambda checked: self.select(self.settings_index))
+        self.nav.append(self.settings_button)
+        self.menu.addWidget(self.settings_button)
         self.exit_button = QPushButton(icon(4), '  退出实验台')
         self.exit_button.setIconSize(QSize(21, 21))
         self.exit_button.setObjectName('exit')
@@ -186,8 +202,15 @@ class Window(QMainWindow):
         self.rail.setMinimumWidth(0 if narrow else rail)
         self.rail.setMaximumWidth(16777215 if narrow else rail)
         self.connection.setVisible(not narrow)
+        self.brand.setText('SRTP' if narrow else 'SRTP 实验台')
         for button in self.nav:
             button.setFixedHeight(39 if narrow else 45)
+        self.settings_button.setText('' if narrow else '  设置')
+        if narrow:
+            self.settings_button.setFixedWidth(44)
+        else:
+            self.settings_button.setMinimumWidth(0)
+            self.settings_button.setMaximumWidth(16777215)
         side = 24 if narrow else max(round(width*.03), (width-rail-1140)//2)
         self.body.setContentsMargins(side, 24 if narrow else 30, side, 24)
 
@@ -196,11 +219,23 @@ class Window(QMainWindow):
         if hasattr(self, 'nav'):
             self.arrange()
 
+    def _settings_busy(self):
+        return bool(self.busy or self.desk.active or self.desk.live_capture or self.capture.changing)
+
+    def _render_status(self):
+        status = dict(self._backend_status())
+        view = self.capture.view
+        if (view is not None and view.render_error) or status.get('effective') == 'error':
+            status['error'] = True
+        return status
+
     def connection_status(self):
         state = ('正在处理…' if self.busy else '仿真或后台任务运行中'
                  if self.desk.active or self.desk.live else '当前空闲')
         self.connection.setText('本地服务已连接 · ' + state)
         self.exit_button.setEnabled(not (self.busy or self.desk.active or self.desk.live_capture))
+        if self.pages.currentWidget() is self.settings_page:
+            self.settings_page.refresh()
 
     def notify(self, message, *, error=False):
         self.message.setObjectName('error' if error else 'notice')
@@ -226,7 +261,8 @@ class Window(QMainWindow):
         if not 0 <= index < self.pages.count():
             return False
         current = self.pages.currentIndex()
-        if self.busy or (current == 0 and index != 0 and self.desk.live_capture):
+        if (self.busy or (current == 0 and index != 0 and self.desk.live_capture)
+                or (index == self.settings_index and self._settings_busy())):
             self.notify('请先结束并保存当前回合。' if self.desk.live_capture else '正在处理，请稍候。')
             for i, button in enumerate(self.nav):
                 button.setChecked(i == current)
@@ -352,6 +388,7 @@ class Window(QMainWindow):
         else:
             self.experiment_context.set_active(False)
             self.playback.replay.stop()
+            self.playback.replay._dispose_3d()
             self.status_timer.stop()
             self.capture.tick.stop()
             self.capture.commands.shutdown(wait=False, cancel_futures=True)
@@ -373,6 +410,10 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--push-tool', choices=tool_names(), default='claw')
     args = parser.parse_args()
+    from desktop_render_backend import configure_renderer, renderer_status
+
+    preferences = WorkbenchPreferences()
+    configure_renderer(preferences.read().render_mode)
     configure()
     app = QApplication([])
     app.setStyle('Fusion')
@@ -399,7 +440,7 @@ def main():
                 return NativeWorker(*values, push_tool=desk.push_tool, **options)
 
             desk.worker_factory = native_worker
-            window = Window(desk)
+            window = Window(desk, preferences=preferences, render_status=renderer_status)
         except Exception as exc:
             QMessageBox.critical(None, '实验台启动失败', str(exc))
             return 1

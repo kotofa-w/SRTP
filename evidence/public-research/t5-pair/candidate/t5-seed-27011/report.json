@@ -1,0 +1,136 @@
+{
+  "protocol": "continuous-push-t1-t6-v1",
+  "task": {
+    "key": "T5",
+    "label": "转弯 90°",
+    "kind": "arc",
+    "length_m": 0.05,
+    "turn_deg": 90.0,
+    "radius_m": 0.16,
+    "entry_m": 0.035,
+    "exit_m": 0.025,
+    "target_xy_m": [
+      0.16,
+      0.08
+    ],
+    "target_yaw_deg": 60.0,
+    "exit_tangent_deg": 35.0
+  },
+  "scene": "push",
+  "tool": {
+    "name": "compliant",
+    "width_m": 0.09,
+    "height_m": 0.05,
+    "thickness_m": 0.008,
+    "mass_kg": 0.08,
+    "friction": 0.8,
+    "profile_sha256": "b8d55a8b676fe334c2b65468b8476dc8e62a4a0a1b3352188f02b736b14f46bd"
+  },
+  "source_scope": "simulation truth feedback; not trained, human, camera, or hardware performance",
+  "controller": "externally supplied controller",
+  "controller_parameters": null,
+  "seed": 27011,
+  "perturbation": {
+    "object_xy_offset_m": [
+      0.0,
+      -0.001176749357810234
+    ],
+    "object_yaw_offset_deg": 1.2990810847297372,
+    "initial_robot_contacts": []
+  },
+  "nominal_world_xy_m": [
+    0.4684579285589338,
+    1.0577454729182994e-06
+  ],
+  "criteria": {
+    "endpoint_m": 0.02,
+    "orientation_deg": 10.0,
+    "path_rms_m": 0.02,
+    "minimum_coverage": 0.9,
+    "minimum_contact_fraction": 0.45,
+    "terminal_speed_m_s": 0.015
+  },
+  "reference_length_m": 0.31132672411558787,
+  "control_target_hz": 30,
+  "max_active_frames": 540,
+  "settle_frames": 27,
+  "cube_side_m": 0.08,
+  "mujoco": "3.3.6",
+  "numpy": "2.3.3",
+  "object_qpos_changes_after_initialization": 0,
+  "external_forces_applied": false,
+  "frames": 568,
+  "physics_steps": 18900,
+  "active_steps": 18000,
+  "release_control_frame": null,
+  "foreign_steps_by_body": {},
+  "metrics": {
+    "passed": true,
+    "failure_reasons": [],
+    "endpoint_position_error_m": 0.017958534393026814,
+    "endpoint_orientation_error_deg": 3.8415668037643975,
+    "measured_object_yaw_deg": 93.8415668037644,
+    "measured_yaw_excursion_deg": 96.44121163116992,
+    "final_xy_m": [
+      0.681319964541738,
+      0.18686025867451045
+    ],
+    "target_xy_m": [
+      0.6634579285589338,
+      0.18500105774547293
+    ],
+    "target_yaw_deg": 90.0,
+    "sampled_path_length_m": 0.3180678205554802,
+    "path_rms_error_m": 0.01059236124411385,
+    "path_max_error_m": 0.02332559686165636,
+    "path_progress_fraction": 1.0,
+    "terminal_speed_m_s": 0.0005110030968676772,
+    "requested_stop_frame": null,
+    "contact": {
+      "eligible_tool_steps": 15988,
+      "all_tool_steps": 16888,
+      "non_tool_robot_steps": 0,
+      "first_tool_contact_s": 1.9140000000000001,
+      "active_steps": 18000,
+      "active_duration_s": 18.0,
+      "fraction_since_first_until_stop": 0.9938459625784796,
+      "dropout_duration_s": 0.099,
+      "longest_dropout_s": 0.003,
+      "dropout_count": 67,
+      "centroid_lateral_abs_m": {
+        "median": 0.019351518978361217,
+        "p95": 0.04499998377208724,
+        "max": 0.044999999999000936
+      },
+      "offset_definition": "mean per-step tool-cube manifold position relative to TCP, along TCP lateral axis",
+      "window_definition": "first tool contact through last active physics tick; approach and explicit settle excluded"
+    },
+    "smoothness": {
+      "command_body_xy_jerk_rms_m_s3": 0.40750283226944584,
+      "command_body_xy_jerk_p95_m_s3": 0.39112139283601755,
+      "object_world_xy_jerk_rms_m_s3": 0.6185290374508962,
+      "object_world_xy_jerk_p95_m_s3": 1.2849822544411829
+    },
+    "timing": {
+      "controller_wall_compute_ms": {
+        "median": 0.3186055,
+        "p95": 0.5514187999999998,
+        "max": 6.261371
+      },
+      "sample_interval_ms": {
+        "median": 33.00000000001102,
+        "p95": 34.00000000004155,
+        "max": 34.00000000004155
+      },
+      "actual_simulated_frequency_hz": 29.999999999998845,
+      "sim_duration_s": 18.900000000000727,
+      "physics_timestep_s": 0.001,
+      "scope": "synchronous simulator only; excludes rendering, networking, actuator and camera latency"
+    }
+  },
+  "assets_sha256": {
+    "trajectory.npz": "67d6e85d111173c014df26686eca82efc2939def9f9db7a9606540e31e032316",
+    "trajectory.json": "b207e729377bc5397c691e15ec69c74f227e4ef1370d489e1256ac5bc5b8f202",
+    "telemetry.npz": "1ba004781d5d828a395ab7157b6c7b9a732185ab25cb532cedbc16e71c14fe17"
+  }
+}

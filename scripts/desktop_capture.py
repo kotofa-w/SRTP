@@ -79,6 +79,7 @@ PROGRESS = {'save_start': '正在保存起点…', 'open': '正在启动仿真�
             'stop_recording': '正在保存…', 'pause_recording': '正在暂停…',
             'resume_recording': '正在继续录制…', 'start_and_control': '正在开录…',
             'record_next': '正在开录…', 'reset': '正在复位…'}
+CONTROL_ACTIONS = ('acquire', 'start_and_control', 'record_next')
 PHASES = {'ready': '可采集', 'recording': '正在录制', 'paused': '录制已暂停',
           'closed': '连接中断', 'saving': '正在保存'}
 MESSAGES = {'open': '仿真已打开。可以先试操作，也可以开始本段录制。',
@@ -145,7 +146,9 @@ class CapturePage(QWidget):
         self.next_beat = 0
         self.next_ui = 0
         self.analog = None
-        self.waiting_until = 0
+        self.control_epoch = 0
+        self.control_wait = None
+        self.owner_session = self.owner_generation = None
         self.mounted_at = 0
         self.changing = None
         self.save_failed = False
@@ -421,6 +424,8 @@ class CapturePage(QWidget):
         self.refresh()
 
     def fresh(self):
+        if self.view is not None and hasattr(self.view, 'frame_fresh'):
+            return self.view.frame_fresh()
         return bool(self.view and monotonic() - self.view.presented < .25
                     and self.view.last_pose and self.view.last_pose[0] >= self.view.source.generation)
 
@@ -719,7 +724,7 @@ class CapturePage(QWidget):
             name = 'start_and_control'
         if name == 'pause_recording' and worker.snapshot()['state']['phase'] == 'paused':
             name = 'resume_recording'
-        take_control = name in ('acquire', 'start_and_control', 'record_next')
+        take_control = name in CONTROL_ACTIONS
         if name == 'save_start' and not self._can_change_starts():
             if self.scene_dialog:
                 self.scene_dialog.show_feedback('请等待当前仿真就绪后再保存起点。', error=True)
@@ -734,6 +739,15 @@ class CapturePage(QWidget):
         owner = uuid4().hex
         req = dict(action='reset' if name == 'preview_start' else name,
                    owner=owner, session_id=worker.id if worker else None)
+        intent = None
+        reset_for_control = take_control and (name == 'record_next' or bool(start_id))
+        if take_control:
+            generation = self._view_generation()
+            if generation is None or worker is None:
+                self.notify('等待实时画面更新后再取控')
+                return
+            intent = (self.control_epoch, self.view, req['session_id'],
+                      generation + int(reset_for_control), owner)
         if start_id:
             req['start_id'] = start_id
         if name == 'close':
@@ -747,6 +761,9 @@ class CapturePage(QWidget):
                 self.commands.submit(lambda: None).result()
                 return self.desk.live_action(req)
             except Exception as exc:
+                # A timed-out request may actually have granted this owner.
+                if intent:
+                    self._send_control('release', intent[4], intent[2])
                 self.action_error.emit(name, str(exc))
                 raise
 
@@ -780,22 +797,23 @@ class CapturePage(QWidget):
                 if result.get('captures') and result['captures'][-1] != self.saved:
                     self.show_receipt(result)
             elif name in ('reset', 'record_next') or start_id:
-                if self.view:
+                if self.view and (not intent or intent[:2] == (self.control_epoch, self.view)):
                     self.view.reset_camera()
                 if exclude:
                     self.update_mark(req['previous_record'], 'exclude')
             elif name == 'stop_recording':
                 self.show_receipt(result)
-            if take_control:
-                if result['session']['state']['controller'] == owner:
-                    self.owner = owner
-                    self.waiting_until = monotonic() + .20 if name == 'record_next' or start_id else 0
-                    self.next_beat = 0
-                    self.setFocus()
-                    if not self.window().isActiveWindow() or not self.isVisible():
-                        self.release('窗口失焦，已释放控制')
+            if intent:
+                session = result.get('session') or {}
+                granted = session.get('state', {}).get('controller') == owner
+                if granted and session.get('id') == intent[2]:
+                    self.control_wait = intent, (monotonic() + .20 if reset_for_control else None)
+                    if not self._settle_control():
+                        self.inform('录制已开始；请等待复位后的新画面，尚未取得控制。')
                 else:
-                    self.inform('当前未持控，请重新取得控制')
+                    # Never adopt an owner from a different or unconfirmed session.
+                    self._send_control('release', owner, intent[2])
+                    self._unarmed_message()
             self.refresh()
             if after:
                 after()
@@ -806,20 +824,90 @@ class CapturePage(QWidget):
             self.changing = None
             self.refresh()
 
-    def mount(self):
+    def _view_generation(self):
+        if self.view is None:
+            return None
+        source = self.view.source
+        frame = source.sample(0)
+        return max(source.generation, frame[0]) if frame is not None else source.generation
+
+    def _unarmed_message(self):
+        self.inform('本段仍在录制，未取得控制；画面恢复后请手动取控或结束并保存。'
+                    if self.desk.live_capture else '未取得控制；画面恢复后请手动取控。')
+
+    def _settle_control(self):
+        # An asynchronous grant is not an armed GUI until its exact view is ready.
+        intent, deadline = self.control_wait
+        epoch, view, session_id, expected, owner = intent
+        worker = self.desk.live
+        same = (epoch == self.control_epoch and view is self.view and worker is not None
+                and worker.id == session_id and not worker.exited and not view.render_error
+                and self.isVisible() and self.window().isActiveWindow())
+        generation = self._view_generation() if same else None
+        frame = view.last_pose if same else None
+        timely = deadline is None or monotonic() < deadline
+        if same and timely and generation == expected and frame and frame[0] == expected and self.fresh():
+            self.control_wait = None
+            self.owner, self.owner_session, self.owner_generation = owner, session_id, expected
+            self.next_beat = 0
+            if deadline is not None:
+                self.inform('本段正在录制，复位后画面已更新，遥操作就绪。')
+            self.setFocus()
+            if not self.window().isActiveWindow() or not self.isVisible():
+                self.release('窗口失焦，已释放控制')
+            return True
+        if same and generation <= expected and deadline is not None and timely:
+            return False
+        self.control_wait = None
+        self._send_control('release', owner, session_id)
+        self._unarmed_message()
+        return True
+
+    def mount(self, *, force_native=False):
+        from desktop_render_backend import fallback_to_native, renderer_status
+
         self.detach()
+        if not force_native and renderer_status().get('launch') == 'cpu':
+            try:
+                from desktop_cpu_view import CpuLiveViewport
+                view = CpuLiveViewport(self.desk.live.source)
+                view.failed_render.connect(lambda: self._cpu_failed(view), Qt.ConnectionType.QueuedConnection)
+                self._show_view(view, view)
+                return
+            except Exception:
+                self.release('CPU 三维视口未能启动，已保持控制释放。')
+                fallback_to_native('CPU 三维视口未能启动，本次切回原生 OpenGL。')
         view = Viewport(self.desk.live, self.desk.live_mode)
         # Create the WGL pixel format before the container inherits a raster DC.
         view.create()
         view.makeCurrent()
         view.doneCurrent()
-        self.container = QWidget.createWindowContainer(view)
-        self.view = view
+        self._show_view(view, QWidget.createWindowContainer(view))
+
+    def _show_view(self, view, container):
+        self.view, self.container = view, container
         self.mounted_at = monotonic()
         self.placeholder.hide()
-        self.stage.insertWidget(0, self.container, 1)
+        self.stage.insertWidget(0, container, 1)
+
+    def _cpu_failed(self, view):
+        if view is not self.view:
+            return
+        from desktop_render_backend import fallback_to_native
+        reason = 'CPU 三维画面中断，已撤控并切回原生 OpenGL；恢复画面后请手动取得控制。'
+        self.release(reason)
+        fallback_to_native(reason)
+        if self.desk.live is not None and not self.desk.live.exited:
+            try:
+                self.mount(force_native=True)
+                self.inform(reason)
+            except Exception:
+                self.inform('原生三维重连也失败，请关闭仿真后重试。')
+        else:
+            self.detach()
 
     def detach(self):
+        self._invalidate_control()
         if self.view:
             self.view.dispose()
             self.stage.removeWidget(self.container)
@@ -830,8 +918,10 @@ class CapturePage(QWidget):
             self.pad_status.clear()
 
     def send(self, name, **params):
-        owner = self.owner
-        req = dict(action=name, owner=owner, session_id=self.desk.live.id, **params)
+        return self._send_control(name, self.owner, self.owner_session, **params)
+
+    def _send_control(self, name, owner, session_id, **params):
+        req = dict(action=name, owner=owner, session_id=session_id, **params)
 
         def work():
             if name != 'release' and self.owner != owner:
@@ -842,12 +932,20 @@ class CapturePage(QWidget):
                 self.control_error.emit(owner, str(exc))
         return self.commands.submit(work)
 
-    def release(self, reason=''):
-        if self.owner and self.desk.live:
+    def _invalidate_control(self):
+        self.control_epoch += 1
+        wait, self.control_wait = self.control_wait, None
+        if wait:
+            intent, _ = wait
+            self._send_control('release', intent[4], intent[2])
+        if self.owner:
             self.send('release')
-        self.owner = self.axes = None
+        self.owner = self.owner_session = self.owner_generation = self.axes = None
         self.held.clear()
         self.pad.poll(False)
+
+    def release(self, reason=''):
+        self._invalidate_control()
         if reason:
             self.inform(reason)
         self.refresh()
@@ -866,8 +964,14 @@ class CapturePage(QWidget):
         if not self.view or not self.isVisible() or self.changing:
             return
         now = monotonic()
+        if self.control_wait:
+            if not self._settle_control():
+                return
+            self.refresh()
         if self.owner:
-            if (not self.fresh() and now >= self.waiting_until) or not self.window().isActiveWindow():
+            if (not self.fresh() or not self.window().isActiveWindow()
+                    or getattr(self.desk.live, 'id', None) != self.owner_session
+                    or self._view_generation() != self.owner_generation):
                 self.release('画面停滞或窗口失焦，已撤控')
             elif now >= self.next_beat:
                 self.next_beat = now + .07
@@ -897,7 +1001,8 @@ class CapturePage(QWidget):
 
     def eventFilter(self, obj, event):
         kind = event.type()
-        if self.owner and kind == QEvent.Type.ApplicationDeactivate:
+        if (kind == QEvent.Type.ApplicationDeactivate
+                and (self.owner or self.control_wait or self.changing in CONTROL_ACTIONS)):
             self.release('窗口失焦，已释放控制')
         modal = QApplication.activeModalWidget()
         if not self.isVisible() or (modal is not None and modal is not self.scene_dialog):
@@ -928,7 +1033,7 @@ class CapturePage(QWidget):
             self.view.reset_camera()
             return True
         if key in (Qt.Key.Key_Space, Qt.Key.Key_Escape):
-            if self.owner:
+            if self.owner or self.control_wait or self.changing in CONTROL_ACTIONS:
                 self.release('已停轮并释放控制')
             return True
         if not self.owner:

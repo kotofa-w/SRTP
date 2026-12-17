@@ -1,0 +1,155 @@
+{
+  "protocol": "continuous-push-t1-t6-v1",
+  "task": {
+    "key": "T5",
+    "label": "转弯 90°",
+    "kind": "arc",
+    "length_m": 0.05,
+    "turn_deg": 90.0,
+    "radius_m": 0.16,
+    "entry_m": 0.035,
+    "exit_m": 0.025,
+    "target_xy_m": [
+      0.16,
+      0.08
+    ],
+    "target_yaw_deg": 60.0,
+    "exit_tangent_deg": 35.0
+  },
+  "scene": "push",
+  "tool": {
+    "name": "compliant",
+    "width_m": 0.09,
+    "height_m": 0.05,
+    "thickness_m": 0.008,
+    "mass_kg": 0.08,
+    "friction": 0.8,
+    "profile_sha256": "b8d55a8b676fe334c2b65468b8476dc8e62a4a0a1b3352188f02b736b14f46bd"
+  },
+  "source_scope": "simulation truth feedback; not trained, human, camera, or hardware performance",
+  "controller": "scripted-simulation-truth-planar-feedback-v2",
+  "controller_parameters": {
+    "lookahead_m": 0.027,
+    "yaw_lookahead_m": 0.027,
+    "virtual_overlap_m": 0.006,
+    "tip_position_gain_s_inv": 2.6,
+    "tool_yaw_gain_s_inv": 2.6,
+    "planar_speed_limit_m_s": 0.095,
+    "yaw_speed_limit_rad_s": 0.48,
+    "per_frame_slew_limits": [
+      0.006,
+      0.006,
+      2.5
+    ],
+    "stop_position_m": 0.009,
+    "stop_yaw_deg": 8.0,
+    "minimum_station_before_stop_fraction": 0.945
+  },
+  "seed": 27011,
+  "perturbation": {
+    "object_xy_offset_m": [
+      0.0,
+      -0.001176749357810234
+    ],
+    "object_yaw_offset_deg": 1.2990810847297372,
+    "initial_robot_contacts": []
+  },
+  "nominal_world_xy_m": [
+    0.4684579285589338,
+    1.0577454729182994e-06
+  ],
+  "criteria": {
+    "endpoint_m": 0.02,
+    "orientation_deg": 10.0,
+    "path_rms_m": 0.02,
+    "minimum_coverage": 0.9,
+    "minimum_contact_fraction": 0.45,
+    "terminal_speed_m_s": 0.015
+  },
+  "reference_length_m": 0.31132672411558787,
+  "control_target_hz": 30,
+  "max_active_frames": 540,
+  "settle_frames": 27,
+  "cube_side_m": 0.08,
+  "mujoco": "3.3.6",
+  "numpy": "2.3.3",
+  "object_qpos_changes_after_initialization": 0,
+  "external_forces_applied": false,
+  "frames": 568,
+  "physics_steps": 18900,
+  "active_steps": 18000,
+  "release_control_frame": null,
+  "foreign_steps_by_body": {},
+  "metrics": {
+    "passed": false,
+    "failure_reasons": [
+      "endpoint",
+      "orientation"
+    ],
+    "endpoint_position_error_m": 0.03759528335459275,
+    "endpoint_orientation_error_deg": 23.76287869527539,
+    "measured_object_yaw_deg": 113.76287869527539,
+    "measured_yaw_excursion_deg": 112.46379761054565,
+    "final_xy_m": [
+      0.6666556388054721,
+      0.22246010177613798
+    ],
+    "target_xy_m": [
+      0.6634579285589338,
+      0.18500105774547293
+    ],
+    "target_yaw_deg": 90.0,
+    "sampled_path_length_m": 0.35610033665171126,
+    "path_rms_error_m": 0.012923997522401623,
+    "path_max_error_m": 0.03759528335459275,
+    "path_progress_fraction": 1.0,
+    "terminal_speed_m_s": 0.0009114340686786578,
+    "requested_stop_frame": null,
+    "contact": {
+      "eligible_tool_steps": 16062,
+      "all_tool_steps": 16962,
+      "non_tool_robot_steps": 0,
+      "first_tool_contact_s": 1.9140000000000001,
+      "active_steps": 18000,
+      "active_duration_s": 18.0,
+      "fraction_since_first_until_stop": 0.9984459501460807,
+      "dropout_duration_s": 0.025,
+      "longest_dropout_s": 0.001,
+      "dropout_count": 25,
+      "centroid_lateral_abs_m": {
+        "median": 0.027529747318101025,
+        "p95": 0.04499998551294985,
+        "max": 0.044999999999000936
+      },
+      "offset_definition": "mean per-step tool-cube manifold position relative to TCP, along TCP lateral axis",
+      "window_definition": "first tool contact through last active physics tick; approach and explicit settle excluded"
+    },
+    "smoothness": {
+      "command_body_xy_jerk_rms_m_s3": 1.8242550055655953,
+      "command_body_xy_jerk_p95_m_s3": 0.3155846662587523,
+      "object_world_xy_jerk_rms_m_s3": 0.576407358470136,
+      "object_world_xy_jerk_p95_m_s3": 1.2699520386992642
+    },
+    "timing": {
+      "controller_wall_compute_ms": {
+        "median": 0.3307905,
+        "p95": 3.3903711999999997,
+        "max": 11.761795999999999
+      },
+      "sample_interval_ms": {
+        "median": 33.00000000001102,
+        "p95": 34.00000000004155,
+        "max": 34.00000000004155
+      },
+      "actual_simulated_frequency_hz": 29.999999999998845,
+      "sim_duration_s": 18.900000000000727,
+      "physics_timestep_s": 0.001,
+      "scope": "synchronous simulator only; excludes rendering, networking, actuator and camera latency"
+    }
+  },
+  "assets_sha256": {
+    "trajectory.npz": "ecad1c8a419a0f834c3c68683e663ad4a9f597f124ffd3241bc9e94ea7adb883",
+    "trajectory.json": "08e01480055b399964676d65fe0e8f5d7a0805d5d9ba85f67696b1cbbb1f17ef",
+    "telemetry.npz": "2a9c7d1608e55be7f72c80d619768d8bf443695eeac77494c150345ecf49fddf"
+  }
+}

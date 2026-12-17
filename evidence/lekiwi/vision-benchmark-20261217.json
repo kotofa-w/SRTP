@@ -1,0 +1,1328 @@
+{
+  "scope": "MuJoCo virtual camera only. Station B is exploratory, not a blind test. Missing observations are null, not zero error.",
+  "runs": [
+    {
+      "sample_id": "r2-push-claw",
+      "camera_side": "default",
+      "frames_jsonl_sha256": "06bbeadcf3ad22bf17c0f849daaa8df7682e27e2a76b496b87ed80f377761958",
+      "unmasked_detectable_pairs": 39,
+      "calibration": {
+        "camera": "srtp_vision_camera",
+        "pinhole": {
+          "width": 640,
+          "height": 480,
+          "fovy_deg": 44.0
+        },
+        "distortion": "none",
+        "K": [
+          [
+            594.0208448199111,
+            0.0,
+            319.5
+          ],
+          [
+            0.0,
+            594.0208448199111,
+            239.5
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "reference_centres_xy_m": {
+          "1": [
+            0.27,
+            -0.21
+          ],
+          "2": [
+            0.81,
+            -0.21
+          ],
+          "3": [
+            0.81,
+            0.21
+          ],
+          "4": [
+            0.27,
+            0.21
+          ]
+        },
+        "reference_side_m": 0.072,
+        "floor_z_m": -0.1,
+        "tag_height_above_surface_m": 0.0002,
+        "target_id": 23,
+        "target_side_m": 0.056,
+        "cube_side_m": 0.08,
+        "T_world_camera_cv": [
+          [
+            0.9999998360110725,
+            2.3030383657914467e-05,
+            -0.0005722302231890112,
+            0.5405842555022228
+          ],
+          [
+            0.00021414067833271986,
+            -0.941748146678018,
+            0.3363188700805953,
+            -0.2998612160707975
+          ],
+          [
+            -0.0005311511995520474,
+            -0.33631893746579283,
+            -0.9417479971734919,
+            0.779963577557676
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "T_world_camera_cv_true": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.54
+          ],
+          [
+            0.0,
+            -0.9417419115948373,
+            0.33633639699815626,
+            -0.3
+          ],
+          [
+            0.0,
+            -0.33633639699815626,
+            -0.9417419115948373,
+            0.78
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "reprojection_rms_px": 0.2620807549422196,
+        "camera_position_error_mm": 0.6016162108747336,
+        "camera_rotation_error_deg": 0.032830122666003325
+      },
+      "source_frames": 234,
+      "sampled_every_n_frames": 1,
+      "clean": {
+        "frames": 234,
+        "tracked": 234,
+        "missed": 0,
+        "tracked_fraction": 1.0,
+        "miss_fraction": 0.0,
+        "tilt_corrected": 74,
+        "upright_position_mm": {
+          "mean": 2.4912329059517297,
+          "median": 0.35016228534333965,
+          "p95": 8.45935871312187,
+          "worst": 9.08030529907755
+        },
+        "upright_heading_deg": {
+          "mean": 0.7621374335884777,
+          "median": 0.13489449672129844,
+          "p95": 2.453975710861258,
+          "worst": 2.767212232650043
+        },
+        "position_mm": {
+          "mean": 0.6343522112304599,
+          "median": 0.20724558853352937,
+          "p95": 2.3244238336198895,
+          "worst": 3.4621942097184473
+        },
+        "heading_deg": {
+          "mean": 0.2251214153701851,
+          "median": 0.12411560628517641,
+          "p95": 0.7117696283767098,
+          "worst": 1.1308448403109281
+        },
+        "prepare_ms": {
+          "mean": 0.4086263376068376,
+          "median": 0.3381135,
+          "p95": 1.0084669,
+          "worst": 2.169438
+        },
+        "render_ms": {
+          "mean": 110.31850236324786,
+          "median": 107.08328549999999,
+          "p95": 149.0534376,
+          "worst": 263.636258
+        },
+        "estimate_ms": {
+          "mean": 8.554407764957265,
+          "median": 7.516769,
+          "p95": 14.22634815,
+          "worst": 41.073877
+        },
+        "total_ms": {
+          "mean": 119.28153646581197,
+          "median": 115.8478475,
+          "p95": 163.35197439999996,
+          "worst": 273.426302
+        }
+      },
+      "paired_occlusion_every_six_samples": {
+        "frames": 39,
+        "tracked": 0,
+        "missed": 39,
+        "tracked_fraction": 0.0,
+        "miss_fraction": 1.0,
+        "tilt_corrected": 0,
+        "upright_position_mm": null,
+        "upright_heading_deg": null,
+        "position_mm": null,
+        "heading_deg": null,
+        "prepare_ms": {
+          "mean": 0.4730581794871795,
+          "median": 0.417507,
+          "p95": 0.8704480000000001,
+          "worst": 0.997305
+        },
+        "render_ms": {
+          "mean": 106.51862761538462,
+          "median": 102.606222,
+          "p95": 142.9633142,
+          "worst": 151.349554
+        },
+        "estimate_ms": {
+          "mean": 7.16013941025641,
+          "median": 6.86193,
+          "p95": 11.6059254,
+          "worst": 14.725224
+        },
+        "total_ms": {
+          "mean": 114.15182520512823,
+          "median": 109.288844,
+          "p95": 152.3107849,
+          "worst": 159.968528
+        }
+      },
+      "source": "push",
+      "tool": "claw",
+      "seed": 0,
+      "scope": "MuJoCo RGB only; not a hardware test, real-time stream or visual control loop.",
+      "versions": {
+        "python": "3.12.16",
+        "opencv": "4.11.0",
+        "mujoco": "3.3.6",
+        "numpy": "2.3.3"
+      }
+    },
+    {
+      "sample_id": "r2-push-plate",
+      "camera_side": "default",
+      "frames_jsonl_sha256": "8629fd2d7ef9fe271f408e1caefa39b4229ab0a587e3d10cad5fa008ad5042e0",
+      "unmasked_detectable_pairs": 7,
+      "calibration": {
+        "camera": "srtp_vision_camera",
+        "pinhole": {
+          "width": 640,
+          "height": 480,
+          "fovy_deg": 44.0
+        },
+        "distortion": "none",
+        "K": [
+          [
+            594.0208448199111,
+            0.0,
+            319.5
+          ],
+          [
+            0.0,
+            594.0208448199111,
+            239.5
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "reference_centres_xy_m": {
+          "1": [
+            0.27,
+            -0.21
+          ],
+          "2": [
+            0.81,
+            -0.21
+          ],
+          "3": [
+            0.81,
+            0.21
+          ],
+          "4": [
+            0.27,
+            0.21
+          ]
+        },
+        "reference_side_m": 0.072,
+        "floor_z_m": -0.1,
+        "tag_height_above_surface_m": 0.0002,
+        "target_id": 23,
+        "target_side_m": 0.056,
+        "cube_side_m": 0.08,
+        "T_world_camera_cv": [
+          [
+            0.9999998360110725,
+            2.3030383657914467e-05,
+            -0.0005722302231890112,
+            0.5405842555022228
+          ],
+          [
+            0.00021414067833271986,
+            -0.941748146678018,
+            0.3363188700805953,
+            -0.2998612160707975
+          ],
+          [
+            -0.0005311511995520474,
+            -0.33631893746579283,
+            -0.9417479971734919,
+            0.779963577557676
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "T_world_camera_cv_true": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.54
+          ],
+          [
+            0.0,
+            -0.9417419115948373,
+            0.33633639699815626,
+            -0.3
+          ],
+          [
+            0.0,
+            -0.33633639699815626,
+            -0.9417419115948373,
+            0.78
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "reprojection_rms_px": 0.2620807549422196,
+        "camera_position_error_mm": 0.6016162108747336,
+        "camera_rotation_error_deg": 0.032830122666003325
+      },
+      "source_frames": 234,
+      "sampled_every_n_frames": 6,
+      "clean": {
+        "frames": 39,
+        "tracked": 39,
+        "missed": 0,
+        "tracked_fraction": 1.0,
+        "miss_fraction": 0.0,
+        "tilt_corrected": 0,
+        "upright_position_mm": {
+          "mean": 0.4844789338212334,
+          "median": 0.21550546844969737,
+          "p95": 1.0883707795423099,
+          "worst": 1.1093168002207485
+        },
+        "upright_heading_deg": {
+          "mean": 0.13815637126518396,
+          "median": 0.10924693864430762,
+          "p95": 0.35590364545825615,
+          "worst": 0.36281144164807444
+        },
+        "position_mm": {
+          "mean": 0.4844789338212334,
+          "median": 0.21550546844969737,
+          "p95": 1.0883707795423099,
+          "worst": 1.1093168002207485
+        },
+        "heading_deg": {
+          "mean": 0.13815637126518396,
+          "median": 0.10924693864430762,
+          "p95": 0.35590364545825615,
+          "worst": 0.36281144164807444
+        },
+        "prepare_ms": {
+          "mean": 0.46378600000000003,
+          "median": 0.314063,
+          "p95": 0.7676816000000004,
+          "worst": 4.470266
+        },
+        "render_ms": {
+          "mean": 105.04087248717948,
+          "median": 102.068882,
+          "p95": 123.87621480000004,
+          "worst": 174.792266
+        },
+        "estimate_ms": {
+          "mean": 8.925006974358974,
+          "median": 8.120598,
+          "p95": 14.271350700000001,
+          "worst": 14.862941
+        },
+        "total_ms": {
+          "mean": 114.42966546153849,
+          "median": 111.324051,
+          "p95": 137.83675110000001,
+          "worst": 189.51086
+        }
+      },
+      "paired_occlusion_every_six_samples": {
+        "frames": 7,
+        "tracked": 0,
+        "missed": 7,
+        "tracked_fraction": 0.0,
+        "miss_fraction": 1.0,
+        "tilt_corrected": 0,
+        "upright_position_mm": null,
+        "upright_heading_deg": null,
+        "position_mm": null,
+        "heading_deg": null,
+        "prepare_ms": {
+          "mean": 0.4348934285714285,
+          "median": 0.396155,
+          "p95": 0.6674395,
+          "worst": 0.675334
+        },
+        "render_ms": {
+          "mean": 109.04326028571428,
+          "median": 108.437358,
+          "p95": 128.0931478,
+          "worst": 128.414242
+        },
+        "estimate_ms": {
+          "mean": 7.740135142857143,
+          "median": 7.043593,
+          "p95": 11.853557099999996,
+          "worst": 13.700301
+        },
+        "total_ms": {
+          "mean": 117.21828885714285,
+          "median": 114.39803,
+          "p95": 139.695733,
+          "worst": 141.719563
+        }
+      },
+      "source": "push",
+      "tool": "plate",
+      "seed": 0,
+      "scope": "MuJoCo RGB only; not a hardware test, real-time stream or visual control loop.",
+      "versions": {
+        "python": "3.12.16",
+        "opencv": "4.11.0",
+        "mujoco": "3.3.6",
+        "numpy": "2.3.3"
+      }
+    },
+    {
+      "sample_id": "r2-push-compliant",
+      "camera_side": "default",
+      "frames_jsonl_sha256": "69e02a64c36a7385fe51cca09ef8c8ed831ec809532a2a81e4cdf673fa66ebb6",
+      "unmasked_detectable_pairs": 39,
+      "calibration": {
+        "camera": "srtp_vision_camera",
+        "pinhole": {
+          "width": 640,
+          "height": 480,
+          "fovy_deg": 44.0
+        },
+        "distortion": "none",
+        "K": [
+          [
+            594.0208448199111,
+            0.0,
+            319.5
+          ],
+          [
+            0.0,
+            594.0208448199111,
+            239.5
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "reference_centres_xy_m": {
+          "1": [
+            0.27,
+            -0.21
+          ],
+          "2": [
+            0.81,
+            -0.21
+          ],
+          "3": [
+            0.81,
+            0.21
+          ],
+          "4": [
+            0.27,
+            0.21
+          ]
+        },
+        "reference_side_m": 0.072,
+        "floor_z_m": -0.1,
+        "tag_height_above_surface_m": 0.0002,
+        "target_id": 23,
+        "target_side_m": 0.056,
+        "cube_side_m": 0.08,
+        "T_world_camera_cv": [
+          [
+            0.9999998360110725,
+            2.3030383657914467e-05,
+            -0.0005722302231890112,
+            0.5405842555022228
+          ],
+          [
+            0.00021414067833271986,
+            -0.941748146678018,
+            0.3363188700805953,
+            -0.2998612160707975
+          ],
+          [
+            -0.0005311511995520474,
+            -0.33631893746579283,
+            -0.9417479971734919,
+            0.779963577557676
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "T_world_camera_cv_true": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.54
+          ],
+          [
+            0.0,
+            -0.9417419115948373,
+            0.33633639699815626,
+            -0.3
+          ],
+          [
+            0.0,
+            -0.33633639699815626,
+            -0.9417419115948373,
+            0.78
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "reprojection_rms_px": 0.2620807549422196,
+        "camera_position_error_mm": 0.6016162108747336,
+        "camera_rotation_error_deg": 0.032830122666003325
+      },
+      "source_frames": 234,
+      "sampled_every_n_frames": 1,
+      "clean": {
+        "frames": 234,
+        "tracked": 234,
+        "missed": 0,
+        "tracked_fraction": 1.0,
+        "miss_fraction": 0.0,
+        "tilt_corrected": 0,
+        "upright_position_mm": {
+          "mean": 0.45968587230773994,
+          "median": 0.14556933729676402,
+          "p95": 1.1008684144713625,
+          "worst": 1.195157167818856
+        },
+        "upright_heading_deg": {
+          "mean": 0.10754437997145809,
+          "median": 0.04636967842578392,
+          "p95": 0.3157954176775195,
+          "worst": 0.44091543675068856
+        },
+        "position_mm": {
+          "mean": 0.45968587230773994,
+          "median": 0.14556933729676402,
+          "p95": 1.1008684144713625,
+          "worst": 1.195157167818856
+        },
+        "heading_deg": {
+          "mean": 0.10754437997145809,
+          "median": 0.04636967842578392,
+          "p95": 0.3157954176775195,
+          "worst": 0.44091543675068856
+        },
+        "prepare_ms": {
+          "mean": 0.38890402991452994,
+          "median": 0.298012,
+          "p95": 0.7625838999999998,
+          "worst": 3.149428
+        },
+        "render_ms": {
+          "mean": 98.10606750854701,
+          "median": 94.89725899999999,
+          "p95": 128.11826614999998,
+          "worst": 236.642869
+        },
+        "estimate_ms": {
+          "mean": 8.524759012820514,
+          "median": 7.670439,
+          "p95": 13.570689999999997,
+          "worst": 31.342454
+        },
+        "total_ms": {
+          "mean": 107.01973055128207,
+          "median": 103.334829,
+          "p95": 137.8585588,
+          "worst": 268.417425
+        }
+      },
+      "paired_occlusion_every_six_samples": {
+        "frames": 39,
+        "tracked": 0,
+        "missed": 39,
+        "tracked_fraction": 0.0,
+        "miss_fraction": 1.0,
+        "tilt_corrected": 0,
+        "upright_position_mm": null,
+        "upright_heading_deg": null,
+        "position_mm": null,
+        "heading_deg": null,
+        "prepare_ms": {
+          "mean": 0.41326471794871783,
+          "median": 0.361253,
+          "p95": 0.8187429,
+          "worst": 0.92403
+        },
+        "render_ms": {
+          "mean": 115.47631825641027,
+          "median": 95.981566,
+          "p95": 133.90296720000003,
+          "worst": 822.356634
+        },
+        "estimate_ms": {
+          "mean": 8.706438794871794,
+          "median": 7.069158,
+          "p95": 11.437145600000001,
+          "worst": 67.54157
+        },
+        "total_ms": {
+          "mean": 124.59602176923076,
+          "median": 103.739236,
+          "p95": 141.61726470000002,
+          "worst": 890.169779
+        }
+      },
+      "source": "push",
+      "tool": "compliant",
+      "seed": 0,
+      "scope": "MuJoCo RGB only; not a hardware test, real-time stream or visual control loop.",
+      "versions": {
+        "python": "3.12.16",
+        "opencv": "4.11.0",
+        "mujoco": "3.3.6",
+        "numpy": "2.3.3"
+      }
+    },
+    {
+      "sample_id": "r2-T3-compliant",
+      "camera_side": "default",
+      "frames_jsonl_sha256": "46cb1957a8416a332202012f542a664097dd6b8b6b698c54c32c8a38968ff307",
+      "unmasked_detectable_pairs": 7,
+      "calibration": {
+        "camera": "srtp_vision_camera",
+        "pinhole": {
+          "width": 640,
+          "height": 480,
+          "fovy_deg": 44.0
+        },
+        "distortion": "none",
+        "K": [
+          [
+            594.0208448199111,
+            0.0,
+            319.5
+          ],
+          [
+            0.0,
+            594.0208448199111,
+            239.5
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "reference_centres_xy_m": {
+          "1": [
+            0.27,
+            -0.21
+          ],
+          "2": [
+            0.81,
+            -0.21
+          ],
+          "3": [
+            0.81,
+            0.21
+          ],
+          "4": [
+            0.27,
+            0.21
+          ]
+        },
+        "reference_side_m": 0.072,
+        "floor_z_m": -0.1,
+        "tag_height_above_surface_m": 0.0002,
+        "target_id": 23,
+        "target_side_m": 0.056,
+        "cube_side_m": 0.08,
+        "T_world_camera_cv": [
+          [
+            0.9999998360110725,
+            2.3030383657914467e-05,
+            -0.0005722302231890112,
+            0.5405842555022228
+          ],
+          [
+            0.00021414067833271986,
+            -0.941748146678018,
+            0.3363188700805953,
+            -0.2998612160707975
+          ],
+          [
+            -0.0005311511995520474,
+            -0.33631893746579283,
+            -0.9417479971734919,
+            0.779963577557676
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "T_world_camera_cv_true": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.54
+          ],
+          [
+            0.0,
+            -0.9417419115948373,
+            0.33633639699815626,
+            -0.3
+          ],
+          [
+            0.0,
+            -0.33633639699815626,
+            -0.9417419115948373,
+            0.78
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "reprojection_rms_px": 0.2620807549422196,
+        "camera_position_error_mm": 0.6016162108747336,
+        "camera_rotation_error_deg": 0.032830122666003325
+      },
+      "source_frames": 252,
+      "sampled_every_n_frames": 6,
+      "clean": {
+        "frames": 42,
+        "tracked": 42,
+        "missed": 0,
+        "tracked_fraction": 1.0,
+        "miss_fraction": 0.0,
+        "tilt_corrected": 0,
+        "upright_position_mm": {
+          "mean": 0.7871344388739352,
+          "median": 0.9903430879533139,
+          "p95": 1.2748983115808992,
+          "worst": 1.3850587698582748
+        },
+        "upright_heading_deg": {
+          "mean": 0.20785746232782737,
+          "median": 0.1741798137437398,
+          "p95": 0.4885560243406551,
+          "worst": 0.6474318696925755
+        },
+        "position_mm": {
+          "mean": 0.7871344388739352,
+          "median": 0.9903430879533139,
+          "p95": 1.2748983115808992,
+          "worst": 1.3850587698582748
+        },
+        "heading_deg": {
+          "mean": 0.20785746232782737,
+          "median": 0.1741798137437398,
+          "p95": 0.4885560243406551,
+          "worst": 0.6474318696925755
+        },
+        "prepare_ms": {
+          "mean": 0.44916902380952384,
+          "median": 0.3896955,
+          "p95": 0.8299787499999998,
+          "worst": 1.226844
+        },
+        "render_ms": {
+          "mean": 121.3266584047619,
+          "median": 119.59477849999999,
+          "p95": 150.34445625,
+          "worst": 199.519027
+        },
+        "estimate_ms": {
+          "mean": 9.452223952380953,
+          "median": 8.8013425,
+          "p95": 15.551432899999995,
+          "worst": 29.307877
+        },
+        "total_ms": {
+          "mean": 131.2280513809524,
+          "median": 129.587808,
+          "p95": 165.74306215,
+          "worst": 207.703977
+        }
+      },
+      "paired_occlusion_every_six_samples": {
+        "frames": 7,
+        "tracked": 0,
+        "missed": 7,
+        "tracked_fraction": 0.0,
+        "miss_fraction": 1.0,
+        "tilt_corrected": 0,
+        "upright_position_mm": null,
+        "upright_heading_deg": null,
+        "position_mm": null,
+        "heading_deg": null,
+        "prepare_ms": {
+          "mean": 0.3922942857142857,
+          "median": 0.367194,
+          "p95": 0.6259200999999998,
+          "worst": 0.711985
+        },
+        "render_ms": {
+          "mean": 124.19837942857141,
+          "median": 117.983012,
+          "p95": 140.5447443,
+          "worst": 141.886773
+        },
+        "estimate_ms": {
+          "mean": 9.238586142857143,
+          "median": 8.648069,
+          "p95": 16.862511899999994,
+          "worst": 19.908915
+        },
+        "total_ms": {
+          "mean": 133.82925985714286,
+          "median": 127.983319,
+          "p95": 154.9078103,
+          "worst": 157.634177
+        }
+      },
+      "source": "T3",
+      "tool": "compliant",
+      "seed": 0,
+      "scope": "MuJoCo RGB only; not a hardware test, real-time stream or visual control loop.",
+      "versions": {
+        "python": "3.12.16",
+        "opencv": "4.11.0",
+        "mujoco": "3.3.6",
+        "numpy": "2.3.3"
+      },
+      "controller": "scripted-simulation-truth-planar-feedback-v2",
+      "control_passed": true,
+      "control_failed": [],
+      "telemetry_sha256": {
+        "qpos": "a30dd59eec845b918719eb8ae025446522ff01ed83c32451fb53abc66a642b8e",
+        "qvel": "f6e9e7206957e600d358827ef9bafe559aea5a20a89d7db6dec8334df203a912",
+        "timestamps": "0d9a180c425239aabbe6b923d611ec0bf65c8b6bb4b9c2145d26b95b7afd5f2e",
+        "actions": "02594190043f265eca1e7db7f4f033208b3d114aa6ad2029368535d94592f861"
+      }
+    },
+    {
+      "sample_id": "r2-T5-compliant",
+      "camera_side": "default",
+      "frames_jsonl_sha256": "3f1b78e29e85589bc7591f7fb55e144d2c60367976ea0ce861561d973d22e606",
+      "unmasked_detectable_pairs": 8,
+      "calibration": {
+        "camera": "srtp_vision_camera",
+        "pinhole": {
+          "width": 640,
+          "height": 480,
+          "fovy_deg": 44.0
+        },
+        "distortion": "none",
+        "K": [
+          [
+            594.0208448199111,
+            0.0,
+            319.5
+          ],
+          [
+            0.0,
+            594.0208448199111,
+            239.5
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "reference_centres_xy_m": {
+          "1": [
+            0.27,
+            -0.21
+          ],
+          "2": [
+            0.81,
+            -0.21
+          ],
+          "3": [
+            0.81,
+            0.21
+          ],
+          "4": [
+            0.27,
+            0.21
+          ]
+        },
+        "reference_side_m": 0.072,
+        "floor_z_m": -0.1,
+        "tag_height_above_surface_m": 0.0002,
+        "target_id": 23,
+        "target_side_m": 0.056,
+        "cube_side_m": 0.08,
+        "T_world_camera_cv": [
+          [
+            0.9999998360110725,
+            2.3030383657914467e-05,
+            -0.0005722302231890112,
+            0.5405842555022228
+          ],
+          [
+            0.00021414067833271986,
+            -0.941748146678018,
+            0.3363188700805953,
+            -0.2998612160707975
+          ],
+          [
+            -0.0005311511995520474,
+            -0.33631893746579283,
+            -0.9417479971734919,
+            0.779963577557676
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "T_world_camera_cv_true": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.54
+          ],
+          [
+            0.0,
+            -0.9417419115948373,
+            0.33633639699815626,
+            -0.3
+          ],
+          [
+            0.0,
+            -0.33633639699815626,
+            -0.9417419115948373,
+            0.78
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "reprojection_rms_px": 0.2620807549422196,
+        "camera_position_error_mm": 0.6016162108747336,
+        "camera_rotation_error_deg": 0.032830122666003325
+      },
+      "source_frames": 568,
+      "sampled_every_n_frames": 6,
+      "clean": {
+        "frames": 95,
+        "tracked": 46,
+        "missed": 49,
+        "tracked_fraction": 0.4842105263157895,
+        "miss_fraction": 0.5157894736842106,
+        "tilt_corrected": 0,
+        "upright_position_mm": {
+          "mean": 0.8862276134453566,
+          "median": 1.0798051241767936,
+          "p95": 1.2905782913688566,
+          "worst": 1.330422994166151
+        },
+        "upright_heading_deg": {
+          "mean": 0.18174570043953697,
+          "median": 0.1480581085782124,
+          "p95": 0.4351254789757973,
+          "worst": 0.48137646492348124
+        },
+        "position_mm": {
+          "mean": 0.8862276134453566,
+          "median": 1.0798051241767936,
+          "p95": 1.2905782913688566,
+          "worst": 1.330422994166151
+        },
+        "heading_deg": {
+          "mean": 0.18174570043953697,
+          "median": 0.1480581085782124,
+          "p95": 0.4351254789757973,
+          "worst": 0.48137646492348124
+        },
+        "prepare_ms": {
+          "mean": 0.45192121052631573,
+          "median": 0.310258,
+          "p95": 0.9408919999999983,
+          "worst": 2.980032
+        },
+        "render_ms": {
+          "mean": 104.64651381052632,
+          "median": 102.811925,
+          "p95": 147.593478,
+          "worst": 163.396065
+        },
+        "estimate_ms": {
+          "mean": 7.4750834842105265,
+          "median": 7.054484,
+          "p95": 10.554282499999996,
+          "worst": 16.853823
+        },
+        "total_ms": {
+          "mean": 112.57351850526314,
+          "median": 110.643542,
+          "p95": 154.15627329999998,
+          "worst": 180.515201
+        }
+      },
+      "paired_occlusion_every_six_samples": {
+        "frames": 16,
+        "tracked": 0,
+        "missed": 16,
+        "tracked_fraction": 0.0,
+        "miss_fraction": 1.0,
+        "tilt_corrected": 0,
+        "upright_position_mm": null,
+        "upright_heading_deg": null,
+        "position_mm": null,
+        "heading_deg": null,
+        "prepare_ms": {
+          "mean": 0.45941231250000003,
+          "median": 0.381577,
+          "p95": 0.773018,
+          "worst": 0.774092
+        },
+        "render_ms": {
+          "mean": 98.8626743125,
+          "median": 101.2534375,
+          "p95": 113.07297825,
+          "worst": 126.078534
+        },
+        "estimate_ms": {
+          "mean": 6.594487687499999,
+          "median": 6.232661,
+          "p95": 9.93174225,
+          "worst": 10.583208
+        },
+        "total_ms": {
+          "mean": 105.91657431249999,
+          "median": 109.4451275,
+          "p95": 119.59323,
+          "worst": 132.689574
+        }
+      },
+      "source": "T5",
+      "tool": "compliant",
+      "seed": 0,
+      "scope": "MuJoCo RGB only; not a hardware test, real-time stream or visual control loop.",
+      "versions": {
+        "python": "3.12.16",
+        "opencv": "4.11.0",
+        "mujoco": "3.3.6",
+        "numpy": "2.3.3"
+      },
+      "controller": "scripted-simulation-truth-planar-feedback-v2",
+      "control_passed": false,
+      "control_failed": [
+        "endpoint",
+        "orientation"
+      ],
+      "telemetry_sha256": {
+        "qpos": "60292d2980dc2f815650b9ab231c230d4ab4df6acd26a5813ffe846d78a17fa8",
+        "qvel": "02d3a274fa5dd92809ebd16ea93818371b633d620e594c943244bb26041c5b0f",
+        "timestamps": "75570bc8e46e40c0da3c633f802b6aa9ada1bebbb5ca163d8c6bf962051366c9",
+        "actions": "c93b1d70019a5985b91397ff3247c41814453b05577969d96cada0372f24dfce"
+      }
+    },
+    {
+      "sample_id": "r3-T5-compliant",
+      "camera_side": "opposite",
+      "frames_jsonl_sha256": "139e991743f18c3d59bf83a5711e07faac1b8fb0cc6878ed73d4a7700d5ab727",
+      "unmasked_detectable_pairs": 16,
+      "calibration": {
+        "camera": "srtp_vision_camera",
+        "pinhole": {
+          "width": 640,
+          "height": 480,
+          "fovy_deg": 44.0
+        },
+        "distortion": "none",
+        "K": [
+          [
+            594.0208448199111,
+            0.0,
+            319.5
+          ],
+          [
+            0.0,
+            594.0208448199111,
+            239.5
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "reference_centres_xy_m": {
+          "1": [
+            0.27,
+            -0.21
+          ],
+          "2": [
+            0.81,
+            -0.21
+          ],
+          "3": [
+            0.81,
+            0.21
+          ],
+          "4": [
+            0.27,
+            0.21
+          ]
+        },
+        "reference_side_m": 0.072,
+        "floor_z_m": -0.1,
+        "tag_height_above_surface_m": 0.0002,
+        "target_id": 23,
+        "target_side_m": 0.056,
+        "cube_side_m": 0.08,
+        "T_world_camera_cv": [
+          [
+            -0.9999997647065711,
+            4.270269453829975e-05,
+            0.0006846628967959879,
+            0.5393753237528098
+          ],
+          [
+            -0.00013232266206807927,
+            0.967309607434963,
+            -0.2535983159540503,
+            0.2202503414100741
+          ],
+          [
+            -0.0006731103293466248,
+            -0.2535983468804501,
+            -0.9673093741828347,
+            0.7799505672347856
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "T_world_camera_cv_true": [
+          [
+            -0.9999999999999999,
+            0.0,
+            0.0,
+            0.54
+          ],
+          [
+            0.0,
+            0.9673722233802452,
+            -0.25335939183768325,
+            0.22
+          ],
+          [
+            0.0,
+            -0.25335939183768325,
+            -0.9673722233802452,
+            0.78
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "reprojection_rms_px": 0.20724327352064434,
+        "camera_position_error_mm": 0.6747850277520004,
+        "camera_rotation_error_deg": 0.04177543557539276
+      },
+      "source_frames": 568,
+      "sampled_every_n_frames": 6,
+      "clean": {
+        "frames": 95,
+        "tracked": 95,
+        "missed": 0,
+        "tracked_fraction": 1.0,
+        "miss_fraction": 0.0,
+        "tilt_corrected": 0,
+        "upright_position_mm": {
+          "mean": 0.6791632788722705,
+          "median": 0.7371657035338716,
+          "p95": 0.9218069885836554,
+          "worst": 0.9694467945524798
+        },
+        "upright_heading_deg": {
+          "mean": 0.23725576339205764,
+          "median": 0.20287800104120535,
+          "p95": 0.5833731596550522,
+          "worst": 0.9227979250538657
+        },
+        "position_mm": {
+          "mean": 0.6791632788722705,
+          "median": 0.7371657035338716,
+          "p95": 0.9218069885836554,
+          "worst": 0.9694467945524798
+        },
+        "heading_deg": {
+          "mean": 0.23725576339205764,
+          "median": 0.20287800104120535,
+          "p95": 0.5833731596550522,
+          "worst": 0.9227979250538657
+        },
+        "prepare_ms": {
+          "mean": 0.3799726315789473,
+          "median": 0.314402,
+          "p95": 0.7346482999999998,
+          "worst": 1.677196
+        },
+        "render_ms": {
+          "mean": 105.13343485263161,
+          "median": 104.685761,
+          "p95": 137.7516975,
+          "worst": 158.714358
+        },
+        "estimate_ms": {
+          "mean": 7.657249431578948,
+          "median": 6.992344,
+          "p95": 10.8720108,
+          "worst": 16.527934
+        },
+        "total_ms": {
+          "mean": 113.17065691578946,
+          "median": 112.359706,
+          "p95": 147.428582,
+          "worst": 165.562145
+        }
+      },
+      "paired_occlusion_every_six_samples": {
+        "frames": 16,
+        "tracked": 0,
+        "missed": 16,
+        "tracked_fraction": 0.0,
+        "miss_fraction": 1.0,
+        "tilt_corrected": 0,
+        "upright_position_mm": null,
+        "upright_heading_deg": null,
+        "position_mm": null,
+        "heading_deg": null,
+        "prepare_ms": {
+          "mean": 0.4239615625,
+          "median": 0.3555785,
+          "p95": 0.76697925,
+          "worst": 0.895983
+        },
+        "render_ms": {
+          "mean": 111.10721456249999,
+          "median": 108.99695700000001,
+          "p95": 151.75093,
+          "worst": 226.768687
+        },
+        "estimate_ms": {
+          "mean": 6.7796311875,
+          "median": 6.947552,
+          "p95": 8.8996365,
+          "worst": 9.888702
+        },
+        "total_ms": {
+          "mean": 118.3108073125,
+          "median": 117.3213885,
+          "p95": 159.512541,
+          "worst": 234.897021
+        }
+      },
+      "source": "T5",
+      "tool": "compliant",
+      "seed": 0,
+      "scope": "MuJoCo RGB only; not a hardware test, real-time stream or visual control loop.",
+      "versions": {
+        "python": "3.12.16",
+        "opencv": "4.11.0",
+        "mujoco": "3.3.6",
+        "numpy": "2.3.3"
+      },
+      "controller": "scripted-simulation-truth-planar-feedback-v2",
+      "control_passed": false,
+      "control_failed": [
+        "endpoint",
+        "orientation"
+      ],
+      "telemetry_sha256": {
+        "qpos": "60292d2980dc2f815650b9ab231c230d4ab4df6acd26a5813ffe846d78a17fa8",
+        "qvel": "02d3a274fa5dd92809ebd16ea93818371b633d620e594c943244bb26041c5b0f",
+        "timestamps": "75570bc8e46e40c0da3c633f802b6aa9ada1bebbb5ca163d8c6bf962051366c9",
+        "actions": "c93b1d70019a5985b91397ff3247c41814453b05577969d96cada0372f24dfce"
+      }
+    }
+  ]
+}

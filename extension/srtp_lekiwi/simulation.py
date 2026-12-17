@@ -67,24 +67,25 @@ class Simulation:
         self.action = np.zeros(9)
         mujoco.mj_forward(self.model, self.data)
 
-    def tcp_pose(self, frame='world'):
-        """Homogeneous transform from TCP to world, mobile base or arm base."""
+    def tcp_pose(self, frame='world', *, data=None):
+        """Homogeneous TCP transform; optional scratch data for forward kinematics."""
+        data = self.data if data is None else data
         result = np.eye(4)
         if self.tool_site >= 0:
-            result[:3, :3] = self.data.site_xmat[self.tool_site].reshape(3, 3)
-            result[:3, 3] = self.data.site_xpos[self.tool_site]
+            result[:3, :3] = data.site_xmat[self.tool_site].reshape(3, 3)
+            result[:3, 3] = data.site_xpos[self.tool_site]
         else:
             # Preserve the baseline TCP arithmetic for OEM claw and old plate.
-            result[:3, :3] = self.data.xmat[self.tool_body].reshape(3, 3) @ TCP_AXES
-            result[:3, 3] = self.data.geom_xpos[self.tool_geom]
+            result[:3, :3] = data.xmat[self.tool_body].reshape(3, 3) @ TCP_AXES
+            result[:3, 3] = data.geom_xpos[self.tool_geom]
             if self.tool.profile.surface_tcp:
                 result[:3, 3] += result[:3, 0] * (self.tool.thickness_m / 2)
         if frame != 'world':
             if frame not in ('base', 'arm'):
                 raise ValueError('Expected world, base or arm frame')
             body = self.base if frame == 'base' else self.model.body('Base').id
-            rotation = self.data.xmat[body].reshape(3, 3).T
-            result[:3, 3] = rotation @ (result[:3, 3] - self.data.xpos[body])
+            rotation = data.xmat[body].reshape(3, 3).T
+            result[:3, 3] = rotation @ (result[:3, 3] - data.xpos[body])
             result[:3, :3] = rotation @ result[:3, :3]
         return result
 

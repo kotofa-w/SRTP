@@ -1,0 +1,1310 @@
+{
+  "protocol": "continuous-push-t1-t6-v1",
+  "attempts": 18,
+  "passes": 15,
+  "execution_errors": 0,
+  "pass_rate": 0.8333333333333334,
+  "by_task": {
+    "T1": {
+      "attempts": 3,
+      "passes": 3,
+      "execution_errors": 0
+    },
+    "T2": {
+      "attempts": 3,
+      "passes": 3,
+      "execution_errors": 0
+    },
+    "T3": {
+      "attempts": 3,
+      "passes": 3,
+      "execution_errors": 0
+    },
+    "T4": {
+      "attempts": 3,
+      "passes": 3,
+      "execution_errors": 0
+    },
+    "T5": {
+      "attempts": 3,
+      "passes": 0,
+      "execution_errors": 0
+    },
+    "T6": {
+      "attempts": 3,
+      "passes": 3,
+      "execution_errors": 0
+    }
+  },
+  "cases": [
+    {
+      "task": "T1",
+      "seed": 0,
+      "status": "completed",
+      "directory": "t1-seed-0",
+      "metrics": {
+        "passed": true,
+        "failure_reasons": [],
+        "endpoint_position_error_m": 0.0004894689946073083,
+        "endpoint_orientation_error_deg": 0.01838457702234714,
+        "measured_object_yaw_deg": -0.01838457702234714,
+        "measured_yaw_excursion_deg": 0.02211892022503269,
+        "final_xy_m": [
+          0.5179697089690213,
+          3.6008120399952545e-05
+        ],
+        "target_xy_m": [
+          0.5184579285589338,
+          1.0577454729182994e-06
+        ],
+        "target_yaw_deg": 0.0,
+        "sampled_path_length_m": 0.04951329821012665,
+        "path_rms_error_m": 2.2584702996744147e-05,
+        "path_max_error_m": 4.670793249897127e-05,
+        "path_progress_fraction": 0.9902356082017496,
+        "terminal_speed_m_s": 0.0010148004271781723,
+        "requested_stop_frame": 145,
+        "contact": {
+          "eligible_tool_steps": 2848,
+          "all_tool_steps": 3748,
+          "non_tool_robot_steps": 0,
+          "first_tool_contact_s": 1.984,
+          "active_steps": 4833,
+          "active_duration_s": 4.833,
+          "fraction_since_first_until_stop": 0.9992982456140351,
+          "dropout_duration_s": 0.002,
+          "longest_dropout_s": 0.001,
+          "dropout_count": 2,
+          "centroid_lateral_abs_m": {
+            "median": 1.1325020984476143e-05,
+            "p95": 3.0622086744965316e-05,
+            "max": 0.04000873007768706
+          },
+          "offset_definition": "mean per-step tool-cube manifold position relative to TCP, along TCP lateral axis",
+          "window_definition": "first tool contact through last active physics tick; approach and explicit settle excluded"
+        },
+        "smoothness": {
+          "command_body_xy_jerk_rms_m_s3": 1.0451792840544198,
+          "command_body_xy_jerk_p95_m_s3": 1.0654686505405375,
+          "object_world_xy_jerk_rms_m_s3": 0.2774232018474456,
+          "object_world_xy_jerk_p95_m_s3": 0.6781400386116778
+        },
+        "timing": {
+          "controller_wall_compute_ms": {
+            "median": 0.24473999999999999,
+            "p95": 0.4563647999999993,
+            "max": 7.711284999999999
+          },
+          "sample_interval_ms": {
+            "median": 33.00000000001102,
+            "p95": 34.000000000011354,
+            "max": 34.000000000011354
+          },
+          "actual_simulated_frequency_hz": 30.001744287456393,
+          "sim_duration_s": 5.733000000000416,
+          "physics_timestep_s": 0.001,
+          "scope": "synchronous simulator only; excludes rendering, networking, actuator and camera latency"
+        }
+      }
+    },
+    {
+      "task": "T1",
+      "seed": 1,
+      "status": "completed",
+      "directory": "t1-seed-1",
+      "metrics": {
+        "passed": true,
+        "failure_reasons": [],
+        "endpoint_position_error_m": 0.0009296903618250726,
+        "endpoint_orientation_error_deg": 0.7509202807015082,
+        "measured_object_yaw_deg": 0.7509202807015082,
+        "measured_yaw_excursion_deg": 2.809398246867859,
+        "final_xy_m": [
+          0.5180561722328992,
+          -0.0008373431272375315
+        ],
+        "target_xy_m": [
+          0.5184579285589338,
+          1.0577454729182994e-06
+        ],
+        "target_yaw_deg": 0.0,
+        "sampled_path_length_m": 0.0497483634290392,
+        "path_rms_error_m": 0.0004567720541453433,
+        "path_max_error_m": 0.0008693234030851529,
+        "path_progress_fraction": 0.9919648734793087,
+        "terminal_speed_m_s": 0.0009833798255894678,
+        "requested_stop_frame": 144,
+        "contact": {
+          "eligible_tool_steps": 2885,
+          "all_tool_steps": 3785,
+          "non_tool_robot_steps": 0,
+          "first_tool_contact_s": 1.915,
+          "active_steps": 4800,
+          "active_duration_s": 4.8,
+          "fraction_since_first_until_stop": 0.9996534996534997,
+          "dropout_duration_s": 0.001,
+          "longest_dropout_s": 0.001,
+          "dropout_count": 1,
+          "centroid_lateral_abs_m": {
+            "median": 0.0007980814862271743,
+            "p95": 0.03648160885957997,
+            "max": 0.040847217565639735
+          },
+          "offset_definition": "mean per-step tool-cube manifold position relative to TCP, along TCP lateral axis",
+          "window_definition": "first tool contact through last active physics tick; approach and explicit settle excluded"
+        },
+        "smoothness": {
+          "command_body_xy_jerk_rms_m_s3": 1.1286336254174094,
+          "command_body_xy_jerk_p95_m_s3": 1.429570728939556,
+          "object_world_xy_jerk_rms_m_s3": 0.4924057765148903,
+          "object_world_xy_jerk_p95_m_s3": 1.2332781837947662
+        },
+        "timing": {
+          "controller_wall_compute_ms": {
+            "median": 0.2601825,
+            "p95": 0.620915249999999,
+            "max": 1.093422
+          },
+          "sample_interval_ms": {
+            "median": 33.00000000001102,
+            "p95": 34.000000000011354,
+            "max": 34.000000000011354
+          },
+          "actual_simulated_frequency_hz": 29.99999999999787,
+          "sim_duration_s": 5.700000000000405,
+          "physics_timestep_s": 0.001,
+          "scope": "synchronous simulator only; excludes rendering, networking, actuator and camera latency"
+        }
+      }
+    },
+    {
+      "task": "T1",
+      "seed": 2,
+      "status": "completed",
+      "directory": "t1-seed-2",
+      "metrics": {
+        "passed": true,
+        "failure_reasons": [],
+        "endpoint_position_error_m": 0.001319792511552531,
+        "endpoint_orientation_error_deg": 2.727417970936058,
+        "measured_object_yaw_deg": 2.727417970936058,
+        "measured_yaw_excursion_deg": 4.019511941255477,
+        "final_xy_m": [
+          0.5178415082898348,
+          -0.001165937680993707
+        ],
+        "target_xy_m": [
+          0.5184579285589338,
+          1.0577454729182994e-06
+        ],
+        "target_yaw_deg": 0.0,
+        "sampled_path_length_m": 0.04960002288118941,
+        "path_rms_error_m": 0.0022129800465699105,
+        "path_max_error_m": 0.0030130437613132503,
+        "path_progress_fraction": 0.9876715946180195,
+        "terminal_speed_m_s": 0.000984553911688175,
+        "requested_stop_frame": 143,
+        "contact": {
+          "eligible_tool_steps": 2848,
+          "all_tool_steps": 3748,
+          "non_tool_robot_steps": 0,
+          "first_tool_contact_s": 1.92,
+          "active_steps": 4767,
+          "active_duration_s": 4.767,
+          "fraction_since_first_until_stop": 1.0,
+          "dropout_duration_s": 0.0,
+          "longest_dropout_s": 0.0,
+          "dropout_count": 0,
+          "centroid_lateral_abs_m": {
+            "median": 0.0014584555996017315,
+            "p95": 0.03923814322437008,
+            "max": 0.04262529894177287
+          },
+          "offset_definition": "mean per-step tool-cube manifold position relative to TCP, along TCP lateral axis",
+          "window_definition": "first tool contact through last active physics tick; approach and explicit settle excluded"
+        },
+        "smoothness": {
+          "command_body_xy_jerk_rms_m_s3": 1.1173012927904642,
+          "command_body_xy_jerk_p95_m_s3": 1.2976517675637473,
+          "object_world_xy_jerk_rms_m_s3": 0.4777067168007847,
+          "object_world_xy_jerk_p95_m_s3": 1.1968878434375543
+        },
+        "timing": {
+          "controller_wall_compute_ms": {
+            "median": 0.24192799999999998,
+            "p95": 0.47700690000000007,
+            "max": 0.9805119999999999
+          },
+          "sample_interval_ms": {
+            "median": 33.00000000001102,
+            "p95": 34.000000000011354,
+            "max": 34.000000000011354
+          },
+          "actual_simulated_frequency_hz": 29.998235397915682,
+          "sim_duration_s": 5.667000000000394,
+          "physics_timestep_s": 0.001,
+          "scope": "synchronous simulator only; excludes rendering, networking, actuator and camera latency"
+        }
+      }
+    },
+    {
+      "task": "T2",
+      "seed": 0,
+      "status": "completed",
+      "directory": "t2-seed-0",
+      "metrics": {
+        "passed": true,
+        "failure_reasons": [],
+        "endpoint_position_error_m": 0.00596903274993695,
+        "endpoint_orientation_error_deg": 0.2894345019589916,
+        "measured_object_yaw_deg": -0.2894345019589916,
+        "measured_yaw_excursion_deg": 0.29018077567961653,
+        "final_xy_m": [
+          0.6124936468670654,
+          0.00023916669083998658
+        ],
+        "target_xy_m": [
+          0.6184579285589338,
+          1.0577454729182994e-06
+        ],
+        "target_yaw_deg": 0.0,
+        "sampled_path_length_m": 0.144062319413702,
+        "path_rms_error_m": 0.00016661790420901203,
+        "path_max_error_m": 0.00029818334971615587,
+        "path_progress_fraction": 0.960238122054211,
+        "terminal_speed_m_s": 0.001118019009045036,
+        "requested_stop_frame": 240,
+        "contact": {
+          "eligible_tool_steps": 6057,
+          "all_tool_steps": 6957,
+          "non_tool_robot_steps": 0,
+          "first_tool_contact_s": 1.933,
+          "active_steps": 8000,
+          "active_duration_s": 8.0,
+          "fraction_since_first_until_stop": 0.9981872116018458,
+          "dropout_duration_s": 0.011,
+          "longest_dropout_s": 0.001,
+          "dropout_count": 11,
+          "centroid_lateral_abs_m": {
+            "median": 0.0001989245828660475,
+            "p95": 0.01331834914433613,
+            "max": 0.0402335259184559
+          },
+          "offset_definition": "mean per-step tool-cube manifold position relative to TCP, along TCP lateral axis",
+          "window_definition": "first tool contact through last active physics tick; approach and explicit settle excluded"
+        },
+        "smoothness": {
+          "command_body_xy_jerk_rms_m_s3": 0.8604997278341224,
+          "command_body_xy_jerk_p95_m_s3": 0.2526780595908994,
+          "object_world_xy_jerk_rms_m_s3": 1.28473852930193,
+          "object_world_xy_jerk_p95_m_s3": 3.1651972288885535
+        },
+        "timing": {
+          "controller_wall_compute_ms": {
+            "median": 0.24675899999999998,
+            "p95": 0.44013324999999925,
+            "max": 0.98876
+          },
+          "sample_interval_ms": {
+            "median": 33.00000000001102,
+            "p95": 34.000000000011354,
+            "max": 34.000000000011354
+          },
+          "actual_simulated_frequency_hz": 29.999999999999226,
+          "sim_duration_s": 8.90000000000023,
+          "physics_timestep_s": 0.001,
+          "scope": "synchronous simulator only; excludes rendering, networking, actuator and camera latency"
+        }
+      }
+    },
+    {
+      "task": "T2",
+      "seed": 1,
+      "status": "completed",
+      "directory": "t2-seed-1",
+      "metrics": {
+        "passed": true,
+        "failure_reasons": [],
+        "endpoint_position_error_m": 0.006133701815058686,
+        "endpoint_orientation_error_deg": 1.0466188591201329,
+        "measured_object_yaw_deg": 1.0466188591201329,
+        "measured_yaw_excursion_deg": 2.7882335831964316,
+        "final_xy_m": [
+          0.6123819563761422,
+          -0.0008385016568313934
+        ],
+        "target_xy_m": [
+          0.6184579285589338,
+          1.0577454729182994e-06
+        ],
+        "target_yaw_deg": 0.0,
+        "sampled_path_length_m": 0.14403608061385625,
+        "path_rms_error_m": 0.000791966008268302,
+        "path_max_error_m": 0.0011009606675271408,
+        "path_progress_fraction": 0.9594935187813897,
+        "terminal_speed_m_s": 0.0011038444642230572,
+        "requested_stop_frame": 239,
+        "contact": {
+          "eligible_tool_steps": 6079,
+          "all_tool_steps": 6979,
+          "non_tool_robot_steps": 0,
+          "first_tool_contact_s": 1.875,
+          "active_steps": 7967,
+          "active_duration_s": 7.9670000000000005,
+          "fraction_since_first_until_stop": 0.9977022813064172,
+          "dropout_duration_s": 0.014,
+          "longest_dropout_s": 0.001,
+          "dropout_count": 14,
+          "centroid_lateral_abs_m": {
+            "median": 0.0008828573381876307,
+            "p95": 0.014325123874630254,
+            "max": 0.04104983510018058
+          },
+          "offset_definition": "mean per-step tool-cube manifold position relative to TCP, along TCP lateral axis",
+          "window_definition": "first tool contact through last active physics tick; approach and explicit settle excluded"
+        },
+        "smoothness": {
+          "command_body_xy_jerk_rms_m_s3": 0.9052237564279304,
+          "command_body_xy_jerk_p95_m_s3": 0.4523073813925462,
+          "object_world_xy_jerk_rms_m_s3": 1.3874187372925253,
+          "object_world_xy_jerk_p95_m_s3": 3.5381324565566494
+        },
+        "timing": {
+          "controller_wall_compute_ms": {
+            "median": 0.251971,
+            "p95": 0.6497327999999999,
+            "max": 1.349198
+          },
+          "sample_interval_ms": {
+            "median": 33.00000000001102,
+            "p95": 34.000000000011354,
+            "max": 34.000000000011354
+          },
+          "actual_simulated_frequency_hz": 29.998872222847925,
+          "sim_duration_s": 8.867000000000248,
+          "physics_timestep_s": 0.001,
+          "scope": "synchronous simulator only; excludes rendering, networking, actuator and camera latency"
+        }
+      }
+    },
+    {
+      "task": "T2",
+      "seed": 2,
+      "status": "completed",
+      "directory": "t2-seed-2",
+      "metrics": {
+        "passed": true,
+        "failure_reasons": [],
+        "endpoint_position_error_m": 0.0057012271387170245,
+        "endpoint_orientation_error_deg": 1.0322698335740543,
+        "measured_object_yaw_deg": 1.0322698335740543,
+        "measured_yaw_excursion_deg": 2.6590977982022683,
+        "final_xy_m": [
+          0.6128078677913396,
+          -0.0007610473717754128
+        ],
+        "target_xy_m": [
+          0.6184579285589338,
+          1.0577454729182994e-06
+        ],
+        "target_yaw_deg": 0.0,
+        "sampled_path_length_m": 0.1444651488130706,
+        "path_rms_error_m": 0.0017552337652976735,
+        "path_max_error_m": 0.002968737291363559,
+        "path_progress_fraction": 0.9623329282160386,
+        "terminal_speed_m_s": 0.0010974819439344198,
+        "requested_stop_frame": 240,
+        "contact": {
+          "eligible_tool_steps": 6113,
+          "all_tool_steps": 7013,
+          "non_tool_robot_steps": 0,
+          "first_tool_contact_s": 1.8800000000000001,
+          "active_steps": 8000,
+          "active_duration_s": 8.0,
+          "fraction_since_first_until_stop": 0.9986930240156837,
+          "dropout_duration_s": 0.008,
+          "longest_dropout_s": 0.002,
+          "dropout_count": 7,
+          "centroid_lateral_abs_m": {
+            "median": 0.0010345947035771408,
+            "p95": 0.0146438155211806,
+            "max": 0.04136217136192256
+          },
+          "offset_definition": "mean per-step tool-cube manifold position relative to TCP, along TCP lateral axis",
+          "window_definition": "first tool contact through last active physics tick; approach and explicit settle excluded"
+        },
+        "smoothness": {
+          "command_body_xy_jerk_rms_m_s3": 0.8859385892425953,
+          "command_body_xy_jerk_p95_m_s3": 0.8820049589753047,
+          "object_world_xy_jerk_rms_m_s3": 1.4812958362776278,
+          "object_world_xy_jerk_p95_m_s3": 3.384154106671465
+        },
+        "timing": {
+          "controller_wall_compute_ms": {
+            "median": 0.2698245,
+            "p95": 0.5940196999999999,
+            "max": 2.165604
+          },
+          "sample_interval_ms": {
+            "median": 33.00000000001102,
+            "p95": 34.000000000011354,
+            "max": 34.000000000011354
+          },
+          "actual_simulated_frequency_hz": 29.999999999999226,
+          "sim_duration_s": 8.90000000000023,
+          "physics_timestep_s": 0.001,
+          "scope": "synchronous simulator only; excludes rendering, networking, actuator and camera latency"
+        }
+      }
+    },
+    {
+      "task": "T3",
+      "seed": 0,
+      "status": "completed",
+      "directory": "t3-seed-0",
+      "metrics": {
+        "passed": true,
+        "failure_reasons": [],
+        "endpoint_position_error_m": 0.005736607688535698,
+        "endpoint_orientation_error_deg": 0.6909015326800569,
+        "measured_object_yaw_deg": 30.690901532680055,
+        "measured_yaw_excursion_deg": 30.690901532680055,
+        "final_xy_m": [
+          0.6009005595336443,
+          0.03003809982274205
+        ],
+        "target_xy_m": [
+          0.6051085636535447,
+          0.03393699313996273
+        ],
+        "target_yaw_deg": 29.999999999999996,
+        "sampled_path_length_m": 0.1367564527635393,
+        "path_rms_error_m": 0.0032810509894615667,
+        "path_max_error_m": 0.0066957210540289445,
+        "path_progress_fraction": 0.9610943784321601,
+        "terminal_speed_m_s": 0.000913714932583576,
+        "requested_stop_frame": 224,
+        "contact": {
+          "eligible_tool_steps": 5518,
+          "all_tool_steps": 6418,
+          "non_tool_robot_steps": 0,
+          "first_tool_contact_s": 1.933,
+          "active_steps": 7467,
+          "active_duration_s": 7.4670000000000005,
+          "fraction_since_first_until_stop": 0.9969286359530262,
+          "dropout_duration_s": 0.017,
+          "longest_dropout_s": 0.001,
+          "dropout_count": 17,
+          "centroid_lateral_abs_m": {
+            "median": 0.006221140212418496,
+            "p95": 0.019645255608253524,
+            "max": 0.044999999995136986
+          },
+          "offset_definition": "mean per-step tool-cube manifold position relative to TCP, along TCP lateral axis",
+          "window_definition": "first tool contact through last active physics tick; approach and explicit settle excluded"
+        },
+        "smoothness": {
+          "command_body_xy_jerk_rms_m_s3": 1.533386262671417,
+          "command_body_xy_jerk_p95_m_s3": 0.83989891867998,
+          "object_world_xy_jerk_rms_m_s3": 0.8098279248957,
+          "object_world_xy_jerk_p95_m_s3": 1.8040393029361508
+        },
+        "timing": {
+          "controller_wall_compute_ms": {
+            "median": 0.232744,
+            "p95": 0.42248169999999996,
+            "max": 1.4883089999999999
+          },
+          "sample_interval_ms": {
+            "median": 33.00000000001102,
+            "p95": 34.000000000011354,
+            "max": 34.000000000011354
+          },
+          "actual_simulated_frequency_hz": 29.998804828491007,
+          "sim_duration_s": 8.367000000000525,
+          "physics_timestep_s": 0.001,
+          "scope": "synchronous simulator only; excludes rendering, networking, actuator and camera latency"
+        }
+      }
+    },
+    {
+      "task": "T3",
+      "seed": 1,
+      "status": "completed",
+      "directory": "t3-seed-1",
+      "metrics": {
+        "passed": true,
+        "failure_reasons": [],
+        "endpoint_position_error_m": 0.0058263642604911,
+        "endpoint_orientation_error_deg": 1.4243186550625013,
+        "measured_object_yaw_deg": 31.4243186550625,
+        "measured_yaw_excursion_deg": 28.736093834879842,
+        "final_xy_m": [
+          0.6011836877386543,
+          0.029630966021069842
+        ],
+        "target_xy_m": [
+          0.6051085636535447,
+          0.03393699313996273
+        ],
+        "target_yaw_deg": 29.999999999999996,
+        "sampled_path_length_m": 0.13707281752910044,
+        "path_rms_error_m": 0.0030077350564360486,
+        "path_max_error_m": 0.006079733283934071,
+        "path_progress_fraction": 0.961383921805787,
+        "terminal_speed_m_s": 0.0009025353565531452,
+        "requested_stop_frame": 224,
+        "contact": {
+          "eligible_tool_steps": 5578,
+          "all_tool_steps": 6478,
+          "non_tool_robot_steps": 0,
+          "first_tool_contact_s": 1.875,
+          "active_steps": 7467,
+          "active_duration_s": 7.4670000000000005,
+          "fraction_since_first_until_stop": 0.9973180761666368,
+          "dropout_duration_s": 0.015,
+          "longest_dropout_s": 0.001,
+          "dropout_count": 15,
+          "centroid_lateral_abs_m": {
+            "median": 0.0065718760084279085,
+            "p95": 0.03732570333909254,
+            "max": 0.044999999953131496
+          },
+          "offset_definition": "mean per-step tool-cube manifold position relative to TCP, along TCP lateral axis",
+          "window_definition": "first tool contact through last active physics tick; approach and explicit settle excluded"
+        },
+        "smoothness": {
+          "command_body_xy_jerk_rms_m_s3": 1.6553243723496145,
+          "command_body_xy_jerk_p95_m_s3": 0.841106114470771,
+          "object_world_xy_jerk_rms_m_s3": 0.8108211211345933,
+          "object_world_xy_jerk_p95_m_s3": 1.5772814712010614
+        },
+        "timing": {
+          "controller_wall_compute_ms": {
+            "median": 0.2692195,
+            "p95": 0.65854345,
+            "max": 3.175675
+          },
+          "sample_interval_ms": {
+            "median": 33.00000000001102,
+            "p95": 34.000000000011354,
+            "max": 34.000000000011354
+          },
+          "actual_simulated_frequency_hz": 29.998804828491007,
+          "sim_duration_s": 8.367000000000525,
+          "physics_timestep_s": 0.001,
+          "scope": "synchronous simulator only; excludes rendering, networking, actuator and camera latency"
+        }
+      }
+    },
+    {
+      "task": "T3",
+      "seed": 2,
+      "status": "completed",
+      "directory": "t3-seed-2",
+      "metrics": {
+        "passed": true,
+        "failure_reasons": [],
+        "endpoint_position_error_m": 0.006119804593651358,
+        "endpoint_orientation_error_deg": 1.0742844340449058,
+        "measured_object_yaw_deg": 31.074284434044905,
+        "measured_yaw_excursion_deg": 32.28744021570944,
+        "final_xy_m": [
+          0.6007619485294976,
+          0.029628983712410226
+        ],
+        "target_xy_m": [
+          0.6051085636535447,
+          0.03393699313996273
+        ],
+        "target_yaw_deg": 29.999999999999996,
+        "sampled_path_length_m": 0.13718058470308642,
+        "path_rms_error_m": 0.0029063247842076663,
+        "path_max_error_m": 0.005483184592483822,
+        "path_progress_fraction": 0.9588367049783714,
+        "terminal_speed_m_s": 0.0009352895147863038,
+        "requested_stop_frame": 222,
+        "contact": {
+          "eligible_tool_steps": 5507,
+          "all_tool_steps": 6407,
+          "non_tool_robot_steps": 0,
+          "first_tool_contact_s": 1.8800000000000001,
+          "active_steps": 7400,
+          "active_duration_s": 7.4,
+          "fraction_since_first_until_stop": 0.9974642274950191,
+          "dropout_duration_s": 0.014,
+          "longest_dropout_s": 0.002,
+          "dropout_count": 13,
+          "centroid_lateral_abs_m": {
+            "median": 0.00639257684762097,
+            "p95": 0.03934951329425789,
+            "max": 0.044999999996363664
+          },
+          "offset_definition": "mean per-step tool-cube manifold position relative to TCP, along TCP lateral axis",
+          "window_definition": "first tool contact through last active physics tick; approach and explicit settle excluded"
+        },
+        "smoothness": {
+          "command_body_xy_jerk_rms_m_s3": 1.4983591104597889,
+          "command_body_xy_jerk_p95_m_s3": 1.0646024681919428,
+          "object_world_xy_jerk_rms_m_s3": 0.8574504467920779,
+          "object_world_xy_jerk_p95_m_s3": 1.9109380778350626
+        },
+        "timing": {
+          "controller_wall_compute_ms": {
+            "median": 0.281494,
+            "p95": 1.1281813999999992,
+            "max": 14.955449999999999
+          },
+          "sample_interval_ms": {
+            "median": 33.00000000001102,
+            "p95": 34.000000000011354,
+            "max": 34.000000000011354
+          },
+          "actual_simulated_frequency_hz": 29.999999999997968,
+          "sim_duration_s": 8.300000000000562,
+          "physics_timestep_s": 0.001,
+          "scope": "synchronous simulator only; excludes rendering, networking, actuator and camera latency"
+        }
+      }
+    },
+    {
+      "task": "T4",
+      "seed": 0,
+      "status": "completed",
+      "directory": "t4-seed-0",
+      "metrics": {
+        "passed": true,
+        "failure_reasons": [],
+        "endpoint_position_error_m": 0.004269758981864053,
+        "endpoint_orientation_error_deg": 8.550899709531453,
+        "measured_object_yaw_deg": 68.55089970953145,
+        "measured_yaw_excursion_deg": 70.17406298799753,
+        "final_xy_m": [
+          0.6587316458982634,
+          0.10236560153442513
+        ],
+        "target_xy_m": [
+          0.654521993164444,
+          0.10165169284008387
+        ],
+        "target_yaw_deg": 59.99999999999999,
+        "sampled_path_length_m": 0.23177532528739764,
+        "path_rms_error_m": 0.005341606588776073,
+        "path_max_error_m": 0.011113007198141022,
+        "path_progress_fraction": 1.0,
+        "terminal_speed_m_s": 0.0007988182226280322,
+        "requested_stop_frame": 354,
+        "contact": {
+          "eligible_tool_steps": 9835,
+          "all_tool_steps": 10735,
+          "non_tool_robot_steps": 0,
+          "first_tool_contact_s": 1.933,
+          "active_steps": 11800,
+          "active_duration_s": 11.8,
+          "fraction_since_first_until_stop": 0.9966558573165788,
+          "dropout_duration_s": 0.033,
+          "longest_dropout_s": 0.002,
+          "dropout_count": 32,
+          "centroid_lateral_abs_m": {
+            "median": 0.014466199119951407,
+            "p95": 0.04499998436960851,
+            "max": 0.044999999996427065
+          },
+          "offset_definition": "mean per-step tool-cube manifold position relative to TCP, along TCP lateral axis",
+          "window_definition": "first tool contact through last active physics tick; approach and explicit settle excluded"
+        },
+        "smoothness": {
+          "command_body_xy_jerk_rms_m_s3": 2.170454774610482,
+          "command_body_xy_jerk_p95_m_s3": 0.6254428615682482,
+          "object_world_xy_jerk_rms_m_s3": 0.8737096833723642,
+          "object_world_xy_jerk_p95_m_s3": 1.8208356335386005
+        },
+        "timing": {
+          "controller_wall_compute_ms": {
+            "median": 0.25706799999999996,
+            "p95": 0.5024135999999995,
+            "max": 2.356391
+          },
+          "sample_interval_ms": {
+            "median": 33.00000000001102,
+            "p95": 34.000000000011354,
+            "max": 34.000000000011354
+          },
+          "actual_simulated_frequency_hz": 30.000000000004434,
+          "sim_duration_s": 12.699999999998123,
+          "physics_timestep_s": 0.001,
+          "scope": "synchronous simulator only; excludes rendering, networking, actuator and camera latency"
+        }
+      }
+    },
+    {
+      "task": "T4",
+      "seed": 1,
+      "status": "completed",
+      "directory": "t4-seed-1",
+      "metrics": {
+        "passed": true,
+        "failure_reasons": [],
+        "endpoint_position_error_m": 0.004250587735521681,
+        "endpoint_orientation_error_deg": 8.133292994196248,
+        "measured_object_yaw_deg": 68.13329299419624,
+        "measured_yaw_excursion_deg": 67.4505631928532,
+        "final_xy_m": [
+          0.6586252995696799,
+          0.10276091447804359
+        ],
+        "target_xy_m": [
+          0.654521993164444,
+          0.10165169284008387
+        ],
+        "target_yaw_deg": 59.99999999999999,
+        "sampled_path_length_m": 0.2325811488687638,
+        "path_rms_error_m": 0.005254251810791199,
+        "path_max_error_m": 0.011247714699933456,
+        "path_progress_fraction": 1.0,
+        "terminal_speed_m_s": 0.000823838647650701,
+        "requested_stop_frame": 354,
+        "contact": {
+          "eligible_tool_steps": 9897,
+          "all_tool_steps": 10797,
+          "non_tool_robot_steps": 0,
+          "first_tool_contact_s": 1.875,
+          "active_steps": 11800,
+          "active_duration_s": 11.8,
+          "fraction_since_first_until_stop": 0.9970783800120895,
+          "dropout_duration_s": 0.029,
+          "longest_dropout_s": 0.001,
+          "dropout_count": 29,
+          "centroid_lateral_abs_m": {
+            "median": 0.015022390258706062,
+            "p95": 0.04499998145341123,
+            "max": 0.044999999966681754
+          },
+          "offset_definition": "mean per-step tool-cube manifold position relative to TCP, along TCP lateral axis",
+          "window_definition": "first tool contact through last active physics tick; approach and explicit settle excluded"
+        },
+        "smoothness": {
+          "command_body_xy_jerk_rms_m_s3": 2.166812845003132,
+          "command_body_xy_jerk_p95_m_s3": 0.4461569540592416,
+          "object_world_xy_jerk_rms_m_s3": 0.8360141717766301,
+          "object_world_xy_jerk_p95_m_s3": 1.7180987795241573
+        },
+        "timing": {
+          "controller_wall_compute_ms": {
+            "median": 0.25884949999999995,
+            "p95": 0.5140491999999995,
+            "max": 3.5943519999999998
+          },
+          "sample_interval_ms": {
+            "median": 33.00000000001102,
+            "p95": 34.000000000011354,
+            "max": 34.000000000011354
+          },
+          "actual_simulated_frequency_hz": 30.000000000004434,
+          "sim_duration_s": 12.699999999998123,
+          "physics_timestep_s": 0.001,
+          "scope": "synchronous simulator only; excludes rendering, networking, actuator and camera latency"
+        }
+      }
+    },
+    {
+      "task": "T4",
+      "seed": 2,
+      "status": "completed",
+      "directory": "t4-seed-2",
+      "metrics": {
+        "passed": true,
+        "failure_reasons": [],
+        "endpoint_position_error_m": 0.004067055601189571,
+        "endpoint_orientation_error_deg": 8.163185017975973,
+        "measured_object_yaw_deg": 68.16318501797596,
+        "measured_yaw_excursion_deg": 71.40203473531463,
+        "final_xy_m": [
+          0.6582818787706158,
+          0.1032022416112193
+        ],
+        "target_xy_m": [
+          0.654521993164444,
+          0.10165169284008387
+        ],
+        "target_yaw_deg": 59.99999999999999,
+        "sampled_path_length_m": 0.2338667652859025,
+        "path_rms_error_m": 0.005081960903337866,
+        "path_max_error_m": 0.011189843924624387,
+        "path_progress_fraction": 1.0,
+        "terminal_speed_m_s": 0.000795198804048924,
+        "requested_stop_frame": 352,
+        "contact": {
+          "eligible_tool_steps": 9828,
+          "all_tool_steps": 10728,
+          "non_tool_robot_steps": 0,
+          "first_tool_contact_s": 1.8800000000000001,
+          "active_steps": 11733,
+          "active_duration_s": 11.733,
+          "fraction_since_first_until_stop": 0.9973614775725593,
+          "dropout_duration_s": 0.026000000000000002,
+          "longest_dropout_s": 0.002,
+          "dropout_count": 25,
+          "centroid_lateral_abs_m": {
+            "median": 0.014637053071863972,
+            "p95": 0.04499998618454525,
+            "max": 0.044999999998882205
+          },
+          "offset_definition": "mean per-step tool-cube manifold position relative to TCP, along TCP lateral axis",
+          "window_definition": "first tool contact through last active physics tick; approach and explicit settle excluded"
+        },
+        "smoothness": {
+          "command_body_xy_jerk_rms_m_s3": 2.155889328007934,
+          "command_body_xy_jerk_p95_m_s3": 0.6143998477583758,
+          "object_world_xy_jerk_rms_m_s3": 0.8730567306092535,
+          "object_world_xy_jerk_p95_m_s3": 1.6875984537301032
+        },
+        "timing": {
+          "controller_wall_compute_ms": {
+            "median": 0.2558355,
+            "p95": 0.5021032999999997,
+            "max": 1.2371919999999998
+          },
+          "sample_interval_ms": {
+            "median": 33.00000000001102,
+            "p95": 34.000000000011354,
+            "max": 34.000000000011354
+          },
+          "actual_simulated_frequency_hz": 30.000791577618553,
+          "sim_duration_s": 12.63299999999816,
+          "physics_timestep_s": 0.001,
+          "scope": "synchronous simulator only; excludes rendering, networking, actuator and camera latency"
+        }
+      }
+    },
+    {
+      "task": "T5",
+      "seed": 0,
+      "status": "completed",
+      "directory": "t5-seed-0",
+      "metrics": {
+        "passed": false,
+        "failure_reasons": [
+          "endpoint",
+          "orientation"
+        ],
+        "endpoint_position_error_m": 0.03681376288821655,
+        "endpoint_orientation_error_deg": 23.383167868852286,
+        "measured_object_yaw_deg": 113.38316786885228,
+        "measured_yaw_excursion_deg": 113.38316786885228,
+        "final_xy_m": [
+          0.6669129917512339,
+          0.22165232888750896
+        ],
+        "target_xy_m": [
+          0.6634579285589338,
+          0.18500105774547293
+        ],
+        "target_yaw_deg": 90.0,
+        "sampled_path_length_m": 0.35405579475582855,
+        "path_rms_error_m": 0.012697470819874502,
+        "path_max_error_m": 0.03681376288821655,
+        "path_progress_fraction": 1.0,
+        "terminal_speed_m_s": 0.0008972054511820963,
+        "requested_stop_frame": null,
+        "contact": {
+          "eligible_tool_steps": 16040,
+          "all_tool_steps": 16940,
+          "non_tool_robot_steps": 0,
+          "first_tool_contact_s": 1.933,
+          "active_steps": 18000,
+          "active_duration_s": 18.0,
+          "fraction_since_first_until_stop": 0.9982574060243963,
+          "dropout_duration_s": 0.028,
+          "longest_dropout_s": 0.002,
+          "dropout_count": 25,
+          "centroid_lateral_abs_m": {
+            "median": 0.02733876032060712,
+            "p95": 0.04499998602247092,
+            "max": 0.04499999999858434
+          },
+          "offset_definition": "mean per-step tool-cube manifold position relative to TCP, along TCP lateral axis",
+          "window_definition": "first tool contact through last active physics tick; approach and explicit settle excluded"
+        },
+        "smoothness": {
+          "command_body_xy_jerk_rms_m_s3": 1.8265962696442113,
+          "command_body_xy_jerk_p95_m_s3": 0.4290926057249532,
+          "object_world_xy_jerk_rms_m_s3": 0.6572931034748678,
+          "object_world_xy_jerk_p95_m_s3": 1.4511287321228514
+        },
+        "timing": {
+          "controller_wall_compute_ms": {
+            "median": 0.276028,
+            "p95": 0.6649394499999992,
+            "max": 8.298081999999999
+          },
+          "sample_interval_ms": {
+            "median": 33.00000000001102,
+            "p95": 34.00000000004155,
+            "max": 34.00000000004155
+          },
+          "actual_simulated_frequency_hz": 29.999999999998845,
+          "sim_duration_s": 18.900000000000727,
+          "physics_timestep_s": 0.001,
+          "scope": "synchronous simulator only; excludes rendering, networking, actuator and camera latency"
+        }
+      }
+    },
+    {
+      "task": "T5",
+      "seed": 1,
+      "status": "completed",
+      "directory": "t5-seed-1",
+      "metrics": {
+        "passed": false,
+        "failure_reasons": [
+          "endpoint",
+          "orientation"
+        ],
+        "endpoint_position_error_m": 0.03710137838085679,
+        "endpoint_orientation_error_deg": 23.617506928787808,
+        "measured_object_yaw_deg": 113.6175069287878,
+        "measured_yaw_excursion_deg": 110.91472475083219,
+        "final_xy_m": [
+          0.6667243952355218,
+          0.22195836383250053
+        ],
+        "target_xy_m": [
+          0.6634579285589338,
+          0.18500105774547293
+        ],
+        "target_yaw_deg": 90.0,
+        "sampled_path_length_m": 0.3548467990668172,
+        "path_rms_error_m": 0.01277593951846567,
+        "path_max_error_m": 0.03710137838085679,
+        "path_progress_fraction": 1.0,
+        "terminal_speed_m_s": 0.0009049045846082634,
+        "requested_stop_frame": null,
+        "contact": {
+          "eligible_tool_steps": 16096,
+          "all_tool_steps": 16996,
+          "non_tool_robot_steps": 0,
+          "first_tool_contact_s": 1.875,
+          "active_steps": 18000,
+          "active_duration_s": 18.0,
+          "fraction_since_first_until_stop": 0.9981396502542478,
+          "dropout_duration_s": 0.03,
+          "longest_dropout_s": 0.002,
+          "dropout_count": 29,
+          "centroid_lateral_abs_m": {
+            "median": 0.027595624555035156,
+            "p95": 0.044999986995244816,
+            "max": 0.04499999999879502
+          },
+          "offset_definition": "mean per-step tool-cube manifold position relative to TCP, along TCP lateral axis",
+          "window_definition": "first tool contact through last active physics tick; approach and explicit settle excluded"
+        },
+        "smoothness": {
+          "command_body_xy_jerk_rms_m_s3": 1.8235200133065046,
+          "command_body_xy_jerk_p95_m_s3": 0.3111473317215237,
+          "object_world_xy_jerk_rms_m_s3": 0.618716105312022,
+          "object_world_xy_jerk_p95_m_s3": 1.3046065171550045
+        },
+        "timing": {
+          "controller_wall_compute_ms": {
+            "median": 0.2511985,
+            "p95": 0.4470931499999997,
+            "max": 2.0168749999999998
+          },
+          "sample_interval_ms": {
+            "median": 33.00000000001102,
+            "p95": 34.00000000004155,
+            "max": 34.00000000004155
+          },
+          "actual_simulated_frequency_hz": 29.999999999998845,
+          "sim_duration_s": 18.900000000000727,
+          "physics_timestep_s": 0.001,
+          "scope": "synchronous simulator only; excludes rendering, networking, actuator and camera latency"
+        }
+      }
+    },
+    {
+      "task": "T5",
+      "seed": 2,
+      "status": "completed",
+      "directory": "t5-seed-2",
+      "metrics": {
+        "passed": false,
+        "failure_reasons": [
+          "endpoint",
+          "orientation"
+        ],
+        "endpoint_position_error_m": 0.03872018568865626,
+        "endpoint_orientation_error_deg": 24.07555549356186,
+        "measured_object_yaw_deg": 114.07555549356185,
+        "measured_yaw_excursion_deg": 115.28460863307713,
+        "final_xy_m": [
+          0.6660912325224472,
+          0.22363159605391184
+        ],
+        "target_xy_m": [
+          0.6634579285589338,
+          0.18500105774547293
+        ],
+        "target_yaw_deg": 90.0,
+        "sampled_path_length_m": 0.35758613787002763,
+        "path_rms_error_m": 0.013172810737453095,
+        "path_max_error_m": 0.03872018568865626,
+        "path_progress_fraction": 1.0,
+        "terminal_speed_m_s": 0.0008993316611356392,
+        "requested_stop_frame": null,
+        "contact": {
+          "eligible_tool_steps": 16093,
+          "all_tool_steps": 16993,
+          "non_tool_robot_steps": 0,
+          "first_tool_contact_s": 1.8800000000000001,
+          "active_steps": 18000,
+          "active_duration_s": 18.0,
+          "fraction_since_first_until_stop": 0.9982631350412505,
+          "dropout_duration_s": 0.028,
+          "longest_dropout_s": 0.002,
+          "dropout_count": 27,
+          "centroid_lateral_abs_m": {
+            "median": 0.0275381930435986,
+            "p95": 0.044999987028764066,
+            "max": 0.04499999999943258
+          },
+          "offset_definition": "mean per-step tool-cube manifold position relative to TCP, along TCP lateral axis",
+          "window_definition": "first tool contact through last active physics tick; approach and explicit settle excluded"
+        },
+        "smoothness": {
+          "command_body_xy_jerk_rms_m_s3": 1.8464587766882654,
+          "command_body_xy_jerk_p95_m_s3": 0.5350408243730731,
+          "object_world_xy_jerk_rms_m_s3": 0.6745548651041969,
+          "object_world_xy_jerk_p95_m_s3": 1.3861290920550202
+        },
+        "timing": {
+          "controller_wall_compute_ms": {
+            "median": 0.246091,
+            "p95": 0.4633249499999999,
+            "max": 2.479037
+          },
+          "sample_interval_ms": {
+            "median": 33.00000000001102,
+            "p95": 34.00000000004155,
+            "max": 34.00000000004155
+          },
+          "actual_simulated_frequency_hz": 29.999999999998845,
+          "sim_duration_s": 18.900000000000727,
+          "physics_timestep_s": 0.001,
+          "scope": "synchronous simulator only; excludes rendering, networking, actuator and camera latency"
+        }
+      }
+    },
+    {
+      "task": "T6",
+      "seed": 0,
+      "status": "completed",
+      "directory": "t6-seed-0",
+      "metrics": {
+        "passed": true,
+        "failure_reasons": [],
+        "endpoint_position_error_m": 0.0072106351251217116,
+        "endpoint_orientation_error_deg": 0.7425700140935483,
+        "measured_object_yaw_deg": 60.742570014093545,
+        "measured_yaw_excursion_deg": 60.786615459071754,
+        "final_xy_m": [
+          0.6275958215351273,
+          0.07284214509150497
+        ],
+        "target_xy_m": [
+          0.6284579285589338,
+          0.08000105774547292
+        ],
+        "target_yaw_deg": 59.99999999999999,
+        "sampled_path_length_m": 0.17729210671131046,
+        "path_rms_error_m": 0.0032088434814429075,
+        "path_max_error_m": 0.006750562084750988,
+        "path_progress_fraction": 0.9733614185246637,
+        "terminal_speed_m_s": 0.0008116021862830806,
+        "requested_stop_frame": 283,
+        "contact": {
+          "eligible_tool_steps": 7542,
+          "all_tool_steps": 8442,
+          "non_tool_robot_steps": 0,
+          "first_tool_contact_s": 1.87,
+          "active_steps": 9433,
+          "active_duration_s": 9.433,
+          "fraction_since_first_until_stop": 0.9970914859862506,
+          "dropout_duration_s": 0.022,
+          "longest_dropout_s": 0.001,
+          "dropout_count": 22,
+          "centroid_lateral_abs_m": {
+            "median": 0.01497660976236429,
+            "p95": 0.04499998869274181,
+            "max": 0.04499999999831488
+          },
+          "offset_definition": "mean per-step tool-cube manifold position relative to TCP, along TCP lateral axis",
+          "window_definition": "first tool contact through last active physics tick; approach and explicit settle excluded"
+        },
+        "smoothness": {
+          "command_body_xy_jerk_rms_m_s3": 2.4753403881788074,
+          "command_body_xy_jerk_p95_m_s3": 0.9750143853363091,
+          "object_world_xy_jerk_rms_m_s3": 0.7327187673319773,
+          "object_world_xy_jerk_p95_m_s3": 1.50761256713539
+        },
+        "timing": {
+          "controller_wall_compute_ms": {
+            "median": 0.248163,
+            "p95": 0.4864521999999995,
+            "max": 1.741302
+          },
+          "sample_interval_ms": {
+            "median": 33.00000000001102,
+            "p95": 34.000000000011354,
+            "max": 34.000000000011354
+          },
+          "actual_simulated_frequency_hz": 30.00096777315561,
+          "sim_duration_s": 10.332999999999435,
+          "physics_timestep_s": 0.001,
+          "scope": "synchronous simulator only; excludes rendering, networking, actuator and camera latency"
+        }
+      }
+    },
+    {
+      "task": "T6",
+      "seed": 1,
+      "status": "completed",
+      "directory": "t6-seed-1",
+      "metrics": {
+        "passed": true,
+        "failure_reasons": [],
+        "endpoint_position_error_m": 0.007378689861766567,
+        "endpoint_orientation_error_deg": 0.766918993154119,
+        "measured_object_yaw_deg": 60.766918993154114,
+        "measured_yaw_excursion_deg": 58.09241496530721,
+        "final_xy_m": [
+          0.6275527605990301,
+          0.07267809829996863
+        ],
+        "target_xy_m": [
+          0.6284579285589338,
+          0.08000105774547292
+        ],
+        "target_yaw_deg": 59.99999999999999,
+        "sampled_path_length_m": 0.17695334906669347,
+        "path_rms_error_m": 0.003262559884266739,
+        "path_max_error_m": 0.0068741385635140186,
+        "path_progress_fraction": 0.9726465732384768,
+        "terminal_speed_m_s": 0.0008226771978573179,
+        "requested_stop_frame": 284,
+        "contact": {
+          "eligible_tool_steps": 7535,
+          "all_tool_steps": 8435,
+          "non_tool_robot_steps": 0,
+          "first_tool_contact_s": 1.9120000000000001,
+          "active_steps": 9467,
+          "active_duration_s": 9.467,
+          "fraction_since_first_until_stop": 0.9972207517204871,
+          "dropout_duration_s": 0.021,
+          "longest_dropout_s": 0.002,
+          "dropout_count": 20,
+          "centroid_lateral_abs_m": {
+            "median": 0.014953153382995268,
+            "p95": 0.04499998717597451,
+            "max": 0.044999999999821474
+          },
+          "offset_definition": "mean per-step tool-cube manifold position relative to TCP, along TCP lateral axis",
+          "window_definition": "first tool contact through last active physics tick; approach and explicit settle excluded"
+        },
+        "smoothness": {
+          "command_body_xy_jerk_rms_m_s3": 2.4687327976933306,
+          "command_body_xy_jerk_p95_m_s3": 0.9257556969788184,
+          "object_world_xy_jerk_rms_m_s3": 0.7260954719937821,
+          "object_world_xy_jerk_p95_m_s3": 1.6276075457717105
+        },
+        "timing": {
+          "controller_wall_compute_ms": {
+            "median": 0.236832,
+            "p95": 0.4437015999999999,
+            "max": 1.747507
+          },
+          "sample_interval_ms": {
+            "median": 33.00000000001102,
+            "p95": 34.000000000011354,
+            "max": 34.000000000011354
+          },
+          "actual_simulated_frequency_hz": 29.99903540079266,
+          "sim_duration_s": 10.366999999999416,
+          "physics_timestep_s": 0.001,
+          "scope": "synchronous simulator only; excludes rendering, networking, actuator and camera latency"
+        }
+      }
+    },
+    {
+      "task": "T6",
+      "seed": 2,
+      "status": "completed",
+      "directory": "t6-seed-2",
+      "metrics": {
+        "passed": true,
+        "failure_reasons": [],
+        "endpoint_position_error_m": 0.007341331744890533,
+        "endpoint_orientation_error_deg": 1.9929140296064596,
+        "measured_object_yaw_deg": 61.99291402960645,
+        "measured_yaw_excursion_deg": 63.25764938956116,
+        "final_xy_m": [
+          0.6283521046064096,
+          0.07266048875665403
+        ],
+        "target_xy_m": [
+          0.6284579285589338,
+          0.08000105774547292
+        ],
+        "target_yaw_deg": 59.99999999999999,
+        "sampled_path_length_m": 0.17944336550636902,
+        "path_rms_error_m": 0.003631495254039256,
+        "path_max_error_m": 0.007785645117478997,
+        "path_progress_fraction": 0.9762023013560692,
+        "terminal_speed_m_s": 0.0007933460011847653,
+        "requested_stop_frame": 283,
+        "contact": {
+          "eligible_tool_steps": 7552,
+          "all_tool_steps": 8452,
+          "non_tool_robot_steps": 0,
+          "first_tool_contact_s": 1.854,
+          "active_steps": 9433,
+          "active_duration_s": 9.433,
+          "fraction_since_first_until_stop": 0.9963060686015831,
+          "dropout_duration_s": 0.028,
+          "longest_dropout_s": 0.002,
+          "dropout_count": 27,
+          "centroid_lateral_abs_m": {
+            "median": 0.015409741605581093,
+            "p95": 0.04499999014434097,
+            "max": 0.04499999999879615
+          },
+          "offset_definition": "mean per-step tool-cube manifold position relative to TCP, along TCP lateral axis",
+          "window_definition": "first tool contact through last active physics tick; approach and explicit settle excluded"
+        },
+        "smoothness": {
+          "command_body_xy_jerk_rms_m_s3": 2.485222537231766,
+          "command_body_xy_jerk_p95_m_s3": 1.1957796201198478,
+          "object_world_xy_jerk_rms_m_s3": 0.7300840314416451,
+          "object_world_xy_jerk_p95_m_s3": 1.433319864231155
+        },
+        "timing": {
+          "controller_wall_compute_ms": {
+            "median": 0.27356199999999997,
+            "p95": 0.5204214999999999,
+            "max": 1.7901589999999998
+          },
+          "sample_interval_ms": {
+            "median": 33.00000000001102,
+            "p95": 34.000000000011354,
+            "max": 34.000000000011354
+          },
+          "actual_simulated_frequency_hz": 30.00096777315561,
+          "sim_duration_s": 10.332999999999435,
+          "physics_timestep_s": 0.001,
+          "scope": "synchronous simulator only; excludes rendering, networking, actuator and camera latency"
+        }
+      }
+    }
+  ]
+}

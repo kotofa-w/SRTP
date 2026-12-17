@@ -4,7 +4,7 @@
 根目录：D:/Agent/Chatgpt/SRTP；Git 分支 `codex/desktop-preview`；版本以 `git rev-parse HEAD` 为准。
 
 排除可再生的 __pycache__、pyc、egg-info 和 .venv，以及 CLI 隔离运行包 work/studio-zh-supervision/repair/runtime/、原始任务会话日志 work/antigravity-runs/、独立 Studio 上游源码与构建目录 work/studio-native-zh/、实验台查看器缓存 work/experiment-desk-runtime/ 和隔离预览运行目录 work/desktop/。不扫描 WSL 外部源码、运行数据和模型目录。
-本索引共 489 个路径，以下为路径清单。
+本索引共 522 个路径，以下为路径清单。
 
 此索引面向本机工作区，也列出本地阶段产物。公开仓库实际检出的文件范围以 `git ls-files` 为准。
 
@@ -462,6 +462,39 @@
 | extension/tests/test_tool_mjcf.py | .py |
 | scripts/desktop_scene_config.py | .py |
 | scripts/desktop_tool_context.py | .py |
+| docs/CONTINUOUS_PUSH_TASKS.md | .md |
+| docs/END_EFFECTOR_STUDY.md | .md |
+| docs/KINEMATICS.md | .md |
+| docs/RESEARCH_ROADMAP.md | .md |
+| docs/TIGHT_TURN_REFINEMENT.md | .md |
+| docs/VISION_BENCHMARK.md | .md |
+| evidence/lekiwi/continuous-push-20261217.json | .json |
+| evidence/lekiwi/end-effector-study/concept_episodes.json | .json |
+| evidence/lekiwi/end-effector-study/concept_summary.json | .json |
+| evidence/lekiwi/end-effector-study/episodes.csv | .csv |
+| evidence/lekiwi/end-effector-study/protocol.json | .json |
+| evidence/lekiwi/end-effector-study/summary.json | .json |
+| evidence/lekiwi/end-effector-study/threshold_readback.json | .json |
+| evidence/lekiwi/end-effector-study/traces.json | .json |
+| evidence/lekiwi/kinematics-20261217.json | .json |
+| evidence/lekiwi/tight-turn-refinement-20261217.json | .json |
+| evidence/lekiwi/vision-actual-20261217.png | .png |
+| evidence/lekiwi/vision-benchmark-20261217.json | .json |
+| evidence/lekiwi/vision-opposite-20261217.png | .png |
+| extension/srtp_lekiwi/kinematics.py | .py |
+| extension/srtp_lekiwi/push_metrics.py | .py |
+| extension/srtp_lekiwi/push_tasks.py | .py |
+| extension/srtp_lekiwi/vision_benchmark.py | .py |
+| extension/tests/test_kinematics.py | .py |
+| extension/tests/test_push_tasks.py | .py |
+| extension/tests/test_vision_benchmark.py | .py |
+| scripts/check-lekiwi-continuous.py | .py |
+| scripts/check-lekiwi-effector-boundary.py | .py |
+| scripts/check-lekiwi-effector-concepts.py | .py |
+| scripts/check-lekiwi-effector-study.py | .py |
+| scripts/check-lekiwi-kinematics.py | .py |
+| scripts/check-lekiwi-tight-turn.py | .py |
+| scripts/check-lekiwi-vision.py | .py |
 | work/bridge-smoke.py | .py |
 | work/push_search.py | .py |
 | work/studio-zh-supervision/agy-output.jsonl | .jsonl |

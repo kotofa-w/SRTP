@@ -1,0 +1,125 @@
+{
+  "scope": "Exploratory simulation-only prototypes: not Phase II main comparison, products, CAD or tested hardware.",
+  "base_episodes_sha256": "657af40c5b0d25244dd2e3a1404e3517065c344b3e2f63b272989b302bf1a28f",
+  "source_sha256": "91ba3531a8c1b49a4715ab65fd7a20d6fba3a6a6c25ae5b27584e8a6777682cb",
+  "study_source_sha256": "554f0731b0ba7590e28f1d651242520bf729e9547475df1a7d355622af6ab353",
+  "mujoco": "3.3.6",
+  "matched_cell_ids": [
+    "g+0_y-70_r-20_s40",
+    "g+0_y-70_r-20_s60",
+    "g+0_y-70_r+0_s40",
+    "g+0_y-70_r+0_s60",
+    "g+0_y-70_r+20_s40",
+    "g+0_y-70_r+20_s60",
+    "g+0_y+0_r-20_s40",
+    "g+0_y+0_r-20_s60",
+    "g+0_y+0_r+0_s40",
+    "g+0_y+0_r+0_s60",
+    "g+0_y+0_r+20_s40",
+    "g+0_y+0_r+20_s60",
+    "g+0_y+70_r-20_s40",
+    "g+0_y+70_r-20_s60",
+    "g+0_y+70_r+0_s40",
+    "g+0_y+70_r+0_s60",
+    "g+0_y+70_r+20_s40",
+    "g+0_y+70_r+20_s60"
+  ],
+  "swivel": {
+    "parameters_unmeasured": {
+      "angle_limit_rad": [
+        -0.25,
+        0.25
+      ],
+      "torsion_k_nm_rad": 0.3,
+      "torsion_c_nm_s_rad": 0.012
+    },
+    "max_actuated_by_contact_only_deg": 5.697002021019815,
+    "model_checks": {
+      "nominal_total_mass_kg": 0.08,
+      "contact_geoms_half_axis_m": {
+        "push_face": [
+          0.004,
+          0.045,
+          0.025
+        ]
+      },
+      "passive_hinge_proof": [
+        {
+          "angle_rad": -0.1,
+          "rate_rad_s": 0.09,
+          "passive_torque_nm": 0.028919999999999998
+        },
+        {
+          "angle_rad": 0.1,
+          "rate_rad_s": -0.09,
+          "passive_torque_nm": -0.028919999999999998
+        },
+        {
+          "angle_rad": 0.04,
+          "rate_rad_s": 0.2,
+          "passive_torque_nm": -0.0144
+        }
+      ],
+      "phase1_controller_unchanged": true,
+      "standalone_generated_mjcf_only": true
+    },
+    "observed": {
+      "paired_cases": 18,
+      "rigid_successes": 6,
+      "concept_successes": 6,
+      "changes_up": 0,
+      "changes_down": 0,
+      "median_normal_peak_force_delta_n": -0.414067452783364,
+      "concept_max_peak_force_n": 3.154255885506465,
+      "median_absolute_lateral_delta_mm": 0.10746712002794956,
+      "concept_outcomes": {
+        "forward_short": 12,
+        "success": 6
+      }
+    }
+  },
+  "concave": {
+    "parameters_unmeasured": {
+      "nominal_center_fraction_of_total_span": 0.52,
+      "nominal_lip_depth_m": 0.003
+    },
+    "warning": "Three slightly overlapping convex facets approximate one shallow face; seam/shape can alter contact constraints.",
+    "model_checks": {
+      "nominal_total_mass_kg": 0.08,
+      "contact_geoms_half_axis_m": {
+        "push_face": [
+          0.004,
+          0.0234,
+          0.025
+        ],
+        "concept_wing_left": [
+          0.004,
+          0.010953669107231747,
+          0.025
+        ],
+        "concept_wing_right": [
+          0.004,
+          0.010953669107231747,
+          0.025
+        ]
+      },
+      "passive_hinge_proof": null,
+      "phase1_controller_unchanged": true,
+      "standalone_generated_mjcf_only": true
+    },
+    "observed": {
+      "paired_cases": 18,
+      "rigid_successes": 6,
+      "concept_successes": 8,
+      "changes_up": 2,
+      "changes_down": 0,
+      "median_normal_peak_force_delta_n": 0.024147194769767566,
+      "concept_max_peak_force_n": 4.115750819270901,
+      "median_absolute_lateral_delta_mm": -0.11173494574907131,
+      "concept_outcomes": {
+        "forward_short": 10,
+        "success": 8
+      }
+    }
+  }
+}

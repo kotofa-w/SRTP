@@ -1,0 +1,519 @@
+{
+  "scope": "Cloud simulation only; no hardware actuation, servo bandwidth or collision-free guarantees.",
+  "mujoco": "3.3.6",
+  "tools": {
+    "claw": {
+      "tool": {
+        "name": "claw"
+      },
+      "three_pose_ik": [
+        {
+          "converged": true,
+          "position_error_m": 8.301852112200394e-06,
+          "orientation_error_rad": 3.54367235897225e-05,
+          "iterations": 2
+        },
+        {
+          "converged": true,
+          "position_error_m": 7.43349418612834e-06,
+          "orientation_error_rad": 3.274136536639398e-05,
+          "iterations": 2
+        },
+        {
+          "converged": true,
+          "position_error_m": 1.8174876092266783e-05,
+          "orientation_error_rad": 6.269323252138667e-05,
+          "iterations": 2
+        }
+      ],
+      "jacobian_max_abs_error": 1.049821438099693e-10,
+      "impossible_target": {
+        "converged": false,
+        "position_error_m": 3.620823435398712,
+        "reason": "iteration_limit",
+        "dexterity": {
+          "rank": 3,
+          "expected_rank": 3,
+          "smallest": 0.003975391898979495,
+          "singular": false,
+          "near_limit": []
+        }
+      },
+      "sampled_workspace": {
+        "samples": 768,
+        "seed": 412,
+        "reference": "arm",
+        "xyz_min_m": [
+          -0.4337115175054227,
+          -0.4733113781189632,
+          -0.2166286758512254
+        ],
+        "xyz_max_m": [
+          0.429645113209231,
+          0.31119773537820294,
+          0.5274375921151879
+        ],
+        "radius_quantiles_m": [
+          0.08355923103909918,
+          0.3810738396621848,
+          0.5143111992720586
+        ],
+        "scope": "Geometric samples, not a collision-free envelope or an analytic reach bound."
+      },
+      "paired_world_tcp_compensation": [
+        {
+          "matched_case": 0,
+          "uncompensated": {
+            "scope": "No deliberate object contact; true MuJoCo wheel plus joint servo motion, no qpos editing.",
+            "initial_world_tcp_m": [
+              0.3198344407906595,
+              9.696921062151504e-07,
+              -0.04529141902556423
+            ],
+            "actual_base_travel_m": 0.01024411455211047,
+            "tcp_rms_m": 0.0349176608910251,
+            "tcp_max_m": 0.0511047284143768,
+            "tcp_terminal_m": 0.0511047284143768,
+            "successful_compensation_solves": null,
+            "compensation_median_ms_host_observed": null,
+            "simulated_period_s": 0.033
+          },
+          "compensated": {
+            "scope": "No deliberate object contact; true MuJoCo wheel plus joint servo motion, no qpos editing.",
+            "initial_world_tcp_m": [
+              0.3198344407906595,
+              9.696921062151504e-07,
+              -0.04529141902556423
+            ],
+            "actual_base_travel_m": 0.010247207819772751,
+            "tcp_rms_m": 0.006648794259669819,
+            "tcp_max_m": 0.007460018446502567,
+            "tcp_terminal_m": 0.006625986305439138,
+            "successful_compensation_solves": 72,
+            "compensation_median_ms_host_observed": 0.551438,
+            "simulated_period_s": 0.033
+          },
+          "rms_ratio": 0.1904135068044825,
+          "passed": true
+        },
+        {
+          "matched_case": 1,
+          "uncompensated": {
+            "scope": "No deliberate object contact; true MuJoCo wheel plus joint servo motion, no qpos editing.",
+            "initial_world_tcp_m": [
+              0.3198344407906595,
+              9.696921062151504e-07,
+              -0.04529141902556423
+            ],
+            "actual_base_travel_m": 0.01595886815869878,
+            "tcp_rms_m": 0.0478574842016094,
+            "tcp_max_m": 0.07029546898212245,
+            "tcp_terminal_m": 0.07029174548745266,
+            "successful_compensation_solves": null,
+            "compensation_median_ms_host_observed": null,
+            "simulated_period_s": 0.033
+          },
+          "compensated": {
+            "scope": "No deliberate object contact; true MuJoCo wheel plus joint servo motion, no qpos editing.",
+            "initial_world_tcp_m": [
+              0.3198344407906595,
+              9.696921062151504e-07,
+              -0.04529141902556423
+            ],
+            "actual_base_travel_m": 0.016040321976545143,
+            "tcp_rms_m": 0.006930907796821691,
+            "tcp_max_m": 0.008039003659345338,
+            "tcp_terminal_m": 0.006569158198517886,
+            "successful_compensation_solves": 72,
+            "compensation_median_ms_host_observed": 0.572785,
+            "simulated_period_s": 0.033
+          },
+          "rms_ratio": 0.14482390607128093,
+          "passed": true
+        },
+        {
+          "matched_case": 2,
+          "uncompensated": {
+            "scope": "No deliberate object contact; true MuJoCo wheel plus joint servo motion, no qpos editing.",
+            "initial_world_tcp_m": [
+              0.3198344407906595,
+              9.696921062151504e-07,
+              -0.04529141902556423
+            ],
+            "actual_base_travel_m": 0.02181099067749623,
+            "tcp_rms_m": 0.06088200969750447,
+            "tcp_max_m": 0.08958944646385515,
+            "tcp_terminal_m": 0.0895825828908889,
+            "successful_compensation_solves": null,
+            "compensation_median_ms_host_observed": null,
+            "simulated_period_s": 0.033
+          },
+          "compensated": {
+            "scope": "No deliberate object contact; true MuJoCo wheel plus joint servo motion, no qpos editing.",
+            "initial_world_tcp_m": [
+              0.3198344407906595,
+              9.696921062151504e-07,
+              -0.04529141902556423
+            ],
+            "actual_base_travel_m": 0.021893347190806503,
+            "tcp_rms_m": 0.007297390197173214,
+            "tcp_max_m": 0.008722097911362005,
+            "tcp_terminal_m": 0.006549938037307159,
+            "successful_compensation_solves": 72,
+            "compensation_median_ms_host_observed": 0.5399555,
+            "simulated_period_s": 0.033
+          },
+          "rms_ratio": 0.11986119107156101,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    "plate": {
+      "tool": {
+        "name": "plate",
+        "width_m": 0.09,
+        "height_m": 0.05,
+        "thickness_m": 0.008,
+        "mass_kg": 0.08,
+        "friction": 0.8
+      },
+      "three_pose_ik": [
+        {
+          "converged": true,
+          "position_error_m": 8.956503753579627e-06,
+          "orientation_error_rad": 3.8901656314077974e-05,
+          "iterations": 2
+        },
+        {
+          "converged": true,
+          "position_error_m": 8.530587460972064e-06,
+          "orientation_error_rad": 3.6708973593823076e-05,
+          "iterations": 2
+        },
+        {
+          "converged": true,
+          "position_error_m": 1.9780461631780853e-05,
+          "orientation_error_rad": 6.658714072078883e-05,
+          "iterations": 2
+        }
+      ],
+      "jacobian_max_abs_error": 8.41817473535913e-11,
+      "impossible_target": {
+        "converged": false,
+        "position_error_m": 3.6064140340578383,
+        "reason": "iteration_limit",
+        "dexterity": {
+          "rank": 3,
+          "expected_rank": 3,
+          "smallest": 0.00942672896608873,
+          "singular": false,
+          "near_limit": []
+        }
+      },
+      "sampled_workspace": {
+        "samples": 768,
+        "seed": 412,
+        "reference": "arm",
+        "xyz_min_m": [
+          -0.4405846227593405,
+          -0.4822599483617513,
+          -0.22676806797442486
+        ],
+        "xyz_max_m": [
+          0.4432648213667686,
+          0.32380758363897866,
+          0.541029949508377
+        ],
+        "radius_quantiles_m": [
+          0.08938627199150202,
+          0.38984369851808487,
+          0.5258306644868207
+        ],
+        "scope": "Geometric samples, not a collision-free envelope or an analytic reach bound."
+      },
+      "paired_world_tcp_compensation": [
+        {
+          "matched_case": 0,
+          "uncompensated": {
+            "scope": "No deliberate object contact; true MuJoCo wheel plus joint servo motion, no qpos editing.",
+            "initial_world_tcp_m": [
+              0.33986238839013394,
+              1.0469083110365144e-06,
+              -0.05228522221790639
+            ],
+            "actual_base_travel_m": 0.010445035110215887,
+            "tcp_rms_m": 0.03687529993941016,
+            "tcp_max_m": 0.05414313471229963,
+            "tcp_terminal_m": 0.05414071538425747,
+            "successful_compensation_solves": null,
+            "compensation_median_ms_host_observed": null,
+            "simulated_period_s": 0.033
+          },
+          "compensated": {
+            "scope": "No deliberate object contact; true MuJoCo wheel plus joint servo motion, no qpos editing.",
+            "initial_world_tcp_m": [
+              0.33986238839013394,
+              1.0469083110365144e-06,
+              -0.05228522221790639
+            ],
+            "actual_base_travel_m": 0.010465563950682402,
+            "tcp_rms_m": 0.004976211800194642,
+            "tcp_max_m": 0.005911134744388796,
+            "tcp_terminal_m": 0.004751566757978071,
+            "successful_compensation_solves": 72,
+            "compensation_median_ms_host_observed": 0.6057165,
+            "simulated_period_s": 0.033
+          },
+          "rms_ratio": 0.13494701896312872,
+          "passed": true
+        },
+        {
+          "matched_case": 1,
+          "uncompensated": {
+            "scope": "No deliberate object contact; true MuJoCo wheel plus joint servo motion, no qpos editing.",
+            "initial_world_tcp_m": [
+              0.33986238839013394,
+              1.0469083110365144e-06,
+              -0.05228522221790639
+            ],
+            "actual_base_travel_m": 0.01615659464649901,
+            "tcp_rms_m": 0.050504248281957716,
+            "tcp_max_m": 0.0742926188426496,
+            "tcp_terminal_m": 0.07428644833984774,
+            "successful_compensation_solves": null,
+            "compensation_median_ms_host_observed": null,
+            "simulated_period_s": 0.033
+          },
+          "compensated": {
+            "scope": "No deliberate object contact; true MuJoCo wheel plus joint servo motion, no qpos editing.",
+            "initial_world_tcp_m": [
+              0.33986238839013394,
+              1.0469083110365144e-06,
+              -0.05228522221790639
+            ],
+            "actual_base_travel_m": 0.01619842335867636,
+            "tcp_rms_m": 0.005379453901930748,
+            "tcp_max_m": 0.0066308338041373,
+            "tcp_terminal_m": 0.004703255655116875,
+            "successful_compensation_solves": 72,
+            "compensation_median_ms_host_observed": 0.5417125,
+            "simulated_period_s": 0.033
+          },
+          "rms_ratio": 0.10651487914240514,
+          "passed": true
+        },
+        {
+          "matched_case": 2,
+          "uncompensated": {
+            "scope": "No deliberate object contact; true MuJoCo wheel plus joint servo motion, no qpos editing.",
+            "initial_world_tcp_m": [
+              0.33986238839013394,
+              1.0469083110365144e-06,
+              -0.05228522221790639
+            ],
+            "actual_base_travel_m": 0.022051464842391368,
+            "tcp_rms_m": 0.0643086190393978,
+            "tcp_max_m": 0.09469457836933648,
+            "tcp_terminal_m": 0.09468638786650924,
+            "successful_compensation_solves": null,
+            "compensation_median_ms_host_observed": null,
+            "simulated_period_s": 0.033
+          },
+          "compensated": {
+            "scope": "No deliberate object contact; true MuJoCo wheel plus joint servo motion, no qpos editing.",
+            "initial_world_tcp_m": [
+              0.33986238839013394,
+              1.0469083110365144e-06,
+              -0.05228522221790639
+            ],
+            "actual_base_travel_m": 0.0220932066771813,
+            "tcp_rms_m": 0.00586473379939565,
+            "tcp_max_m": 0.007502707301336304,
+            "tcp_terminal_m": 0.004714249469885735,
+            "successful_compensation_solves": 72,
+            "compensation_median_ms_host_observed": 0.5928945,
+            "simulated_period_s": 0.033
+          },
+          "rms_ratio": 0.0911966994004754,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    "compliant": {
+      "tool": {
+        "name": "compliant",
+        "width_m": 0.09,
+        "height_m": 0.05,
+        "thickness_m": 0.008,
+        "mass_kg": 0.08,
+        "friction": 0.8,
+        "profile_sha256": "b8d55a8b676fe334c2b65468b8476dc8e62a4a0a1b3352188f02b736b14f46bd"
+      },
+      "three_pose_ik": [
+        {
+          "converged": true,
+          "position_error_m": 8.91373101396839e-06,
+          "orientation_error_rad": 3.8746319325892915e-05,
+          "iterations": 2
+        },
+        {
+          "converged": true,
+          "position_error_m": 8.466646648174518e-06,
+          "orientation_error_rad": 3.6520123438270106e-05,
+          "iterations": 2
+        },
+        {
+          "converged": true,
+          "position_error_m": 1.968644431909267e-05,
+          "orientation_error_rad": 6.647777829873519e-05,
+          "iterations": 2
+        }
+      ],
+      "jacobian_max_abs_error": 1.7736730904777614e-10,
+      "impossible_target": {
+        "converged": false,
+        "position_error_m": 3.606548303954454,
+        "reason": "iteration_limit",
+        "dexterity": {
+          "rank": 3,
+          "expected_rank": 3,
+          "smallest": 0.008796504320916583,
+          "singular": false,
+          "near_limit": []
+        }
+      },
+      "sampled_workspace": {
+        "samples": 768,
+        "seed": 412,
+        "reference": "arm",
+        "xyz_min_m": [
+          -0.4405909777987195,
+          -0.48211864536457444,
+          -0.22654068927834897
+        ],
+        "xyz_max_m": [
+          0.44276645336798953,
+          0.32334277745263057,
+          0.540535214918505
+        ],
+        "radius_quantiles_m": [
+          0.08901006980060648,
+          0.38928211982971267,
+          0.5252973971099916
+        ],
+        "scope": "Geometric samples, not a collision-free envelope or an analytic reach bound."
+      },
+      "paired_world_tcp_compensation": [
+        {
+          "matched_case": 0,
+          "uncompensated": {
+            "scope": "No deliberate object contact; true MuJoCo wheel plus joint servo motion, no qpos editing.",
+            "initial_world_tcp_m": [
+              0.3384579285589338,
+              1.0577454729182994e-06,
+              -0.0522852232077853
+            ],
+            "actual_base_travel_m": 0.010445599486421367,
+            "tcp_rms_m": 0.03685593815407826,
+            "tcp_max_m": 0.05413607942992293,
+            "tcp_terminal_m": 0.05413210755791686,
+            "successful_compensation_solves": null,
+            "compensation_median_ms_host_observed": null,
+            "simulated_period_s": 0.033
+          },
+          "compensated": {
+            "scope": "No deliberate object contact; true MuJoCo wheel plus joint servo motion, no qpos editing.",
+            "initial_world_tcp_m": [
+              0.3384579285589338,
+              1.0577454729182994e-06,
+              -0.0522852232077853
+            ],
+            "actual_base_travel_m": 0.01046606524131323,
+            "tcp_rms_m": 0.004943633119428802,
+            "tcp_max_m": 0.00587317508888275,
+            "tcp_terminal_m": 0.0047157484296751345,
+            "successful_compensation_solves": 72,
+            "compensation_median_ms_host_observed": 0.573984,
+            "simulated_period_s": 0.033
+          },
+          "rms_ratio": 0.13413396502787892,
+          "passed": true
+        },
+        {
+          "matched_case": 1,
+          "uncompensated": {
+            "scope": "No deliberate object contact; true MuJoCo wheel plus joint servo motion, no qpos editing.",
+            "initial_world_tcp_m": [
+              0.3384579285589338,
+              1.0577454729182994e-06,
+              -0.0522852232077853
+            ],
+            "actual_base_travel_m": 0.016163918938266564,
+            "tcp_rms_m": 0.05051445226401318,
+            "tcp_max_m": 0.07433493057966274,
+            "tcp_terminal_m": 0.07432758791006977,
+            "successful_compensation_solves": null,
+            "compensation_median_ms_host_observed": null,
+            "simulated_period_s": 0.033
+          },
+          "compensated": {
+            "scope": "No deliberate object contact; true MuJoCo wheel plus joint servo motion, no qpos editing.",
+            "initial_world_tcp_m": [
+              0.3384579285589338,
+              1.0577454729182994e-06,
+              -0.0522852232077853
+            ],
+            "actual_base_travel_m": 0.016191589754569417,
+            "tcp_rms_m": 0.005343179488796056,
+            "tcp_max_m": 0.006593989365948927,
+            "tcp_terminal_m": 0.004663761145271281,
+            "successful_compensation_solves": 72,
+            "compensation_median_ms_host_observed": 0.569951,
+            "simulated_period_s": 0.033
+          },
+          "rms_ratio": 0.10577526330227223,
+          "passed": true
+        },
+        {
+          "matched_case": 2,
+          "uncompensated": {
+            "scope": "No deliberate object contact; true MuJoCo wheel plus joint servo motion, no qpos editing.",
+            "initial_world_tcp_m": [
+              0.3384579285589338,
+              1.0577454729182994e-06,
+              -0.0522852232077853
+            ],
+            "actual_base_travel_m": 0.02205034092648126,
+            "tcp_rms_m": 0.0642952992933142,
+            "tcp_max_m": 0.09466811154712508,
+            "tcp_terminal_m": 0.09465887302714682,
+            "successful_compensation_solves": null,
+            "compensation_median_ms_host_observed": null,
+            "simulated_period_s": 0.033
+          },
+          "compensated": {
+            "scope": "No deliberate object contact; true MuJoCo wheel plus joint servo motion, no qpos editing.",
+            "initial_world_tcp_m": [
+              0.3384579285589338,
+              1.0577454729182994e-06,
+              -0.0522852232077853
+            ],
+            "actual_base_travel_m": 0.0220921873755054,
+            "tcp_rms_m": 0.005827834079179145,
+            "tcp_max_m": 0.0074652340532976175,
+            "tcp_terminal_m": 0.004677420763709045,
+            "successful_compensation_solves": 72,
+            "compensation_median_ms_host_observed": 0.6369400000000001,
+            "simulated_period_s": 0.033
+          },
+          "rms_ratio": 0.09064168210171403,
+          "passed": true
+        }
+      ],
+      "passed": true
+    }
+  },
+  "passed": true
+}

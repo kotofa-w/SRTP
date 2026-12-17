@@ -1,0 +1,964 @@
+{
+  "phase1_zip_sha256": "580f3951823acd10dea5535eb123cddffeb8d645fab4e236866fa05f9657d923",
+  "upstream_lekiwi_reference": "32cf6a69eb320cc22620cdaa529e35f20fc12b1f",
+  "implementation_sha256": "554f0731b0ba7590e28f1d651242520bf729e9547475df1a7d355622af6ab353",
+  "model_code_sha256": {
+    "simulation.py": "9775a76281a5c98e1abb3c050a97c650bcf6921dbfcda0a1b87a99b5768cfdd5",
+    "tool_mjcf.py": "ab95746cc76983fb03722edf72099febd23a9b20c210e2dfc02adf0de3312f2c",
+    "tool_profiles.json": "2325d0cef8a313e3b54df153a871c11a9b4647fc1aadb3801d52339f931ca17b",
+    "tools.py": "d3e5c865c3f491a565c47e5904aaeebd80250ce3f1f7c80e7a7090988abd3b1f",
+    "pushing.py": "b534705dd0fa6a368e4deff63ca3d024e46e3c2f040805d7b897197dabaea87c"
+  },
+  "mujoco_version": "3.3.6",
+  "numpy_version": "2.3.3",
+  "fixed_start_tcp_world": [
+    [
+      0.9999999999965773,
+      2.6134601477378894e-06,
+      -1.2824047836218356e-07,
+      0.33986238839013394
+    ],
+    [
+      -2.613460368030479e-06,
+      0.9999999999951098,
+      -1.7179484236609274e-06,
+      1.0469083110365144e-06
+    ],
+    [
+      1.2823598858054187e-07,
+      1.7179487588059317e-06,
+      0.9999999999985167,
+      -0.05228522221790639
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "cube_reference_center_m": [
+    0.46986238839013394,
+    1.0469083110365144e-06,
+    -0.059
+  ],
+  "cube_width_mm": 80.0,
+  "cube_mass_kg": 0.08,
+  "cube_friction": [
+    0.5,
+    0.005,
+    0.0001
+  ],
+  "command_arm_pose_deg": [
+    0.0,
+    29.46182339,
+    10.32118446,
+    34.45842732,
+    0.0,
+    0.0
+  ],
+  "approach_command_distance_mm": 270.0,
+  "prehold_seconds": 0.3,
+  "coast_seconds": 0.6,
+  "thresholds": {
+    "forward_goal_mm": 50.0,
+    "maximum_final_cross_track_mm": 20.0,
+    "signal_force_n": 0.05
+  },
+  "friction_law": "Configured MuJoCo contact coefficients; actual tool contact friction recorded per episode. No measured materials.",
+  "models": {
+    "rigid_flat": {
+      "tool": {
+        "name": "plate",
+        "width_m": 0.09,
+        "height_m": 0.05,
+        "thickness_m": 0.008,
+        "mass_kg": 0.08,
+        "friction": 0.8
+      },
+      "physical_mass_kg": 0.08,
+      "base": "plate",
+      "description": "Phase I legacy rigid flat comparison; unchanged"
+    },
+    "spring_nominal": {
+      "tool": {
+        "name": "compliant",
+        "width_m": 0.09,
+        "height_m": 0.05,
+        "thickness_m": 0.008,
+        "mass_kg": 0.08,
+        "friction": 0.8,
+        "profile_sha256": "b8d55a8b676fe334c2b65468b8476dc8e62a4a0a1b3352188f02b736b14f46bd"
+      },
+      "physical_mass_kg": 0.08,
+      "base": "compliant",
+      "description": "Phase I nominal bounded axial spring; unchanged"
+    },
+    "spring_soft": {
+      "tool": {
+        "name": "compliant",
+        "width_m": 0.09,
+        "height_m": 0.05,
+        "thickness_m": 0.008,
+        "mass_kg": 0.08,
+        "friction": 0.8,
+        "profile_sha256": "32c8548189a93b7bc3f1e1048438aa26fd402d8a9a1c017f4eb47791418d2e1f",
+        "profile_overrides": {
+          "compliance": {
+            "stiffness_n_m": 200.0
+          }
+        }
+      },
+      "physical_mass_kg": 0.08,
+      "base": "compliant",
+      "compliance": {
+        "stiffness_n_m": 200.0
+      },
+      "description": "stiffness reduced only; damping and travel fixed"
+    },
+    "spring_stiff": {
+      "tool": {
+        "name": "compliant",
+        "width_m": 0.09,
+        "height_m": 0.05,
+        "thickness_m": 0.008,
+        "mass_kg": 0.08,
+        "friction": 0.8,
+        "profile_sha256": "103b5cb38af567457b5930dd82b87608da738afea5215a77c3f3b1e2c3b18f03",
+        "profile_overrides": {
+          "compliance": {
+            "stiffness_n_m": 800.0
+          }
+        }
+      },
+      "physical_mass_kg": 0.08,
+      "base": "compliant",
+      "compliance": {
+        "stiffness_n_m": 800.0
+      },
+      "description": "stiffness increased only; damping and travel fixed"
+    },
+    "spring_low_damping": {
+      "tool": {
+        "name": "compliant",
+        "width_m": 0.09,
+        "height_m": 0.05,
+        "thickness_m": 0.008,
+        "mass_kg": 0.08,
+        "friction": 0.8,
+        "profile_sha256": "696ac6c54e35e6a8cca483860164cd2a2e2ea9812ef870cc2985c6e892ced90a",
+        "profile_overrides": {
+          "compliance": {
+            "damping_n_s_m": 3.0
+          }
+        }
+      },
+      "physical_mass_kg": 0.08,
+      "base": "compliant",
+      "compliance": {
+        "damping_n_s_m": 3.0
+      },
+      "description": "damping reduced only; stiffness and travel fixed"
+    },
+    "spring_short_travel": {
+      "tool": {
+        "name": "compliant",
+        "width_m": 0.09,
+        "height_m": 0.05,
+        "thickness_m": 0.008,
+        "mass_kg": 0.08,
+        "friction": 0.8,
+        "profile_sha256": "470617cf42f70b0b9b0c2cffbeb533d0b1f54ed901161bc3577c442f840247a7",
+        "profile_overrides": {
+          "compliance": {
+            "travel_m": 0.003
+          }
+        }
+      },
+      "physical_mass_kg": 0.08,
+      "base": "compliant",
+      "compliance": {
+        "travel_m": 0.003
+      },
+      "description": "upper travel limit reduced only; stiffness/damping fixed"
+    },
+    "rigid_high_friction_proxy": {
+      "tool": {
+        "name": "plate",
+        "width_m": 0.09,
+        "height_m": 0.05,
+        "thickness_m": 0.008,
+        "mass_kg": 0.08,
+        "friction": 1.2
+      },
+      "physical_mass_kg": 0.08,
+      "base": "plate",
+      "dimensions": {
+        "friction": 1.2
+      },
+      "description": "friction-only proxy for a grippier face, NOT model of rubber material"
+    }
+  },
+  "scenarios_before_runs": [
+    {
+      "id": "g-15_y-70_r-20_s40",
+      "gap_mm": -15,
+      "cross_mm": -70,
+      "yaw_deg": -20,
+      "speed_m_s": 0.04,
+      "group": "grid"
+    },
+    {
+      "id": "g-15_y-70_r-20_s60",
+      "gap_mm": -15,
+      "cross_mm": -70,
+      "yaw_deg": -20,
+      "speed_m_s": 0.06,
+      "group": "grid"
+    },
+    {
+      "id": "g-15_y-70_r+0_s40",
+      "gap_mm": -15,
+      "cross_mm": -70,
+      "yaw_deg": 0,
+      "speed_m_s": 0.04,
+      "group": "grid"
+    },
+    {
+      "id": "g-15_y-70_r+0_s60",
+      "gap_mm": -15,
+      "cross_mm": -70,
+      "yaw_deg": 0,
+      "speed_m_s": 0.06,
+      "group": "grid"
+    },
+    {
+      "id": "g-15_y-70_r+20_s40",
+      "gap_mm": -15,
+      "cross_mm": -70,
+      "yaw_deg": 20,
+      "speed_m_s": 0.04,
+      "group": "grid"
+    },
+    {
+      "id": "g-15_y-70_r+20_s60",
+      "gap_mm": -15,
+      "cross_mm": -70,
+      "yaw_deg": 20,
+      "speed_m_s": 0.06,
+      "group": "grid"
+    },
+    {
+      "id": "g-15_y-35_r-20_s40",
+      "gap_mm": -15,
+      "cross_mm": -35,
+      "yaw_deg": -20,
+      "speed_m_s": 0.04,
+      "group": "grid"
+    },
+    {
+      "id": "g-15_y-35_r-20_s60",
+      "gap_mm": -15,
+      "cross_mm": -35,
+      "yaw_deg": -20,
+      "speed_m_s": 0.06,
+      "group": "grid"
+    },
+    {
+      "id": "g-15_y-35_r+0_s40",
+      "gap_mm": -15,
+      "cross_mm": -35,
+      "yaw_deg": 0,
+      "speed_m_s": 0.04,
+      "group": "grid"
+    },
+    {
+      "id": "g-15_y-35_r+0_s60",
+      "gap_mm": -15,
+      "cross_mm": -35,
+      "yaw_deg": 0,
+      "speed_m_s": 0.06,
+      "group": "grid"
+    },
+    {
+      "id": "g-15_y-35_r+20_s40",
+      "gap_mm": -15,
+      "cross_mm": -35,
+      "yaw_deg": 20,
+      "speed_m_s": 0.04,
+      "group": "grid"
+    },
+    {
+      "id": "g-15_y-35_r+20_s60",
+      "gap_mm": -15,
+      "cross_mm": -35,
+      "yaw_deg": 20,
+      "speed_m_s": 0.06,
+      "group": "grid"
+    },
+    {
+      "id": "g-15_y+0_r-20_s40",
+      "gap_mm": -15,
+      "cross_mm": 0,
+      "yaw_deg": -20,
+      "speed_m_s": 0.04,
+      "group": "grid"
+    },
+    {
+      "id": "g-15_y+0_r-20_s60",
+      "gap_mm": -15,
+      "cross_mm": 0,
+      "yaw_deg": -20,
+      "speed_m_s": 0.06,
+      "group": "grid"
+    },
+    {
+      "id": "g-15_y+0_r+0_s40",
+      "gap_mm": -15,
+      "cross_mm": 0,
+      "yaw_deg": 0,
+      "speed_m_s": 0.04,
+      "group": "grid"
+    },
+    {
+      "id": "g-15_y+0_r+0_s60",
+      "gap_mm": -15,
+      "cross_mm": 0,
+      "yaw_deg": 0,
+      "speed_m_s": 0.06,
+      "group": "grid"
+    },
+    {
+      "id": "g-15_y+0_r+20_s40",
+      "gap_mm": -15,
+      "cross_mm": 0,
+      "yaw_deg": 20,
+      "speed_m_s": 0.04,
+      "group": "grid"
+    },
+    {
+      "id": "g-15_y+0_r+20_s60",
+      "gap_mm": -15,
+      "cross_mm": 0,
+      "yaw_deg": 20,
+      "speed_m_s": 0.06,
+      "group": "grid"
+    },
+    {
+      "id": "g-15_y+35_r-20_s40",
+      "gap_mm": -15,
+      "cross_mm": 35,
+      "yaw_deg": -20,
+      "speed_m_s": 0.04,
+      "group": "grid"
+    },
+    {
+      "id": "g-15_y+35_r-20_s60",
+      "gap_mm": -15,
+      "cross_mm": 35,
+      "yaw_deg": -20,
+      "speed_m_s": 0.06,
+      "group": "grid"
+    },
+    {
+      "id": "g-15_y+35_r+0_s40",
+      "gap_mm": -15,
+      "cross_mm": 35,
+      "yaw_deg": 0,
+      "speed_m_s": 0.04,
+      "group": "grid"
+    },
+    {
+      "id": "g-15_y+35_r+0_s60",
+      "gap_mm": -15,
+      "cross_mm": 35,
+      "yaw_deg": 0,
+      "speed_m_s": 0.06,
+      "group": "grid"
+    },
+    {
+      "id": "g-15_y+35_r+20_s40",
+      "gap_mm": -15,
+      "cross_mm": 35,
+      "yaw_deg": 20,
+      "speed_m_s": 0.04,
+      "group": "grid"
+    },
+    {
+      "id": "g-15_y+35_r+20_s60",
+      "gap_mm": -15,
+      "cross_mm": 35,
+      "yaw_deg": 20,
+      "speed_m_s": 0.06,
+      "group": "grid"
+    },
+    {
+      "id": "g-15_y+70_r-20_s40",
+      "gap_mm": -15,
+      "cross_mm": 70,
+      "yaw_deg": -20,
+      "speed_m_s": 0.04,
+      "group": "grid"
+    },
+    {
+      "id": "g-15_y+70_r-20_s60",
+      "gap_mm": -15,
+      "cross_mm": 70,
+      "yaw_deg": -20,
+      "speed_m_s": 0.06,
+      "group": "grid"
+    },
+    {
+      "id": "g-15_y+70_r+0_s40",
+      "gap_mm": -15,
+      "cross_mm": 70,
+      "yaw_deg": 0,
+      "speed_m_s": 0.04,
+      "group": "grid"
+    },
+    {
+      "id": "g-15_y+70_r+0_s60",
+      "gap_mm": -15,
+      "cross_mm": 70,
+      "yaw_deg": 0,
+      "speed_m_s": 0.06,
+      "group": "grid"
+    },
+    {
+      "id": "g-15_y+70_r+20_s40",
+      "gap_mm": -15,
+      "cross_mm": 70,
+      "yaw_deg": 20,
+      "speed_m_s": 0.04,
+      "group": "grid"
+    },
+    {
+      "id": "g-15_y+70_r+20_s60",
+      "gap_mm": -15,
+      "cross_mm": 70,
+      "yaw_deg": 20,
+      "speed_m_s": 0.06,
+      "group": "grid"
+    },
+    {
+      "id": "g+0_y-70_r-20_s40",
+      "gap_mm": 0,
+      "cross_mm": -70,
+      "yaw_deg": -20,
+      "speed_m_s": 0.04,
+      "group": "grid"
+    },
+    {
+      "id": "g+0_y-70_r-20_s60",
+      "gap_mm": 0,
+      "cross_mm": -70,
+      "yaw_deg": -20,
+      "speed_m_s": 0.06,
+      "group": "grid"
+    },
+    {
+      "id": "g+0_y-70_r+0_s40",
+      "gap_mm": 0,
+      "cross_mm": -70,
+      "yaw_deg": 0,
+      "speed_m_s": 0.04,
+      "group": "grid"
+    },
+    {
+      "id": "g+0_y-70_r+0_s60",
+      "gap_mm": 0,
+      "cross_mm": -70,
+      "yaw_deg": 0,
+      "speed_m_s": 0.06,
+      "group": "grid"
+    },
+    {
+      "id": "g+0_y-70_r+20_s40",
+      "gap_mm": 0,
+      "cross_mm": -70,
+      "yaw_deg": 20,
+      "speed_m_s": 0.04,
+      "group": "grid"
+    },
+    {
+      "id": "g+0_y-70_r+20_s60",
+      "gap_mm": 0,
+      "cross_mm": -70,
+      "yaw_deg": 20,
+      "speed_m_s": 0.06,
+      "group": "grid"
+    },
+    {
+      "id": "g+0_y-35_r-20_s40",
+      "gap_mm": 0,
+      "cross_mm": -35,
+      "yaw_deg": -20,
+      "speed_m_s": 0.04,
+      "group": "grid"
+    },
+    {
+      "id": "g+0_y-35_r-20_s60",
+      "gap_mm": 0,
+      "cross_mm": -35,
+      "yaw_deg": -20,
+      "speed_m_s": 0.06,
+      "group": "grid"
+    },
+    {
+      "id": "g+0_y-35_r+0_s40",
+      "gap_mm": 0,
+      "cross_mm": -35,
+      "yaw_deg": 0,
+      "speed_m_s": 0.04,
+      "group": "grid"
+    },
+    {
+      "id": "g+0_y-35_r+0_s60",
+      "gap_mm": 0,
+      "cross_mm": -35,
+      "yaw_deg": 0,
+      "speed_m_s": 0.06,
+      "group": "grid"
+    },
+    {
+      "id": "g+0_y-35_r+20_s40",
+      "gap_mm": 0,
+      "cross_mm": -35,
+      "yaw_deg": 20,
+      "speed_m_s": 0.04,
+      "group": "grid"
+    },
+    {
+      "id": "g+0_y-35_r+20_s60",
+      "gap_mm": 0,
+      "cross_mm": -35,
+      "yaw_deg": 20,
+      "speed_m_s": 0.06,
+      "group": "grid"
+    },
+    {
+      "id": "g+0_y+0_r-20_s40",
+      "gap_mm": 0,
+      "cross_mm": 0,
+      "yaw_deg": -20,
+      "speed_m_s": 0.04,
+      "group": "grid"
+    },
+    {
+      "id": "g+0_y+0_r-20_s60",
+      "gap_mm": 0,
+      "cross_mm": 0,
+      "yaw_deg": -20,
+      "speed_m_s": 0.06,
+      "group": "grid"
+    },
+    {
+      "id": "g+0_y+0_r+0_s40",
+      "gap_mm": 0,
+      "cross_mm": 0,
+      "yaw_deg": 0,
+      "speed_m_s": 0.04,
+      "group": "grid"
+    },
+    {
+      "id": "g+0_y+0_r+0_s60",
+      "gap_mm": 0,
+      "cross_mm": 0,
+      "yaw_deg": 0,
+      "speed_m_s": 0.06,
+      "group": "grid"
+    },
+    {
+      "id": "g+0_y+0_r+20_s40",
+      "gap_mm": 0,
+      "cross_mm": 0,
+      "yaw_deg": 20,
+      "speed_m_s": 0.04,
+      "group": "grid"
+    },
+    {
+      "id": "g+0_y+0_r+20_s60",
+      "gap_mm": 0,
+      "cross_mm": 0,
+      "yaw_deg": 20,
+      "speed_m_s": 0.06,
+      "group": "grid"
+    },
+    {
+      "id": "g+0_y+35_r-20_s40",
+      "gap_mm": 0,
+      "cross_mm": 35,
+      "yaw_deg": -20,
+      "speed_m_s": 0.04,
+      "group": "grid"
+    },
+    {
+      "id": "g+0_y+35_r-20_s60",
+      "gap_mm": 0,
+      "cross_mm": 35,
+      "yaw_deg": -20,
+      "speed_m_s": 0.06,
+      "group": "grid"
+    },
+    {
+      "id": "g+0_y+35_r+0_s40",
+      "gap_mm": 0,
+      "cross_mm": 35,
+      "yaw_deg": 0,
+      "speed_m_s": 0.04,
+      "group": "grid"
+    },
+    {
+      "id": "g+0_y+35_r+0_s60",
+      "gap_mm": 0,
+      "cross_mm": 35,
+      "yaw_deg": 0,
+      "speed_m_s": 0.06,
+      "group": "grid"
+    },
+    {
+      "id": "g+0_y+35_r+20_s40",
+      "gap_mm": 0,
+      "cross_mm": 35,
+      "yaw_deg": 20,
+      "speed_m_s": 0.04,
+      "group": "grid"
+    },
+    {
+      "id": "g+0_y+35_r+20_s60",
+      "gap_mm": 0,
+      "cross_mm": 35,
+      "yaw_deg": 20,
+      "speed_m_s": 0.06,
+      "group": "grid"
+    },
+    {
+      "id": "g+0_y+70_r-20_s40",
+      "gap_mm": 0,
+      "cross_mm": 70,
+      "yaw_deg": -20,
+      "speed_m_s": 0.04,
+      "group": "grid"
+    },
+    {
+      "id": "g+0_y+70_r-20_s60",
+      "gap_mm": 0,
+      "cross_mm": 70,
+      "yaw_deg": -20,
+      "speed_m_s": 0.06,
+      "group": "grid"
+    },
+    {
+      "id": "g+0_y+70_r+0_s40",
+      "gap_mm": 0,
+      "cross_mm": 70,
+      "yaw_deg": 0,
+      "speed_m_s": 0.04,
+      "group": "grid"
+    },
+    {
+      "id": "g+0_y+70_r+0_s60",
+      "gap_mm": 0,
+      "cross_mm": 70,
+      "yaw_deg": 0,
+      "speed_m_s": 0.06,
+      "group": "grid"
+    },
+    {
+      "id": "g+0_y+70_r+20_s40",
+      "gap_mm": 0,
+      "cross_mm": 70,
+      "yaw_deg": 20,
+      "speed_m_s": 0.04,
+      "group": "grid"
+    },
+    {
+      "id": "g+0_y+70_r+20_s60",
+      "gap_mm": 0,
+      "cross_mm": 70,
+      "yaw_deg": 20,
+      "speed_m_s": 0.06,
+      "group": "grid"
+    },
+    {
+      "id": "g+15_y-70_r-20_s40",
+      "gap_mm": 15,
+      "cross_mm": -70,
+      "yaw_deg": -20,
+      "speed_m_s": 0.04,
+      "group": "grid"
+    },
+    {
+      "id": "g+15_y-70_r-20_s60",
+      "gap_mm": 15,
+      "cross_mm": -70,
+      "yaw_deg": -20,
+      "speed_m_s": 0.06,
+      "group": "grid"
+    },
+    {
+      "id": "g+15_y-70_r+0_s40",
+      "gap_mm": 15,
+      "cross_mm": -70,
+      "yaw_deg": 0,
+      "speed_m_s": 0.04,
+      "group": "grid"
+    },
+    {
+      "id": "g+15_y-70_r+0_s60",
+      "gap_mm": 15,
+      "cross_mm": -70,
+      "yaw_deg": 0,
+      "speed_m_s": 0.06,
+      "group": "grid"
+    },
+    {
+      "id": "g+15_y-70_r+20_s40",
+      "gap_mm": 15,
+      "cross_mm": -70,
+      "yaw_deg": 20,
+      "speed_m_s": 0.04,
+      "group": "grid"
+    },
+    {
+      "id": "g+15_y-70_r+20_s60",
+      "gap_mm": 15,
+      "cross_mm": -70,
+      "yaw_deg": 20,
+      "speed_m_s": 0.06,
+      "group": "grid"
+    },
+    {
+      "id": "g+15_y-35_r-20_s40",
+      "gap_mm": 15,
+      "cross_mm": -35,
+      "yaw_deg": -20,
+      "speed_m_s": 0.04,
+      "group": "grid"
+    },
+    {
+      "id": "g+15_y-35_r-20_s60",
+      "gap_mm": 15,
+      "cross_mm": -35,
+      "yaw_deg": -20,
+      "speed_m_s": 0.06,
+      "group": "grid"
+    },
+    {
+      "id": "g+15_y-35_r+0_s40",
+      "gap_mm": 15,
+      "cross_mm": -35,
+      "yaw_deg": 0,
+      "speed_m_s": 0.04,
+      "group": "grid"
+    },
+    {
+      "id": "g+15_y-35_r+0_s60",
+      "gap_mm": 15,
+      "cross_mm": -35,
+      "yaw_deg": 0,
+      "speed_m_s": 0.06,
+      "group": "grid"
+    },
+    {
+      "id": "g+15_y-35_r+20_s40",
+      "gap_mm": 15,
+      "cross_mm": -35,
+      "yaw_deg": 20,
+      "speed_m_s": 0.04,
+      "group": "grid"
+    },
+    {
+      "id": "g+15_y-35_r+20_s60",
+      "gap_mm": 15,
+      "cross_mm": -35,
+      "yaw_deg": 20,
+      "speed_m_s": 0.06,
+      "group": "grid"
+    },
+    {
+      "id": "g+15_y+0_r-20_s40",
+      "gap_mm": 15,
+      "cross_mm": 0,
+      "yaw_deg": -20,
+      "speed_m_s": 0.04,
+      "group": "grid"
+    },
+    {
+      "id": "g+15_y+0_r-20_s60",
+      "gap_mm": 15,
+      "cross_mm": 0,
+      "yaw_deg": -20,
+      "speed_m_s": 0.06,
+      "group": "grid"
+    },
+    {
+      "id": "g+15_y+0_r+0_s40",
+      "gap_mm": 15,
+      "cross_mm": 0,
+      "yaw_deg": 0,
+      "speed_m_s": 0.04,
+      "group": "grid"
+    },
+    {
+      "id": "g+15_y+0_r+0_s60",
+      "gap_mm": 15,
+      "cross_mm": 0,
+      "yaw_deg": 0,
+      "speed_m_s": 0.06,
+      "group": "grid"
+    },
+    {
+      "id": "g+15_y+0_r+20_s40",
+      "gap_mm": 15,
+      "cross_mm": 0,
+      "yaw_deg": 20,
+      "speed_m_s": 0.04,
+      "group": "grid"
+    },
+    {
+      "id": "g+15_y+0_r+20_s60",
+      "gap_mm": 15,
+      "cross_mm": 0,
+      "yaw_deg": 20,
+      "speed_m_s": 0.06,
+      "group": "grid"
+    },
+    {
+      "id": "g+15_y+35_r-20_s40",
+      "gap_mm": 15,
+      "cross_mm": 35,
+      "yaw_deg": -20,
+      "speed_m_s": 0.04,
+      "group": "grid"
+    },
+    {
+      "id": "g+15_y+35_r-20_s60",
+      "gap_mm": 15,
+      "cross_mm": 35,
+      "yaw_deg": -20,
+      "speed_m_s": 0.06,
+      "group": "grid"
+    },
+    {
+      "id": "g+15_y+35_r+0_s40",
+      "gap_mm": 15,
+      "cross_mm": 35,
+      "yaw_deg": 0,
+      "speed_m_s": 0.04,
+      "group": "grid"
+    },
+    {
+      "id": "g+15_y+35_r+0_s60",
+      "gap_mm": 15,
+      "cross_mm": 35,
+      "yaw_deg": 0,
+      "speed_m_s": 0.06,
+      "group": "grid"
+    },
+    {
+      "id": "g+15_y+35_r+20_s40",
+      "gap_mm": 15,
+      "cross_mm": 35,
+      "yaw_deg": 20,
+      "speed_m_s": 0.04,
+      "group": "grid"
+    },
+    {
+      "id": "g+15_y+35_r+20_s60",
+      "gap_mm": 15,
+      "cross_mm": 35,
+      "yaw_deg": 20,
+      "speed_m_s": 0.06,
+      "group": "grid"
+    },
+    {
+      "id": "g+15_y+70_r-20_s40",
+      "gap_mm": 15,
+      "cross_mm": 70,
+      "yaw_deg": -20,
+      "speed_m_s": 0.04,
+      "group": "grid"
+    },
+    {
+      "id": "g+15_y+70_r-20_s60",
+      "gap_mm": 15,
+      "cross_mm": 70,
+      "yaw_deg": -20,
+      "speed_m_s": 0.06,
+      "group": "grid"
+    },
+    {
+      "id": "g+15_y+70_r+0_s40",
+      "gap_mm": 15,
+      "cross_mm": 70,
+      "yaw_deg": 0,
+      "speed_m_s": 0.04,
+      "group": "grid"
+    },
+    {
+      "id": "g+15_y+70_r+0_s60",
+      "gap_mm": 15,
+      "cross_mm": 70,
+      "yaw_deg": 0,
+      "speed_m_s": 0.06,
+      "group": "grid"
+    },
+    {
+      "id": "g+15_y+70_r+20_s40",
+      "gap_mm": 15,
+      "cross_mm": 70,
+      "yaw_deg": 20,
+      "speed_m_s": 0.04,
+      "group": "grid"
+    },
+    {
+      "id": "g+15_y+70_r+20_s60",
+      "gap_mm": 15,
+      "cross_mm": 70,
+      "yaw_deg": 20,
+      "speed_m_s": 0.06,
+      "group": "grid"
+    }
+  ],
+  "ablation_case_ids": [
+    "g+0_y-70_r-20_s40",
+    "g+0_y-70_r-20_s60",
+    "g+0_y-70_r+0_s40",
+    "g+0_y-70_r+0_s60",
+    "g+0_y-70_r+20_s40",
+    "g+0_y-70_r+20_s60",
+    "g+0_y-35_r-20_s40",
+    "g+0_y-35_r-20_s60",
+    "g+0_y-35_r+0_s40",
+    "g+0_y-35_r+0_s60",
+    "g+0_y-35_r+20_s40",
+    "g+0_y-35_r+20_s60",
+    "g+0_y+0_r-20_s40",
+    "g+0_y+0_r-20_s60",
+    "g+0_y+0_r+0_s40",
+    "g+0_y+0_r+0_s60",
+    "g+0_y+0_r+20_s40",
+    "g+0_y+0_r+20_s60",
+    "g+0_y+35_r-20_s40",
+    "g+0_y+35_r-20_s60",
+    "g+0_y+35_r+0_s40",
+    "g+0_y+35_r+0_s60",
+    "g+0_y+35_r+20_s40",
+    "g+0_y+35_r+20_s60",
+    "g+0_y+70_r-20_s40",
+    "g+0_y+70_r-20_s60",
+    "g+0_y+70_r+0_s40",
+    "g+0_y+70_r+0_s60",
+    "g+0_y+70_r+20_s40",
+    "g+0_y+70_r+20_s60"
+  ],
+  "timestep_case_ids": [
+    "g+0_y-70_r-20_s60",
+    "g+0_y+0_r+0_s40",
+    "g+0_y+0_r+0_s60",
+    "g+0_y+70_r+20_s60"
+  ],
+  "same_conditions": "Matched shared joint pose/velocity, object position/orientation/mass/size/friction, gravity, control mapping, unmodified model assets. No post-start edits or external forces.",
+  "runtime_s": 123.947
+}

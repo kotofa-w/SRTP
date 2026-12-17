@@ -1,0 +1,104 @@
+{
+  "scope": "Post-hoc numerical sensitivity of near-threshold changes. Excluded from primary counts.",
+  "runtime_script_sha256": "18c04dc078d29ecd83bbaf93b88fbed561d14b2d12ad43a517920dcee650c3fe",
+  "baseline_sha256": "657af40c5b0d25244dd2e3a1404e3517065c344b3e2f63b272989b302bf1a28f",
+  "base_1ms_reproduced": true,
+  "differing_main_cases": {
+    "g-15_y+70_r+20_s60": {
+      "rigid_flat": {
+        "1.0": {
+          "forward_mm": 50.616009374594874,
+          "lateral_mm": 8.76912579776254,
+          "strict_success": true,
+          "outcome": "success",
+          "normal_force_peak_n": 2.122701343267612
+        },
+        "0.5": {
+          "forward_mm": 50.66657547926834,
+          "lateral_mm": 8.801198217892603,
+          "strict_success": true,
+          "outcome": "success",
+          "normal_force_peak_n": 2.515833909201125
+        },
+        "0.25": {
+          "forward_mm": 50.78975863682877,
+          "lateral_mm": 8.820330331215626,
+          "strict_success": true,
+          "outcome": "success",
+          "normal_force_peak_n": 2.519676773464858
+        }
+      },
+      "spring_nominal": {
+        "1.0": {
+          "forward_mm": 49.764419762332814,
+          "lateral_mm": 9.57373041128276,
+          "strict_success": false,
+          "outcome": "forward_short",
+          "normal_force_peak_n": 1.6183595950635654
+        },
+        "0.5": {
+          "forward_mm": 50.02812093657249,
+          "lateral_mm": 9.483372859326073,
+          "strict_success": true,
+          "outcome": "success",
+          "normal_force_peak_n": 1.122855601185437
+        },
+        "0.25": {
+          "forward_mm": 50.04783404811419,
+          "lateral_mm": 9.556959837293974,
+          "strict_success": true,
+          "outcome": "success",
+          "normal_force_peak_n": 1.6822844567942703
+        }
+      }
+    },
+    "g-15_y-70_r-20_s60": {
+      "rigid_flat": {
+        "1.0": {
+          "forward_mm": 50.02915655493578,
+          "lateral_mm": -8.60029931800893,
+          "strict_success": true,
+          "outcome": "success",
+          "normal_force_peak_n": 2.480514127620633
+        },
+        "0.5": {
+          "forward_mm": 50.53022297638587,
+          "lateral_mm": -8.759898050655634,
+          "strict_success": true,
+          "outcome": "success",
+          "normal_force_peak_n": 2.2214249471641985
+        },
+        "0.25": {
+          "forward_mm": 50.675620615993175,
+          "lateral_mm": -8.683448697475477,
+          "strict_success": true,
+          "outcome": "success",
+          "normal_force_peak_n": 2.165557062303248
+        }
+      },
+      "spring_nominal": {
+        "1.0": {
+          "forward_mm": 49.470938821928215,
+          "lateral_mm": -9.272865014869028,
+          "strict_success": false,
+          "outcome": "forward_short",
+          "normal_force_peak_n": 1.4618584683559293
+        },
+        "0.5": {
+          "forward_mm": 49.67041434603914,
+          "lateral_mm": -9.310786832039355,
+          "strict_success": false,
+          "outcome": "forward_short",
+          "normal_force_peak_n": 1.2564983976611062
+        },
+        "0.25": {
+          "forward_mm": 49.92794685032342,
+          "lateral_mm": -9.46382248204361,
+          "strict_success": false,
+          "outcome": "forward_short",
+          "normal_force_peak_n": 1.1478674607401798
+        }
+      }
+    }
+  }
+}

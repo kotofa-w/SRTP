@@ -1,0 +1,785 @@
+{
+  "protocol": "srtp-image-tcp-contact-v1",
+  "scope": "T5 MuJoCo rigid plate, real rendered RGB, calibrated cube pose, exact simulated TCP input, offline; no force estimation or controller",
+  "pilot_seeds": [
+    11,
+    21
+  ],
+  "test_seeds": [
+    31,
+    41,
+    51,
+    61
+  ],
+  "threshold_sha256": "826c4733d2631fd609d3d23ac1a53aacc4bc0346762e99028c80a8facb59bda3",
+  "chosen_gap_mm": 1.0,
+  "normal_force_threshold_n": 0.05,
+  "sample_stride_control_frames": 6,
+  "event_tolerance_s": 0.201,
+  "clean": {
+    "tp": 648,
+    "tn": 108,
+    "fp": 2,
+    "fn": 2,
+    "unknown_contact": 0,
+    "unknown_separation": 0,
+    "n": 760,
+    "valid": 760,
+    "coverage": 1.0,
+    "accuracy_valid": 0.9947368421052631,
+    "accuracy_unknown_not_correct": 0.9947368421052631,
+    "precision_contact_valid": 0.9969230769230769,
+    "recall_contact_valid": 0.9969230769230769,
+    "recall_separation_valid": 0.9818181818181818,
+    "balanced_accuracy_valid": 0.9893706293706294
+  },
+  "stress": {
+    "tp": 557,
+    "tn": 80,
+    "fp": 2,
+    "fn": 1,
+    "unknown_contact": 92,
+    "unknown_separation": 28,
+    "n": 760,
+    "valid": 640,
+    "coverage": 0.8421052631578947,
+    "accuracy_valid": 0.9953125,
+    "accuracy_unknown_not_correct": 0.8381578947368421,
+    "precision_contact_valid": 0.9964221824686941,
+    "recall_contact_valid": 0.9982078853046595,
+    "recall_separation_valid": 0.975609756097561,
+    "balanced_accuracy_valid": 0.9869088207011103
+  },
+  "paired_same_pose_clear": {
+    "tp": 91,
+    "tn": 28,
+    "fp": 0,
+    "fn": 1,
+    "unknown_contact": 0,
+    "unknown_separation": 0,
+    "n": 120,
+    "valid": 120,
+    "coverage": 1.0,
+    "accuracy_valid": 0.9916666666666667,
+    "accuracy_unknown_not_correct": 0.9916666666666667,
+    "precision_contact_valid": 1.0,
+    "recall_contact_valid": 0.9891304347826086,
+    "recall_separation_valid": 1.0,
+    "balanced_accuracy_valid": 0.9945652173913043
+  },
+  "paired_same_pose_mask": {
+    "tp": 0,
+    "tn": 0,
+    "fp": 0,
+    "fn": 0,
+    "unknown_contact": 92,
+    "unknown_separation": 28,
+    "n": 120,
+    "valid": 0,
+    "coverage": 0.0,
+    "accuracy_valid": null,
+    "accuracy_unknown_not_correct": 0.0,
+    "precision_contact_valid": null,
+    "recall_contact_valid": null,
+    "recall_separation_valid": null,
+    "balanced_accuracy_valid": null
+  },
+  "clean_timing_ms_compute_only": {
+    "render_ms": {
+      "median": 91.8790285,
+      "p95": 161.86125415
+    },
+    "pose_and_gap_ms": {
+      "median": 7.1468785,
+      "p95": 12.447784399999998
+    },
+    "pipeline_ms": {
+      "median": 99.82819,
+      "p95": 172.88944795
+    }
+  },
+  "episodes": [
+    {
+      "seed": 31,
+      "condition": "normal",
+      "samples": 95,
+      "physics_frames": 568,
+      "clean": {
+        "tp": 84,
+        "tn": 10,
+        "fp": 1,
+        "fn": 0,
+        "unknown_contact": 0,
+        "unknown_separation": 0,
+        "n": 95,
+        "valid": 95,
+        "coverage": 1.0,
+        "accuracy_valid": 0.9894736842105263,
+        "accuracy_unknown_not_correct": 0.9894736842105263,
+        "precision_contact_valid": 0.9882352941176471,
+        "recall_contact_valid": 1.0,
+        "recall_separation_valid": 0.9090909090909091,
+        "balanced_accuracy_valid": 0.9545454545454546
+      },
+      "stress": {
+        "tp": 71,
+        "tn": 8,
+        "fp": 1,
+        "fn": 0,
+        "unknown_contact": 13,
+        "unknown_separation": 2,
+        "n": 95,
+        "valid": 80,
+        "coverage": 0.8421052631578947,
+        "accuracy_valid": 0.9875,
+        "accuracy_unknown_not_correct": 0.8315789473684211,
+        "precision_contact_valid": 0.9861111111111112,
+        "recall_contact_valid": 1.0,
+        "recall_separation_valid": 0.8888888888888888,
+        "balanced_accuracy_valid": 0.9444444444444444
+      },
+      "clean_events": {
+        "loss": {
+          "observable_truth": 1,
+          "truth_with_missing_boundary": 0,
+          "predicted": 0,
+          "matched": 0,
+          "unmatched_truth": 1,
+          "unmatched_prediction": 0,
+          "signed_delay_s": []
+        },
+        "recontact": {
+          "observable_truth": 2,
+          "truth_with_missing_boundary": 0,
+          "predicted": 1,
+          "matched": 1,
+          "unmatched_truth": 1,
+          "unmatched_prediction": 0,
+          "signed_delay_s": [
+            0.0
+          ]
+        }
+      },
+      "stress_events": {
+        "loss": {
+          "observable_truth": 1,
+          "truth_with_missing_boundary": 0,
+          "predicted": 0,
+          "matched": 0,
+          "unmatched_truth": 1,
+          "unmatched_prediction": 0,
+          "signed_delay_s": []
+        },
+        "recontact": {
+          "observable_truth": 1,
+          "truth_with_missing_boundary": 1,
+          "predicted": 0,
+          "matched": 0,
+          "unmatched_truth": 1,
+          "unmatched_prediction": 0,
+          "signed_delay_s": []
+        }
+      }
+    },
+    {
+      "seed": 31,
+      "condition": "retreat",
+      "samples": 95,
+      "physics_frames": 568,
+      "clean": {
+        "tp": 78,
+        "tn": 17,
+        "fp": 0,
+        "fn": 0,
+        "unknown_contact": 0,
+        "unknown_separation": 0,
+        "n": 95,
+        "valid": 95,
+        "coverage": 1.0,
+        "accuracy_valid": 1.0,
+        "accuracy_unknown_not_correct": 1.0,
+        "precision_contact_valid": 1.0,
+        "recall_contact_valid": 1.0,
+        "recall_separation_valid": 1.0,
+        "balanced_accuracy_valid": 1.0
+      },
+      "stress": {
+        "tp": 68,
+        "tn": 12,
+        "fp": 0,
+        "fn": 0,
+        "unknown_contact": 10,
+        "unknown_separation": 5,
+        "n": 95,
+        "valid": 80,
+        "coverage": 0.8421052631578947,
+        "accuracy_valid": 1.0,
+        "accuracy_unknown_not_correct": 0.8421052631578947,
+        "precision_contact_valid": 1.0,
+        "recall_contact_valid": 1.0,
+        "recall_separation_valid": 1.0,
+        "balanced_accuracy_valid": 1.0
+      },
+      "clean_events": {
+        "loss": {
+          "observable_truth": 1,
+          "truth_with_missing_boundary": 0,
+          "predicted": 1,
+          "matched": 1,
+          "unmatched_truth": 0,
+          "unmatched_prediction": 0,
+          "signed_delay_s": [
+            0.0
+          ]
+        },
+        "recontact": {
+          "observable_truth": 2,
+          "truth_with_missing_boundary": 0,
+          "predicted": 2,
+          "matched": 2,
+          "unmatched_truth": 0,
+          "unmatched_prediction": 0,
+          "signed_delay_s": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "stress_events": {
+        "loss": {
+          "observable_truth": 0,
+          "truth_with_missing_boundary": 1,
+          "predicted": 0,
+          "matched": 0,
+          "unmatched_truth": 0,
+          "unmatched_prediction": 0,
+          "signed_delay_s": []
+        },
+        "recontact": {
+          "observable_truth": 1,
+          "truth_with_missing_boundary": 1,
+          "predicted": 1,
+          "matched": 1,
+          "unmatched_truth": 0,
+          "unmatched_prediction": 0,
+          "signed_delay_s": [
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "seed": 41,
+      "condition": "normal",
+      "samples": 95,
+      "physics_frames": 568,
+      "clean": {
+        "tp": 85,
+        "tn": 10,
+        "fp": 0,
+        "fn": 0,
+        "unknown_contact": 0,
+        "unknown_separation": 0,
+        "n": 95,
+        "valid": 95,
+        "coverage": 1.0,
+        "accuracy_valid": 1.0,
+        "accuracy_unknown_not_correct": 1.0,
+        "precision_contact_valid": 1.0,
+        "recall_contact_valid": 1.0,
+        "recall_separation_valid": 1.0,
+        "balanced_accuracy_valid": 1.0
+      },
+      "stress": {
+        "tp": 72,
+        "tn": 8,
+        "fp": 0,
+        "fn": 0,
+        "unknown_contact": 13,
+        "unknown_separation": 2,
+        "n": 95,
+        "valid": 80,
+        "coverage": 0.8421052631578947,
+        "accuracy_valid": 1.0,
+        "accuracy_unknown_not_correct": 0.8421052631578947,
+        "precision_contact_valid": 1.0,
+        "recall_contact_valid": 1.0,
+        "recall_separation_valid": 1.0,
+        "balanced_accuracy_valid": 1.0
+      },
+      "clean_events": {
+        "loss": {
+          "observable_truth": 0,
+          "truth_with_missing_boundary": 0,
+          "predicted": 0,
+          "matched": 0,
+          "unmatched_truth": 0,
+          "unmatched_prediction": 0,
+          "signed_delay_s": []
+        },
+        "recontact": {
+          "observable_truth": 1,
+          "truth_with_missing_boundary": 0,
+          "predicted": 1,
+          "matched": 1,
+          "unmatched_truth": 0,
+          "unmatched_prediction": 0,
+          "signed_delay_s": [
+            0.0
+          ]
+        }
+      },
+      "stress_events": {
+        "loss": {
+          "observable_truth": 0,
+          "truth_with_missing_boundary": 0,
+          "predicted": 0,
+          "matched": 0,
+          "unmatched_truth": 0,
+          "unmatched_prediction": 0,
+          "signed_delay_s": []
+        },
+        "recontact": {
+          "observable_truth": 0,
+          "truth_with_missing_boundary": 1,
+          "predicted": 0,
+          "matched": 0,
+          "unmatched_truth": 0,
+          "unmatched_prediction": 0,
+          "signed_delay_s": []
+        }
+      }
+    },
+    {
+      "seed": 41,
+      "condition": "retreat",
+      "samples": 95,
+      "physics_frames": 568,
+      "clean": {
+        "tp": 78,
+        "tn": 17,
+        "fp": 0,
+        "fn": 0,
+        "unknown_contact": 0,
+        "unknown_separation": 0,
+        "n": 95,
+        "valid": 95,
+        "coverage": 1.0,
+        "accuracy_valid": 1.0,
+        "accuracy_unknown_not_correct": 1.0,
+        "precision_contact_valid": 1.0,
+        "recall_contact_valid": 1.0,
+        "recall_separation_valid": 1.0,
+        "balanced_accuracy_valid": 1.0
+      },
+      "stress": {
+        "tp": 68,
+        "tn": 12,
+        "fp": 0,
+        "fn": 0,
+        "unknown_contact": 10,
+        "unknown_separation": 5,
+        "n": 95,
+        "valid": 80,
+        "coverage": 0.8421052631578947,
+        "accuracy_valid": 1.0,
+        "accuracy_unknown_not_correct": 0.8421052631578947,
+        "precision_contact_valid": 1.0,
+        "recall_contact_valid": 1.0,
+        "recall_separation_valid": 1.0,
+        "balanced_accuracy_valid": 1.0
+      },
+      "clean_events": {
+        "loss": {
+          "observable_truth": 1,
+          "truth_with_missing_boundary": 0,
+          "predicted": 1,
+          "matched": 1,
+          "unmatched_truth": 0,
+          "unmatched_prediction": 0,
+          "signed_delay_s": [
+            0.0
+          ]
+        },
+        "recontact": {
+          "observable_truth": 2,
+          "truth_with_missing_boundary": 0,
+          "predicted": 2,
+          "matched": 2,
+          "unmatched_truth": 0,
+          "unmatched_prediction": 0,
+          "signed_delay_s": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "stress_events": {
+        "loss": {
+          "observable_truth": 0,
+          "truth_with_missing_boundary": 1,
+          "predicted": 0,
+          "matched": 0,
+          "unmatched_truth": 0,
+          "unmatched_prediction": 0,
+          "signed_delay_s": []
+        },
+        "recontact": {
+          "observable_truth": 1,
+          "truth_with_missing_boundary": 1,
+          "predicted": 1,
+          "matched": 1,
+          "unmatched_truth": 0,
+          "unmatched_prediction": 0,
+          "signed_delay_s": [
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "seed": 51,
+      "condition": "normal",
+      "samples": 95,
+      "physics_frames": 568,
+      "clean": {
+        "tp": 84,
+        "tn": 10,
+        "fp": 0,
+        "fn": 1,
+        "unknown_contact": 0,
+        "unknown_separation": 0,
+        "n": 95,
+        "valid": 95,
+        "coverage": 1.0,
+        "accuracy_valid": 0.9894736842105263,
+        "accuracy_unknown_not_correct": 0.9894736842105263,
+        "precision_contact_valid": 1.0,
+        "recall_contact_valid": 0.9882352941176471,
+        "recall_separation_valid": 1.0,
+        "balanced_accuracy_valid": 0.9941176470588236
+      },
+      "stress": {
+        "tp": 71,
+        "tn": 8,
+        "fp": 0,
+        "fn": 1,
+        "unknown_contact": 13,
+        "unknown_separation": 2,
+        "n": 95,
+        "valid": 80,
+        "coverage": 0.8421052631578947,
+        "accuracy_valid": 0.9875,
+        "accuracy_unknown_not_correct": 0.8315789473684211,
+        "precision_contact_valid": 1.0,
+        "recall_contact_valid": 0.9861111111111112,
+        "recall_separation_valid": 1.0,
+        "balanced_accuracy_valid": 0.9930555555555556
+      },
+      "clean_events": {
+        "loss": {
+          "observable_truth": 0,
+          "truth_with_missing_boundary": 0,
+          "predicted": 1,
+          "matched": 0,
+          "unmatched_truth": 0,
+          "unmatched_prediction": 1,
+          "signed_delay_s": []
+        },
+        "recontact": {
+          "observable_truth": 1,
+          "truth_with_missing_boundary": 0,
+          "predicted": 2,
+          "matched": 1,
+          "unmatched_truth": 0,
+          "unmatched_prediction": 1,
+          "signed_delay_s": [
+            0.0
+          ]
+        }
+      },
+      "stress_events": {
+        "loss": {
+          "observable_truth": 0,
+          "truth_with_missing_boundary": 0,
+          "predicted": 1,
+          "matched": 0,
+          "unmatched_truth": 0,
+          "unmatched_prediction": 1,
+          "signed_delay_s": []
+        },
+        "recontact": {
+          "observable_truth": 0,
+          "truth_with_missing_boundary": 1,
+          "predicted": 1,
+          "matched": 0,
+          "unmatched_truth": 0,
+          "unmatched_prediction": 1,
+          "signed_delay_s": []
+        }
+      }
+    },
+    {
+      "seed": 51,
+      "condition": "retreat",
+      "samples": 95,
+      "physics_frames": 568,
+      "clean": {
+        "tp": 78,
+        "tn": 17,
+        "fp": 0,
+        "fn": 0,
+        "unknown_contact": 0,
+        "unknown_separation": 0,
+        "n": 95,
+        "valid": 95,
+        "coverage": 1.0,
+        "accuracy_valid": 1.0,
+        "accuracy_unknown_not_correct": 1.0,
+        "precision_contact_valid": 1.0,
+        "recall_contact_valid": 1.0,
+        "recall_separation_valid": 1.0,
+        "balanced_accuracy_valid": 1.0
+      },
+      "stress": {
+        "tp": 68,
+        "tn": 12,
+        "fp": 0,
+        "fn": 0,
+        "unknown_contact": 10,
+        "unknown_separation": 5,
+        "n": 95,
+        "valid": 80,
+        "coverage": 0.8421052631578947,
+        "accuracy_valid": 1.0,
+        "accuracy_unknown_not_correct": 0.8421052631578947,
+        "precision_contact_valid": 1.0,
+        "recall_contact_valid": 1.0,
+        "recall_separation_valid": 1.0,
+        "balanced_accuracy_valid": 1.0
+      },
+      "clean_events": {
+        "loss": {
+          "observable_truth": 1,
+          "truth_with_missing_boundary": 0,
+          "predicted": 1,
+          "matched": 1,
+          "unmatched_truth": 0,
+          "unmatched_prediction": 0,
+          "signed_delay_s": [
+            0.0
+          ]
+        },
+        "recontact": {
+          "observable_truth": 2,
+          "truth_with_missing_boundary": 0,
+          "predicted": 2,
+          "matched": 2,
+          "unmatched_truth": 0,
+          "unmatched_prediction": 0,
+          "signed_delay_s": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "stress_events": {
+        "loss": {
+          "observable_truth": 0,
+          "truth_with_missing_boundary": 1,
+          "predicted": 0,
+          "matched": 0,
+          "unmatched_truth": 0,
+          "unmatched_prediction": 0,
+          "signed_delay_s": []
+        },
+        "recontact": {
+          "observable_truth": 1,
+          "truth_with_missing_boundary": 1,
+          "predicted": 1,
+          "matched": 1,
+          "unmatched_truth": 0,
+          "unmatched_prediction": 0,
+          "signed_delay_s": [
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "seed": 61,
+      "condition": "normal",
+      "samples": 95,
+      "physics_frames": 568,
+      "clean": {
+        "tp": 83,
+        "tn": 10,
+        "fp": 1,
+        "fn": 1,
+        "unknown_contact": 0,
+        "unknown_separation": 0,
+        "n": 95,
+        "valid": 95,
+        "coverage": 1.0,
+        "accuracy_valid": 0.9789473684210527,
+        "accuracy_unknown_not_correct": 0.9789473684210527,
+        "precision_contact_valid": 0.9880952380952381,
+        "recall_contact_valid": 0.9880952380952381,
+        "recall_separation_valid": 0.9090909090909091,
+        "balanced_accuracy_valid": 0.9485930735930737
+      },
+      "stress": {
+        "tp": 71,
+        "tn": 8,
+        "fp": 1,
+        "fn": 0,
+        "unknown_contact": 13,
+        "unknown_separation": 2,
+        "n": 95,
+        "valid": 80,
+        "coverage": 0.8421052631578947,
+        "accuracy_valid": 0.9875,
+        "accuracy_unknown_not_correct": 0.8315789473684211,
+        "precision_contact_valid": 0.9861111111111112,
+        "recall_contact_valid": 1.0,
+        "recall_separation_valid": 0.8888888888888888,
+        "balanced_accuracy_valid": 0.9444444444444444
+      },
+      "clean_events": {
+        "loss": {
+          "observable_truth": 1,
+          "truth_with_missing_boundary": 0,
+          "predicted": 1,
+          "matched": 0,
+          "unmatched_truth": 1,
+          "unmatched_prediction": 1,
+          "signed_delay_s": []
+        },
+        "recontact": {
+          "observable_truth": 2,
+          "truth_with_missing_boundary": 0,
+          "predicted": 2,
+          "matched": 1,
+          "unmatched_truth": 1,
+          "unmatched_prediction": 1,
+          "signed_delay_s": [
+            0.0
+          ]
+        }
+      },
+      "stress_events": {
+        "loss": {
+          "observable_truth": 1,
+          "truth_with_missing_boundary": 0,
+          "predicted": 0,
+          "matched": 0,
+          "unmatched_truth": 1,
+          "unmatched_prediction": 0,
+          "signed_delay_s": []
+        },
+        "recontact": {
+          "observable_truth": 1,
+          "truth_with_missing_boundary": 1,
+          "predicted": 0,
+          "matched": 0,
+          "unmatched_truth": 1,
+          "unmatched_prediction": 0,
+          "signed_delay_s": []
+        }
+      }
+    },
+    {
+      "seed": 61,
+      "condition": "retreat",
+      "samples": 95,
+      "physics_frames": 568,
+      "clean": {
+        "tp": 78,
+        "tn": 17,
+        "fp": 0,
+        "fn": 0,
+        "unknown_contact": 0,
+        "unknown_separation": 0,
+        "n": 95,
+        "valid": 95,
+        "coverage": 1.0,
+        "accuracy_valid": 1.0,
+        "accuracy_unknown_not_correct": 1.0,
+        "precision_contact_valid": 1.0,
+        "recall_contact_valid": 1.0,
+        "recall_separation_valid": 1.0,
+        "balanced_accuracy_valid": 1.0
+      },
+      "stress": {
+        "tp": 68,
+        "tn": 12,
+        "fp": 0,
+        "fn": 0,
+        "unknown_contact": 10,
+        "unknown_separation": 5,
+        "n": 95,
+        "valid": 80,
+        "coverage": 0.8421052631578947,
+        "accuracy_valid": 1.0,
+        "accuracy_unknown_not_correct": 0.8421052631578947,
+        "precision_contact_valid": 1.0,
+        "recall_contact_valid": 1.0,
+        "recall_separation_valid": 1.0,
+        "balanced_accuracy_valid": 1.0
+      },
+      "clean_events": {
+        "loss": {
+          "observable_truth": 1,
+          "truth_with_missing_boundary": 0,
+          "predicted": 1,
+          "matched": 1,
+          "unmatched_truth": 0,
+          "unmatched_prediction": 0,
+          "signed_delay_s": [
+            0.0
+          ]
+        },
+        "recontact": {
+          "observable_truth": 2,
+          "truth_with_missing_boundary": 0,
+          "predicted": 2,
+          "matched": 2,
+          "unmatched_truth": 0,
+          "unmatched_prediction": 0,
+          "signed_delay_s": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "stress_events": {
+        "loss": {
+          "observable_truth": 0,
+          "truth_with_missing_boundary": 1,
+          "predicted": 0,
+          "matched": 0,
+          "unmatched_truth": 0,
+          "unmatched_prediction": 0,
+          "signed_delay_s": []
+        },
+        "recontact": {
+          "observable_truth": 1,
+          "truth_with_missing_boundary": 1,
+          "predicted": 1,
+          "matched": 1,
+          "unmatched_truth": 0,
+          "unmatched_prediction": 0,
+          "signed_delay_s": [
+            0.0
+          ]
+        }
+      }
+    }
+  ],
+  "software": {
+    "python": "3.12.16",
+    "opencv": "4.11.0",
+    "mujoco": "3.3.6",
+    "numpy": "2.3.3"
+  }
+}

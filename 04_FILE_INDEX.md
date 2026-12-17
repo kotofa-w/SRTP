@@ -474,3 +474,8 @@
 | work/bridge-smoke.py | .py |
 | work/push_search.py | .py |
 | work/upstream-client-smoke.py | .py |
+
+### 离线续研
+
+- [视觉和 TCP 接触判别](docs/VISION_CONTACT.md)及[云端汇总](evidence/lekiwi/vision-contact-20261217.json)
+- [刚性推板条件流匹配和直接回归](docs/OFFLINE_FLOW_MATCHING.md)

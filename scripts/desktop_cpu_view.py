@@ -65,14 +65,14 @@ class ImageWorker(QObject):
     def available(self):
         return self.identity is not None and not self.pending and not self.error and not self.closed
 
-    def send(self, frame, source_time, camera):
+    def send(self, frame, source_time, camera, *, route=None):
         if not self.available:
             return False
         self.seq += 1
         token, timestamp, pose = frame
         try:
             payload = request_frame(self.seq, timestamp, pose,
-                                    (camera.azimuth, camera.elevation, camera.distance))
+                                    (camera.azimuth, camera.elevation, camera.distance), route=route)
             self.pending = self.seq, token, source_time
             self.watch.start(FRAME_LIMIT_MS)
             if self.process.write(payload) != len(payload):
@@ -201,7 +201,8 @@ class CpuImageView(QWidget):
             return
         frame, source_time = sample
         if self.dirty or frame[0] != self._last_requested:
-            if self.worker.send(frame, source_time, self.camera):
+            route = getattr(self, '_route_request', None)
+            if self.worker.send(frame, source_time, self.camera, **({'route': route} if route else {})):
                 self._last_requested = frame[0]
                 self.dirty = False
 
@@ -325,6 +326,12 @@ class CpuLiveViewport(CpuImageView):
         self.last_pose = None
         self._source_time = 0.
         self.setAccessibleName("CPU 三维采集视口")
+
+    def set_route_overlay(self, overlay, *, reframe=True):
+        if overlay != getattr(self, '_route_overlay', None):
+            self._route_overlay = overlay
+            self._route_request = dict(overlay, reframe=reframe) if overlay else None
+            self.dirty = True
 
     def _latest(self):
         sample = self.source.sample(0)

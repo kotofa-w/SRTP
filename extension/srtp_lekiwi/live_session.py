@@ -17,6 +17,7 @@ import mujoco
 import numpy as np
 
 from .data import append_final_frame, check_trajectory_path, save_trajectory
+from .manual_routes import build_route, route_key, solved_tool_contact, tool_contact_geoms
 from .pushing import prepare_push_scene
 from .replay3d import snapshot_pose, write_pose_replay
 from .simulation import GRASP_CUBE_SIDE_M, PUSH_CUBE_SIDE_M, Simulation
@@ -114,6 +115,11 @@ class LiveSession:
         self.pending_trace = None
         self.applied_input = None
         self.view = None
+        self.manual_route_id = None
+        self.manual_route = None
+        self.recording_route = None
+        self.manual_contact = 'unknown'
+        self._manual_tool_geoms = None
         self.reset()
         self.view = LiveView(self.sim, grpc_port) if preview else _NoPreview()
         self.publish()
@@ -137,6 +143,9 @@ class LiveSession:
             'capture': self.capture, 'error': self.error,
             'camera': self.view.camera_state(),
         }
+        if self.manual_route is not None:
+            state['manual_route'] = self.manual_route
+            state['manual_contact'] = self.manual_contact
         if self.trace:
             state['applied_input'] = self.applied_input
         return state
@@ -269,6 +278,24 @@ class LiveSession:
             raise ValueError('起点姿态无效。')
         return qpos, arm
 
+    def select_manual_route(self, value, *, start_id=None):
+        if self.input_client != 'desktop' or self.phase != 'ready' or self.controller is not None:
+            raise ValueError('请先保存录制并释放控制，再更改参考路线。')
+        key = route_key(value)
+        if key and self.mode != 'push':
+            raise ValueError('参考路线仅适用于推物场景。')
+        xy = None
+        if key is not None and start_id is not None:
+            qpos, _ = self.load_start(start_id)
+            model = self.sim.model
+            adr = model.jnt_qposadr[model.body_jntadr[self.sim.object]]
+            xy = qpos[adr:adr+2]
+        route = build_route(key, self.sim, object_xy=xy)
+        self.manual_route_id = key
+        self.manual_route = route
+        self.manual_contact = 'unknown'
+        self._manual_tool_geoms = tool_contact_geoms(self.sim) if route is not None else None
+
     def reset(self, start_id=None):
         if self.phase != 'ready':
             raise ValueError('Stop and save the current recording before resetting')
@@ -290,6 +317,8 @@ class LiveSession:
         self.keyboard = KeyboardController(initial_arm=self.sim.action[:6])
         self.keyboard.speed = BASE_SPEED
         self.step_index = 0
+        self.manual_route = build_route(self.manual_route_id, self.sim)
+        self.manual_contact = 'unknown'
         if self.view is not None:
             self.view.reset_camera()
             self.publish()
@@ -327,6 +356,9 @@ class LiveSession:
         capture_path = check_trajectory_path(directory / 'trajectory.npz')
         if reset or start_id is not None:
             self.reset(start_id)
+        # Anchor after applying a saved start/reset, never to the pose before reset.
+        self.recording_route = build_route(self.manual_route_id, self.sim)
+        self.manual_route = self.recording_route
         self.recording_start_id = start_id
         self.capture_path = capture_path
         self.recording_origin = float(self.sim.data.time)
@@ -357,6 +389,7 @@ class LiveSession:
                 'scene': self.mode, 'cube_side_m': self.cube_side_m,
                 'tool': self.sim.tool.to_dict(),
                 **({'recording_start_id': self.recording_start_id} if self.recording_start_id else {}),
+                **({'demonstration_route': self.recording_route} if self.recording_route else {}),
                 'input': f'{self.input_client}-{source}', 'termination': reason,
                 'operator_verified': False, 'input_event_count': self.input_events,
                 'key_event_count': self.key_events, 'gamepad_event_count': self.gamepad_events,
@@ -387,6 +420,7 @@ class LiveSession:
         self.rows = []
         self.pose_rows = []
         self.recording_origin = None
+        self.recording_route = None
         self.phase = 'ready'
         self.error = None
         return True
@@ -482,6 +516,8 @@ class LiveSession:
             key = request.get('start_id')
             self.rename_start(key, request.get('name'))
             return {'start_id': key}
+        elif action == 'select_manual_route':
+            self.select_manual_route(request.get('route_id'), start_id=request.get('start_id'))
         elif action == 'reset':
             self.reset(request.get('start_id'))
         elif action == 'start_recording':
@@ -570,6 +606,8 @@ class LiveSession:
             on_snapshot(self)
             self.sim.step((after - middle) * self.sim.model.opt.timestep)
             on_snapshot(self)
+        if self._manual_tool_geoms is not None:
+            self.manual_contact = solved_tool_contact(self.sim, self._manual_tool_geoms)
         if any(self.camera_input):
             self.view.orbit(*self.camera_input, PERIOD)
         self.frame += 1

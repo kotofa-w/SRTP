@@ -6,6 +6,10 @@ from PySide6.QtWidgets import (
 )
 
 
+import desktop_tool_context  # provides the native extension path
+from srtp_lekiwi.manual_routes import ROUTE_LABELS
+
+
 SCENE_NAMES = {"push": "推物（80 mm 方块）", "grasp": "夹持（30 mm 方块）"}
 DIMS = (
     ("width_m", "接触面宽度", " mm", .001, 1, 250, 2),
@@ -71,6 +75,7 @@ def _button(text, *, style="compact"):
 class SceneConfiguration(QDialog):
     """Edits a draft; only the capture page can explicitly commit it."""
     apply_requested = Signal(str, object)
+    route_requested = Signal(object)
 
     def __init__(self, capture, starts_widget, tool_api):
         super().__init__(capture)
@@ -185,6 +190,26 @@ QTabBar::tab:selected { border-top:3px solid #df357e; background:white; font-wei
         positions.addStretch()
         self.tabs.addTab(self.starts_tab, "初始位置")
 
+        self.route_tab = QWidget()
+        route_layout = QVBoxLayout(self.route_tab)
+        route_layout.setContentsMargins(12, 12, 12, 12)
+        panel, contents = _panel("手工示范参考路线")
+        self.route_choice = QComboBox()
+        self.route_choice.setAccessibleName("手工示范参考路线")
+        for key, text in ROUTE_LABELS.items():
+            self.route_choice.addItem(text, key)
+        _form(contents).addRow("路线预设", self.route_choice)
+        contents.addWidget(_text("青线和终点圈仅供手动对照，不会改变场景、控制或评分。"))
+        contents.addWidget(_text("打开仿真后可预览；开始录制时以方块中心为起点，沿世界 X 正方向冻结路线。"))
+        self.route_current = _text("")
+        contents.addWidget(self.route_current)
+        self.route_apply = _button("应用路线", style="primary")
+        self.route_apply.clicked.connect(lambda: self.route_requested.emit(self.route_choice.currentData()))
+        contents.addWidget(self.route_apply, 0, Qt.AlignmentFlag.AlignLeft)
+        route_layout.addWidget(panel)
+        route_layout.addStretch()
+        self.tabs.addTab(self.route_tab, "录制路线")
+
         self.hint = _text("")
         body.addWidget(self.hint)
         self.feedback = _text("", "notice")
@@ -253,6 +278,15 @@ QTabBar::tab:selected { border-top:3px solid #df357e; background:white; font-wei
         self.hint.setText(reason)
         self.hint.setVisible(self.tabs.currentIndex() == 0 and bool(reason))
         self.apply_button.setEnabled(allowed and not self.applying)
+
+    def set_route_context(self, current, allowed, reason="", *, reset=False):
+        if reset:
+            index = self.route_choice.findData(current)
+            self.route_choice.setCurrentIndex(max(0, index))
+        self.route_choice.setEnabled(allowed)
+        self.route_apply.setEnabled(allowed)
+        self.route_current.setText("当前已用：" + ROUTE_LABELS.get(current, ROUTE_LABELS[None])
+                                   + ("。 " + reason if reason else "。"))
 
     def show_feedback(self, text="", *, error=False):
         self.feedback.setObjectName("error" if error else "notice")

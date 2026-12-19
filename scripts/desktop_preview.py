@@ -18,6 +18,7 @@ from PySide6.QtCore import Qt, QTimer, QEvent
 from PySide6.QtGui import QGuiApplication, QSurfaceFormat, QOpenGLContext, QImage, QKeyEvent
 from PySide6.QtOpenGL import QOpenGLWindow
 
+from desktop_route_overlay import draw_overlay, route_camera_shift
 from desktop_render_backend import record_context, record_context_failure
 from desktop_stalls import benchmark_stats, stats
 from desktop_tool_context import tool_names
@@ -46,6 +47,7 @@ class Preview(QOpenGLWindow):
         self.m = source.model
         self.d = mj.MjData(self.m)
         self.plate = self.m.body('base_plate_layer_2_link').id
+        self.object_geom = mj.mj_name2id(self.m, mj.mjtObj.mjOBJ_GEOM, 'object')
         self.camera, self.opt = mj.MjvCamera(), mj.MjvOption()
         self.scene = mj.MjvScene(self.m, maxgeom=2000)
         self.scene.flags[mj.mjtRndFlag.mjRND_REFLECTION] = 0
@@ -308,7 +310,12 @@ class Preview(QOpenGLWindow):
         self.d.qvel[:] = pose[self.m.nq:self.m.nq+self.m.nv]
         self.d.act[:] = pose[self.m.nq+self.m.nv:]
         mj.mj_forward(self.m, self.d)
-        self.camera.lookat[:] = self.d.xpos[self.plate] + [.06, 0, .05]
+        overlay = getattr(self, "manual_route_overlay", None)
+        aim = self.d.xpos[self.plate] + [.06, 0, .05]
+        shift = getattr(self, "_route_camera_shift", None)
+        if overlay is not None and shift is None:
+            shift = self._route_camera_shift = route_camera_shift(aim, overlay)
+        self.camera.lookat[:] = aim if overlay is None or shift is None else aim + shift
         if self.args.benchmark:
             phase = (clock()-self.start-10) % 180
             self.camera.azimuth = 125 + (phase-120)*6 if phase >= 120 and clock()-self.start >= 10 else 125
@@ -319,7 +326,11 @@ class Preview(QOpenGLWindow):
         before = self.source.latest if self.args.benchmark else None
         rendering = clock()
         cpu = thread_time()
-        mj.mjr_render(mj.MjrRect(0, 0, w, h), self.scene, self.context_mj)
+        rect = mj.MjrRect(0, 0, w, h)
+        mj.mjr_render(rect, self.scene, self.context_mj)
+        if overlay is not None:
+            center = self.d.geom_xpos[self.object_geom] if self.object_geom >= 0 else None
+            draw_overlay(rect, self.scene, overlay, center, pixel_ratio=self.devicePixelRatio())
         ended = self.mark('render', rendering)
         if self.args.benchmark and ended-rendering > .05:
             cpu_ms = round((thread_time()-cpu)*1000, 3)

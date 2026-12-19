@@ -4,6 +4,7 @@ from pathlib import Path, PurePosixPath
 import subprocess
 import tempfile
 import threading
+from time import monotonic
 from types import SimpleNamespace
 
 from desktop_stream import RUNTIME, Source, start_source
@@ -18,6 +19,7 @@ class NativeWorker(LiveWorker):
         self.id = directory.name
         self.state = self.viewer_uri = self.record_id = self.error = None
         self.captures = []
+        self.manual_contact_received = 0.
         self.pending = set()
         self.replies = {}
         self.changed = threading.Condition()
@@ -61,6 +63,8 @@ class NativeWorker(LiveWorker):
                     self.error = "WSL 原生仿真连接已中断。"
             else:
                 self.state = message.get("state", self.state)
+                if (message.get("state") or {}).get("manual_route") is not None:
+                    self.manual_contact_received = monotonic()
                 if message["type"] == "reply" and message.get("id") in self.pending:
                     self.replies[message["id"]] = message
             self.changed.notify_all()

@@ -15,6 +15,8 @@ from desktop_gamepad import Gamepad
 from desktop_preview import Preview
 from desktop_scene_config import SCENE_NAMES as SCENES, SceneConfiguration
 import desktop_tool_context as tool_api
+from desktop_route_overlay import prepare_overlay
+from srtp_lekiwi.manual_routes import ROUTE_LABELS
 
 
 class Viewport(Preview):
@@ -27,6 +29,16 @@ class Viewport(Preview):
         super().__init__(worker.source, SimpleNamespace(
             mode=mode, live=True, input_test=False, benchmark=False, hidden=False))
         self.timer.setInterval(5)
+
+    def set_route_overlay(self, overlay, *, reframe=True):
+        if overlay != getattr(self, '_route_overlay_input', None):
+            self._route_overlay_input = overlay
+            self.manual_route_overlay = prepare_overlay(overlay)
+            if reframe:
+                self._route_camera_shift = None
+            elif self.manual_route_overlay is not None and getattr(self, '_route_camera_shift', None) is None:
+                self._route_camera_shift = (0., 0., 0.)
+            self.dirty = True
 
     def initializeGL(self):
         try:
@@ -172,7 +184,7 @@ class CapturePage(QWidget):
         toolbar.addWidget(self.scene_name)
         self.scene = self.button(toolbar, 'scene_config', '场景与末端', 'compact')
         self.scene.setAccessibleName('场景与末端配置')
-        self.scene.setToolTip('选择末端和场景；在同一窗口管理仿真初始位置。')
+        self.scene.setToolTip('选择末端和场景；在同一窗口管理初始位置与手工示范路线。')
         toolbar.addStretch()
         self.phase = label('', 'status')
         toolbar.addWidget(self.phase)
@@ -187,6 +199,10 @@ class CapturePage(QWidget):
         self.stage.addWidget(self.placeholder, 1)
         self.telemetry = label('等待仿真状态', wrap=True)
         self.stage.addWidget(self.telemetry)
+        self.route_status = label('', wrap=True)
+        self.route_status.setAccessibleName('手工参考路线和工具承力状态')
+        self.route_status.hide()
+        self.stage.addWidget(self.route_status)
 
         controls = QWidget()
         controls.setFixedWidth(290)
@@ -368,7 +384,10 @@ class CapturePage(QWidget):
         if self.scene_dialog is None:
             self.scene_dialog = SceneConfiguration(self, self.start_controls, tool_api)
             self.scene_dialog.apply_requested.connect(self._apply_scene_config)
+            self.scene_dialog.route_requested.connect(self._apply_route)
         self.scene_dialog.prepare(self.desk.live_mode, getattr(self.desk, 'push_tool', 'claw'))
+        key = getattr(self.desk, 'manual_route_id', None) if self.desk.live_mode == 'push' else None
+        self.scene_dialog.set_route_context(key, False, reset=True)
         current = self._active_start()
         worker = self.desk.live
         if worker and self.previewed_start and self.previewed_start[0] == worker.id:
@@ -402,11 +421,42 @@ class CapturePage(QWidget):
             if configured is not None:
                 self.applied_start = self.previewed_start = None
                 dialog.prepare(configured['mode'], configured['push_tool'])
+                key = getattr(self.desk, 'manual_route_id', None) if configured['mode'] == 'push' else None
+                dialog.set_route_context(key, False, reset=True)
                 self.load_starts()
                 dialog.show_feedback('配置已应用。需要仿真时，请在采集页手动打开。')
                 self.inform('场景与末端已应用 · ' + self.scene_label(configured['mode']))
             else:
                 dialog.show_feedback('未应用配置 · ' + error, error=True)
+            self.refresh()
+
+        if self.submit(work, done, quiet=True) is False:
+            done((None, '请等待当前操作完成后重试。'))
+
+    def _apply_route(self, key):
+        if self.changing or self.desk.live_capture or self.desk.live_mode != 'push':
+            return
+        dialog = self.scene_dialog
+        worker_id = getattr(self.desk.live, 'id', None)
+        start_id = self._active_start() if key else None
+        self.changing = 'route_config'
+        dialog.set_applying(True)
+        self.refresh()
+
+        def work():
+            try:
+                # Drain any queued control-release before negotiating an idle WSL change.
+                self.commands.submit(lambda: None).result()
+                return self.desk.apply_manual_route(key, worker_id, start_id=start_id), ''
+            except Exception as exc:
+                return None, str(exc)
+
+        def done(result):
+            selected, reason = result
+            self.changing = None
+            dialog.set_applying(False)
+            dialog.show_feedback('未应用路线 · ' + reason if reason else '已应用 · ' + ROUTE_LABELS[selected],
+                                 error=bool(reason))
             self.refresh()
 
         if self.submit(work, done, quiet=True) is False:
@@ -422,6 +472,9 @@ class CapturePage(QWidget):
         self.previewed_start = None
         self.scene_dialog.show_feedback('后续录制起点：' + self._format_start(worker, key) + '。未改变当前仿真姿态。')
         self.refresh()
+        route = getattr(self.desk, 'manual_route_id', None)
+        if route is not None:
+            self._apply_route(route)
 
     def fresh(self):
         if self.view is not None and hasattr(self.view, 'frame_fresh'):
@@ -525,6 +578,7 @@ class CapturePage(QWidget):
         waiting = phase == 'ready' and recording
         mode = self.desk.live_mode
         self.scene_name.setText(self.scene_label(mode))
+        self._refresh_route(state, online, fresh)
         self.scene.setEnabled(not self.changing and not recording and available
                               and not getattr(self.desk, 'active', None)
                               and (not worker or worker.exited or phase in ('ready', 'closed')))
@@ -601,6 +655,14 @@ class CapturePage(QWidget):
         if self.scene_dialog is not None:
             reason = self._config_block()
             self.scene_dialog.set_context(allowed=not reason and not self.changing, reason=reason)
+            route_reason = ('请先切换并应用推物场景。' if mode != 'push' else
+                            '请先完成当前采集并释放控制。' if recording or (worker and (
+                                not online or phase != 'ready' or state.get('controller'))) else
+                            '请等待当前任务完成。' if (self.changing or getattr(self.desk, 'active', None)
+                                                          or getattr(self.desk, 'live_opening', False)) else '')
+            self.scene_dialog.set_route_context(getattr(self.desk, 'manual_route_id', None) if mode == 'push'
+                                                else None, not route_reason, route_reason)
+
         b['reset'].setText('回到起点' if fixed else '仅复位')
         b['start_and_control'].setText('从起点录制并控制' if fixed else '开始录制并控制')
         b['record_next'].setText('从起点录下一段' if fixed else '复位并录下一段')
@@ -618,6 +680,29 @@ class CapturePage(QWidget):
             self.inform(snapshot.get('error') or '仿真已结束，请关闭后重新打开。')
         elif self.view and self.view.render_error:
             self.inform('绘图初始化失败，请重连画面。' + self.view.render_error)
+
+    def _refresh_route(self, state, online, fresh):
+        route = state.get('manual_route') if online and self.desk.live_mode == 'push' else None
+        from desktop_route_overlay import overlay_from_route
+        if self.view and hasattr(self.view, 'set_route_overlay'):
+            self.view.set_route_overlay(overlay_from_route(route),
+                                        reframe=state.get('phase') == 'ready' and not state.get('controller'))
+        if not route:
+            self.route_status.hide()
+            return
+        choice = ROUTE_LABELS.get(route['id'], route['id'])
+        now = monotonic()
+        receipt = getattr(self.desk.live, 'manual_contact_received', now)
+        current = fresh and now - receipt < .25 and state.get('phase') != 'paused'
+        contact = state.get('manual_contact') if current else 'unknown'
+        status, fg, bg = {'loaded': ('有效接触（工具承力）', '#126146', '#def3eb'),
+                          'unloaded': ('未接触（无有效承力）', '#604522', '#f6eee0')}.get(
+                              contact, ('接触未知', '#526171', '#edf1f6'))
+        text = f'{choice} · {status}'
+        if self.route_status.text() != text:
+            self.route_status.setText(text)
+            self.route_status.setStyleSheet(f'padding:5px 9px;border-radius:6px;color:{fg};background:{bg};')
+        self.route_status.show()
 
     def show_receipt(self, result):
         session = result.get('session') or result

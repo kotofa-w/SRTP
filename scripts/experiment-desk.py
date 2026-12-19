@@ -100,6 +100,7 @@ class Desk:
         self.closing = False
         self.live = None
         self.live_mode = "grasp"
+        self.manual_route_id = None
         self.live_capture = None
         self.live_opening = False
         self.live_lock = threading.Lock()
@@ -422,6 +423,25 @@ class Desk:
             self.live_mode = mode
             return {"mode": mode, "tool": effective.to_dict(), "push_tool": push.to_dict()}
 
+    def apply_manual_route(self, value, session_id=None, *, start_id=None):
+        """Native presentation setting. Never restart or interrupt an existing capture."""
+        from srtp_lekiwi.manual_routes import route_key
+        key = route_key(value)
+        with self.live_lock:
+            worker = self.live
+            if (self.worker_factory is None or self.live_mode != 'push' or self.live_opening
+                    or self.active or self.closing or self.live_capture):
+                raise RuntimeError('请先完成采集，并在推物场景中设置路线。')
+            if session_id != (worker.id if worker else None):
+                raise RuntimeError('仿真实例已变化，请重试。')
+            if worker:
+                state = worker.snapshot()['state']
+                if worker.exited or state.get('phase') != 'ready' or state.get('controller'):
+                    raise RuntimeError('请先结束采集并释放控制。')
+                worker.call('select_manual_route', route_id=key, start_id=start_id)
+            self.manual_route_id = key
+            return key
+
     def apply_push_configuration(self, tool):
         return self.apply_scene_configuration("push", tool)["push_tool"]
 
@@ -561,8 +581,15 @@ class Desk:
             directory = self.root / f"live-{uuid.uuid4().hex[:12]}"
             directory.mkdir()
             factory = self.worker_factory or LiveWorker
-            self.live = factory(self.wsl, self.run_script, directory,
-                                self.linux_path(directory), mode=self.live_mode)
+            worker = factory(self.wsl, self.run_script, directory,
+                             self.linux_path(directory), mode=self.live_mode)
+            try:
+                if self.worker_factory is not None and self.live_mode == 'push' and getattr(self, "manual_route_id", None):
+                    worker.call('select_manual_route', route_id=self.manual_route_id)
+            except Exception:
+                worker.finish()
+                raise
+            self.live = worker
         finally:
             self.live_opening = False
 

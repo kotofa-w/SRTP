@@ -44,11 +44,11 @@ def save_renderer_model(model, directory):
     return p
 
 
-def request_frame(seq, timestamp, pose, camera):
+def request_frame(seq, timestamp, pose, camera, *, route=None):
     if not isinstance(seq,int) or not 0 < seq <= 0xffffffff:
         raise ValueError('Invalid frame sequence')
     return (json.dumps(dict(seq=seq, t=float(timestamp), pose=list(map(float,pose)),
-                            camera=list(map(float,camera))),
+                            camera=list(map(float,camera)), **({"route": route} if route else {})),
                        separators=(',', ':'), allow_nan=False)+'\n').encode('ascii')
 
 

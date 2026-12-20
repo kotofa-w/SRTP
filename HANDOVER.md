@@ -1,5 +1,7 @@
 # SRTP 项目接手
 
+**最新接手。** 先读 [规划反馈](docs/RESEARCH_ROADMAP.md#research-sync-20261221)。下一步：在原 T3 评分、接触保护和主动停车条件不变的前提下，只验证一个已见开发起点的去脉冲候选。零步对照不算通过；不动封存样本、T5 教师资格或默认策略。
+
 更新日期：2026-12-20（Asia/Hong_Kong）
 
 **T3 力角探索。** 在 WSL 项目根目录设 `export PYTHONPATH=extension`，解释器用 `~/projects/lekiwi/.venv/bin/python`。原始回合在 `~/projects/srtp-lekiwi/runs/t3-force-angle-20261220-a`。只读复算用 `python scripts/summarize-force-push.py <已有目录>`。需要独立复跑时用 `python -m srtp_lekiwi.force_push <不存在的新目录>`，并行五对，保留 design.json、各回合 report.json、telemetry.npz 与开启组 feedback.json。
@@ -8,7 +10,7 @@
 
 **手工录制参考路线。** 推物场景下，在「场景与末端 → 手工参考路线」应用 T1–T5，确认起点和终点同框后再开始录制。新回合保存当次路线，旧回看不受影响；路线不会自动控制机器人。青点标记目标中心，橙点标记方块几何中心；转动视角时这些标记仍跟随真实三维位置。
 
-**研究接手见[规划 v2.2](docs/RESEARCH_ROADMAP.md)与[P1/P2 复算](03_HISTORY.md#p1-p2-20261219)。** 复核需另备原始归档，先比对 SHA-256。按归档的原始时钟区分接触求解帧、步后 qpos 与控制观测，无需重开 W7。后续先核对空间拓扑修订适用的版本，再预登记 T3 的 G0/G1/G2，记录各轮裁剪、接触分力、同点相对速度、有效动作与停机来源。
+**研究接手见[研究规划](docs/RESEARCH_ROADMAP.md)与[P1/P2 复算](03_HISTORY.md#p1-p2-20261219)。** 复核需另备原始归档，先比对 SHA-256。按归档的原始时钟区分接触求解帧、步后 qpos 与控制观测，无需重开 W7。后续先核对空间拓扑修订适用的版本，复核此前 T3 的 G0/G1/G2 分组，记录各轮裁剪、接触分力、同点相对速度、有效动作与停机来源。
 
 **推板测量与回读。** 用 [连续推物入口](docs/CONTINUOUS_PUSH_TASKS.md#时钟与推板受力诊断) 时，先看报告的 `telemetry_timing`。新分析用 `timestamps` 对齐 `post_*` 与 `qpos`，复算 v1 保留原字段和 `solver_pose_times`。需要逐点受力时，在新回合加 `--plate-diagnostics`，用 `plate_points.step` 对齐 `plate_contact`。默认关闭。旧档回读不补写数据，W7 冷锚首帧另见[时钟核对](03_HISTORY.md#geometry-timing-20261219)。
 

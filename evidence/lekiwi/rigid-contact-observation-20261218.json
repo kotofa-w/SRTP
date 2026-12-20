@@ -1,0 +1,813 @@
+{
+  "protocol": "srtp-contact-observation-diagnostic-v1",
+  "prereg_sha256": "5bc943584ee204656bae1272ac67a6752aeaa52867706a577aaee136735b5045",
+  "source_sha256": {
+    "flow_closed_loop.py": "7d4108015e0b48435f81399484c3968541989ae33f819c72cf0d80427ad23534",
+    "flow_offline.py": "9186764ea6b720c2e193bd49174ed258bc75e79cf92bc6b5c5068d36fca4c51c",
+    "push_tasks.py": "2b714aad42d3f809ceaa4e858601d4d5bb1530f0b6f8037935128088401df83c",
+    "push_metrics.py": "5755bb2a0edb028132bf40169ca6bf74a7b159c36512ea799ca02de6e7e1facb",
+    "simulation.py": "c7ccdc44fabb6e2c2bca6f309bd91414a2a62a38e1f2845c246d7a53cb3f7355",
+    "pushing.py": "b534705dd0fa6a368e4deff63ca3d024e46e3c2f040805d7b897197dabaea87c",
+    "tools.py": "d3e5c865c3f491a565c47e5904aaeebd80250ce3f1f7c80e7a7090988abd3b1f",
+    "tool_mjcf.py": "ab95746cc76983fb03722edf72099febd23a9b20c210e2dfc02adf0de3312f2c",
+    "contact_mirror_study.py": "023f0728f3835a07efd99692e53e22bf332104a16e74b1f1d32134df5f6bba47",
+    "reapproach_assay.py": "b0ea5d13466629b2c26c74fe354dc0ca2af2c1ac782088ca06ed0fc4c86d8fe1",
+    "contact_observation.py": "0dce644aed4c66e85f63fec4360bb88c60a2908b5972fbd871ffa591abb058f1"
+  },
+  "initial_states": {
+    "270": "7eab7ab9f1cbd8db5511073ecc8b2141cde9e911751f49d205cd4e9a0423d31d",
+    "271": "884f232da9210c019648accabeb8bc6b9818f392a2aa73ee6b953d7f0ff1fae0",
+    "272": "033b692c8a7cbe28869e18199667d4f2776641374e4fbece145659418488f8a6",
+    "273": "680b681dd73adf0ac9b587b30f5ce75c693e30f05b2de7c8014a649a0954bc50"
+  },
+  "truth_events": {
+    "loss": {
+      "truth": 16,
+      "seeds": [
+        270,
+        271,
+        272,
+        273
+      ],
+      "speeds": [
+        20,
+        28
+      ]
+    },
+    "slow": {
+      "truth": 32,
+      "seeds": [
+        270,
+        271,
+        272,
+        273
+      ],
+      "speeds": [
+        20,
+        28
+      ]
+    }
+  },
+  "model": {
+    "feature_names": [
+      "base_forward_mm_s",
+      "base_side_mm_s",
+      "object_forward_mm_s",
+      "object_side_mm_s",
+      "forward_response_gap_mm_s",
+      "base_yaw_deg_s",
+      "object_yaw_deg_s",
+      "sent_forward_mm_s",
+      "sent_side_mm_s",
+      "sent_yaw_deg_s",
+      "sent_forward_std_mm_s"
+    ],
+    "mean": [
+      10.654672119537626,
+      0.027615141386898814,
+      8.656958528847214,
+      0.005036421492367445,
+      1.997713590690404,
+      -0.002469795684653131,
+      -0.0013061054568539736,
+      23.72895918765866,
+      0.0,
+      0.0,
+      0.3544352230636111
+    ],
+    "scale": [
+      2.521059199635156,
+      0.06217853779555354,
+      4.599061906927035,
+      0.03264183632971146,
+      4.02981178520196,
+      0.017201782924667224,
+      0.01663881978519432,
+      4.057705433041262,
+      1e-09,
+      1e-09,
+      1.4888339514914375
+    ],
+    "weights": [
+      0.1505047761667847,
+      0.12695313093896585,
+      -1.1495598261239477,
+      -0.032343919640641254,
+      1.4061024580384063,
+      -0.04148752074257091,
+      0.05727318167825085,
+      -0.04442164704537648,
+      0.0,
+      0.0,
+      0.3612022417273239
+    ],
+    "intercept": -1.2695037997042693,
+    "eligible_training_frames_slow_loss": [
+      932,
+      206
+    ]
+  },
+  "metrics": {
+    "progress": {
+      "loss": {
+        "events_predicted": 16,
+        "event_matches": 16,
+        "unknown_alerts": 0,
+        "unmatched_unknown_alerts": 0,
+        "delays_ms": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "frame_confusion": [
+          0,
+          410,
+          0
+        ],
+        "unknown_frames": 220,
+        "unknown_frames_decided": 116,
+        "events_true": 16,
+        "misses": 0,
+        "misfires": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "coverage": 1.0,
+        "unknown_alert_fraction": 0.0,
+        "median_signed_ms": 0.0,
+        "median_absolute_ms": 0.0,
+        "worst_absolute_ms": 0
+      },
+      "slow": {
+        "events_predicted": 32,
+        "event_matches": 32,
+        "unknown_alerts": 16,
+        "unmatched_unknown_alerts": 0,
+        "delays_ms": [
+          -100,
+          -134,
+          0,
+          0,
+          -100,
+          -134,
+          0,
+          0,
+          -100,
+          -134,
+          0,
+          0,
+          -100,
+          -134,
+          0,
+          0,
+          -100,
+          -134,
+          0,
+          0,
+          -100,
+          -134,
+          0,
+          0,
+          -100,
+          -167,
+          0,
+          0,
+          -100,
+          -167,
+          0,
+          0
+        ],
+        "frame_confusion": [
+          0,
+          0,
+          1866
+        ],
+        "unknown_frames": 220,
+        "unknown_frames_decided": 116,
+        "events_true": 32,
+        "misses": 0,
+        "misfires": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "coverage": 1.0,
+        "unknown_alert_fraction": 0.5,
+        "median_signed_ms": -50.0,
+        "median_absolute_ms": 50.0,
+        "worst_absolute_ms": 167
+      }
+    },
+    "geometry_r3": {
+      "loss": {
+        "events_predicted": 16,
+        "event_matches": 16,
+        "unknown_alerts": 0,
+        "unmatched_unknown_alerts": 0,
+        "delays_ms": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "frame_confusion": [
+          0,
+          252,
+          158
+        ],
+        "unknown_frames": 220,
+        "unknown_frames_decided": 116,
+        "events_true": 16,
+        "misses": 0,
+        "misfires": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "coverage": 1.0,
+        "unknown_alert_fraction": 0.0,
+        "median_signed_ms": 0.0,
+        "median_absolute_ms": 0.0,
+        "worst_absolute_ms": 0
+      },
+      "slow": {
+        "events_predicted": 32,
+        "event_matches": 16,
+        "unknown_alerts": 0,
+        "unmatched_unknown_alerts": 0,
+        "delays_ms": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "frame_confusion": [
+          0,
+          0,
+          1866
+        ],
+        "unknown_frames": 220,
+        "unknown_frames_decided": 116,
+        "events_true": 32,
+        "misses": 16,
+        "misfires": 16,
+        "precision": 0.5,
+        "recall": 0.5,
+        "f1": 0.5,
+        "coverage": 1.0,
+        "unknown_alert_fraction": 0.0,
+        "median_signed_ms": 0.0,
+        "median_absolute_ms": 0.0,
+        "worst_absolute_ms": 0
+      }
+    },
+    "action_response": {
+      "loss": {
+        "events_predicted": 16,
+        "event_matches": 16,
+        "unknown_alerts": 0,
+        "unmatched_unknown_alerts": 0,
+        "delays_ms": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "frame_confusion": [
+          0,
+          410,
+          0
+        ],
+        "unknown_frames": 220,
+        "unknown_frames_decided": 80,
+        "events_true": 16,
+        "misses": 0,
+        "misfires": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "coverage": 1.0,
+        "unknown_alert_fraction": 0.0,
+        "median_signed_ms": 0.0,
+        "median_absolute_ms": 0.0,
+        "worst_absolute_ms": 0
+      },
+      "slow": {
+        "events_predicted": 32,
+        "event_matches": 32,
+        "unknown_alerts": 0,
+        "unmatched_unknown_alerts": 0,
+        "delays_ms": [
+          67,
+          33,
+          0,
+          0,
+          67,
+          33,
+          0,
+          0,
+          -33,
+          0,
+          0,
+          0,
+          -33,
+          0,
+          0,
+          0,
+          67,
+          33,
+          0,
+          0,
+          67,
+          33,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "frame_confusion": [
+          12,
+          0,
+          1854
+        ],
+        "unknown_frames": 220,
+        "unknown_frames_decided": 80,
+        "events_true": 32,
+        "misses": 0,
+        "misfires": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "coverage": 0.9935691318327974,
+        "unknown_alert_fraction": 0.0,
+        "median_signed_ms": 0.0,
+        "median_absolute_ms": 0.0,
+        "worst_absolute_ms": 67
+      }
+    }
+  },
+  "gate": {
+    "support_met": true,
+    "per_class_met": {
+      "loss": true,
+      "slow": true
+    },
+    "worst_class_f1": {
+      "progress": 1.0,
+      "geometry_r3": 0.5,
+      "action_response": 1.0
+    },
+    "relative_f1_gain": 0.0,
+    "passed": false
+  },
+  "development_sha256": "8696cabe52147f2203ffad16ad8a55b35e99d4d71d7b261c7db892cf6f95853e",
+  "private_base": "0af4e906ce1a5be4b9e10225fa64eccd09837c9c",
+  "development_episodes": 16,
+  "heldout_episodes": 32,
+  "development_initial_states": {
+    "260": "9442cd7a2fb2daff8415439633a707ebaeb8d6b654d038a57f54bb9a0e28ec36",
+    "261": "de6e79c7e678521f0a2cb9a5b7fcc68854cf18e3b283d104ded2a316f603acf0"
+  },
+  "target_scope": "offline causal diagnostic in scheduled simulation; not used by control",
+  "r4_holdout_executed": false,
+  "changes_control": false,
+  "trials": [
+    {
+      "id": "t1-270-separated-20",
+      "seed": 270,
+      "task": "T1",
+      "setup": "separated",
+      "speed_mm_s": 20,
+      "label_frames": [
+        14,
+        32,
+        32
+      ]
+    },
+    {
+      "id": "t1-270-separated-28",
+      "seed": 270,
+      "task": "T1",
+      "setup": "separated",
+      "speed_mm_s": 28,
+      "label_frames": [
+        13,
+        20,
+        45
+      ]
+    },
+    {
+      "id": "t1-270-slow-20",
+      "seed": 270,
+      "task": "T1",
+      "setup": "slow",
+      "speed_mm_s": 20,
+      "label_frames": [
+        0,
+        0,
+        78
+      ]
+    },
+    {
+      "id": "t1-270-slow-28",
+      "seed": 270,
+      "task": "T1",
+      "setup": "slow",
+      "speed_mm_s": 28,
+      "label_frames": [
+        0,
+        0,
+        78
+      ]
+    },
+    {
+      "id": "t2-270-separated-20",
+      "seed": 270,
+      "task": "T2",
+      "setup": "separated",
+      "speed_mm_s": 20,
+      "label_frames": [
+        14,
+        32,
+        32
+      ]
+    },
+    {
+      "id": "t2-270-separated-28",
+      "seed": 270,
+      "task": "T2",
+      "setup": "separated",
+      "speed_mm_s": 28,
+      "label_frames": [
+        13,
+        20,
+        45
+      ]
+    },
+    {
+      "id": "t2-270-slow-20",
+      "seed": 270,
+      "task": "T2",
+      "setup": "slow",
+      "speed_mm_s": 20,
+      "label_frames": [
+        0,
+        0,
+        78
+      ]
+    },
+    {
+      "id": "t2-270-slow-28",
+      "seed": 270,
+      "task": "T2",
+      "setup": "slow",
+      "speed_mm_s": 28,
+      "label_frames": [
+        0,
+        0,
+        78
+      ]
+    },
+    {
+      "id": "t1-271-separated-20",
+      "seed": 271,
+      "task": "T1",
+      "setup": "separated",
+      "speed_mm_s": 20,
+      "label_frames": [
+        15,
+        31,
+        32
+      ]
+    },
+    {
+      "id": "t1-271-separated-28",
+      "seed": 271,
+      "task": "T1",
+      "setup": "separated",
+      "speed_mm_s": 28,
+      "label_frames": [
+        13,
+        20,
+        45
+      ]
+    },
+    {
+      "id": "t1-271-slow-20",
+      "seed": 271,
+      "task": "T1",
+      "setup": "slow",
+      "speed_mm_s": 20,
+      "label_frames": [
+        0,
+        0,
+        78
+      ]
+    },
+    {
+      "id": "t1-271-slow-28",
+      "seed": 271,
+      "task": "T1",
+      "setup": "slow",
+      "speed_mm_s": 28,
+      "label_frames": [
+        0,
+        0,
+        78
+      ]
+    },
+    {
+      "id": "t2-271-separated-20",
+      "seed": 271,
+      "task": "T2",
+      "setup": "separated",
+      "speed_mm_s": 20,
+      "label_frames": [
+        15,
+        31,
+        32
+      ]
+    },
+    {
+      "id": "t2-271-separated-28",
+      "seed": 271,
+      "task": "T2",
+      "setup": "separated",
+      "speed_mm_s": 28,
+      "label_frames": [
+        13,
+        20,
+        45
+      ]
+    },
+    {
+      "id": "t2-271-slow-20",
+      "seed": 271,
+      "task": "T2",
+      "setup": "slow",
+      "speed_mm_s": 20,
+      "label_frames": [
+        0,
+        0,
+        78
+      ]
+    },
+    {
+      "id": "t2-271-slow-28",
+      "seed": 271,
+      "task": "T2",
+      "setup": "slow",
+      "speed_mm_s": 28,
+      "label_frames": [
+        0,
+        0,
+        78
+      ]
+    },
+    {
+      "id": "t1-272-separated-20",
+      "seed": 272,
+      "task": "T1",
+      "setup": "separated",
+      "speed_mm_s": 20,
+      "label_frames": [
+        15,
+        31,
+        32
+      ]
+    },
+    {
+      "id": "t1-272-separated-28",
+      "seed": 272,
+      "task": "T1",
+      "setup": "separated",
+      "speed_mm_s": 28,
+      "label_frames": [
+        13,
+        20,
+        45
+      ]
+    },
+    {
+      "id": "t1-272-slow-20",
+      "seed": 272,
+      "task": "T1",
+      "setup": "slow",
+      "speed_mm_s": 20,
+      "label_frames": [
+        0,
+        0,
+        78
+      ]
+    },
+    {
+      "id": "t1-272-slow-28",
+      "seed": 272,
+      "task": "T1",
+      "setup": "slow",
+      "speed_mm_s": 28,
+      "label_frames": [
+        0,
+        0,
+        78
+      ]
+    },
+    {
+      "id": "t2-272-separated-20",
+      "seed": 272,
+      "task": "T2",
+      "setup": "separated",
+      "speed_mm_s": 20,
+      "label_frames": [
+        15,
+        31,
+        32
+      ]
+    },
+    {
+      "id": "t2-272-separated-28",
+      "seed": 272,
+      "task": "T2",
+      "setup": "separated",
+      "speed_mm_s": 28,
+      "label_frames": [
+        13,
+        20,
+        45
+      ]
+    },
+    {
+      "id": "t2-272-slow-20",
+      "seed": 272,
+      "task": "T2",
+      "setup": "slow",
+      "speed_mm_s": 20,
+      "label_frames": [
+        0,
+        0,
+        78
+      ]
+    },
+    {
+      "id": "t2-272-slow-28",
+      "seed": 272,
+      "task": "T2",
+      "setup": "slow",
+      "speed_mm_s": 28,
+      "label_frames": [
+        0,
+        0,
+        78
+      ]
+    },
+    {
+      "id": "t1-273-separated-20",
+      "seed": 273,
+      "task": "T1",
+      "setup": "separated",
+      "speed_mm_s": 20,
+      "label_frames": [
+        14,
+        31,
+        33
+      ]
+    },
+    {
+      "id": "t1-273-separated-28",
+      "seed": 273,
+      "task": "T1",
+      "setup": "separated",
+      "speed_mm_s": 28,
+      "label_frames": [
+        13,
+        20,
+        45
+      ]
+    },
+    {
+      "id": "t1-273-slow-20",
+      "seed": 273,
+      "task": "T1",
+      "setup": "slow",
+      "speed_mm_s": 20,
+      "label_frames": [
+        0,
+        0,
+        78
+      ]
+    },
+    {
+      "id": "t1-273-slow-28",
+      "seed": 273,
+      "task": "T1",
+      "setup": "slow",
+      "speed_mm_s": 28,
+      "label_frames": [
+        0,
+        0,
+        78
+      ]
+    },
+    {
+      "id": "t2-273-separated-20",
+      "seed": 273,
+      "task": "T2",
+      "setup": "separated",
+      "speed_mm_s": 20,
+      "label_frames": [
+        14,
+        31,
+        33
+      ]
+    },
+    {
+      "id": "t2-273-separated-28",
+      "seed": 273,
+      "task": "T2",
+      "setup": "separated",
+      "speed_mm_s": 28,
+      "label_frames": [
+        13,
+        20,
+        45
+      ]
+    },
+    {
+      "id": "t2-273-slow-20",
+      "seed": 273,
+      "task": "T2",
+      "setup": "slow",
+      "speed_mm_s": 20,
+      "label_frames": [
+        0,
+        0,
+        78
+      ]
+    },
+    {
+      "id": "t2-273-slow-28",
+      "seed": 273,
+      "task": "T2",
+      "setup": "slow",
+      "speed_mm_s": 28,
+      "label_frames": [
+        0,
+        0,
+        78
+      ]
+    }
+  ]
+}

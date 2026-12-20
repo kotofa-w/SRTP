@@ -1,0 +1,1018 @@
+{
+  "schema": "srtp-rigid-reapproach-assay-pilot-summary-v1",
+  "source_private_baseline": "2b00e7c44373eed94dd5fcdd7bb123c0c977b6f4",
+  "prereg_sha256": "ab7d42edcfd1a4cd6a2586917959c11fc12b5ce47a6905ef9aae451c93c5d699",
+  "source_sha256": {
+    "flow_closed_loop.py": "7d4108015e0b48435f81399484c3968541989ae33f819c72cf0d80427ad23534",
+    "flow_offline.py": "9186764ea6b720c2e193bd49174ed258bc75e79cf92bc6b5c5068d36fca4c51c",
+    "push_tasks.py": "2b714aad42d3f809ceaa4e858601d4d5bb1530f0b6f8037935128088401df83c",
+    "push_metrics.py": "5755bb2a0edb028132bf40169ca6bf74a7b159c36512ea799ca02de6e7e1facb",
+    "simulation.py": "c7ccdc44fabb6e2c2bca6f309bd91414a2a62a38e1f2845c246d7a53cb3f7355",
+    "pushing.py": "b534705dd0fa6a368e4deff63ca3d024e46e3c2f040805d7b897197dabaea87c",
+    "tools.py": "d3e5c865c3f491a565c47e5904aaeebd80250ce3f1f7c80e7a7090988abd3b1f",
+    "tool_mjcf.py": "ab95746cc76983fb03722edf72099febd23a9b20c210e2dfc02adf0de3312f2c",
+    "contact_mirror_study.py": "023f0728f3835a07efd99692e53e22bf332104a16e74b1f1d32134df5f6bba47",
+    "reapproach_assay.py": "b0ea5d13466629b2c26c74fe354dc0ca2af2c1ac782088ca06ed0fc4c86d8fe1"
+  },
+  "checkpoint_sha256": "72d2db5ea90f07c7511913daa0e76cba51d5dc199e8350ffaa582266bc6669b4",
+  "pilot_episodes": 48,
+  "matched_triplets": 16,
+  "distinct_physical_initial_states": 2,
+  "initial_states": {
+    "240": "93ce5b8868b349169fee55b8bd11cbfb25ee87e3e29ced184fb21f5ff85a4401",
+    "241": "1d02e02ae6d723ada03dae5a8a0bfa5a1907f95556d3400232feaad4a4c78e06"
+  },
+  "holdout_executed": false,
+  "preparation_gate_passed": false,
+  "enabled_as_default": false,
+  "scope": "scheduled forward probe in a deliberately prepared simulation; no automatic trigger, no causal attribution to alignment, no natural failure recovery or hardware claim",
+  "comparators": [
+    "continue same learner after shared preparation",
+    "zero-demand same-window sham"
+  ],
+  "groups": [
+    {
+      "task": "T1",
+      "mode": "bc",
+      "setup": "separated",
+      "attempts": 2,
+      "qualified": 2,
+      "exclusive_window_touch": 0,
+      "comparisons": {
+        "continue": {
+          "passed_probe": 0,
+          "passed_comparator": 0,
+          "gains": 0,
+          "losses": 0,
+          "new_foreign_contact": 0,
+          "new_slow_persistent_gap": 0
+        },
+        "sham": {
+          "passed_probe": 0,
+          "passed_comparator": 0,
+          "gains": 0,
+          "losses": 0,
+          "new_foreign_contact": 0,
+          "new_slow_persistent_gap": 0
+        }
+      }
+    },
+    {
+      "task": "T1",
+      "mode": "bc",
+      "setup": "slow",
+      "attempts": 2,
+      "qualified": 0,
+      "exclusive_window_touch": 0,
+      "comparisons": {
+        "continue": {
+          "passed_probe": 0,
+          "passed_comparator": 0,
+          "gains": 0,
+          "losses": 0,
+          "new_foreign_contact": 0,
+          "new_slow_persistent_gap": 0
+        },
+        "sham": {
+          "passed_probe": 0,
+          "passed_comparator": 0,
+          "gains": 0,
+          "losses": 0,
+          "new_foreign_contact": 0,
+          "new_slow_persistent_gap": 0
+        }
+      }
+    },
+    {
+      "task": "T1",
+      "mode": "flow",
+      "setup": "separated",
+      "attempts": 2,
+      "qualified": 2,
+      "exclusive_window_touch": 0,
+      "comparisons": {
+        "continue": {
+          "passed_probe": 0,
+          "passed_comparator": 1,
+          "gains": 0,
+          "losses": 1,
+          "new_foreign_contact": 0,
+          "new_slow_persistent_gap": 0
+        },
+        "sham": {
+          "passed_probe": 0,
+          "passed_comparator": 0,
+          "gains": 0,
+          "losses": 0,
+          "new_foreign_contact": 0,
+          "new_slow_persistent_gap": 0
+        }
+      }
+    },
+    {
+      "task": "T1",
+      "mode": "flow",
+      "setup": "slow",
+      "attempts": 2,
+      "qualified": 0,
+      "exclusive_window_touch": 0,
+      "comparisons": {
+        "continue": {
+          "passed_probe": 0,
+          "passed_comparator": 1,
+          "gains": 0,
+          "losses": 1,
+          "new_foreign_contact": 0,
+          "new_slow_persistent_gap": 0
+        },
+        "sham": {
+          "passed_probe": 0,
+          "passed_comparator": 1,
+          "gains": 0,
+          "losses": 1,
+          "new_foreign_contact": 0,
+          "new_slow_persistent_gap": 0
+        }
+      }
+    },
+    {
+      "task": "T2",
+      "mode": "bc",
+      "setup": "separated",
+      "attempts": 2,
+      "qualified": 2,
+      "exclusive_window_touch": 0,
+      "comparisons": {
+        "continue": {
+          "passed_probe": 1,
+          "passed_comparator": 1,
+          "gains": 0,
+          "losses": 0,
+          "new_foreign_contact": 0,
+          "new_slow_persistent_gap": 0
+        },
+        "sham": {
+          "passed_probe": 1,
+          "passed_comparator": 1,
+          "gains": 0,
+          "losses": 0,
+          "new_foreign_contact": 0,
+          "new_slow_persistent_gap": 0
+        }
+      }
+    },
+    {
+      "task": "T2",
+      "mode": "bc",
+      "setup": "slow",
+      "attempts": 2,
+      "qualified": 0,
+      "exclusive_window_touch": 0,
+      "comparisons": {
+        "continue": {
+          "passed_probe": 0,
+          "passed_comparator": 0,
+          "gains": 0,
+          "losses": 0,
+          "new_foreign_contact": 0,
+          "new_slow_persistent_gap": 0
+        },
+        "sham": {
+          "passed_probe": 0,
+          "passed_comparator": 0,
+          "gains": 0,
+          "losses": 0,
+          "new_foreign_contact": 0,
+          "new_slow_persistent_gap": 0
+        }
+      }
+    },
+    {
+      "task": "T2",
+      "mode": "flow",
+      "setup": "separated",
+      "attempts": 2,
+      "qualified": 2,
+      "exclusive_window_touch": 1,
+      "comparisons": {
+        "continue": {
+          "passed_probe": 2,
+          "passed_comparator": 0,
+          "gains": 2,
+          "losses": 0,
+          "new_foreign_contact": 0,
+          "new_slow_persistent_gap": 0
+        },
+        "sham": {
+          "passed_probe": 2,
+          "passed_comparator": 0,
+          "gains": 2,
+          "losses": 0,
+          "new_foreign_contact": 0,
+          "new_slow_persistent_gap": 0
+        }
+      }
+    },
+    {
+      "task": "T2",
+      "mode": "flow",
+      "setup": "slow",
+      "attempts": 2,
+      "qualified": 0,
+      "exclusive_window_touch": 0,
+      "comparisons": {
+        "continue": {
+          "passed_probe": 2,
+          "passed_comparator": 0,
+          "gains": 2,
+          "losses": 0,
+          "new_foreign_contact": 0,
+          "new_slow_persistent_gap": 0
+        },
+        "sham": {
+          "passed_probe": 2,
+          "passed_comparator": 0,
+          "gains": 2,
+          "losses": 0,
+          "new_foreign_contact": 0,
+          "new_slow_persistent_gap": 0
+        }
+      }
+    }
+  ],
+  "gate": {
+    "qualified_separated": 8,
+    "probe_only_recontacts": 1,
+    "no_prespecified_regression": false,
+    "supports_further_fixed_window_study": false
+  },
+  "conditions": {
+    "separated": {
+      "continue": {
+        "tested": 8,
+        "passed": 2,
+        "window_confirmed_touch": 7,
+        "median_confirmation_ms_when_confirmed": 701,
+        "median_window_progress_mm": 13.55399107599886,
+        "median_post_1s_progress_mm": 12.752756865367976
+      },
+      "sham": {
+        "tested": 8,
+        "passed": 1,
+        "window_confirmed_touch": 0,
+        "median_confirmation_ms_when_confirmed": null,
+        "median_window_progress_mm": 0.0,
+        "median_post_1s_progress_mm": 7.228040293696281
+      },
+      "probe": {
+        "tested": 8,
+        "passed": 3,
+        "window_confirmed_touch": 8,
+        "median_confirmation_ms_when_confirmed": 607.5,
+        "median_window_progress_mm": 18.11163314935976,
+        "median_post_1s_progress_mm": 24.01712807037987
+      }
+    },
+    "uncertain": {
+      "continue": {
+        "tested": 8,
+        "passed": 1,
+        "window_confirmed_touch": 8,
+        "median_confirmation_ms_when_confirmed": 114.0,
+        "median_window_progress_mm": 20.771492981030036,
+        "median_post_1s_progress_mm": 11.807920045201204
+      },
+      "sham": {
+        "tested": 8,
+        "passed": 1,
+        "window_confirmed_touch": 8,
+        "median_confirmation_ms_when_confirmed": 50.0,
+        "median_window_progress_mm": 0.32754371747401034,
+        "median_post_1s_progress_mm": 14.957976692784092
+      },
+      "probe": {
+        "tested": 8,
+        "passed": 2,
+        "window_confirmed_touch": 8,
+        "median_confirmation_ms_when_confirmed": 76.0,
+        "median_window_progress_mm": 31.377171494835267,
+        "median_post_1s_progress_mm": 23.72617347171535
+      }
+    }
+  },
+  "prepared_prefix": [
+    {
+      "seed": 240,
+      "setup": "separated",
+      "offline_setup": "separated",
+      "prior_sustained_touch": true,
+      "prefix_last_200ms_contact_fraction": 0.0,
+      "prefix_last_200ms_progress_mm_s": 0.0
+    },
+    {
+      "seed": 240,
+      "setup": "slow",
+      "offline_setup": "uncertain",
+      "prior_sustained_touch": true,
+      "prefix_last_200ms_contact_fraction": 0.81,
+      "prefix_last_200ms_progress_mm_s": 1.2446285573716396
+    },
+    {
+      "seed": 241,
+      "setup": "separated",
+      "offline_setup": "separated",
+      "prior_sustained_touch": true,
+      "prefix_last_200ms_contact_fraction": 0.0,
+      "prefix_last_200ms_progress_mm_s": 0.0
+    },
+    {
+      "seed": 241,
+      "setup": "slow",
+      "offline_setup": "uncertain",
+      "prior_sustained_touch": true,
+      "prefix_last_200ms_contact_fraction": 0.835,
+      "prefix_last_200ms_progress_mm_s": 1.0398932914725858
+    }
+  ],
+  "case_outcomes": [
+    {
+      "task": "T1",
+      "seed": 240,
+      "mode": "bc",
+      "prep": "separated",
+      "arm": "continue",
+      "pass": false,
+      "failure_reasons": [
+        "endpoint",
+        "path"
+      ],
+      "window_confirmation_ms": 660,
+      "window_progress_mm": 18.79399882673227,
+      "end_error_mm": 34.838136785342755
+    },
+    {
+      "task": "T1",
+      "seed": 240,
+      "mode": "bc",
+      "prep": "separated",
+      "arm": "sham",
+      "pass": false,
+      "failure_reasons": [
+        "endpoint"
+      ],
+      "window_confirmation_ms": null,
+      "window_progress_mm": 0.0,
+      "end_error_mm": 30.263976376815698
+    },
+    {
+      "task": "T1",
+      "seed": 240,
+      "mode": "bc",
+      "prep": "separated",
+      "arm": "probe",
+      "pass": false,
+      "failure_reasons": [
+        "endpoint"
+      ],
+      "window_confirmation_ms": 610,
+      "window_progress_mm": 18.022119916369263,
+      "end_error_mm": 29.98365076155911
+    },
+    {
+      "task": "T1",
+      "seed": 240,
+      "mode": "bc",
+      "prep": "slow",
+      "arm": "continue",
+      "pass": false,
+      "failure_reasons": [
+        "endpoint"
+      ],
+      "window_confirmation_ms": 81,
+      "window_progress_mm": 24.517913574507276,
+      "end_error_mm": 21.298049924687337
+    },
+    {
+      "task": "T1",
+      "seed": 240,
+      "mode": "bc",
+      "prep": "slow",
+      "arm": "sham",
+      "pass": false,
+      "failure_reasons": [
+        "endpoint"
+      ],
+      "window_confirmation_ms": 50,
+      "window_progress_mm": 0.31761679070207993,
+      "end_error_mm": 22.185467394214353
+    },
+    {
+      "task": "T1",
+      "seed": 240,
+      "mode": "bc",
+      "prep": "slow",
+      "arm": "probe",
+      "pass": false,
+      "failure_reasons": [
+        "endpoint",
+        "path"
+      ],
+      "window_confirmation_ms": 77,
+      "window_progress_mm": 31.35815658466301,
+      "end_error_mm": 37.40801290653322
+    },
+    {
+      "task": "T1",
+      "seed": 240,
+      "mode": "flow",
+      "prep": "separated",
+      "arm": "continue",
+      "pass": true,
+      "failure_reasons": [],
+      "window_confirmation_ms": 927,
+      "window_progress_mm": 3.6051733566309085,
+      "end_error_mm": 2.8134428174795127
+    },
+    {
+      "task": "T1",
+      "seed": 240,
+      "mode": "flow",
+      "prep": "separated",
+      "arm": "sham",
+      "pass": false,
+      "failure_reasons": [
+        "contact"
+      ],
+      "window_confirmation_ms": null,
+      "window_progress_mm": 0.0,
+      "end_error_mm": 4.3530804259515135
+    },
+    {
+      "task": "T1",
+      "seed": 240,
+      "mode": "flow",
+      "prep": "separated",
+      "arm": "probe",
+      "pass": false,
+      "failure_reasons": [
+        "endpoint"
+      ],
+      "window_confirmation_ms": 610,
+      "window_progress_mm": 18.022119916369263,
+      "end_error_mm": 25.446529804196665
+    },
+    {
+      "task": "T1",
+      "seed": 240,
+      "mode": "flow",
+      "prep": "slow",
+      "arm": "continue",
+      "pass": true,
+      "failure_reasons": [],
+      "window_confirmation_ms": 84,
+      "window_progress_mm": 11.712257892706802,
+      "end_error_mm": 7.186896052320299
+    },
+    {
+      "task": "T1",
+      "seed": 240,
+      "mode": "flow",
+      "prep": "slow",
+      "arm": "sham",
+      "pass": true,
+      "failure_reasons": [],
+      "window_confirmation_ms": 50,
+      "window_progress_mm": 0.31761679070207993,
+      "end_error_mm": 2.208039398395263
+    },
+    {
+      "task": "T1",
+      "seed": 240,
+      "mode": "flow",
+      "prep": "slow",
+      "arm": "probe",
+      "pass": false,
+      "failure_reasons": [
+        "endpoint",
+        "path"
+      ],
+      "window_confirmation_ms": 77,
+      "window_progress_mm": 31.35815658466301,
+      "end_error_mm": 38.502244113105036
+    },
+    {
+      "task": "T2",
+      "seed": 240,
+      "mode": "bc",
+      "prep": "separated",
+      "arm": "continue",
+      "pass": true,
+      "failure_reasons": [],
+      "window_confirmation_ms": 596,
+      "window_progress_mm": 21.043248252972102,
+      "end_error_mm": 9.91329767873156
+    },
+    {
+      "task": "T2",
+      "seed": 240,
+      "mode": "bc",
+      "prep": "separated",
+      "arm": "sham",
+      "pass": true,
+      "failure_reasons": [],
+      "window_confirmation_ms": null,
+      "window_progress_mm": 0.0,
+      "end_error_mm": 9.740985990492703
+    },
+    {
+      "task": "T2",
+      "seed": 240,
+      "mode": "bc",
+      "prep": "separated",
+      "arm": "probe",
+      "pass": true,
+      "failure_reasons": [],
+      "window_confirmation_ms": 610,
+      "window_progress_mm": 18.022119916369263,
+      "end_error_mm": 13.052642071561978
+    },
+    {
+      "task": "T2",
+      "seed": 240,
+      "mode": "bc",
+      "prep": "slow",
+      "arm": "continue",
+      "pass": false,
+      "failure_reasons": [
+        "coverage"
+      ],
+      "window_confirmation_ms": 75,
+      "window_progress_mm": 29.441953607969307,
+      "end_error_mm": 17.265520854824643
+    },
+    {
+      "task": "T2",
+      "seed": 240,
+      "mode": "bc",
+      "prep": "slow",
+      "arm": "sham",
+      "pass": false,
+      "failure_reasons": [
+        "coverage"
+      ],
+      "window_confirmation_ms": 50,
+      "window_progress_mm": 0.31761679070207993,
+      "end_error_mm": 18.541287599991723
+    },
+    {
+      "task": "T2",
+      "seed": 240,
+      "mode": "bc",
+      "prep": "slow",
+      "arm": "probe",
+      "pass": false,
+      "failure_reasons": [
+        "coverage"
+      ],
+      "window_confirmation_ms": 77,
+      "window_progress_mm": 31.35815658466301,
+      "end_error_mm": 16.01622601538354
+    },
+    {
+      "task": "T2",
+      "seed": 240,
+      "mode": "flow",
+      "prep": "separated",
+      "arm": "continue",
+      "pass": false,
+      "failure_reasons": [
+        "endpoint",
+        "coverage"
+      ],
+      "window_confirmation_ms": 848,
+      "window_progress_mm": 8.31398332526545,
+      "end_error_mm": 78.55987900653467
+    },
+    {
+      "task": "T2",
+      "seed": 240,
+      "mode": "flow",
+      "prep": "separated",
+      "arm": "sham",
+      "pass": false,
+      "failure_reasons": [
+        "endpoint",
+        "coverage"
+      ],
+      "window_confirmation_ms": null,
+      "window_progress_mm": 0.0,
+      "end_error_mm": 82.90915503754665
+    },
+    {
+      "task": "T2",
+      "seed": 240,
+      "mode": "flow",
+      "prep": "separated",
+      "arm": "probe",
+      "pass": true,
+      "failure_reasons": [],
+      "window_confirmation_ms": 610,
+      "window_progress_mm": 18.022119916369263,
+      "end_error_mm": 2.2005591111898335
+    },
+    {
+      "task": "T2",
+      "seed": 240,
+      "mode": "flow",
+      "prep": "slow",
+      "arm": "continue",
+      "pass": false,
+      "failure_reasons": [
+        "endpoint",
+        "coverage"
+      ],
+      "window_confirmation_ms": 104,
+      "window_progress_mm": 17.025072387552797,
+      "end_error_mm": 45.74554273319475
+    },
+    {
+      "task": "T2",
+      "seed": 240,
+      "mode": "flow",
+      "prep": "slow",
+      "arm": "sham",
+      "pass": false,
+      "failure_reasons": [
+        "endpoint",
+        "coverage"
+      ],
+      "window_confirmation_ms": 50,
+      "window_progress_mm": 0.31761679070207993,
+      "end_error_mm": 31.75825177385872
+    },
+    {
+      "task": "T2",
+      "seed": 240,
+      "mode": "flow",
+      "prep": "slow",
+      "arm": "probe",
+      "pass": true,
+      "failure_reasons": [],
+      "window_confirmation_ms": 77,
+      "window_progress_mm": 31.35815658466301,
+      "end_error_mm": 2.2802860527078797
+    },
+    {
+      "task": "T1",
+      "seed": 241,
+      "mode": "bc",
+      "prep": "separated",
+      "arm": "continue",
+      "pass": false,
+      "failure_reasons": [
+        "contact"
+      ],
+      "window_confirmation_ms": 688,
+      "window_progress_mm": 26.094380902960236,
+      "end_error_mm": 16.1902015732062
+    },
+    {
+      "task": "T1",
+      "seed": 241,
+      "mode": "bc",
+      "prep": "separated",
+      "arm": "sham",
+      "pass": false,
+      "failure_reasons": [
+        "contact"
+      ],
+      "window_confirmation_ms": null,
+      "window_progress_mm": 0.0,
+      "end_error_mm": 15.137277516740092
+    },
+    {
+      "task": "T1",
+      "seed": 241,
+      "mode": "bc",
+      "prep": "separated",
+      "arm": "probe",
+      "pass": false,
+      "failure_reasons": [
+        "endpoint",
+        "path"
+      ],
+      "window_confirmation_ms": 605,
+      "window_progress_mm": 18.201146382350263,
+      "end_error_mm": 56.75920154459259
+    },
+    {
+      "task": "T1",
+      "seed": 241,
+      "mode": "bc",
+      "prep": "slow",
+      "arm": "continue",
+      "pass": false,
+      "failure_reasons": [
+        "endpoint"
+      ],
+      "window_confirmation_ms": 260,
+      "window_progress_mm": 35.30536082425739,
+      "end_error_mm": 24.174877858617418
+    },
+    {
+      "task": "T1",
+      "seed": 241,
+      "mode": "bc",
+      "prep": "slow",
+      "arm": "sham",
+      "pass": false,
+      "failure_reasons": [
+        "endpoint"
+      ],
+      "window_confirmation_ms": 50,
+      "window_progress_mm": 0.33747064424594075,
+      "end_error_mm": 23.538096928076733
+    },
+    {
+      "task": "T1",
+      "seed": 241,
+      "mode": "bc",
+      "prep": "slow",
+      "arm": "probe",
+      "pass": false,
+      "failure_reasons": [
+        "endpoint",
+        "path"
+      ],
+      "window_confirmation_ms": 75,
+      "window_progress_mm": 31.39618640500752,
+      "end_error_mm": 67.09136895437264
+    },
+    {
+      "task": "T1",
+      "seed": 241,
+      "mode": "flow",
+      "prep": "separated",
+      "arm": "continue",
+      "pass": false,
+      "failure_reasons": [
+        "coverage",
+        "contact"
+      ],
+      "window_confirmation_ms": 990,
+      "window_progress_mm": 1.670611890532081,
+      "end_error_mm": 18.29567423639779
+    },
+    {
+      "task": "T1",
+      "seed": 241,
+      "mode": "flow",
+      "prep": "separated",
+      "arm": "sham",
+      "pass": false,
+      "failure_reasons": [
+        "endpoint",
+        "coverage",
+        "contact"
+      ],
+      "window_confirmation_ms": null,
+      "window_progress_mm": 0.0,
+      "end_error_mm": 20.706729849865074
+    },
+    {
+      "task": "T1",
+      "seed": 241,
+      "mode": "flow",
+      "prep": "separated",
+      "arm": "probe",
+      "pass": false,
+      "failure_reasons": [
+        "endpoint"
+      ],
+      "window_confirmation_ms": 605,
+      "window_progress_mm": 18.201146382350263,
+      "end_error_mm": 26.91259784431099
+    },
+    {
+      "task": "T1",
+      "seed": 241,
+      "mode": "flow",
+      "prep": "slow",
+      "arm": "continue",
+      "pass": false,
+      "failure_reasons": [
+        "coverage"
+      ],
+      "window_confirmation_ms": 453,
+      "window_progress_mm": 8.769707124965942,
+      "end_error_mm": 5.365671097155158
+    },
+    {
+      "task": "T1",
+      "seed": 241,
+      "mode": "flow",
+      "prep": "slow",
+      "arm": "sham",
+      "pass": false,
+      "failure_reasons": [
+        "coverage"
+      ],
+      "window_confirmation_ms": 50,
+      "window_progress_mm": 0.33747064424594075,
+      "end_error_mm": 17.072262857105706
+    },
+    {
+      "task": "T1",
+      "seed": 241,
+      "mode": "flow",
+      "prep": "slow",
+      "arm": "probe",
+      "pass": false,
+      "failure_reasons": [
+        "endpoint",
+        "path"
+      ],
+      "window_confirmation_ms": 75,
+      "window_progress_mm": 31.39618640500752,
+      "end_error_mm": 36.366214979180874
+    },
+    {
+      "task": "T2",
+      "seed": 241,
+      "mode": "bc",
+      "prep": "separated",
+      "arm": "continue",
+      "pass": false,
+      "failure_reasons": [
+        "endpoint",
+        "coverage"
+      ],
+      "window_confirmation_ms": 701,
+      "window_progress_mm": 25.514246893165392,
+      "end_error_mm": 76.22097011920623
+    },
+    {
+      "task": "T2",
+      "seed": 241,
+      "mode": "bc",
+      "prep": "separated",
+      "arm": "sham",
+      "pass": false,
+      "failure_reasons": [
+        "endpoint",
+        "coverage"
+      ],
+      "window_confirmation_ms": null,
+      "window_progress_mm": 0.0,
+      "end_error_mm": 77.3150018045846
+    },
+    {
+      "task": "T2",
+      "seed": 241,
+      "mode": "bc",
+      "prep": "separated",
+      "arm": "probe",
+      "pass": false,
+      "failure_reasons": [
+        "endpoint",
+        "coverage"
+      ],
+      "window_confirmation_ms": 605,
+      "window_progress_mm": 18.201146382350263,
+      "end_error_mm": 22.256133445437342
+    },
+    {
+      "task": "T2",
+      "seed": 241,
+      "mode": "bc",
+      "prep": "slow",
+      "arm": "continue",
+      "pass": false,
+      "failure_reasons": [
+        "endpoint",
+        "coverage"
+      ],
+      "window_confirmation_ms": 339,
+      "window_progress_mm": 34.770706451255236,
+      "end_error_mm": 62.68570902411215
+    },
+    {
+      "task": "T2",
+      "seed": 241,
+      "mode": "bc",
+      "prep": "slow",
+      "arm": "sham",
+      "pass": false,
+      "failure_reasons": [
+        "endpoint",
+        "coverage"
+      ],
+      "window_confirmation_ms": 50,
+      "window_progress_mm": 0.33747064424594075,
+      "end_error_mm": 66.87449809829849
+    },
+    {
+      "task": "T2",
+      "seed": 241,
+      "mode": "bc",
+      "prep": "slow",
+      "arm": "probe",
+      "pass": false,
+      "failure_reasons": [
+        "endpoint",
+        "coverage"
+      ],
+      "window_confirmation_ms": 75,
+      "window_progress_mm": 31.39618640500752,
+      "end_error_mm": 22.701836845591597
+    },
+    {
+      "task": "T2",
+      "seed": 241,
+      "mode": "flow",
+      "prep": "separated",
+      "arm": "continue",
+      "pass": false,
+      "failure_reasons": [
+        "endpoint",
+        "coverage",
+        "contact"
+      ],
+      "window_confirmation_ms": null,
+      "window_progress_mm": 0.0,
+      "end_error_mm": 120.4625052661278
+    },
+    {
+      "task": "T2",
+      "seed": 241,
+      "mode": "flow",
+      "prep": "separated",
+      "arm": "sham",
+      "pass": false,
+      "failure_reasons": [
+        "endpoint",
+        "coverage",
+        "contact"
+      ],
+      "window_confirmation_ms": null,
+      "window_progress_mm": 0.0,
+      "end_error_mm": 119.07139648093926
+    },
+    {
+      "task": "T2",
+      "seed": 241,
+      "mode": "flow",
+      "prep": "separated",
+      "arm": "probe",
+      "pass": true,
+      "failure_reasons": [],
+      "window_confirmation_ms": 605,
+      "window_progress_mm": 18.201146382350263,
+      "end_error_mm": 12.033862735319126
+    },
+    {
+      "task": "T2",
+      "seed": 241,
+      "mode": "flow",
+      "prep": "slow",
+      "arm": "continue",
+      "pass": false,
+      "failure_reasons": [
+        "endpoint",
+        "coverage",
+        "contact"
+      ],
+      "window_confirmation_ms": 124,
+      "window_progress_mm": 8.138037277308442,
+      "end_error_mm": 102.06797610799791
+    },
+    {
+      "task": "T2",
+      "seed": 241,
+      "mode": "flow",
+      "prep": "slow",
+      "arm": "sham",
+      "pass": false,
+      "failure_reasons": [
+        "endpoint",
+        "coverage",
+        "contact"
+      ],
+      "window_confirmation_ms": 50,
+      "window_progress_mm": 0.33747064424594075,
+      "end_error_mm": 109.52033364987017
+    },
+    {
+      "task": "T2",
+      "seed": 241,
+      "mode": "flow",
+      "prep": "slow",
+      "arm": "probe",
+      "pass": true,
+      "failure_reasons": [],
+      "window_confirmation_ms": 75,
+      "window_progress_mm": 31.39618640500752,
+      "end_error_mm": 9.31462000389883
+    }
+  ]
+}

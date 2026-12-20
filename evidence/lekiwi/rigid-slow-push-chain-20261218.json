@@ -1,0 +1,2542 @@
+{
+  "schema": "srtp-slow-push-chain-20261218",
+  "private_base": "40b1f42101043fa3c6ed73d5d976e327e34a18cc",
+  "prereg_sha256": "1aab1e28a7c6ccbbdb3fe92ef505bc6dd3bf94e7e8a256e8d000d9154361a587",
+  "source_sha256": "4aef2e6cee0c3584b9d9febcebe741f04a6dcbdb638c5481112bd758301ccc9d",
+  "scope": "old exact R2 observations and new fixed clock pulse intervention; no intervention on existing model",
+  "legacy": {
+    "protocol": "srtp-slow-push-command-chain-v1",
+    "prereg_sha256": "1aab1e28a7c6ccbbdb3fe92ef505bc6dd3bf94e7e8a256e8d000d9154361a587",
+    "scope": "previously existing pure trajectories, no intervention",
+    "same_initial_sha256": "2598e1fe367edf554a52cb752d2cfdc3d0427b5628acd2b1e31372005a4094d8",
+    "cases": {
+      "bc": {
+        "active_end_s": 11.8,
+        "first_tool_touch_ms": 3052,
+        "first_sustained_tool_contact_ms": 3101,
+        "first_25pct_progress_control_s": 6.467000000000661,
+        "first_forward_motion_confirmed_s": {
+          "base": 0.30000000000000027,
+          "plate": 0.3670000000000003,
+          "cube": 3.2329999999996994,
+          "command": 0.10000000000000009
+        },
+        "task_metrics_reference": {
+          "passed": false,
+          "failure_reasons": [
+            "endpoint",
+            "coverage"
+          ],
+          "endpoint_position_error_m": 0.09268983610306687,
+          "endpoint_orientation_error_deg": 3.6811717766140992,
+          "measured_object_yaw_deg": -3.6811717766140997,
+          "measured_yaw_excursion_deg": 9.144810540047636,
+          "final_xy_m": [
+            0.5271737851821043,
+            -0.0004770243811843163
+          ],
+          "target_xy_m": [
+            0.619862388390134,
+            1.0469083110365144e-06
+          ],
+          "target_yaw_deg": 0.0,
+          "sampled_path_length_m": 0.057984044507146296,
+          "path_rms_error_m": 0.001775383588702896,
+          "path_max_error_m": 0.003851542540956328,
+          "path_progress_fraction": 0.3820759786131359,
+          "terminal_speed_m_s": 0.00020062342181963904,
+          "requested_stop_frame": null,
+          "contact": {
+            "eligible_tool_steps": 8488,
+            "all_tool_steps": 9388,
+            "non_tool_robot_steps": 0,
+            "first_tool_contact_s": 3.052,
+            "active_steps": 11800,
+            "active_duration_s": 11.8,
+            "fraction_since_first_until_stop": 0.9701680192021945,
+            "dropout_duration_s": 0.261,
+            "longest_dropout_s": 0.017,
+            "dropout_count": 45,
+            "centroid_lateral_abs_m": {
+              "median": 0.007750318332351239,
+              "p95": 0.04433878444699633,
+              "max": 0.04499999999910756
+            },
+            "offset_definition": "mean per-step tool-cube manifold position relative to TCP, along TCP lateral axis",
+            "window_definition": "first tool contact through last active physics tick; approach and explicit settle excluded"
+          },
+          "smoothness": {
+            "command_body_xy_jerk_rms_m_s3": 0.6641047987289326,
+            "command_body_xy_jerk_p95_m_s3": 1.1196995983904716,
+            "object_world_xy_jerk_rms_m_s3": 0.4448391384659705,
+            "object_world_xy_jerk_p95_m_s3": 0.6996441287400696
+          },
+          "timing": {
+            "controller_wall_compute_ms": {
+              "median": 0.553505,
+              "p95": 2.434315499999999,
+              "max": 11.385309999999999
+            },
+            "sample_interval_ms": {
+              "median": 33.00000000001102,
+              "p95": 34.000000000011354,
+              "max": 34.000000000011354
+            },
+            "actual_simulated_frequency_hz": 30.000000000004434,
+            "sim_duration_s": 12.699999999998123,
+            "physics_timestep_s": 0.001,
+            "scope": "synchronous simulator only; excludes rendering, networking, actuator and camera latency"
+          }
+        },
+        "windows": {
+          "own_active_final_1s": {
+            "status": "measured",
+            "start_s": 10.8,
+            "end_s": 11.8,
+            "contact_sample_bounds_ms": [
+              10800,
+              11800
+            ],
+            "contact_fraction": 1.0,
+            "applied": {
+              "world_axis_distance_mm": [
+                17.310754628279245,
+                -5.182511262744158
+              ],
+              "yaw_interpolation_difference_mm": [
+                0.0010909344945773114,
+                0.0036554814514513367
+              ],
+              "mean_body_vx_vy_mm_s_yaw_deg_s": [
+                17.63299341311264,
+                -3.9506522121322614,
+                0.910016928731207
+              ],
+              "integrated_body_yaw_deg": 0.910016928731207
+            },
+            "fraction_time_limiter_changes_proposal": 0.0,
+            "fraction_time_sim_changes_proposal": 0.0,
+            "policy_raw": {
+              "world_axis_distance_mm": [
+                17.31075462827924,
+                -5.182511262744158
+              ],
+              "yaw_interpolation_difference_mm": [
+                0.0010909344945808641,
+                0.003655481451452225
+              ],
+              "mean_body_vx_vy_mm_s_yaw_deg_s": [
+                17.63299341311264,
+                -3.9506522121322614,
+                0.9100169287312071
+              ],
+              "integrated_body_yaw_deg": 0.910016928731207
+            },
+            "policy_proposal": {
+              "world_axis_distance_mm": [
+                17.31075462827924,
+                -5.182511262744158
+              ],
+              "yaw_interpolation_difference_mm": [
+                0.0010909344945808641,
+                0.003655481451452225
+              ],
+              "mean_body_vx_vy_mm_s_yaw_deg_s": [
+                17.63299341311264,
+                -3.9506522121322614,
+                0.9100169287312071
+              ],
+              "integrated_body_yaw_deg": 0.910016928731207
+            },
+            "distances_front_side_mm": {
+              "base": [
+                6.575439725671401,
+                -3.1601916291319165
+              ],
+              "plate": [
+                6.779959014194148,
+                1.0418271592690795
+              ],
+              "cube": [
+                6.627055112709557,
+                0.1474129518394112
+              ],
+              "command": [
+                17.310754628279245,
+                -5.182511262744158
+              ]
+            },
+            "difference_front_side_mm": {
+              "cmd_minus_base": [
+                10.735314902607843,
+                -2.0223196336122413
+              ],
+              "base_minus_plate": [
+                -0.20451928852274737,
+                -4.202018788400996
+              ],
+              "plate_minus_cube": [
+                0.1529039014845912,
+                0.8944142074296684
+              ]
+            },
+            "effective_front_mm_s": {
+              "base": 6.575439725671401,
+              "plate": 6.779959014194148,
+              "cube": 6.627055112709557,
+              "command": 17.310754628279245
+            },
+            "cmd_to_base": 0.3798470873666947,
+            "base_to_plate": 1.0311035150583583,
+            "plate_to_cube": 0.9774476658097077,
+            "base_yaw_deg": 0.720991604542696,
+            "plate_yaw_deg": 0.7147524249407028,
+            "cube_yaw_deg": 0.7003793384359742,
+            "measured_arm_range_deg": [
+              0.004842729943346046,
+              0.00768717026668142,
+              0.011313100071753013,
+              0.00809854935140919,
+              0.0010876786766714274,
+              0.0
+            ],
+            "sent_arm_range_deg": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "slow_with_contact": true,
+            "low_plate_transfer": false
+          },
+          "common_absolute_final_1s": {
+            "status": "measured",
+            "start_s": 7.0,
+            "end_s": 8.0,
+            "contact_sample_bounds_ms": [
+              7000,
+              8000
+            ],
+            "contact_fraction": 0.933,
+            "applied": {
+              "world_axis_distance_mm": [
+                9.41017360779737,
+                -3.3262681458440553
+              ],
+              "yaw_interpolation_difference_mm": [
+                0.0003168274600824361,
+                0.0008949737132311064
+              ],
+              "mean_body_vx_vy_mm_s_yaw_deg_s": [
+                9.705330967902722,
+                -2.328475699527006,
+                0.4431270794867204
+              ],
+              "integrated_body_yaw_deg": 0.4431270794867205
+            },
+            "fraction_time_limiter_changes_proposal": 0.0,
+            "fraction_time_sim_changes_proposal": 0.0,
+            "policy_raw": {
+              "world_axis_distance_mm": [
+                9.41017360779737,
+                -3.3262681458440553
+              ],
+              "yaw_interpolation_difference_mm": [
+                0.0003168274600824361,
+                0.0008949737132311064
+              ],
+              "mean_body_vx_vy_mm_s_yaw_deg_s": [
+                9.70533096790272,
+                -2.328475699527007,
+                0.4431270794867204
+              ],
+              "integrated_body_yaw_deg": 0.4431270794867204
+            },
+            "policy_proposal": {
+              "world_axis_distance_mm": [
+                9.41017360779737,
+                -3.3262681458440553
+              ],
+              "yaw_interpolation_difference_mm": [
+                0.0003168274600824361,
+                0.0008949737132311064
+              ],
+              "mean_body_vx_vy_mm_s_yaw_deg_s": [
+                9.70533096790272,
+                -2.328475699527007,
+                0.4431270794867204
+              ],
+              "integrated_body_yaw_deg": 0.4431270794867204
+            },
+            "distances_front_side_mm": {
+              "base": [
+                2.162198253587877,
+                -1.129923781815048
+              ],
+              "plate": [
+                2.4094094396345245,
+                0.7396758686386883
+              ],
+              "cube": [
+                2.2524701868181785,
+                0.0047576720008494795
+              ],
+              "command": [
+                9.41017360779737,
+                -3.3262681458440553
+              ]
+            },
+            "difference_front_side_mm": {
+              "cmd_minus_base": [
+                7.247975354209493,
+                -2.1963443640290072
+              ],
+              "base_minus_plate": [
+                -0.2472111860466475,
+                -1.8695996504537362
+              ],
+              "plate_minus_cube": [
+                0.15693925281634602,
+                0.7349181966378387
+              ]
+            },
+            "effective_front_mm_s": {
+              "base": 2.162198253587877,
+              "plate": 2.4094094396345245,
+              "cube": 2.2524701868181785,
+              "command": 9.41017360779737
+            },
+            "cmd_to_base": 0.229772408427859,
+            "base_to_plate": 1.1143332650631985,
+            "plate_to_cube": 0.9348640167857267,
+            "base_yaw_deg": 0.32676546268918094,
+            "plate_yaw_deg": 0.3182276199032473,
+            "cube_yaw_deg": 0.31415547736250293,
+            "measured_arm_range_deg": [
+              0.006364878081375629,
+              0.005680663634215932,
+              0.008180374167924498,
+              0.00454529454996333,
+              0.002440444211402957,
+              0.0
+            ],
+            "sent_arm_range_deg": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "slow_with_contact": true,
+            "low_plate_transfer": false
+          },
+          "after_all_first_sustained_contact_1s": {
+            "status": "measured",
+            "start_s": 3.101,
+            "end_s": 4.101,
+            "contact_sample_bounds_ms": [
+              3101,
+              4101
+            ],
+            "contact_fraction": 0.981,
+            "applied": {
+              "world_axis_distance_mm": [
+                55.631269657127355,
+                16.99045759797801
+              ],
+              "yaw_interpolation_difference_mm": [
+                0.013748859194222973,
+                -0.04438846187350265
+              ],
+              "mean_body_vx_vy_mm_s_yaw_deg_s": [
+                54.081700770528045,
+                21.577004406197197,
+                -2.9877038027068457
+              ],
+              "integrated_body_yaw_deg": -2.9877038027068465
+            },
+            "fraction_time_limiter_changes_proposal": 0.4340000000000708,
+            "fraction_time_sim_changes_proposal": 0.0,
+            "policy_raw": {
+              "world_axis_distance_mm": [
+                55.158095419979475,
+                16.77548631779887
+              ],
+              "yaw_interpolation_difference_mm": [
+                0.013598880836632077,
+                -0.04405517343510823
+              ],
+              "mean_body_vx_vy_mm_s_yaw_deg_s": [
+                53.63344935327837,
+                21.310882275921276,
+                -2.9620674569605328
+              ],
+              "integrated_body_yaw_deg": -2.9620674569605336
+            },
+            "policy_proposal": {
+              "world_axis_distance_mm": [
+                55.631269657127355,
+                16.99045759797801
+              ],
+              "yaw_interpolation_difference_mm": [
+                0.013748859194222973,
+                -0.04438846187350265
+              ],
+              "mean_body_vx_vy_mm_s_yaw_deg_s": [
+                54.081700770528066,
+                21.577004406197197,
+                -2.987703802706846
+              ],
+              "integrated_body_yaw_deg": -2.987703802706846
+            },
+            "distances_front_side_mm": {
+              "base": [
+                31.639632778151334,
+                12.255365506375112
+              ],
+              "plate": [
+                29.469337531053906,
+                -2.0301749940882727
+              ],
+              "cube": [
+                25.713860833579517,
+                -1.3034993366481733
+              ],
+              "command": [
+                55.631269657127355,
+                16.99045759797801
+              ]
+            },
+            "difference_front_side_mm": {
+              "cmd_minus_base": [
+                23.99163687897602,
+                4.735092091602899
+              ],
+              "base_minus_plate": [
+                2.170295247097428,
+                14.285540500463384
+              ],
+              "plate_minus_cube": [
+                3.755476697474389,
+                -0.7266756574400994
+              ]
+            },
+            "effective_front_mm_s": {
+              "base": 31.639632778151334,
+              "plate": 29.469337531053906,
+              "cube": 25.713860833579517,
+              "command": 55.631269657127355
+            },
+            "cmd_to_base": 0.568738282860631,
+            "base_to_plate": 0.931405801631297,
+            "plate_to_cube": 0.8725632466791294,
+            "base_yaw_deg": -2.472679239009183,
+            "plate_yaw_deg": -2.445884899297165,
+            "cube_yaw_deg": -8.394171175285736,
+            "measured_arm_range_deg": [
+              0.019084872069854462,
+              0.04314328171158266,
+              0.13415258946287878,
+              0.08272863642329753,
+              0.00770241014117683,
+              0.0
+            ],
+            "sent_arm_range_deg": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "slow_with_contact": false,
+            "low_plate_transfer": false
+          },
+          "after_25pct_progress_1s": {
+            "status": "measured",
+            "start_s": 6.467000000000661,
+            "end_s": 7.467000000000661,
+            "contact_sample_bounds_ms": [
+              6467,
+              7467
+            ],
+            "contact_fraction": 0.919,
+            "applied": {
+              "world_axis_distance_mm": [
+                8.943615345966574,
+                -3.220455366528646
+              ],
+              "yaw_interpolation_difference_mm": [
+                0.0002614077883880128,
+                0.0007235217399657046
+              ],
+              "mean_body_vx_vy_mm_s_yaw_deg_s": [
+                9.236653894186166,
+                -2.2456083071883204,
+                0.3776151659041316
+              ],
+              "integrated_body_yaw_deg": 0.3776151659041316
+            },
+            "fraction_time_limiter_changes_proposal": 0.0,
+            "fraction_time_sim_changes_proposal": 0.0,
+            "policy_raw": {
+              "world_axis_distance_mm": [
+                8.943615345966574,
+                -3.220455366528646
+              ],
+              "yaw_interpolation_difference_mm": [
+                0.0002614077883880128,
+                0.0007235217399657046
+              ],
+              "mean_body_vx_vy_mm_s_yaw_deg_s": [
+                9.236653894186167,
+                -2.24560830718832,
+                0.3776151659041315
+              ],
+              "integrated_body_yaw_deg": 0.3776151659041315
+            },
+            "policy_proposal": {
+              "world_axis_distance_mm": [
+                8.943615345966574,
+                -3.220455366528646
+              ],
+              "yaw_interpolation_difference_mm": [
+                0.0002614077883880128,
+                0.0007235217399657046
+              ],
+              "mean_body_vx_vy_mm_s_yaw_deg_s": [
+                9.236653894186167,
+                -2.24560830718832,
+                0.3776151659041315
+              ],
+              "integrated_body_yaw_deg": 0.3776151659041316
+            },
+            "distances_front_side_mm": {
+              "base": [
+                1.9128884884107022,
+                -1.012307927753184
+              ],
+              "plate": [
+                2.1765722230130957,
+                0.5673299848956183
+              ],
+              "cube": [
+                2.0811973872471023,
+                -0.05066395602891375
+              ],
+              "command": [
+                8.943615345966574,
+                -3.220455366528646
+              ]
+            },
+            "difference_front_side_mm": {
+              "cmd_minus_base": [
+                7.030726857555871,
+                -2.208147438775462
+              ],
+              "base_minus_plate": [
+                -0.26368373460239347,
+                -1.5796379126488023
+              ],
+              "plate_minus_cube": [
+                0.09537483576599337,
+                0.617993940924532
+              ]
+            },
+            "effective_front_mm_s": {
+              "base": 1.9128884884107022,
+              "plate": 2.1765722230130957,
+              "cube": 2.0811973872471023,
+              "command": 8.943615345966574
+            },
+            "cmd_to_base": 0.21388313499790484,
+            "base_to_plate": 1.137845847366394,
+            "plate_to_cube": 0.9561811757231915,
+            "base_yaw_deg": 0.27852029310929993,
+            "plate_yaw_deg": 0.2688750013800606,
+            "cube_yaw_deg": 0.26745854676160485,
+            "measured_arm_range_deg": [
+              0.007167872761379158,
+              0.006893326529958443,
+              0.01267037178796393,
+              0.007102884216998007,
+              0.0027863494547253702,
+              0.0
+            ],
+            "sent_arm_range_deg": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "slow_with_contact": true,
+            "low_plate_transfer": false
+          },
+          "full_active": {
+            "status": "measured",
+            "start_s": 0.0,
+            "end_s": 11.8,
+            "contact_sample_bounds_ms": [
+              0,
+              11800
+            ],
+            "contact_fraction": 0.7193220338983051,
+            "applied": {
+              "world_axis_distance_mm": [
+                307.7094665745971,
+                16.540277033781273
+              ],
+              "yaw_interpolation_difference_mm": [
+                0.027207605959176817,
+                -0.08616232464890317
+              ],
+              "mean_body_vx_vy_mm_s_yaw_deg_s": [
+                26.045976691110283,
+                2.9644231751058228,
+                -0.33127031723580563
+              ],
+              "integrated_body_yaw_deg": -3.9089897433825067
+            },
+            "fraction_time_limiter_changes_proposal": 0.0593220338983111,
+            "fraction_time_sim_changes_proposal": 0.0,
+            "policy_raw": {
+              "world_axis_distance_mm": [
+                307.554467170521,
+                16.37096247565174
+              ],
+              "yaw_interpolation_difference_mm": [
+                0.027079956829140883,
+                -0.08600266579755456
+              ],
+              "mean_body_vx_vy_mm_s_yaw_deg_s": [
+                26.03494187848355,
+                2.9459282338413386,
+                -0.32906518861160716
+              ],
+              "integrated_body_yaw_deg": -3.8829692256169674
+            },
+            "policy_proposal": {
+              "world_axis_distance_mm": [
+                307.7094665745972,
+                16.540277033781273
+              ],
+              "yaw_interpolation_difference_mm": [
+                0.027207605959119974,
+                -0.08616232464890317
+              ],
+              "mean_body_vx_vy_mm_s_yaw_deg_s": [
+                26.045976691110305,
+                2.964423175105824,
+                -0.3312703172358053
+              ],
+              "integrated_body_yaw_deg": -3.9089897433825067
+            },
+            "distances_front_side_mm": {
+              "base": [
+                151.15959824845962,
+                19.159343136929486
+              ],
+              "plate": [
+                146.32374377119677,
+                -2.402680495149891
+              ],
+              "cube": [
+                56.93700033775362,
+                -3.3124028999012243
+              ],
+              "command": [
+                307.7094665745971,
+                16.540277033781273
+              ]
+            },
+            "difference_front_side_mm": {
+              "cmd_minus_base": [
+                156.5498683261375,
+                -2.6190661031482136
+              ],
+              "base_minus_plate": [
+                4.835854477262842,
+                21.562023632079377
+              ],
+              "plate_minus_cube": [
+                89.38674343344316,
+                0.9097224047513333
+              ]
+            },
+            "effective_front_mm_s": {
+              "base": 12.810135444784713,
+              "plate": 12.40031726874549,
+              "cube": 4.825169520148611,
+              "command": 26.07707343852518
+            },
+            "cmd_to_base": 0.4912412995646802,
+            "base_to_plate": 0.9680082870469515,
+            "plate_to_cube": 0.38911661819413773,
+            "base_yaw_deg": -3.672322754662023,
+            "plate_yaw_deg": -3.688046924539666,
+            "cube_yaw_deg": -6.475518334919267,
+            "measured_arm_range_deg": [
+              0.03457861041378234,
+              0.6833173871608089,
+              0.44742640540633793,
+              0.12985307409904578,
+              0.01288161583141154,
+              0.0
+            ],
+            "sent_arm_range_deg": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "slow_with_contact": false,
+            "low_plate_transfer": false
+          },
+          "own_after_first_sustained_1s": {
+            "status": "measured",
+            "start_s": 3.101,
+            "end_s": 4.101,
+            "contact_sample_bounds_ms": [
+              3101,
+              4101
+            ],
+            "contact_fraction": 0.981,
+            "applied": {
+              "world_axis_distance_mm": [
+                55.631269657127355,
+                16.99045759797801
+              ],
+              "yaw_interpolation_difference_mm": [
+                0.013748859194222973,
+                -0.04438846187350265
+              ],
+              "mean_body_vx_vy_mm_s_yaw_deg_s": [
+                54.081700770528045,
+                21.577004406197197,
+                -2.9877038027068457
+              ],
+              "integrated_body_yaw_deg": -2.9877038027068465
+            },
+            "fraction_time_limiter_changes_proposal": 0.4340000000000708,
+            "fraction_time_sim_changes_proposal": 0.0,
+            "policy_raw": {
+              "world_axis_distance_mm": [
+                55.158095419979475,
+                16.77548631779887
+              ],
+              "yaw_interpolation_difference_mm": [
+                0.013598880836632077,
+                -0.04405517343510823
+              ],
+              "mean_body_vx_vy_mm_s_yaw_deg_s": [
+                53.63344935327837,
+                21.310882275921276,
+                -2.9620674569605328
+              ],
+              "integrated_body_yaw_deg": -2.9620674569605336
+            },
+            "policy_proposal": {
+              "world_axis_distance_mm": [
+                55.631269657127355,
+                16.99045759797801
+              ],
+              "yaw_interpolation_difference_mm": [
+                0.013748859194222973,
+                -0.04438846187350265
+              ],
+              "mean_body_vx_vy_mm_s_yaw_deg_s": [
+                54.081700770528066,
+                21.577004406197197,
+                -2.987703802706846
+              ],
+              "integrated_body_yaw_deg": -2.987703802706846
+            },
+            "distances_front_side_mm": {
+              "base": [
+                31.639632778151334,
+                12.255365506375112
+              ],
+              "plate": [
+                29.469337531053906,
+                -2.0301749940882727
+              ],
+              "cube": [
+                25.713860833579517,
+                -1.3034993366481733
+              ],
+              "command": [
+                55.631269657127355,
+                16.99045759797801
+              ]
+            },
+            "difference_front_side_mm": {
+              "cmd_minus_base": [
+                23.99163687897602,
+                4.735092091602899
+              ],
+              "base_minus_plate": [
+                2.170295247097428,
+                14.285540500463384
+              ],
+              "plate_minus_cube": [
+                3.755476697474389,
+                -0.7266756574400994
+              ]
+            },
+            "effective_front_mm_s": {
+              "base": 31.639632778151334,
+              "plate": 29.469337531053906,
+              "cube": 25.713860833579517,
+              "command": 55.631269657127355
+            },
+            "cmd_to_base": 0.568738282860631,
+            "base_to_plate": 0.931405801631297,
+            "plate_to_cube": 0.8725632466791294,
+            "base_yaw_deg": -2.472679239009183,
+            "plate_yaw_deg": -2.445884899297165,
+            "cube_yaw_deg": -8.394171175285736,
+            "measured_arm_range_deg": [
+              0.019084872069854462,
+              0.04314328171158266,
+              0.13415258946287878,
+              0.08272863642329753,
+              0.00770241014117683,
+              0.0
+            ],
+            "sent_arm_range_deg": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "slow_with_contact": false,
+            "low_plate_transfer": false
+          }
+        }
+      },
+      "flow": {
+        "active_end_s": 11.8,
+        "first_tool_touch_ms": 2005,
+        "first_sustained_tool_contact_ms": 2054,
+        "first_25pct_progress_control_s": 3.2329999999996994,
+        "first_forward_motion_confirmed_s": {
+          "base": 0.3670000000000003,
+          "plate": 0.4330000000000004,
+          "cube": 2.166999999999817,
+          "command": 0.2330000000000002
+        },
+        "task_metrics_reference": {
+          "passed": true,
+          "failure_reasons": [],
+          "endpoint_position_error_m": 0.012422165685573036,
+          "endpoint_orientation_error_deg": 1.9064413720204476,
+          "measured_object_yaw_deg": -1.9064413720204476,
+          "measured_yaw_excursion_deg": 6.278035906909041,
+          "final_xy_m": [
+            0.6321146833271526,
+            0.0020483546761212263
+          ],
+          "target_xy_m": [
+            0.619862388390134,
+            1.0469083110365144e-06
+          ],
+          "target_yaw_deg": 0.0,
+          "sampled_path_length_m": 0.16302519217216344,
+          "path_rms_error_m": 0.00844452835367949,
+          "path_max_error_m": 0.01244224987758501,
+          "path_progress_fraction": 1.0,
+          "terminal_speed_m_s": 0.0,
+          "requested_stop_frame": null,
+          "contact": {
+            "eligible_tool_steps": 5901,
+            "all_tool_steps": 5901,
+            "non_tool_robot_steps": 0,
+            "first_tool_contact_s": 2.005,
+            "active_steps": 11800,
+            "active_duration_s": 11.8,
+            "fraction_since_first_until_stop": 0.6023887300939159,
+            "dropout_duration_s": 3.895,
+            "longest_dropout_s": 3.688,
+            "dropout_count": 65,
+            "centroid_lateral_abs_m": {
+              "median": 0.0012430555693365263,
+              "p95": 0.040490195490182346,
+              "max": 0.04442017030204255
+            },
+            "offset_definition": "mean per-step tool-cube manifold position relative to TCP, along TCP lateral axis",
+            "window_definition": "first tool contact through last active physics tick; approach and explicit settle excluded"
+          },
+          "smoothness": {
+            "command_body_xy_jerk_rms_m_s3": 2.0719788537818085,
+            "command_body_xy_jerk_p95_m_s3": 3.362667950715085,
+            "object_world_xy_jerk_rms_m_s3": 0.8081302980097057,
+            "object_world_xy_jerk_p95_m_s3": 1.4499698256841973
+          },
+          "timing": {
+            "controller_wall_compute_ms": {
+              "median": 2.8674409999999995,
+              "p95": 6.035961699999998,
+              "max": 16.950024
+            },
+            "sample_interval_ms": {
+              "median": 33.00000000001102,
+              "p95": 34.000000000011354,
+              "max": 34.000000000011354
+            },
+            "actual_simulated_frequency_hz": 30.000000000004434,
+            "sim_duration_s": 12.699999999998123,
+            "physics_timestep_s": 0.001,
+            "scope": "synchronous simulator only; excludes rendering, networking, actuator and camera latency"
+          }
+        },
+        "windows": {
+          "own_active_final_1s": {
+            "status": "measured",
+            "start_s": 10.8,
+            "end_s": 11.8,
+            "contact_sample_bounds_ms": [
+              10800,
+              11800
+            ],
+            "contact_fraction": 0.0,
+            "applied": {
+              "world_axis_distance_mm": [
+                -65.31653576922204,
+                -24.75899294637309
+              ],
+              "yaw_interpolation_difference_mm": [
+                0.08943021168917653,
+                -0.2014880637377523
+              ],
+              "mean_body_vx_vy_mm_s_yaw_deg_s": [
+                -61.68560082162449,
+                -36.47106697913923,
+                11.264211560234122
+              ],
+              "integrated_body_yaw_deg": 11.26421156023412
+            },
+            "fraction_time_limiter_changes_proposal": 0.9329999999986587,
+            "fraction_time_sim_changes_proposal": 0.0,
+            "policy_raw": {
+              "world_axis_distance_mm": [
+                -69.22612779860945,
+                -25.740146832346312
+              ],
+              "yaw_interpolation_difference_mm": [
+                0.09398136769429755,
+                -0.20659403174842694
+              ],
+              "mean_body_vx_vy_mm_s_yaw_deg_s": [
+                -65.29862795197364,
+                -39.10860435103531,
+                11.17891958807704
+              ],
+              "integrated_body_yaw_deg": 11.178919588077042
+            },
+            "policy_proposal": {
+              "world_axis_distance_mm": [
+                -65.31653576922204,
+                -24.75899294637309
+              ],
+              "yaw_interpolation_difference_mm": [
+                0.08943021168917653,
+                -0.2014880637377523
+              ],
+              "mean_body_vx_vy_mm_s_yaw_deg_s": [
+                -61.685600821624476,
+                -36.47106697913923,
+                11.264211560234122
+              ],
+              "integrated_body_yaw_deg": 11.26421156023412
+            },
+            "distances_front_side_mm": {
+              "base": [
+                -41.461469446023735,
+                -13.03436692214112
+              ],
+              "plate": [
+                -32.0698709405986,
+                50.03139806951272
+              ],
+              "cube": [
+                0.0,
+                0.0
+              ],
+              "command": [
+                -65.31653576922204,
+                -24.75899294637309
+              ]
+            },
+            "difference_front_side_mm": {
+              "cmd_minus_base": [
+                -23.855066323198308,
+                -11.724626024231972
+              ],
+              "base_minus_plate": [
+                -9.391598505425137,
+                -63.065764991653836
+              ],
+              "plate_minus_cube": [
+                -32.0698709405986,
+                50.03139806951272
+              ]
+            },
+            "effective_front_mm_s": {
+              "base": -41.461469446023735,
+              "plate": -32.0698709405986,
+              "cube": 0.0,
+              "command": -65.31653576922204
+            },
+            "cmd_to_base": null,
+            "base_to_plate": null,
+            "plate_to_cube": null,
+            "base_yaw_deg": 10.884880363082969,
+            "plate_yaw_deg": 10.869243632310047,
+            "cube_yaw_deg": 0.0,
+            "measured_arm_range_deg": [
+              0.015383023377106087,
+              0.019515286086608796,
+              0.008805223239162885,
+              0.010022201319046076,
+              8.450086234280913e-05,
+              0.0
+            ],
+            "sent_arm_range_deg": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "slow_with_contact": false,
+            "low_plate_transfer": false
+          },
+          "common_absolute_final_1s": {
+            "status": "measured",
+            "start_s": 7.0,
+            "end_s": 8.0,
+            "contact_sample_bounds_ms": [
+              7000,
+              8000
+            ],
+            "contact_fraction": 0.926,
+            "applied": {
+              "world_axis_distance_mm": [
+                10.537196503132396,
+                4.597845772295798
+              ],
+              "yaw_interpolation_difference_mm": [
+                0.004966648977779542,
+                0.0009604268515062131
+              ],
+              "mean_body_vx_vy_mm_s_yaw_deg_s": [
+                10.379586467450622,
+                4.847714135396104,
+                -1.1694191314661504
+              ],
+              "integrated_body_yaw_deg": -1.1694191314661504
+            },
+            "fraction_time_limiter_changes_proposal": 0.29900000000003324,
+            "fraction_time_sim_changes_proposal": 0.0,
+            "policy_raw": {
+              "world_axis_distance_mm": [
+                10.653168752200704,
+                4.712466756574502
+              ],
+              "yaw_interpolation_difference_mm": [
+                0.0050617173375773206,
+                0.0006179762649685117
+              ],
+              "mean_body_vx_vy_mm_s_yaw_deg_s": [
+                10.491627076653335,
+                4.9699450427809815,
+                -1.1804088222598965
+              ],
+              "integrated_body_yaw_deg": -1.1804088222598965
+            },
+            "policy_proposal": {
+              "world_axis_distance_mm": [
+                10.537196503132396,
+                4.597845772295798
+              ],
+              "yaw_interpolation_difference_mm": [
+                0.004966648977779542,
+                0.0009604268515062131
+              ],
+              "mean_body_vx_vy_mm_s_yaw_deg_s": [
+                10.37958646745062,
+                4.847714135396104,
+                -1.1694191314661504
+              ],
+              "integrated_body_yaw_deg": -1.1694191314661504
+            },
+            "distances_front_side_mm": {
+              "base": [
+                4.3784463111347645,
+                1.165573172222361
+              ],
+              "plate": [
+                4.554887408237729,
+                -4.861052927939165
+              ],
+              "cube": [
+                5.803015112800125,
+                -0.6276227004109783
+              ],
+              "command": [
+                10.537196503132396,
+                4.597845772295798
+              ]
+            },
+            "difference_front_side_mm": {
+              "cmd_minus_base": [
+                6.1587501919976315,
+                3.4322726000734374
+              ],
+              "base_minus_plate": [
+                -0.1764410971029644,
+                6.0266261001615264
+              ],
+              "plate_minus_cube": [
+                -1.2481277045623962,
+                -4.233430227528187
+              ]
+            },
+            "effective_front_mm_s": {
+              "base": 4.3784463111347645,
+              "plate": 4.554887408237729,
+              "cube": 5.803015112800125,
+              "command": 10.537196503132396
+            },
+            "cmd_to_base": 0.41552288693042616,
+            "base_to_plate": 1.040297650025823,
+            "plate_to_cube": 1.274019441689184,
+            "base_yaw_deg": -1.0409466732297317,
+            "plate_yaw_deg": -1.0226178491981874,
+            "cube_yaw_deg": -0.32488573985855645,
+            "measured_arm_range_deg": [
+              0.015510117366994702,
+              0.021151033419190668,
+              0.05646310205654892,
+              0.029517653977222835,
+              0.0029638350571500474,
+              0.0
+            ],
+            "sent_arm_range_deg": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "slow_with_contact": true,
+            "low_plate_transfer": false
+          },
+          "after_all_first_sustained_contact_1s": {
+            "status": "measured",
+            "start_s": 3.101,
+            "end_s": 4.101,
+            "contact_sample_bounds_ms": [
+              3101,
+              4101
+            ],
+            "contact_fraction": 0.974,
+            "applied": {
+              "world_axis_distance_mm": [
+                71.78130770712521,
+                -15.113445793182427
+              ],
+              "yaw_interpolation_difference_mm": [
+                0.008034737343166398,
+                0.03352575317019024
+              ],
+              "mean_body_vx_vy_mm_s_yaw_deg_s": [
+                72.20436674994349,
+                -13.211775366249249,
+                1.7178228565308036
+              ],
+              "integrated_body_yaw_deg": 1.7178228565308036
+            },
+            "fraction_time_limiter_changes_proposal": 0.133,
+            "fraction_time_sim_changes_proposal": 0.0,
+            "policy_raw": {
+              "world_axis_distance_mm": [
+                72.0251193436645,
+                -15.072316972011006
+              ],
+              "yaw_interpolation_difference_mm": [
+                0.007992463508202263,
+                0.03365121695611073
+              ],
+              "mean_body_vx_vy_mm_s_yaw_deg_s": [
+                72.44634032994631,
+                -13.164183936542594,
+                1.709913339137589
+              ],
+              "integrated_body_yaw_deg": 1.7099133391375891
+            },
+            "policy_proposal": {
+              "world_axis_distance_mm": [
+                71.78130770712521,
+                -15.113445793182427
+              ],
+              "yaw_interpolation_difference_mm": [
+                0.008034737343166398,
+                0.03352575317019024
+              ],
+              "mean_body_vx_vy_mm_s_yaw_deg_s": [
+                72.2043667499435,
+                -13.211775366249249,
+                1.7178228565308031
+              ],
+              "integrated_body_yaw_deg": 1.7178228565308036
+            },
+            "distances_front_side_mm": {
+              "base": [
+                40.78665166781492,
+                -11.019040137423643
+              ],
+              "plate": [
+                40.72162071474544,
+                -1.6864563828905628
+              ],
+              "cube": [
+                40.74356798861722,
+                -1.1755382793320677
+              ],
+              "command": [
+                71.78130770712521,
+                -15.113445793182427
+              ]
+            },
+            "difference_front_side_mm": {
+              "cmd_minus_base": [
+                30.994656039310286,
+                -4.094405655758784
+              ],
+              "base_minus_plate": [
+                0.06503095306948126,
+                -9.33258375453308
+              ],
+              "plate_minus_cube": [
+                -0.021947273871781192,
+                -0.5109181035584951
+              ]
+            },
+            "effective_front_mm_s": {
+              "base": 40.78665166781492,
+              "plate": 40.72162071474544,
+              "cube": 40.74356798861722,
+              "command": 71.78130770712521
+            },
+            "cmd_to_base": 0.5682071415336771,
+            "base_to_plate": 0.9984055824538105,
+            "plate_to_cube": 1.000538958751802,
+            "base_yaw_deg": 1.5914896505164253,
+            "plate_yaw_deg": 1.5930546246162725,
+            "cube_yaw_deg": 1.6070224060156462,
+            "measured_arm_range_deg": [
+              0.003423838800646683,
+              0.02246312612680157,
+              0.03508693288006626,
+              0.04189030044680209,
+              0.00138637688099759,
+              0.0
+            ],
+            "sent_arm_range_deg": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "slow_with_contact": false,
+            "low_plate_transfer": false
+          },
+          "after_25pct_progress_1s": {
+            "status": "measured",
+            "start_s": 3.2329999999996994,
+            "end_s": 4.2329999999996994,
+            "contact_sample_bounds_ms": [
+              3233,
+              4233
+            ],
+            "contact_fraction": 0.974,
+            "applied": {
+              "world_axis_distance_mm": [
+                71.74598675457143,
+                -12.316237084644403
+              ],
+              "yaw_interpolation_difference_mm": [
+                0.006219220367199796,
+                0.029905532946695956
+              ],
+              "mean_body_vx_vy_mm_s_yaw_deg_s": [
+                72.04764663320772,
+                -10.674529263089463,
+                1.4896676038362753
+              ],
+              "integrated_body_yaw_deg": 1.489667603836275
+            },
+            "fraction_time_limiter_changes_proposal": 0.133,
+            "fraction_time_sim_changes_proposal": 0.0,
+            "policy_raw": {
+              "world_axis_distance_mm": [
+                71.98979839111071,
+                -12.275108263472983
+              ],
+              "yaw_interpolation_difference_mm": [
+                0.0061769465322782935,
+                0.030030996732619997
+              ],
+              "mean_body_vx_vy_mm_s_yaw_deg_s": [
+                72.28962021321051,
+                -10.62693783338281,
+                1.4817580864430606
+              ],
+              "integrated_body_yaw_deg": 1.4817580864430608
+            },
+            "policy_proposal": {
+              "world_axis_distance_mm": [
+                71.74598675457143,
+                -12.316237084644403
+              ],
+              "yaw_interpolation_difference_mm": [
+                0.006219220367199796,
+                0.029905532946695956
+              ],
+              "mean_body_vx_vy_mm_s_yaw_deg_s": [
+                72.04764663320773,
+                -10.674529263089465,
+                1.489667603836275
+              ],
+              "integrated_body_yaw_deg": 1.489667603836275
+            },
+            "distances_front_side_mm": {
+              "base": [
+                40.921457307299875,
+                -9.2700258301265
+              ],
+              "plate": [
+                40.83498881707814,
+                -0.946859775202666
+              ],
+              "cube": [
+                40.80194419824246,
+                -0.5878272518729929
+              ],
+              "command": [
+                71.74598675457143,
+                -12.316237084644403
+              ]
+            },
+            "difference_front_side_mm": {
+              "cmd_minus_base": [
+                30.82452944727156,
+                -3.046211254517903
+              ],
+              "base_minus_plate": [
+                0.08646849022173342,
+                -8.323166054923833
+              ],
+              "plate_minus_cube": [
+                0.03304461883568166,
+                -0.35903252332967306
+              ]
+            },
+            "effective_front_mm_s": {
+              "base": 40.921457307299875,
+              "plate": 40.83498881707814,
+              "cube": 40.80194419824246,
+              "command": 71.74598675457143
+            },
+            "cmd_to_base": 0.5703658024424967,
+            "base_to_plate": 0.9978869645435059,
+            "plate_to_cube": 0.9991907768364109,
+            "base_yaw_deg": 1.4207581974132673,
+            "plate_yaw_deg": 1.419602029997767,
+            "cube_yaw_deg": 1.444437572564251,
+            "measured_arm_range_deg": [
+              0.002367963722478072,
+              0.021253957925626565,
+              0.029957732964199124,
+              0.03677985509184367,
+              0.0013271521496112152,
+              0.0
+            ],
+            "sent_arm_range_deg": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "slow_with_contact": false,
+            "low_plate_transfer": false
+          },
+          "full_active": {
+            "status": "measured",
+            "start_s": 0.0,
+            "end_s": 11.8,
+            "contact_sample_bounds_ms": [
+              0,
+              11800
+            ],
+            "contact_fraction": 0.5000847457627119,
+            "applied": {
+              "world_axis_distance_mm": [
+                221.8855405048284,
+                139.09741056082598
+              ],
+              "yaw_interpolation_difference_mm": [
+                0.31743797200903145,
+                -0.06058131284626711
+              ],
+              "mean_body_vx_vy_mm_s_yaw_deg_s": [
+                17.16303656871231,
+                9.251504769010054,
+                -0.3267241722254126
+              ],
+              "integrated_body_yaw_deg": -3.8553452322598747
+            },
+            "fraction_time_limiter_changes_proposal": 0.4798305084744297,
+            "fraction_time_sim_changes_proposal": 0.0,
+            "policy_raw": {
+              "world_axis_distance_mm": [
+                174.95047311635295,
+                172.87312965593827
+              ],
+              "yaw_interpolation_difference_mm": [
+                0.35747635605360983,
+                -0.035294091033648556
+              ],
+              "mean_body_vx_vy_mm_s_yaw_deg_s": [
+                12.657049900506937,
+                10.989355554499236,
+                -0.3381160856602213
+              ],
+              "integrated_body_yaw_deg": -3.9897698107906003
+            },
+            "policy_proposal": {
+              "world_axis_distance_mm": [
+                221.88554050482838,
+                139.09741056082598
+              ],
+              "yaw_interpolation_difference_mm": [
+                0.3174379720090883,
+                -0.06058131284629553
+              ],
+              "mean_body_vx_vy_mm_s_yaw_deg_s": [
+                17.163036568712336,
+                9.25150476901006,
+                -0.3267241722254136
+              ],
+              "integrated_body_yaw_deg": -3.855345232259875
+            },
+            "distances_front_side_mm": {
+              "base": [
+                114.24716475979847,
+                87.12559118788467
+              ],
+              "plate": [
+                110.4997823040828,
+                69.90880021825949
+              ],
+              "cube": [
+                162.25229493701866,
+                -0.8268772532178665
+              ],
+              "command": [
+                221.8855405048284,
+                139.09741056082598
+              ]
+            },
+            "difference_front_side_mm": {
+              "cmd_minus_base": [
+                107.63837574502995,
+                51.97181937294131
+              ],
+              "base_minus_plate": [
+                3.747382455715666,
+                17.21679096962518
+              ],
+              "plate_minus_cube": [
+                -51.75251263293586,
+                70.73567747147736
+              ]
+            },
+            "effective_front_mm_s": {
+              "base": 9.681963115237158,
+              "plate": 9.364388330854474,
+              "cube": 13.750194486188022,
+              "command": 18.803859364815967
+            },
+            "cmd_to_base": 0.5148923381842105,
+            "base_to_plate": 0.9671993395757835,
+            "plate_to_cube": 1.4683494533094992,
+            "base_yaw_deg": -2.9339497825637615,
+            "plate_yaw_deg": -2.9324314641334563,
+            "cube_yaw_deg": -4.657178981303369,
+            "measured_arm_range_deg": [
+              0.03489375513326604,
+              0.7205664004912471,
+              0.530759345561501,
+              0.2011486800584663,
+              0.006398424189586751,
+              0.0
+            ],
+            "sent_arm_range_deg": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "slow_with_contact": false,
+            "low_plate_transfer": false
+          },
+          "own_after_first_sustained_1s": {
+            "status": "measured",
+            "start_s": 2.054,
+            "end_s": 3.054,
+            "contact_sample_bounds_ms": [
+              2054,
+              3054
+            ],
+            "contact_fraction": 0.981,
+            "applied": {
+              "world_axis_distance_mm": [
+                61.84865054524085,
+                -9.91778643349229
+              ],
+              "yaw_interpolation_difference_mm": [
+                0.00413924860617243,
+                0.021469873302621068
+              ],
+              "mean_body_vx_vy_mm_s_yaw_deg_s": [
+                62.25737041017287,
+                -6.414474324868102,
+                1.420088890378259
+              ],
+              "integrated_body_yaw_deg": 1.4200888903782594
+            },
+            "fraction_time_limiter_changes_proposal": 0.1540000000002637,
+            "fraction_time_sim_changes_proposal": 0.0,
+            "policy_raw": {
+              "world_axis_distance_mm": [
+                61.58214395753068,
+                -10.022379629263053
+              ],
+              "yaw_interpolation_difference_mm": [
+                0.004165949863342178,
+                0.021338230311682693
+              ],
+              "mean_body_vx_vy_mm_s_yaw_deg_s": [
+                61.99804181232848,
+                -6.533646900097721,
+                1.4252587921623692
+              ],
+              "integrated_body_yaw_deg": 1.4252587921623694
+            },
+            "policy_proposal": {
+              "world_axis_distance_mm": [
+                61.84865054524085,
+                -9.91778643349229
+              ],
+              "yaw_interpolation_difference_mm": [
+                0.00413924860617243,
+                0.021469873302621068
+              ],
+              "mean_body_vx_vy_mm_s_yaw_deg_s": [
+                62.25737041017286,
+                -6.414474324868102,
+                1.4200888903782591
+              ],
+              "integrated_body_yaw_deg": 1.4200888903782594
+            },
+            "distances_front_side_mm": {
+              "base": [
+                34.85932117132623,
+                -5.2833859615119065
+              ],
+              "plate": [
+                34.123391355770806,
+                1.766690421433199
+              ],
+              "cube": [
+                30.08134651397959,
+                0.42106805884285
+              ],
+              "command": [
+                61.84865054524085,
+                -9.91778643349229
+              ]
+            },
+            "difference_front_side_mm": {
+              "cmd_minus_base": [
+                26.98932937391462,
+                -4.634400471980384
+              ],
+              "base_minus_plate": [
+                0.7359298155554228,
+                -7.050076382945106
+              ],
+              "plate_minus_cube": [
+                4.042044841791217,
+                1.3456223625903492
+              ]
+            },
+            "effective_front_mm_s": {
+              "base": 34.85932117132623,
+              "plate": 34.123391355770806,
+              "cube": 30.08134651397959,
+              "command": 61.84865054524085
+            },
+            "cmd_to_base": 0.5636229871471076,
+            "base_to_plate": 0.9788885786978329,
+            "plate_to_cube": 0.8815462156252637,
+            "base_yaw_deg": 1.1858443575505173,
+            "plate_yaw_deg": 1.1957937212521756,
+            "cube_yaw_deg": -4.262602648991898,
+            "measured_arm_range_deg": [
+              0.012252438039316358,
+              0.04529566877688751,
+              0.16284008992749044,
+              0.09525678579959873,
+              0.0031581885287594678,
+              0.0
+            ],
+            "sent_arm_range_deg": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "slow_with_contact": false,
+            "low_plate_transfer": false
+          }
+        }
+      },
+      "scripted": {
+        "active_end_s": 8.0,
+        "first_tool_touch_ms": 1876,
+        "first_sustained_tool_contact_ms": 1925,
+        "first_25pct_progress_control_s": 3.3669999999996847,
+        "first_forward_motion_confirmed_s": {
+          "base": 0.30000000000000027,
+          "plate": 0.3670000000000003,
+          "cube": 2.0329999999998316,
+          "command": 0.10000000000000009
+        },
+        "task_metrics_reference": {
+          "passed": true,
+          "failure_reasons": [],
+          "endpoint_position_error_m": 0.006836980218096763,
+          "endpoint_orientation_error_deg": 0.4118041593743691,
+          "measured_object_yaw_deg": -0.41180415937436915,
+          "measured_yaw_excursion_deg": 4.446486750185227,
+          "final_xy_m": [
+            0.6130312157244173,
+            0.0002827888359899171
+          ],
+          "target_xy_m": [
+            0.619862388390134,
+            1.0469083110365144e-06
+          ],
+          "target_yaw_deg": 0.0,
+          "sampled_path_length_m": 0.1433303664479102,
+          "path_rms_error_m": 0.0018499300532981468,
+          "path_max_error_m": 0.003688378808114907,
+          "path_progress_fraction": 0.9544588488952224,
+          "terminal_speed_m_s": 0.0005342445965340673,
+          "requested_stop_frame": 240,
+          "contact": {
+            "eligible_tool_steps": 6086,
+            "all_tool_steps": 6986,
+            "non_tool_robot_steps": 0,
+            "first_tool_contact_s": 1.8760000000000001,
+            "active_steps": 8000,
+            "active_duration_s": 8.0,
+            "fraction_since_first_until_stop": 0.9936326530612245,
+            "dropout_duration_s": 0.039,
+            "longest_dropout_s": 0.003,
+            "dropout_count": 25,
+            "centroid_lateral_abs_m": {
+              "median": 0.0005676568702859173,
+              "p95": 0.03775319823431221,
+              "max": 0.04098917846313037
+            },
+            "offset_definition": "mean per-step tool-cube manifold position relative to TCP, along TCP lateral axis",
+            "window_definition": "first tool contact through last active physics tick; approach and explicit settle excluded"
+          },
+          "smoothness": {
+            "command_body_xy_jerk_rms_m_s3": 0.8816904938406659,
+            "command_body_xy_jerk_p95_m_s3": 0.9278382226898091,
+            "object_world_xy_jerk_rms_m_s3": 0.5591160025497106,
+            "object_world_xy_jerk_p95_m_s3": 0.8476908172907434
+          },
+          "timing": {
+            "controller_wall_compute_ms": {
+              "median": 0.3673805,
+              "p95": 1.5351312499999994,
+              "max": 5.438733
+            },
+            "sample_interval_ms": {
+              "median": 33.00000000001102,
+              "p95": 34.000000000011354,
+              "max": 34.000000000011354
+            },
+            "actual_simulated_frequency_hz": 29.999999999999226,
+            "sim_duration_s": 8.90000000000023,
+            "physics_timestep_s": 0.001,
+            "scope": "synchronous simulator only; excludes rendering, networking, actuator and camera latency"
+          }
+        },
+        "windows": {
+          "own_active_final_1s": {
+            "status": "measured",
+            "start_s": 7.0,
+            "end_s": 8.0,
+            "contact_sample_bounds_ms": [
+              7000,
+              8000
+            ],
+            "contact_fraction": 0.998,
+            "applied": {
+              "world_axis_distance_mm": [
+                31.442568221605544,
+                0.35326397365475787
+              ],
+              "yaw_interpolation_difference_mm": [
+                1.9832296423771822e-05,
+                -0.0007228703560948069
+              ],
+              "mean_body_vx_vy_mm_s_yaw_deg_s": [
+                31.439580891373843,
+                0.5446418360975349,
+                -0.09689288795577841
+              ],
+              "integrated_body_yaw_deg": -0.09689288795577838
+            },
+            "fraction_time_limiter_changes_proposal": null,
+            "fraction_time_sim_changes_proposal": null,
+            "policy_raw": null,
+            "policy_proposal": null,
+            "distances_front_side_mm": {
+              "base": [
+                15.76682502233348,
+                0.28983250300209423
+              ],
+              "plate": [
+                15.80264858997893,
+                -0.19305667927069556
+              ],
+              "cube": [
+                15.858014638288843,
+                -0.1843312180594715
+              ],
+              "command": [
+                31.442568221605544,
+                0.35326397365475787
+              ]
+            },
+            "difference_front_side_mm": {
+              "cmd_minus_base": [
+                15.675743199272064,
+                0.06343147065266364
+              ],
+              "base_minus_plate": [
+                -0.03582356764544947,
+                0.48288918227278976
+              ],
+              "plate_minus_cube": [
+                -0.05536604830991365,
+                -0.008725461211224056
+              ]
+            },
+            "effective_front_mm_s": {
+              "base": 15.76682502233348,
+              "plate": 15.80264858997893,
+              "cube": 15.858014638288843,
+              "command": 31.442568221605544
+            },
+            "cmd_to_base": 0.5014483839618232,
+            "base_to_plate": 1.0022720850643492,
+            "plate_to_cube": 1.0035035929575138,
+            "base_yaw_deg": -0.08337881523337497,
+            "plate_yaw_deg": -0.08197592249306165,
+            "cube_yaw_deg": -0.06973589243985004,
+            "measured_arm_range_deg": [
+              0.0012693165586422006,
+              0.007552193286407771,
+              0.006852255477070912,
+              0.005988094874275873,
+              0.00021659202860414937,
+              0.0
+            ],
+            "sent_arm_range_deg": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "slow_with_contact": false,
+            "low_plate_transfer": false
+          },
+          "common_absolute_final_1s": {
+            "status": "measured",
+            "start_s": 7.0,
+            "end_s": 8.0,
+            "contact_sample_bounds_ms": [
+              7000,
+              8000
+            ],
+            "contact_fraction": 0.998,
+            "applied": {
+              "world_axis_distance_mm": [
+                31.442568221605544,
+                0.35326397365475787
+              ],
+              "yaw_interpolation_difference_mm": [
+                1.9832296423771822e-05,
+                -0.0007228703560948069
+              ],
+              "mean_body_vx_vy_mm_s_yaw_deg_s": [
+                31.439580891373843,
+                0.5446418360975349,
+                -0.09689288795577841
+              ],
+              "integrated_body_yaw_deg": -0.09689288795577838
+            },
+            "fraction_time_limiter_changes_proposal": null,
+            "fraction_time_sim_changes_proposal": null,
+            "policy_raw": null,
+            "policy_proposal": null,
+            "distances_front_side_mm": {
+              "base": [
+                15.76682502233348,
+                0.28983250300209423
+              ],
+              "plate": [
+                15.80264858997893,
+                -0.19305667927069556
+              ],
+              "cube": [
+                15.858014638288843,
+                -0.1843312180594715
+              ],
+              "command": [
+                31.442568221605544,
+                0.35326397365475787
+              ]
+            },
+            "difference_front_side_mm": {
+              "cmd_minus_base": [
+                15.675743199272064,
+                0.06343147065266364
+              ],
+              "base_minus_plate": [
+                -0.03582356764544947,
+                0.48288918227278976
+              ],
+              "plate_minus_cube": [
+                -0.05536604830991365,
+                -0.008725461211224056
+              ]
+            },
+            "effective_front_mm_s": {
+              "base": 15.76682502233348,
+              "plate": 15.80264858997893,
+              "cube": 15.858014638288843,
+              "command": 31.442568221605544
+            },
+            "cmd_to_base": 0.5014483839618232,
+            "base_to_plate": 1.0022720850643492,
+            "plate_to_cube": 1.0035035929575138,
+            "base_yaw_deg": -0.08337881523337497,
+            "plate_yaw_deg": -0.08197592249306165,
+            "cube_yaw_deg": -0.06973589243985004,
+            "measured_arm_range_deg": [
+              0.0012693165586422006,
+              0.007552193286407771,
+              0.006852255477070912,
+              0.005988094874275873,
+              0.00021659202860414937,
+              0.0
+            ],
+            "sent_arm_range_deg": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "slow_with_contact": false,
+            "low_plate_transfer": false
+          },
+          "after_all_first_sustained_contact_1s": {
+            "status": "measured",
+            "start_s": 3.101,
+            "end_s": 4.101,
+            "contact_sample_bounds_ms": [
+              3101,
+              4101
+            ],
+            "contact_fraction": 0.991,
+            "applied": {
+              "world_axis_distance_mm": [
+                51.27043435105511,
+                -6.3781223189895595
+              ],
+              "yaw_interpolation_difference_mm": [
+                0.0011606188024799735,
+                0.009175884572472093
+              ],
+              "mean_body_vx_vy_mm_s_yaw_deg_s": [
+                51.39244888291164,
+                -5.3330105397508,
+                0.6774890347387899
+              ],
+              "integrated_body_yaw_deg": 0.6774890347387899
+            },
+            "fraction_time_limiter_changes_proposal": null,
+            "fraction_time_sim_changes_proposal": null,
+            "policy_raw": null,
+            "policy_proposal": null,
+            "distances_front_side_mm": {
+              "base": [
+                27.799913949822784,
+                -4.555472135387663
+              ],
+              "plate": [
+                27.528330000520796,
+                -0.9709302563739916
+              ],
+              "cube": [
+                27.499488726014597,
+                -0.8484945312542002
+              ],
+              "command": [
+                51.27043435105511,
+                -6.3781223189895595
+              ]
+            },
+            "difference_front_side_mm": {
+              "cmd_minus_base": [
+                23.470520401232324,
+                -1.8226501836018967
+              ],
+              "base_minus_plate": [
+                0.2715839493019878,
+                -3.5845418790136714
+              ],
+              "plate_minus_cube": [
+                0.028841274506199,
+                -0.1224357251197914
+              ]
+            },
+            "effective_front_mm_s": {
+              "base": 27.799913949822784,
+              "plate": 27.528330000520796,
+              "cube": 27.499488726014597,
+              "command": 51.27043435105511
+            },
+            "cmd_to_base": 0.5422211514627179,
+            "base_to_plate": 0.9902307629515623,
+            "plate_to_cube": 0.9989523056972344,
+            "base_yaw_deg": 0.6150847218783551,
+            "plate_yaw_deg": 0.6095553931150046,
+            "cube_yaw_deg": 0.6073771977149371,
+            "measured_arm_range_deg": [
+              0.004883194828224821,
+              0.023194645878845677,
+              0.039823119586886335,
+              0.03600154208800177,
+              0.001415392867584755,
+              0.0
+            ],
+            "sent_arm_range_deg": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "slow_with_contact": false,
+            "low_plate_transfer": false
+          },
+          "after_25pct_progress_1s": {
+            "status": "measured",
+            "start_s": 3.3669999999996847,
+            "end_s": 4.366999999999685,
+            "contact_sample_bounds_ms": [
+              3367,
+              4367
+            ],
+            "contact_fraction": 0.992,
+            "applied": {
+              "world_axis_distance_mm": [
+                51.30837248495978,
+                -5.417775094928338
+              ],
+              "yaw_interpolation_difference_mm": [
+                0.0008885694537994482,
+                0.008148109268312886
+              ],
+              "mean_body_vx_vy_mm_s_yaw_deg_s": [
+                51.39860618794089,
+                -4.5123132967864015,
+                0.5798465932526139
+              ],
+              "integrated_body_yaw_deg": 0.579846593252614
+            },
+            "fraction_time_limiter_changes_proposal": null,
+            "fraction_time_sim_changes_proposal": null,
+            "policy_raw": null,
+            "policy_proposal": null,
+            "distances_front_side_mm": {
+              "base": [
+                27.80567358894895,
+                -3.946333548103212
+              ],
+              "plate": [
+                27.575800171273645,
+                -0.7657795400242231
+              ],
+              "cube": [
+                27.57688180919238,
+                -0.6670586906375726
+              ],
+              "command": [
+                51.30837248495978,
+                -5.417775094928338
+              ]
+            },
+            "difference_front_side_mm": {
+              "cmd_minus_base": [
+                23.502698896010834,
+                -1.471441546825126
+              ],
+              "base_minus_plate": [
+                0.22987341767530367,
+                -3.180554008078989
+              ],
+              "plate_minus_cube": [
+                -0.0010816379187339464,
+                -0.09872084938665049
+              ]
+            },
+            "effective_front_mm_s": {
+              "base": 27.80567358894895,
+              "plate": 27.575800171273645,
+              "cube": 27.57688180919238,
+              "command": 51.30837248495978
+            },
+            "cmd_to_base": 0.5419324808460789,
+            "base_to_plate": 0.9917328592332083,
+            "plate_to_cube": 1.0000392241716294,
+            "base_yaw_deg": 0.54611208483264,
+            "plate_yaw_deg": 0.5416965183675655,
+            "cube_yaw_deg": 0.5479713542848998,
+            "measured_arm_range_deg": [
+              0.004563368025403112,
+              0.01625125430529195,
+              0.03342232255495858,
+              0.03246171229181272,
+              0.0012519851159469397,
+              0.0
+            ],
+            "sent_arm_range_deg": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "slow_with_contact": false,
+            "low_plate_transfer": false
+          },
+          "full_active": {
+            "status": "measured",
+            "start_s": 0.0,
+            "end_s": 8.0,
+            "contact_sample_bounds_ms": [
+              0,
+              8000
+            ],
+            "contact_fraction": 0.76075,
+            "applied": {
+              "world_axis_distance_mm": [
+                425.3449342582632,
+                1.8176180387131409
+              ],
+              "yaw_interpolation_difference_mm": [
+                0.006128551156791673,
+                -0.007837138518788755
+              ],
+              "mean_body_vx_vy_mm_s_yaw_deg_s": [
+                53.158131150953764,
+                1.1085623944256449,
+                -0.058020907956761535
+              ],
+              "integrated_body_yaw_deg": -0.4641672636540925
+            },
+            "fraction_time_limiter_changes_proposal": null,
+            "fraction_time_sim_changes_proposal": null,
+            "policy_raw": null,
+            "policy_proposal": null,
+            "distances_front_side_mm": {
+              "base": [
+                237.15340217141508,
+                2.6153795806178413
+              ],
+              "plate": [
+                232.21655963276854,
+                0.21026379849695961
+              ],
+              "cube": [
+                142.1868403572465,
+                -2.5951237087583836
+              ],
+              "command": [
+                425.3449342582632,
+                1.8176180387131409
+              ]
+            },
+            "difference_front_side_mm": {
+              "cmd_minus_base": [
+                188.19153208684813,
+                -0.7977615419047004
+              ],
+              "base_minus_plate": [
+                4.936842538646545,
+                2.4051157821208817
+              ],
+              "plate_minus_cube": [
+                90.02971927552204,
+                2.805387507255343
+              ]
+            },
+            "effective_front_mm_s": {
+              "base": 29.644175271426885,
+              "plate": 29.027069954096067,
+              "cube": 17.773355044655812,
+              "command": 53.1681167822829
+            },
+            "cmd_to_base": 0.5575554874891704,
+            "base_to_plate": 0.9791829149679321,
+            "plate_to_cube": 0.6123027598983609,
+            "base_yaw_deg": -0.41145219174372616,
+            "plate_yaw_deg": -0.4110811377568204,
+            "cube_yaw_deg": -3.1609606776615973,
+            "measured_arm_range_deg": [
+              0.018973505388837207,
+              0.7347434656608591,
+              0.5347916294220045,
+              0.18967218725497048,
+              0.004180850368957969,
+              0.0
+            ],
+            "sent_arm_range_deg": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "slow_with_contact": false,
+            "low_plate_transfer": false
+          },
+          "own_after_first_sustained_1s": {
+            "status": "measured",
+            "start_s": 1.925,
+            "end_s": 2.925,
+            "contact_sample_bounds_ms": [
+              1925,
+              2925
+            ],
+            "contact_fraction": 0.99,
+            "applied": {
+              "world_axis_distance_mm": [
+                52.31674512985683,
+                -0.7449729196989856
+              ],
+              "yaw_interpolation_difference_mm": [
+                0.0006026965998486844,
+                -0.00469361510162114
+              ],
+              "mean_body_vx_vy_mm_s_yaw_deg_s": [
+                52.329485129657655,
+                0.6740480760775811,
+                -0.40001667214515524
+              ],
+              "integrated_body_yaw_deg": -0.4000166721451548
+            },
+            "fraction_time_limiter_changes_proposal": null,
+            "fraction_time_sim_changes_proposal": null,
+            "policy_raw": null,
+            "policy_proposal": null,
+            "distances_front_side_mm": {
+              "base": [
+                28.676609384661642,
+                0.2158557808391876
+              ],
+              "plate": [
+                27.575581255548208,
+                -1.4768261275123566
+              ],
+              "cube": [
+                25.075348190187253,
+                -0.8280238127789594
+              ],
+              "command": [
+                52.31674512985683,
+                -0.7449729196989856
+              ]
+            },
+            "difference_front_side_mm": {
+              "cmd_minus_base": [
+                23.640135745195185,
+                -0.9608287005381733
+              ],
+              "base_minus_plate": [
+                1.101028129113434,
+                1.6926819083515443
+              ],
+              "plate_minus_cube": [
+                2.5002330653609555,
+                -0.6488023147333972
+              ]
+            },
+            "effective_front_mm_s": {
+              "base": 28.67660938466165,
+              "plate": 27.575581255548215,
+              "cube": 25.07534819018726,
+              "command": 52.31674512985684
+            },
+            "cmd_to_base": 0.5481344321685656,
+            "base_to_plate": 0.9616053587666349,
+            "plate_to_cube": 0.9093316277836244,
+            "base_yaw_deg": -0.30447735174239526,
+            "plate_yaw_deg": -0.2881174732924839,
+            "cube_yaw_deg": -3.6337862688094456,
+            "measured_arm_range_deg": [
+              0.015924177926261097,
+              0.05836403821033542,
+              0.14929348313268598,
+              0.0810536010811802,
+              0.003528442388478978,
+              0.0
+            ],
+            "sent_arm_range_deg": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "slow_with_contact": false,
+            "low_plate_transfer": false
+          }
+        }
+      }
+    }
+  },
+  "pilot_episodes": 6,
+  "locked_episodes": 12,
+  "locked_paired_blocks": 4,
+  "effects": {
+    "pairs": {
+      "12_to_28": {
+        "per_block": {
+          "310": {
+            "base": [
+              9.582882197690669,
+              0.07819669180484903
+            ],
+            "plate": [
+              9.394007900548221,
+              0.028491216198292875
+            ],
+            "cube": [
+              8.904946580966088,
+              0.03950677460912057
+            ],
+            "command": [
+              15.533990153823817,
+              -0.017384788245763092
+            ]
+          },
+          "311": {
+            "base": [
+              9.573789916843925,
+              -0.04662370206910957
+            ],
+            "plate": [
+              9.391308964544837,
+              -0.008016890823623356
+            ],
+            "cube": [
+              8.901793739056743,
+              -0.007499422037401681
+            ],
+            "command": [
+              15.533995725729936,
+              -0.011408579113730789
+            ]
+          },
+          "312": {
+            "base": [
+              9.571208457327584,
+              0.04583658446131211
+            ],
+            "plate": [
+              9.375864252062788,
+              0.12025916656006613
+            ],
+            "cube": [
+              8.896250636387972,
+              0.02933829943888086
+            ],
+            "command": [
+              15.533992640160188,
+              0.015312780562954107
+            ]
+          },
+          "313": {
+            "base": [
+              9.5916437900521,
+              -0.035502075081107434
+            ],
+            "plate": [
+              9.393837541870603,
+              0.04225685600001741
+            ],
+            "cube": [
+              8.910047973244277,
+              0.02608858626575423
+            ],
+            "command": [
+              15.533982605503192,
+              0.023205431762792956
+            ]
+          }
+        },
+        "medians": {
+          "command": [
+            15.533991396992002,
+            0.0019521007246116589
+          ],
+          "base": [
+            9.578336057267297,
+            0.0051672546901023395
+          ],
+          "plate": [
+            9.39257325320772,
+            0.03537403609915514
+          ],
+          "cube": [
+            8.903370160011416,
+            0.027713442852317548
+          ]
+        },
+        "increased_cube": 4,
+        "increased_actual_dose": 4
+      },
+      "28_to_44": {
+        "per_block": {
+          "310": {
+            "base": [
+              9.451026813910575,
+              0.02542175118511386
+            ],
+            "plate": [
+              9.143875762612847,
+              -0.03026958944851537
+            ],
+            "cube": [
+              9.176755905114161,
+              -0.12662747560674653
+            ],
+            "command": [
+              15.533988895324928,
+              -0.01836938581735352
+            ]
+          },
+          "311": {
+            "base": [
+              9.448900462382491,
+              0.0055409451459496675
+            ],
+            "plate": [
+              9.121787247525303,
+              -0.06550301355485068
+            ],
+            "cube": [
+              9.155613823867986,
+              0.027898396336609926
+            ],
+            "command": [
+              15.533992298938653,
+              -0.016005524063246318
+            ]
+          },
+          "312": {
+            "base": [
+              9.516473106356628,
+              0.08203827318333662
+            ],
+            "plate": [
+              9.2195710668029,
+              -0.10201443754014176
+            ],
+            "cube": [
+              9.238350753751046,
+              -0.15257064581398183
+            ],
+            "command": [
+              15.533999748192144,
+              0.005355261157375377
+            ]
+          },
+          "313": {
+            "base": [
+              9.460050153741108,
+              -0.06025357278133424
+            ],
+            "plate": [
+              9.143329580155006,
+              0.019746989265230233
+            ],
+            "cube": [
+              9.177092626235591,
+              0.004751177537206705
+            ],
+            "command": [
+              15.533968076448541,
+              0.03219608889958698
+            ]
+          }
+        },
+        "medians": {
+          "command": [
+            15.53399059713179,
+            -0.005325131452935471
+          ],
+          "base": [
+            9.45553848382584,
+            0.015481348165531764
+          ],
+          "plate": [
+            9.143602671383928,
+            -0.04788630150168302
+          ],
+          "cube": [
+            9.176924265674877,
+            -0.06093814903476991
+          ]
+        },
+        "increased_cube": 4,
+        "increased_actual_dose": 4
+      }
+    },
+    "all_contacts_retained_without_non_tool_collision": true,
+    "engineering_dose_signal_in_locked": true
+  },
+  "fresh_summary": {
+    "12": {
+      "n": 4,
+      "median_chain_mm_s": {
+        "command": 12.465994246910462,
+        "base": 3.598387139616653,
+        "plate": 3.4098861067353408,
+        "cube": 3.7697721600935354
+      },
+      "minimum_contact_fraction": 0.977,
+      "side_cube_mm": [
+        -0.04723121610187289,
+        0.009019645572201168,
+        -0.00543987787506272,
+        0.02760961223014301
+      ],
+      "yaw_cube_deg": [
+        -0.006451543189227325,
+        0.008822266181315255,
+        -0.012544703793402417,
+        0.004604149860286629
+      ],
+      "maximum_foreign": 0
+    },
+    "28": {
+      "n": 4,
+      "median_chain_mm_s": {
+        "command": 27.999985643902463,
+        "base": 13.172024262927879,
+        "plate": 12.799288411698864,
+        "cube": 12.673664402836806
+      },
+      "minimum_contact_fraction": 1.0,
+      "side_cube_mm": [
+        -0.007724441492752322,
+        0.0015202235347994868,
+        0.02389842156381814,
+        0.05369819849589724
+      ],
+      "yaw_cube_deg": [
+        -0.015006672439820198,
+        0.012316587113138336,
+        -0.004013579527194284,
+        0.018173271445190292
+      ],
+      "maximum_foreign": 0
+    },
+    "44": {
+      "n": 4,
+      "median_chain_mm_s": {
+        "command": 43.533978103675224,
+        "base": 22.63917989219741,
+        "plate": 21.944933556201654,
+        "cube": 21.854193702873594
+      },
+      "minimum_contact_fraction": 0.996,
+      "side_cube_mm": [
+        -0.13435191709949884,
+        0.029418619871409413,
+        -0.1286722242501637,
+        0.05844937603310395
+      ],
+      "yaw_cube_deg": [
+        -0.029429870703697136,
+        0.006191510616377948,
+        -0.03609547502142616,
+        0.029773244733448063
+      ],
+      "maximum_foreign": 0
+    }
+  },
+  "changes_control": false,
+  "r4_reserved_250_to_253_executed": false
+}

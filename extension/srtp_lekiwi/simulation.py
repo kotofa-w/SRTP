@@ -51,6 +51,7 @@ class Simulation:
         self.model = mujoco.MjModel.from_xml_path(str(scene))
         self.model.opt.timestep = .001
         self.data = mujoco.MjData(self.model)
+        self._pose_data = mujoco.MjData(self.model)
         self.base = self.model.body('base_plate_layer_1_link').id
         self.object = self.model.body('object').id
         self.object_geom = self.model.geom('object').id
@@ -67,9 +68,17 @@ class Simulation:
         self.action = np.zeros(9)
         mujoco.mj_forward(self.model, self.data)
 
+    def current_poses(self):
+        """Borrow geometry at current qpos, without replacing the last solver contacts."""
+        scratch = self._pose_data
+        scratch.qpos[:] = self.data.qpos
+        scratch.time = self.data.time
+        mujoco.mj_kinematics(self.model, scratch)
+        return scratch
+
     def tcp_pose(self, frame='world', *, data=None):
-        """Homogeneous TCP transform; optional scratch data for forward kinematics."""
-        data = self.data if data is None else data
+        """Current TCP transform. Pass solver data explicitly for contact-time geometry."""
+        data = self.current_poses() if data is None else data
         result = np.eye(4)
         if self.tool_site >= 0:
             result[:3, :3] = data.site_xmat[self.tool_site].reshape(3, 3)
@@ -114,16 +123,18 @@ class Simulation:
         if not np.isfinite(self.data.qpos).all():
             raise RuntimeError('Non-finite simulation state')
 
-    def get_observation(self):
-        quat = self.data.xquat[self.base]
+    def get_observation(self, *, pose_data=None):
+        """Current state. Frozen studies may explicitly supply their original pose cache."""
+        poses = self.current_poses() if pose_data is None else pose_data
+        quat = poses.xquat[self.base]
         w, x, y, z = quat
         yaw = np.arctan2(2*(w*z+x*y), 1-2*(y*y+z*z))
         velocity = self.kinematics.forward_kinematics(self.data.qvel[self.wheel_dofs])
         arm = np.zeros(6)
         arm[:len(self.arm_qpos)] = np.degrees(self.data.qpos[self.arm_qpos])
-        state = np.r_[arm, self.data.xpos[self.base, :2], yaw,
-                      self.data.xpos[self.object], velocity[:2], np.degrees(velocity[2])]
-        return {'state': state.copy(), 'object_quat': self.data.xquat[self.object].copy(),
+        state = np.r_[arm, poses.xpos[self.base, :2], yaw,
+                      poses.xpos[self.object], velocity[:2], np.degrees(velocity[2])]
+        return {'state': state.copy(), 'object_quat': poses.xquat[self.object].copy(),
                 'timestamp': float(self.data.time)}
 
 

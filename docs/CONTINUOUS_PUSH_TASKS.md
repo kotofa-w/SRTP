@@ -29,6 +29,30 @@ PYTHONPATH=extension python scripts/check-lekiwi-continuous.py <temp-run>/t3-see
 
 选择新的输出文件夹。程序只写该次结果；默认六个任务各三个实际回合。非零退出仅表示执行错误，不把“不达标”混成程序错误。`benchmark.json` 保留全部尝试，含判据失败与无法执行的项；每一回合有 `report.json`、项目兼容的 `trajectory.npz` 与 `trajectory.json`、以及保留全精度姿态、速度、实测对象轨迹、动作与接触的 `telemetry.npz`。`--recheck` 对照文件摘要，从已保存的物理量重算指标，不跑仿真。主报告以 m、s、° 表示；另含末端完整配置、参考轨迹、种子、时间步和控制方式。
 
+## 时钟与推板受力诊断
+
+新增记录把控制输入和物理复算分开保存。默认 `Simulation.get_observation()` 和 `tcp_pose()` 在副本上以当前 `qpos` 计算位姿，保留最近一次求解的接触缓存。状态末三项来自轮速反算，核对底盘实际交付应使用同钟位姿差分或自由关节速度。
+
+| telemetry.npz 字段 | 时间与用途 |
+|---|---|
+| `timestamps`、`qpos`、`qvel`、`post_states`、`post_object_quat`、`post_tcp_world` | 同一控制边界的步后状态。用于新分析与独立 FK 对账。 |
+| `states`、`object_quat`、`tcp_world` | 保留原 v1 策略与评分输入，兼容轨迹也沿用此口径。其底盘与箱体位姿、TCP 的时刻见 `solver_pose_times`，首帧为 0，之后比控制时刻早一个物理步。关节位置和轮速仍按控制时刻。 |
+| `tool_contact`、`non_tool_contact`、`contact_offset_m` | 逐物理步的求解记录，从 0 开始。旧横偏字段为接触点等权质心相对 TCP 的投影。 |
+
+旧档缺少 `post_*` 时可按原模型用保存的 `qpos` 独立复算位姿。首帧为 0 的约定仅适用于这里完整初始化的回合。W7 从冷锚续接，首帧的归档几何也早于该帧 `qpos` 一个物理步，见[旧档核对](../03_HISTORY.md#geometry-timing-20261219)。原有 `--recheck` 按旧评分回读，不覆盖原档。不能用 30 Hz 姿态补造逐毫秒受力。
+
+在已批准的推板试验中加 `--plate-diagnostics`，或在 `run_case` 传 `plate_diagnostics=True`。诊断只读，默认关闭。读取 `telemetry.npz` 中的结构化数组 `plate_contact`，每个物理步一行，接触、位姿、速度均取步首 `time_s`。当前仅支持 Euler 积分的盒形推板与方块。
+
+- `face_offset_m` 取实际碰撞盒工作面中心相对方块指定后面中心的水平切向投影，正向沿方块局部 +Y 的水平朝向。它独立于自定义 TCP 偏置。单凭该值不能判定接触面或接触连续性。
+- `normal_load_n` 汇总板箱正法向载荷。`load_center_y_m` 和 `slip_m_s` 分别按法向力加权计算接触点横坐标和切平面相对速率。总载荷 ≤10⁻⁵ N 时两者留为 NaN。统计包含板箱之间所有接触，不能替代指定材料面的独立验收。
+- `force_world_n`、`moment_world_nm` 分别为推板施加给箱体的世界系合力、对箱体质心的合力矩，不含地面作用。
+- `plate_cube_mu`、`floor_cube_mu` 取求解接触对的实际滑动摩擦系数，缺相应接触时为 NaN。默认刚板下，方块系数从 0.3 改到 0.7，两对仍为 0.8、1.0。单因素试验须先核实目标接触对确有变化，并核对非目标接触对以及轮地传动。
+
+`plate_points` 每行对应一个进入求解的板箱接触点。`step` 从 0 起，索引同一次求解的 `plate_contact` 行。一个步可有多个点，无点时不补行。以下矢量均用世界系表达。
+
+- `pos_world_m` 为接触点，`lever_world_m` 从箱体质心指向该点。`normal_world` 取推板对箱体的正法向。令法向载荷为 N，法向单位向量为 n，箱体所受点力为 F（`force_world_n`），则切向力为 F − Nn。每步合力矩为各点的 `lever_world_m × force_world_n + couple_world_nm` 之和。
+- `relative_world_m_s` 是箱体与推板在同一接触点的速度之差，取箱减板。各点切向速率为 ‖v相对 × n‖，`rear_y_m` 是接触点相对箱体后面中心的水平切向坐标。分别按 `normal_load_n` 加权后可复算该步滑移速率与载荷中心。逐点数据只作仿真诊断，不进入控制与原评分。
+
 ## 怎么读
 
 - **实际路径**用物体本体 XY 与参考折线的最近距离（RMS、最大值），用投影到参考路程的最大进度补充，不能只看底盘或一张路径图。成功需终点 XY 与路径 RMS 均 ≤20 mm，物体最终 yaw 误差 ≤10°，路径覆盖 ≥90%，末尾测得的平面速度 ≤15 mm/s。

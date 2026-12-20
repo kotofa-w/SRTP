@@ -1,5 +1,7 @@
 # SRTP · LeKiwi 仿真实验台
 
+[连续推物研究规划 v2.2](docs/RESEARCH_ROADMAP.md) · [技术调研与修订建议](docs/PUSHING_RESEARCH_REVIEW.md) · [接触测量说明](docs/CONTINUOUS_PUSH_TASKS.md#时钟与推板受力诊断)
+
 **怎样让移动机械臂把方块直推 5 厘米，并在目标附近停稳？** 这个项目用 MuJoCo 模拟 LeKiwi 全向底盘、机械臂与可替换末端。操作者可以示范一次推物，回看动作，筛选可用回合，再训练模型，让它在新的仿真中根据每一帧状态选择下一步动作。
 
 **首次用：**[从零下载与安装](docs/INSTALL.md) / [跟着图解跑一遍](docs/QUICKSTART_ZH.md)　·　**已装好：**[直接启动](#启动)　·　**只看数据：**[直线推物的实验结果](#直线推物的实验结果)

@@ -1,0 +1,2296 @@
+{
+  "schema": "r6-gap-offset-factorial-20261218",
+  "private_base": "f7ad65087542fbfa0c177a55889e8ff0c03ad279",
+  "scope": "scheduled opt-in controlled rigid simulation; not natural failure or measured forces",
+  "prereg_sha256": "4a8e42dbc13eca29cb74909fc5c2b2a12a8e37dddcde38aedba15e0f33e553e9",
+  "source_sha256": {
+    "flow_closed_loop.py": "7d4108015e0b48435f81399484c3968541989ae33f819c72cf0d80427ad23534",
+    "flow_offline.py": "9186764ea6b720c2e193bd49174ed258bc75e79cf92bc6b5c5068d36fca4c51c",
+    "push_tasks.py": "2b714aad42d3f809ceaa4e858601d4d5bb1530f0b6f8037935128088401df83c",
+    "push_metrics.py": "5755bb2a0edb028132bf40169ca6bf74a7b159c36512ea799ca02de6e7e1facb",
+    "simulation.py": "c7ccdc44fabb6e2c2bca6f309bd91414a2a62a38e1f2845c246d7a53cb3f7355",
+    "pushing.py": "b534705dd0fa6a368e4deff63ca3d024e46e3c2f040805d7b897197dabaea87c",
+    "tools.py": "d3e5c865c3f491a565c47e5904aaeebd80250ce3f1f7c80e7a7090988abd3b1f",
+    "tool_mjcf.py": "ab95746cc76983fb03722edf72099febd23a9b20c210e2dfc02adf0de3312f2c",
+    "gap_offset_factorial.py": "dc0d5b0bf04f7ef0eea0cc58467c0a5c9e67a5fd424110b19e86a91176a618a8",
+    "contact_observation.py": "0dce644aed4c66e85f63fec4360bb88c60a2908b5972fbd871ffa591abb058f1"
+  },
+  "r4_holdout_executed": false,
+  "pilot_runs": 8,
+  "locked_runs": 16,
+  "locked_blocks": 4,
+  "foreign_contact_detected": false,
+  "advance_class": {
+    "not_low_advance": 16
+  },
+  "cells": {
+    "near-center": {
+      "count": 4,
+      "advance_class": {
+        "not_low_advance": 4
+      },
+      "geometry": {
+        "actual_gap_mm": {
+          "n": 4,
+          "median": 3.0000000000000577,
+          "min": 3.00000000000003,
+          "max": 3.000000000000068
+        },
+        "actual_y_mm": {
+          "n": 4,
+          "median": 2.220446049250313e-16,
+          "min": -3.0,
+          "max": 3.0
+        },
+        "lateral_overlap_mm": {
+          "n": 4,
+          "median": 81.52041377582378,
+          "min": 81.178114511756,
+          "max": 81.8627130398916
+        },
+        "vertical_overlap_mm": {
+          "n": 4,
+          "median": 50.000000000000064,
+          "min": 50.000000000000064,
+          "max": 50.000000000000064
+        }
+      },
+      "fixed_pulse": {
+        "sent_impulse_distance_mm": {
+          "n": 4,
+          "median": 99.06799999999998,
+          "min": 99.06799999999998,
+          "max": 99.06799999999998
+        },
+        "base_dx_mm": {
+          "n": 4,
+          "median": 46.725869263241236,
+          "min": 46.688584779190066,
+          "max": 46.76529123013403
+        },
+        "tcp_dx_mm": {
+          "n": 4,
+          "median": 42.36051989114151,
+          "min": 42.31101430490156,
+          "max": 42.4035736207058
+        },
+        "cube_dx_mm": {
+          "n": 4,
+          "median": 38.52236761069503,
+          "min": 38.3575470164817,
+          "max": 38.66208812862908
+        },
+        "cube_dy_signed_to_offset_mm": {
+          "n": 4,
+          "median": 0.02398099747428195,
+          "min": -0.3435417665102998,
+          "max": 0.45914897439574265
+        },
+        "cube_yaw_signed_to_offset_deg": {
+          "n": 4,
+          "median": 0.025469964260578515,
+          "min": -1.22810026917047,
+          "max": 1.3204011860270815
+        },
+        "cmd_to_base": {
+          "n": 4,
+          "median": 0.4716545126906897,
+          "min": 0.47127816024538777,
+          "max": 0.47205244105194455
+        },
+        "base_to_tcp": {
+          "n": 4,
+          "median": 0.906575365729458,
+          "min": 0.9062389555178878,
+          "max": 0.9067317342692461
+        },
+        "base_to_cube": {
+          "n": 4,
+          "median": 0.8244171636051936,
+          "min": 0.8204395839722599,
+          "max": 0.8278942916191884
+        },
+        "tcp_to_cube": {
+          "n": 4,
+          "median": 0.9094189609179943,
+          "min": 0.9050676016634097,
+          "max": 0.9132252397116714
+        },
+        "first_sustained_contact_confirmed_ms": {
+          "n": 4,
+          "median": 513.0,
+          "min": 513,
+          "max": 513
+        },
+        "foreign_steps_full": {
+          "n": 4,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "contact_fraction": {
+          "n": 4,
+          "median": 0.8713888888888889,
+          "min": 0.8713888888888889,
+          "max": 0.8713888888888889
+        }
+      },
+      "post_0p5s": {
+        "cube_dx_mm": {
+          "n": 4,
+          "median": 5.268246005849306,
+          "min": 5.111404930614697,
+          "max": 5.424150256513769
+        },
+        "tcp_dx_mm": {
+          "n": 4,
+          "median": 5.898348958974054,
+          "min": 5.873500427414456,
+          "max": 5.9246255054574135
+        },
+        "tcp_to_cube": {
+          "n": 4,
+          "median": 0.8932962270504111,
+          "min": 0.8627389066036957,
+          "max": 0.923495336987914
+        },
+        "contact_fraction": {
+          "n": 4,
+          "median": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        }
+      }
+    },
+    "near-offset": {
+      "count": 4,
+      "advance_class": {
+        "not_low_advance": 4
+      },
+      "geometry": {
+        "actual_gap_mm": {
+          "n": 4,
+          "median": 3.0000000000000395,
+          "min": 3.0000000000000173,
+          "max": 3.0000000000000617
+        },
+        "actual_y_mm": {
+          "n": 4,
+          "median": 3.552713678800501e-15,
+          "min": -29.999999999999993,
+          "max": 30.0
+        },
+        "lateral_overlap_mm": {
+          "n": 4,
+          "median": 55.76020688791196,
+          "min": 55.58905725587805,
+          "max": 55.931356519945865
+        },
+        "vertical_overlap_mm": {
+          "n": 4,
+          "median": 50.000000000000064,
+          "min": 50.000000000000064,
+          "max": 50.000000000000064
+        }
+      },
+      "fixed_pulse": {
+        "sent_impulse_distance_mm": {
+          "n": 4,
+          "median": 99.06799999999998,
+          "min": 99.06799999999998,
+          "max": 99.06799999999998
+        },
+        "base_dx_mm": {
+          "n": 4,
+          "median": 46.847778022130086,
+          "min": 46.830249863712964,
+          "max": 46.88123040424013
+        },
+        "tcp_dx_mm": {
+          "n": 4,
+          "median": 42.492787567225236,
+          "min": 42.47636473327668,
+          "max": 42.51777421478516
+        },
+        "cube_dx_mm": {
+          "n": 4,
+          "median": 38.49755479763232,
+          "min": 38.301531081133874,
+          "max": 38.66915447635529
+        },
+        "cube_dy_signed_to_offset_mm": {
+          "n": 4,
+          "median": 0.7066043597374936,
+          "min": 0.3336759489564862,
+          "max": 1.06517210299425
+        },
+        "cube_yaw_signed_to_offset_deg": {
+          "n": 4,
+          "median": 0.31532955567702636,
+          "min": -0.9907158874537355,
+          "max": 1.6198790062098825
+        },
+        "cmd_to_base": {
+          "n": 4,
+          "median": 0.4728850690649866,
+          "min": 0.4727081384878364,
+          "max": 0.4732227399790057
+        },
+        "base_to_tcp": {
+          "n": 4,
+          "median": 0.9069956145575793,
+          "min": 0.9069253056749911,
+          "max": 0.9071162603380196
+        },
+        "base_to_cube": {
+          "n": 4,
+          "median": 0.8215977502882307,
+          "min": 0.8173067884479371,
+          "max": 0.8257302617195428
+        },
+        "tcp_to_cube": {
+          "n": 4,
+          "median": 0.905885539483267,
+          "min": 0.901104490546004,
+          "max": 0.910280520615792
+        },
+        "first_sustained_contact_confirmed_ms": {
+          "n": 4,
+          "median": 526.0,
+          "min": 513,
+          "max": 553
+        },
+        "foreign_steps_full": {
+          "n": 4,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "contact_fraction": {
+          "n": 4,
+          "median": 0.8677777777777778,
+          "min": 0.8602777777777778,
+          "max": 0.8713888888888889
+        }
+      },
+      "post_0p5s": {
+        "cube_dx_mm": {
+          "n": 4,
+          "median": 5.352394328692299,
+          "min": 5.025256378665972,
+          "max": 5.567912221673225
+        },
+        "tcp_dx_mm": {
+          "n": 4,
+          "median": 5.8673545683872135,
+          "min": 5.856375936930249,
+          "max": 5.9139230926058985
+        },
+        "tcp_to_cube": {
+          "n": 4,
+          "median": 0.9124460280990108,
+          "min": 0.8497331297644004,
+          "max": 0.9502824703897936
+        },
+        "contact_fraction": {
+          "n": 4,
+          "median": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        }
+      }
+    },
+    "far-center": {
+      "count": 4,
+      "advance_class": {
+        "not_low_advance": 4
+      },
+      "geometry": {
+        "actual_gap_mm": {
+          "n": 4,
+          "median": 12.000000000000055,
+          "min": 12.000000000000044,
+          "max": 12.000000000000083
+        },
+        "actual_y_mm": {
+          "n": 4,
+          "median": 2.220446049250313e-16,
+          "min": -3.0,
+          "max": 3.0
+        },
+        "lateral_overlap_mm": {
+          "n": 4,
+          "median": 81.52041377582378,
+          "min": 81.178114511756,
+          "max": 81.8627130398916
+        },
+        "vertical_overlap_mm": {
+          "n": 4,
+          "median": 50.000000000000064,
+          "min": 50.000000000000064,
+          "max": 50.000000000000064
+        }
+      },
+      "fixed_pulse": {
+        "sent_impulse_distance_mm": {
+          "n": 4,
+          "median": 99.06799999999998,
+          "min": 99.06799999999998,
+          "max": 99.06799999999998
+        },
+        "base_dx_mm": {
+          "n": 4,
+          "median": 47.367011298714914,
+          "min": 47.34538589345964,
+          "max": 47.397808300121646
+        },
+        "tcp_dx_mm": {
+          "n": 4,
+          "median": 43.14185967517997,
+          "min": 43.10745760876097,
+          "max": 43.17533214615531
+        },
+        "cube_dx_mm": {
+          "n": 4,
+          "median": 30.294341571229666,
+          "min": 30.107464585993682,
+          "max": 30.467049493843092
+        },
+        "cube_dy_signed_to_offset_mm": {
+          "n": 4,
+          "median": 0.052461874072161185,
+          "min": -0.2647736911330272,
+          "max": 0.3307685827309821
+        },
+        "cube_yaw_signed_to_offset_deg": {
+          "n": 4,
+          "median": 0.027220615397689607,
+          "min": -1.273053683368436,
+          "max": 1.3531047969285057
+        },
+        "cmd_to_base": {
+          "n": 4,
+          "median": 0.4781262496337356,
+          "min": 0.47790796113235,
+          "max": 0.4784371169310136
+        },
+        "base_to_tcp": {
+          "n": 4,
+          "median": 0.9107997421587376,
+          "min": 0.9104890961447606,
+          "max": 0.9109141054111674
+        },
+        "base_to_cube": {
+          "n": 4,
+          "median": 0.6395061085586833,
+          "min": 0.6358566376254473,
+          "max": 0.6429740813834662
+        },
+        "tcp_to_cube": {
+          "n": 4,
+          "median": 0.7022134274454845,
+          "min": 0.6980426017672746,
+          "max": 0.7060329278570603
+        },
+        "first_sustained_contact_confirmed_ms": {
+          "n": 4,
+          "median": 1162.0,
+          "min": 1161,
+          "max": 1163
+        },
+        "foreign_steps_full": {
+          "n": 4,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "contact_fraction": {
+          "n": 4,
+          "median": 0.6911111111111111,
+          "min": 0.6908333333333333,
+          "max": 0.6913888888888889
+        }
+      },
+      "post_0p5s": {
+        "cube_dx_mm": {
+          "n": 4,
+          "median": 5.437998178796192,
+          "min": 5.27308946383198,
+          "max": 5.591729360904139
+        },
+        "tcp_dx_mm": {
+          "n": 4,
+          "median": 6.077367781984577,
+          "min": 6.056999124848176,
+          "max": 6.107220115174869
+        },
+        "tcp_to_cube": {
+          "n": 4,
+          "median": 0.8939115962990234,
+          "min": 0.865327743857237,
+          "max": 0.9231847727969255
+        },
+        "contact_fraction": {
+          "n": 4,
+          "median": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        }
+      }
+    },
+    "far-offset": {
+      "count": 4,
+      "advance_class": {
+        "not_low_advance": 4
+      },
+      "geometry": {
+        "actual_gap_mm": {
+          "n": 4,
+          "median": 12.000000000000059,
+          "min": 12.00000000000004,
+          "max": 12.000000000000076
+        },
+        "actual_y_mm": {
+          "n": 4,
+          "median": 3.552713678800501e-15,
+          "min": -29.999999999999993,
+          "max": 30.0
+        },
+        "lateral_overlap_mm": {
+          "n": 4,
+          "median": 55.76020688791196,
+          "min": 55.58905725587806,
+          "max": 55.931356519945865
+        },
+        "vertical_overlap_mm": {
+          "n": 4,
+          "median": 50.000000000000064,
+          "min": 50.000000000000064,
+          "max": 50.000000000000064
+        }
+      },
+      "fixed_pulse": {
+        "sent_impulse_distance_mm": {
+          "n": 4,
+          "median": 99.06799999999998,
+          "min": 99.06799999999998,
+          "max": 99.06799999999998
+        },
+        "base_dx_mm": {
+          "n": 4,
+          "median": 47.487862658137786,
+          "min": 47.47073850476121,
+          "max": 47.517118424249226
+        },
+        "tcp_dx_mm": {
+          "n": 4,
+          "median": 43.252485372496665,
+          "min": 43.23781772298719,
+          "max": 43.30510548449229
+        },
+        "cube_dx_mm": {
+          "n": 4,
+          "median": 30.285018187435384,
+          "min": 30.073436147681548,
+          "max": 30.459299371434838
+        },
+        "cube_dy_signed_to_offset_mm": {
+          "n": 4,
+          "median": 0.5099609249609127,
+          "min": 0.17015153010492767,
+          "max": 0.8888743109588582
+        },
+        "cube_yaw_signed_to_offset_deg": {
+          "n": 4,
+          "median": 0.27025655560194967,
+          "min": -1.0474054114885694,
+          "max": 1.5689099070905645
+        },
+        "cmd_to_base": {
+          "n": 4,
+          "median": 0.4793461325366192,
+          "min": 0.4791732800173741,
+          "max": 0.47964144248646623
+        },
+        "base_to_tcp": {
+          "n": 4,
+          "median": 0.9108306688964427,
+          "min": 0.9107923537627748,
+          "max": 0.9113579888799099
+        },
+        "base_to_cube": {
+          "n": 4,
+          "median": 0.6375374151557436,
+          "min": 0.6333052001467204,
+          "max": 0.6416436805250004
+        },
+        "tcp_to_cube": {
+          "n": 4,
+          "median": 0.6997500827947711,
+          "min": 0.6953343399627082,
+          "max": 0.7044596831084121
+        },
+        "first_sustained_contact_confirmed_ms": {
+          "n": 4,
+          "median": 1175.0,
+          "min": 1161,
+          "max": 1201
+        },
+        "foreign_steps_full": {
+          "n": 4,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "contact_fraction": {
+          "n": 4,
+          "median": 0.6875,
+          "min": 0.6802777777777778,
+          "max": 0.6913888888888889
+        }
+      },
+      "post_0p5s": {
+        "cube_dx_mm": {
+          "n": 4,
+          "median": 5.516321105216235,
+          "min": 5.216638365793472,
+          "max": 5.705918556323013
+        },
+        "tcp_dx_mm": {
+          "n": 4,
+          "median": 6.049002296376642,
+          "min": 6.044470146714104,
+          "max": 6.1250268530500875
+        },
+        "tcp_to_cube": {
+          "n": 4,
+          "median": 0.9120538250530863,
+          "min": 0.8516923257562105,
+          "max": 0.9437587818356582
+        },
+        "contact_fraction": {
+          "n": 4,
+          "median": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        }
+      }
+    }
+  },
+  "paired_effects": {
+    "fixed_pulse:base_dx_mm": {
+      "blocks": {
+        "290": {
+          "gap_at_center": 0.6852635246085228,
+          "gap_at_offset": 0.6080126587485353,
+          "offset_at_near": 0.18192528762420324,
+          "offset_at_far": 0.10467442176421571,
+          "interaction": -0.07725086585998753
+        },
+        "291": {
+          "gap_at_center": 0.6568011142695767,
+          "gap_at_offset": 0.6404886410482433,
+          "offset_at_near": 0.1416650845228986,
+          "offset_at_far": 0.12535261130156528,
+          "interaction": -0.016312473221333335
+        },
+        "292": {
+          "gap_at_center": 0.6325170699876139,
+          "gap_at_offset": 0.6846639992333508,
+          "offset_at_near": 0.06716319488184297,
+          "offset_at_far": 0.1193101241275798,
+          "interaction": 0.05214692924573683
+        },
+        "293": {
+          "gap_at_center": 0.5970205463388183,
+          "gap_at_offset": 0.6233806340426113,
+          "offset_at_near": 0.11066820937773514,
+          "offset_at_far": 0.1370282970815282,
+          "interaction": 0.026360087703793056
+        }
+      },
+      "paired_summary": {
+        "gap_at_center": {
+          "paired_blocks": 4,
+          "median": 0.6446590921285953,
+          "min": 0.5970205463388183,
+          "max": 0.6852635246085228
+        },
+        "gap_at_offset": {
+          "paired_blocks": 4,
+          "median": 0.6319346375454273,
+          "min": 0.6080126587485353,
+          "max": 0.6846639992333508
+        },
+        "offset_at_near": {
+          "paired_blocks": 4,
+          "median": 0.12616664695031687,
+          "min": 0.06716319488184297,
+          "max": 0.18192528762420324
+        },
+        "offset_at_far": {
+          "paired_blocks": 4,
+          "median": 0.12233136771457254,
+          "min": 0.10467442176421571,
+          "max": 0.1370282970815282
+        },
+        "interaction": {
+          "paired_blocks": 4,
+          "median": 0.005023807241229861,
+          "min": -0.07725086585998753,
+          "max": 0.05214692924573683
+        }
+      }
+    },
+    "fixed_pulse:tcp_dx_mm": {
+      "blocks": {
+        "290": {
+          "gap_at_center": 0.8122727138438108,
+          "gap_at_offset": 0.7368715868227582,
+          "offset_at_near": 0.17759852042769353,
+          "offset_at_far": 0.10219739340664091,
+          "interaction": -0.07540112702105262
+        },
+        "291": {
+          "gap_at_center": 0.7964433038594052,
+          "gap_at_offset": 0.7573365959208331,
+          "offset_at_near": 0.16946682216479303,
+          "offset_at_far": 0.13036011422622096,
+          "interaction": -0.03910670793857207
+        },
+        "292": {
+          "gap_at_center": 0.7717585254495134,
+          "gap_at_offset": 0.8287407512156051,
+          "offset_at_near": 0.07279111257088289,
+          "offset_at_far": 0.12977333833697458,
+          "interaction": 0.05698222576609169
+        },
+        "293": {
+          "gap_at_center": 0.7504068542331197,
+          "gap_at_offset": 0.7452309360012919,
+          "offset_at_near": 0.1242299194585712,
+          "offset_at_far": 0.11905400122674337,
+          "interaction": -0.005175918231827836
+        }
+      },
+      "paired_summary": {
+        "gap_at_center": {
+          "paired_blocks": 4,
+          "median": 0.7841009146544593,
+          "min": 0.7504068542331197,
+          "max": 0.8122727138438108
+        },
+        "gap_at_offset": {
+          "paired_blocks": 4,
+          "median": 0.7512837659610625,
+          "min": 0.7368715868227582,
+          "max": 0.8287407512156051
+        },
+        "offset_at_near": {
+          "paired_blocks": 4,
+          "median": 0.14684837081168212,
+          "min": 0.07279111257088289,
+          "max": 0.17759852042769353
+        },
+        "offset_at_far": {
+          "paired_blocks": 4,
+          "median": 0.12441366978185897,
+          "min": 0.10219739340664091,
+          "max": 0.13036011422622096
+        },
+        "interaction": {
+          "paired_blocks": 4,
+          "median": -0.022141313085199954,
+          "min": -0.07540112702105262,
+          "max": 0.05698222576609169
+        }
+      }
+    },
+    "fixed_pulse:cube_dx_mm": {
+      "blocks": {
+        "290": {
+          "gap_at_center": -8.195038634785988,
+          "gap_at_offset": -8.26657055119091,
+          "offset_at_near": 0.006296047428577367,
+          "offset_at_far": -0.06523586897634459,
+          "interaction": -0.07153191640492196
+        },
+        "291": {
+          "gap_at_center": -8.209832466252067,
+          "gap_at_offset": -8.20985510492045,
+          "offset_at_near": 0.029668295317605953,
+          "offset_at_far": 0.029645656649222474,
+          "interaction": -2.2638668383478944e-05
+        },
+        "292": {
+          "gap_at_center": -8.246219612678658,
+          "gap_at_offset": -8.15850266920296,
+          "offset_at_near": -0.07852362114539346,
+          "offset_at_far": 0.009193322330304454,
+          "interaction": 0.08771694347569792
+        },
+        "293": {
+          "gap_at_center": -8.250082430488021,
+          "gap_at_offset": -8.228094933452326,
+          "offset_at_near": -0.05601593534782978,
+          "offset_at_far": -0.03402843831213431,
+          "interaction": 0.02198749703569547
+        }
+      },
+      "paired_summary": {
+        "gap_at_center": {
+          "paired_blocks": 4,
+          "median": -8.228026039465362,
+          "min": -8.250082430488021,
+          "max": -8.195038634785988
+        },
+        "gap_at_offset": {
+          "paired_blocks": 4,
+          "median": -8.218975019186388,
+          "min": -8.26657055119091,
+          "max": -8.15850266920296
+        },
+        "offset_at_near": {
+          "paired_blocks": 4,
+          "median": -0.024859943959626207,
+          "min": -0.07852362114539346,
+          "max": 0.029668295317605953
+        },
+        "offset_at_far": {
+          "paired_blocks": 4,
+          "median": -0.01241755799091493,
+          "min": -0.06523586897634459,
+          "max": 0.029645656649222474
+        },
+        "interaction": {
+          "paired_blocks": 4,
+          "median": 0.010982429183655995,
+          "min": -0.07153191640492196,
+          "max": 0.08771694347569792
+        }
+      }
+    },
+    "fixed_pulse:cube_dy_signed_to_offset_mm": {
+      "blocks": {
+        "290": {
+          "gap_at_center": -0.0023920557021894773,
+          "gap_at_offset": -0.1906313311218213,
+          "offset_at_near": 0.6301583418986287,
+          "offset_at_far": 0.4419190664789969,
+          "interaction": -0.1882392754196318
+        },
+        "291": {
+          "gap_at_center": 0.005716081747621615,
+          "gap_at_offset": -0.20265553843134043,
+          "offset_at_near": 0.7350883826277945,
+          "offset_at_far": 0.5267167624488325,
+          "interaction": -0.20837162017896205
+        },
+        "292": {
+          "gap_at_center": 0.13240580252759893,
+          "gap_at_offset": -0.16352441885155855,
+          "offset_at_near": 0.677217715466786,
+          "offset_at_far": 0.3812874940876285,
+          "interaction": -0.2959302213791575
+        },
+        "293": {
+          "gap_at_center": -0.12838039166476056,
+          "gap_at_offset": -0.17629779203539186,
+          "offset_at_near": 0.6060231285985074,
+          "offset_at_far": 0.5581057282278761,
+          "interaction": -0.0479174003706313
+        }
+      },
+      "paired_summary": {
+        "gap_at_center": {
+          "paired_blocks": 4,
+          "median": 0.001662013022716069,
+          "min": -0.12838039166476056,
+          "max": 0.13240580252759893
+        },
+        "gap_at_offset": {
+          "paired_blocks": 4,
+          "median": -0.18346456157860658,
+          "min": -0.20265553843134043,
+          "max": -0.16352441885155855
+        },
+        "offset_at_near": {
+          "paired_blocks": 4,
+          "median": 0.6536880286827074,
+          "min": 0.6060231285985074,
+          "max": 0.7350883826277945
+        },
+        "offset_at_far": {
+          "paired_blocks": 4,
+          "median": 0.4843179144639147,
+          "min": 0.3812874940876285,
+          "max": 0.5581057282278761
+        },
+        "interaction": {
+          "paired_blocks": 4,
+          "median": -0.19830544779929693,
+          "min": -0.2959302213791575,
+          "max": -0.0479174003706313
+        }
+      }
+    },
+    "fixed_pulse:cube_yaw_signed_to_offset_deg": {
+      "blocks": {
+        "290": {
+          "gap_at_center": 0.0036901206117228025,
+          "gap_at_offset": -0.01990988013350925,
+          "offset_at_near": 0.25708633026486327,
+          "offset_at_far": 0.23348632951963122,
+          "interaction": -0.023600000745232053
+        },
+        "291": {
+          "gap_at_center": -0.00018881833750061805,
+          "gap_at_offset": -0.07023612001664414,
+          "offset_at_near": 0.3226328525680324,
+          "offset_at_far": 0.2525855508888889,
+          "interaction": -0.07004730167914353
+        },
+        "292": {
+          "gap_at_center": 0.03270361090142426,
+          "gap_at_offset": -0.05096909911931791,
+          "offset_at_near": 0.299477820182801,
+          "offset_at_far": 0.21580511016205883,
+          "interaction": -0.08367271002074217
+        },
+        "293": {
+          "gap_at_center": -0.044953414197965946,
+          "gap_at_offset": -0.05668952403483385,
+          "offset_at_near": 0.2373843817167346,
+          "offset_at_far": 0.2256482718798667,
+          "interaction": -0.011736109836867903
+        }
+      },
+      "paired_summary": {
+        "gap_at_center": {
+          "paired_blocks": 4,
+          "median": 0.0017506511371110922,
+          "min": -0.044953414197965946,
+          "max": 0.03270361090142426
+        },
+        "gap_at_offset": {
+          "paired_blocks": 4,
+          "median": -0.05382931157707588,
+          "min": -0.07023612001664414,
+          "max": -0.01990988013350925
+        },
+        "offset_at_near": {
+          "paired_blocks": 4,
+          "median": 0.27828207522383214,
+          "min": 0.2373843817167346,
+          "max": 0.3226328525680324
+        },
+        "offset_at_far": {
+          "paired_blocks": 4,
+          "median": 0.22956730069974896,
+          "min": 0.21580511016205883,
+          "max": 0.2525855508888889
+        },
+        "interaction": {
+          "paired_blocks": 4,
+          "median": -0.04682365121218779,
+          "min": -0.08367271002074217,
+          "max": -0.011736109836867903
+        }
+      }
+    },
+    "fixed_pulse:first_sustained_contact_confirmed_ms": {
+      "blocks": {
+        "290": {
+          "gap_at_center": 650.0,
+          "gap_at_offset": 649.0,
+          "offset_at_near": 26.0,
+          "offset_at_far": 25.0,
+          "interaction": -1.0
+        },
+        "291": {
+          "gap_at_center": 650.0,
+          "gap_at_offset": 649.0,
+          "offset_at_near": 0.0,
+          "offset_at_far": -1.0,
+          "interaction": -1.0
+        },
+        "292": {
+          "gap_at_center": 648.0,
+          "gap_at_offset": 648.0,
+          "offset_at_near": 0.0,
+          "offset_at_far": 0.0,
+          "interaction": 0.0
+        },
+        "293": {
+          "gap_at_center": 648.0,
+          "gap_at_offset": 648.0,
+          "offset_at_near": 40.0,
+          "offset_at_far": 40.0,
+          "interaction": 0.0
+        }
+      },
+      "paired_summary": {
+        "gap_at_center": {
+          "paired_blocks": 4,
+          "median": 649.0,
+          "min": 648.0,
+          "max": 650.0
+        },
+        "gap_at_offset": {
+          "paired_blocks": 4,
+          "median": 648.5,
+          "min": 648.0,
+          "max": 649.0
+        },
+        "offset_at_near": {
+          "paired_blocks": 4,
+          "median": 13.0,
+          "min": 0.0,
+          "max": 40.0
+        },
+        "offset_at_far": {
+          "paired_blocks": 4,
+          "median": 12.5,
+          "min": -1.0,
+          "max": 40.0
+        },
+        "interaction": {
+          "paired_blocks": 4,
+          "median": -0.5,
+          "min": -1.0,
+          "max": 0.0
+        }
+      }
+    },
+    "post_0p5s:base_dx_mm": {
+      "blocks": {
+        "290": {
+          "gap_at_center": 0.016517261007469308,
+          "gap_at_offset": -0.006006398059330564,
+          "offset_at_near": 0.0015373486769467704,
+          "offset_at_far": -0.020986310389853102,
+          "interaction": -0.022523659066799873
+        },
+        "291": {
+          "gap_at_center": 0.01362295612836295,
+          "gap_at_offset": 0.025107569476482183,
+          "offset_at_near": -0.01792248096963167,
+          "offset_at_far": -0.006437867621512439,
+          "interaction": 0.011484613348119233
+        },
+        "292": {
+          "gap_at_center": 0.012710436195987995,
+          "gap_at_offset": 0.046378457554747676,
+          "offset_at_near": -0.017716022025433098,
+          "offset_at_far": 0.015951999333326583,
+          "interaction": 0.03366802135875968
+        },
+        "293": {
+          "gap_at_center": 0.0035347112203849562,
+          "gap_at_offset": 0.008989939288674087,
+          "offset_at_near": -0.03383106631310895,
+          "offset_at_far": -0.028375838244819818,
+          "interaction": 0.005455228068289131
+        }
+      },
+      "paired_summary": {
+        "gap_at_center": {
+          "paired_blocks": 4,
+          "median": 0.013166696162175473,
+          "min": 0.0035347112203849562,
+          "max": 0.016517261007469308
+        },
+        "gap_at_offset": {
+          "paired_blocks": 4,
+          "median": 0.017048754382578135,
+          "min": -0.006006398059330564,
+          "max": 0.046378457554747676
+        },
+        "offset_at_near": {
+          "paired_blocks": 4,
+          "median": -0.017819251497532385,
+          "min": -0.03383106631310895,
+          "max": 0.0015373486769467704
+        },
+        "offset_at_far": {
+          "paired_blocks": 4,
+          "median": -0.01371208900568277,
+          "min": -0.028375838244819818,
+          "max": 0.015951999333326583
+        },
+        "interaction": {
+          "paired_blocks": 4,
+          "median": 0.008469920708204182,
+          "min": -0.022523659066799873,
+          "max": 0.03366802135875968
+        }
+      }
+    },
+    "post_0p5s:tcp_dx_mm": {
+      "blocks": {
+        "290": {
+          "gap_at_center": 0.1872550139927398,
+          "gap_at_offset": 0.18673208864180424,
+          "offset_at_near": -0.014514185339180585,
+          "offset_at_far": -0.015037110690116151,
+          "interaction": -0.0005229253509355658
+        },
+        "291": {
+          "gap_at_center": 0.18349869743371983,
+          "gap_at_offset": 0.19567849764308676,
+          "offset_at_near": -0.017124490484206945,
+          "offset_at_far": -0.0049446902748400134,
+          "interaction": 0.012179800209366931
+        },
+        "292": {
+          "gap_at_center": 0.18425445210408498,
+          "gap_at_offset": 0.211103760444189,
+          "offset_at_near": -0.009042570464885102,
+          "offset_at_far": 0.017806737875218914,
+          "interaction": 0.026849308340104017
+        },
+        "293": {
+          "gap_at_center": 0.16912278964167626,
+          "gap_at_offset": 0.16897907947782187,
+          "offset_at_near": -0.04913443822113095,
+          "offset_at_far": -0.04927814838498534,
+          "interaction": -0.0001437101638543936
+        }
+      },
+      "paired_summary": {
+        "gap_at_center": {
+          "paired_blocks": 4,
+          "median": 0.1838765747689024,
+          "min": 0.16912278964167626,
+          "max": 0.1872550139927398
+        },
+        "gap_at_offset": {
+          "paired_blocks": 4,
+          "median": 0.1912052931424455,
+          "min": 0.16897907947782187,
+          "max": 0.211103760444189
+        },
+        "offset_at_near": {
+          "paired_blocks": 4,
+          "median": -0.015819337911693765,
+          "min": -0.04913443822113095,
+          "max": -0.009042570464885102
+        },
+        "offset_at_far": {
+          "paired_blocks": 4,
+          "median": -0.009990900482478082,
+          "min": -0.04927814838498534,
+          "max": 0.017806737875218914
+        },
+        "interaction": {
+          "paired_blocks": 4,
+          "median": 0.006018045022756269,
+          "min": -0.0005229253509355658,
+          "max": 0.026849308340104017
+        }
+      }
+    },
+    "post_0p5s:cube_dx_mm": {
+      "blocks": {
+        "290": {
+          "gap_at_center": 0.16869316920065103,
+          "gap_at_offset": 0.13800633464978773,
+          "offset_at_near": 0.14749385229208656,
+          "offset_at_far": 0.11680701774122326,
+          "interaction": -0.030686834550863296
+        },
+        "291": {
+          "gap_at_center": 0.16757910439037005,
+          "gap_at_offset": 0.17336535444968604,
+          "offset_at_near": -0.10907955629517119,
+          "offset_at_far": -0.1032933062358552,
+          "interaction": 0.005786250059315989
+        },
+        "292": {
+          "gap_at_center": 0.17081117669312107,
+          "gap_at_offset": 0.19138198712749954,
+          "offset_at_near": -0.09081726365150189,
+          "offset_at_far": -0.07024645321712342,
+          "interaction": 0.020570810434378473
+        },
+        "293": {
+          "gap_at_center": 0.16168453321728293,
+          "gap_at_offset": 0.1544881985981874,
+          "offset_at_near": 0.2783130265513023,
+          "offset_at_far": 0.2711166919322068,
+          "interaction": -0.0071963346190955235
+        }
+      },
+      "paired_summary": {
+        "gap_at_center": {
+          "paired_blocks": 4,
+          "median": 0.16813613679551054,
+          "min": 0.16168453321728293,
+          "max": 0.17081117669312107
+        },
+        "gap_at_offset": {
+          "paired_blocks": 4,
+          "median": 0.16392677652393672,
+          "min": 0.13800633464978773,
+          "max": 0.19138198712749954
+        },
+        "offset_at_near": {
+          "paired_blocks": 4,
+          "median": 0.028338294320292334,
+          "min": -0.10907955629517119,
+          "max": 0.2783130265513023
+        },
+        "offset_at_far": {
+          "paired_blocks": 4,
+          "median": 0.023280282262049923,
+          "min": -0.1032933062358552,
+          "max": 0.2711166919322068
+        },
+        "interaction": {
+          "paired_blocks": 4,
+          "median": -0.0007050422798897671,
+          "min": -0.030686834550863296,
+          "max": 0.020570810434378473
+        }
+      }
+    },
+    "post_0p5s:cube_dy_signed_to_offset_mm": {
+      "blocks": {
+        "290": {
+          "gap_at_center": -0.0026075845106561246,
+          "gap_at_offset": -0.0027644543048843673,
+          "offset_at_near": 0.06913402458134454,
+          "offset_at_far": 0.0689771547871163,
+          "interaction": -0.00015686979422824265
+        },
+        "291": {
+          "gap_at_center": 0.0019986285964535,
+          "gap_at_offset": -0.0069902785558149105,
+          "offset_at_near": 0.043857275055889655,
+          "offset_at_far": 0.034868367903621245,
+          "interaction": -0.00898890715226841
+        },
+        "292": {
+          "gap_at_center": 0.05741799967137684,
+          "gap_at_offset": 0.03767759195943299,
+          "offset_at_near": 0.038130580683877646,
+          "offset_at_far": 0.018390172971933794,
+          "interaction": -0.019740407711943853
+        },
+        "293": {
+          "gap_at_center": -0.05070728111954681,
+          "gap_at_offset": -0.0011548536898544626,
+          "offset_at_near": 0.06639750445413872,
+          "offset_at_far": 0.11594993188383107,
+          "interaction": 0.04955242742969235
+        }
+      },
+      "paired_summary": {
+        "gap_at_center": {
+          "paired_blocks": 4,
+          "median": -0.0003044779571013123,
+          "min": -0.05070728111954681,
+          "max": 0.05741799967137684
+        },
+        "gap_at_offset": {
+          "paired_blocks": 4,
+          "median": -0.001959653997369415,
+          "min": -0.0069902785558149105,
+          "max": 0.03767759195943299
+        },
+        "offset_at_near": {
+          "paired_blocks": 4,
+          "median": 0.05512738975501419,
+          "min": 0.038130580683877646,
+          "max": 0.06913402458134454
+        },
+        "offset_at_far": {
+          "paired_blocks": 4,
+          "median": 0.05192276134536877,
+          "min": 0.018390172971933794,
+          "max": 0.11594993188383107
+        },
+        "interaction": {
+          "paired_blocks": 4,
+          "median": -0.004572888473248327,
+          "min": -0.019740407711943853,
+          "max": 0.04955242742969235
+        }
+      }
+    },
+    "post_0p5s:cube_yaw_signed_to_offset_deg": {
+      "blocks": {
+        "290": {
+          "gap_at_center": 0.03774685073749906,
+          "gap_at_offset": -0.0033247510747281273,
+          "offset_at_near": 0.16364825640596797,
+          "offset_at_far": 0.12257665459374079,
+          "interaction": -0.04107160181222719
+        },
+        "291": {
+          "gap_at_center": -0.038244391351187845,
+          "gap_at_offset": -0.033258717999506526,
+          "offset_at_near": 0.19507811352790605,
+          "offset_at_far": 0.20006378687958737,
+          "interaction": 0.004985673351681319
+        },
+        "292": {
+          "gap_at_center": 0.014417130484375651,
+          "gap_at_offset": 0.0041094669337486955,
+          "offset_at_near": 0.18823573686668404,
+          "offset_at_far": 0.1779280733160571,
+          "interaction": -0.010307663550626955
+        },
+        "293": {
+          "gap_at_center": -0.01243905429528569,
+          "gap_at_offset": -0.020216684194488854,
+          "offset_at_near": 0.18072058312950523,
+          "offset_at_far": 0.17294295323030207,
+          "interaction": -0.0077776298992031645
+        }
+      },
+      "paired_summary": {
+        "gap_at_center": {
+          "paired_blocks": 4,
+          "median": 0.0009890380945449806,
+          "min": -0.038244391351187845,
+          "max": 0.03774685073749906
+        },
+        "gap_at_offset": {
+          "paired_blocks": 4,
+          "median": -0.01177071763460849,
+          "min": -0.033258717999506526,
+          "max": 0.0041094669337486955
+        },
+        "offset_at_near": {
+          "paired_blocks": 4,
+          "median": 0.18447815999809464,
+          "min": 0.16364825640596797,
+          "max": 0.19507811352790605
+        },
+        "offset_at_far": {
+          "paired_blocks": 4,
+          "median": 0.17543551327317958,
+          "min": 0.12257665459374079,
+          "max": 0.20006378687958737
+        },
+        "interaction": {
+          "paired_blocks": 4,
+          "median": -0.00904264672491506,
+          "min": -0.04107160181222719,
+          "max": 0.004985673351681319
+        }
+      }
+    },
+    "post_0p5s:tcp_to_cube": {
+      "blocks": {
+        "290": {
+          "gap_at_center": -0.0006781345640328729,
+          "gap_at_offset": -0.006523688554135432,
+          "offset_at_near": 0.027458934318630668,
+          "offset_at_far": 0.02161338032852811,
+          "interaction": -0.005845553990102559
+        },
+        "291": {
+          "gap_at_center": -0.00031056419098851595,
+          "gap_at_offset": -0.0006983688003312505,
+          "offset_at_near": -0.015925406802623998,
+          "offset_at_far": -0.016313211411966733,
+          "interaction": -0.00038780460934273453
+        },
+        "292": {
+          "gap_at_center": 0.0019088730612575322,
+          "gap_at_offset": 0.0019591959918100477,
+          "offset_at_near": -0.014035788265258864,
+          "offset_at_far": -0.013985465334706348,
+          "interaction": 5.0322930552515466e-05
+        },
+        "293": {
+          "gap_at_center": 0.0025888372535413096,
+          "gap_at_offset": -8.603729151768214e-05,
+          "offset_at_near": 0.054583219409035766,
+          "offset_at_far": 0.051908344863976774,
+          "interaction": -0.0026748745450589917
+        }
+      },
+      "paired_summary": {
+        "gap_at_center": {
+          "paired_blocks": 4,
+          "median": 0.0007991544351345081,
+          "min": -0.0006781345640328729,
+          "max": 0.0025888372535413096
+        },
+        "gap_at_offset": {
+          "paired_blocks": 4,
+          "median": -0.0003922030459244663,
+          "min": -0.006523688554135432,
+          "max": 0.0019591959918100477
+        },
+        "offset_at_near": {
+          "paired_blocks": 4,
+          "median": 0.006711573026685902,
+          "min": -0.015925406802623998,
+          "max": 0.054583219409035766
+        },
+        "offset_at_far": {
+          "paired_blocks": 4,
+          "median": 0.0038139574969108803,
+          "min": -0.016313211411966733,
+          "max": 0.051908344863976774
+        },
+        "interaction": {
+          "paired_blocks": 4,
+          "median": -0.0015313395772008631,
+          "min": -0.005845553990102559,
+          "max": 5.0322930552515466e-05
+        }
+      }
+    }
+  },
+  "locked_case_outcomes": [
+    {
+      "id": "b290-near-center",
+      "block": 290,
+      "side_sign": -1,
+      "yaw_offset_deg": -0.85,
+      "gap_level": "near",
+      "offset_level": "center",
+      "initial": "8ecadb9677c7f54f939bab8138b215a80b93730095c05f57e69d716f747c5bbe",
+      "unchanged_except_xy_sha256": "6eca5422a7d94e9df9540e9b8a6e88089ea0fc39cd537eaa484e8a4003c76c6c",
+      "model_sha256": "357a9fe6531bcb99404cd60712d91bf937c7974b6203b067a1b8041399de79a4",
+      "geometry": {
+        "actual_gap_mm": 3.000000000000068,
+        "actual_y_mm": -3.0,
+        "lateral_overlap_mm": 81.178114511756,
+        "vertical_overlap_mm": 50.000000000000064,
+        "actual_plate_lateral_width_mm": 90.00000000000011
+      },
+      "fixed_pulse": {
+        "sent_impulse_distance_mm": 99.06799999999998,
+        "base_dx_mm": 46.699305116615925,
+        "base_dy_mm": 0.131165351265604,
+        "tcp_dx_mm": 42.34017569435747,
+        "tcp_dy_mm": -0.42291611503466336,
+        "cube_dx_mm": 38.66208812862908,
+        "cube_dy_mm": -0.3184517678292127,
+        "cube_dy_signed_to_offset_mm": 0.3184517678292127,
+        "cube_yaw_deg": 0.7518052594570385,
+        "cube_yaw_signed_to_offset_deg": -0.7518052594570385,
+        "cmd_to_base": 0.4713863721546406,
+        "base_to_tcp": 0.9066553686104539,
+        "base_to_cube": 0.8278942916191884,
+        "tcp_to_cube": 0.9131300825891813,
+        "first_tool_touch_ms": 464,
+        "first_sustained_contact_confirmed_ms": 513,
+        "first_sustained_contact_censored": false,
+        "n_subsequent_sustained_contacts": 0,
+        "contact_fraction": 0.8713888888888889,
+        "longest_loss_after_confirmation_ms": 0,
+        "foreign_steps_full": 0,
+        "ground_steps_full": 4486,
+        "tail_cube_speed_mm_s": 0.3322062410960372,
+        "centroid_lateral_abs_p95_mm": 21.40611031125465
+      },
+      "post_0p5s": {
+        "from_ms": 513,
+        "to_ms": 1013,
+        "base_dx_mm": 6.6269617734538135,
+        "tcp_dx_mm": 5.873732254877325,
+        "cube_dx_mm": 5.420418369381139,
+        "cube_dy_mm": -0.19835489559099928,
+        "cube_dy_signed_to_offset_mm": 0.19835489559099928,
+        "cube_yaw_deg": 0.6556146194977445,
+        "cube_yaw_signed_to_offset_deg": -0.6556146194977445,
+        "base_to_cube": 0.81793415364099,
+        "tcp_to_cube": 0.922823536071163,
+        "contact_fraction": 1.0
+      },
+      "advance_class": "not_low_advance"
+    },
+    {
+      "id": "b290-near-offset",
+      "block": 290,
+      "side_sign": -1,
+      "yaw_offset_deg": -0.85,
+      "gap_level": "near",
+      "offset_level": "offset",
+      "initial": "3c767f185985d332cd573dd0f55751b440e9e5cf547f401fdfca9b7f9c62da3f",
+      "unchanged_except_xy_sha256": "6eca5422a7d94e9df9540e9b8a6e88089ea0fc39cd537eaa484e8a4003c76c6c",
+      "model_sha256": "357a9fe6531bcb99404cd60712d91bf937c7974b6203b067a1b8041399de79a4",
+      "geometry": {
+        "actual_gap_mm": 3.0000000000000173,
+        "actual_y_mm": -29.999999999999993,
+        "lateral_overlap_mm": 55.58905725587806,
+        "vertical_overlap_mm": 50.000000000000064,
+        "actual_plate_lateral_width_mm": 90.00000000000011
+      },
+      "fixed_pulse": {
+        "sent_impulse_distance_mm": 99.06799999999998,
+        "base_dx_mm": 46.88123040424013,
+        "base_dy_mm": 0.5311529306414248,
+        "tcp_dx_mm": 42.51777421478516,
+        "tcp_dy_mm": -1.1966506812318125,
+        "cube_dx_mm": 38.66838417605766,
+        "cube_dy_mm": -0.9486101097278414,
+        "cube_dy_signed_to_offset_mm": 0.9486101097278414,
+        "cube_yaw_deg": 0.4947189291921752,
+        "cube_yaw_signed_to_offset_deg": -0.4947189291921752,
+        "cmd_to_base": 0.4732227399790057,
+        "base_to_tcp": 0.9069253056749911,
+        "base_to_cube": 0.8248158984445155,
+        "tcp_to_cube": 0.9094639804218887,
+        "first_tool_touch_ms": 490,
+        "first_sustained_contact_confirmed_ms": 539,
+        "first_sustained_contact_censored": false,
+        "n_subsequent_sustained_contacts": 0,
+        "contact_fraction": 0.8641666666666666,
+        "longest_loss_after_confirmation_ms": 0,
+        "foreign_steps_full": 0,
+        "ground_steps_full": 4486,
+        "tail_cube_speed_mm_s": 0.3663033627809648,
+        "centroid_lateral_abs_p95_mm": 44.99895276408681
+      },
+      "post_0p5s": {
+        "from_ms": 539,
+        "to_ms": 1039,
+        "base_dx_mm": 6.62849912213076,
+        "tcp_dx_mm": 5.859218069538144,
+        "cube_dx_mm": 5.567912221673225,
+        "cube_dy_mm": -0.2674889201723438,
+        "cube_dy_signed_to_offset_mm": 0.2674889201723438,
+        "cube_yaw_deg": 0.4919663630917765,
+        "cube_yaw_signed_to_offset_deg": -0.4919663630917765,
+        "base_to_cube": 0.8399959205068727,
+        "tcp_to_cube": 0.9502824703897936,
+        "contact_fraction": 1.0
+      },
+      "advance_class": "not_low_advance"
+    },
+    {
+      "id": "b290-far-center",
+      "block": 290,
+      "side_sign": -1,
+      "yaw_offset_deg": -0.85,
+      "gap_level": "far",
+      "offset_level": "center",
+      "initial": "3f41f3bd7071cb4fe4d862b454f6d52b9d0926f870979016105dbba1316ce567",
+      "unchanged_except_xy_sha256": "6eca5422a7d94e9df9540e9b8a6e88089ea0fc39cd537eaa484e8a4003c76c6c",
+      "model_sha256": "357a9fe6531bcb99404cd60712d91bf937c7974b6203b067a1b8041399de79a4",
+      "geometry": {
+        "actual_gap_mm": 12.000000000000048,
+        "actual_y_mm": -3.0,
+        "lateral_overlap_mm": 81.178114511756,
+        "vertical_overlap_mm": 50.000000000000064,
+        "actual_plate_lateral_width_mm": 90.00000000000011
+      },
+      "fixed_pulse": {
+        "sent_impulse_distance_mm": 99.06799999999998,
+        "base_dx_mm": 47.38456864122445,
+        "base_dy_mm": 0.09270520335688445,
+        "tcp_dx_mm": 43.15244840820128,
+        "tcp_dy_mm": -0.5033944367953688,
+        "cube_dx_mm": 30.467049493843092,
+        "cube_dy_mm": -0.3160597121270232,
+        "cube_dy_signed_to_offset_mm": 0.3160597121270232,
+        "cube_yaw_deg": 0.7481151388453157,
+        "cube_yaw_signed_to_offset_deg": -0.7481151388453157,
+        "cmd_to_base": 0.4783034747973559,
+        "base_to_tcp": 0.9106856861973999,
+        "base_to_cube": 0.6429740813834662,
+        "tcp_to_cube": 0.7060329278570603,
+        "first_tool_touch_ms": 1114,
+        "first_sustained_contact_confirmed_ms": 1163,
+        "first_sustained_contact_censored": false,
+        "n_subsequent_sustained_contacts": 0,
+        "contact_fraction": 0.6908333333333333,
+        "longest_loss_after_confirmation_ms": 0,
+        "foreign_steps_full": 0,
+        "ground_steps_full": 4486,
+        "tail_cube_speed_mm_s": 0.295392554222116,
+        "centroid_lateral_abs_p95_mm": 42.35608720697695
+      },
+      "post_0p5s": {
+        "from_ms": 1163,
+        "to_ms": 1663,
+        "base_dx_mm": 6.643479034461283,
+        "tcp_dx_mm": 6.060987268870065,
+        "cube_dx_mm": 5.58911153858179,
+        "cube_dy_mm": -0.19574731108034316,
+        "cube_dy_signed_to_offset_mm": 0.19574731108034316,
+        "cube_yaw_deg": 0.6178677687602454,
+        "cube_yaw_signed_to_offset_deg": -0.6178677687602454,
+        "base_to_cube": 0.8412928692315815,
+        "tcp_to_cube": 0.9221454015071301,
+        "contact_fraction": 1.0
+      },
+      "advance_class": "not_low_advance"
+    },
+    {
+      "id": "b290-far-offset",
+      "block": 290,
+      "side_sign": -1,
+      "yaw_offset_deg": -0.85,
+      "gap_level": "far",
+      "offset_level": "offset",
+      "initial": "54a1d7ce006c7e56fedebd7e3282b2c54d05125a4f69ba4dc55c697a3ef4ed50",
+      "unchanged_except_xy_sha256": "6eca5422a7d94e9df9540e9b8a6e88089ea0fc39cd537eaa484e8a4003c76c6c",
+      "model_sha256": "357a9fe6531bcb99404cd60712d91bf937c7974b6203b067a1b8041399de79a4",
+      "geometry": {
+        "actual_gap_mm": 12.00000000000005,
+        "actual_y_mm": -29.999999999999993,
+        "lateral_overlap_mm": 55.58905725587806,
+        "vertical_overlap_mm": 50.000000000000064,
+        "actual_plate_lateral_width_mm": 90.00000000000011
+      },
+      "fixed_pulse": {
+        "sent_impulse_distance_mm": 99.06799999999998,
+        "base_dx_mm": 47.48924306298866,
+        "base_dy_mm": 0.5200891323781079,
+        "tcp_dx_mm": 43.25464580160792,
+        "tcp_dy_mm": -1.0504724995213452,
+        "cube_dx_mm": 30.401813624866747,
+        "cube_dy_mm": -0.7579787786060201,
+        "cube_dy_signed_to_offset_mm": 0.7579787786060201,
+        "cube_yaw_deg": 0.5146288093256844,
+        "cube_yaw_signed_to_offset_deg": -0.5146288093256844,
+        "cmd_to_base": 0.4793600664491932,
+        "base_to_tcp": 0.9108303904578123,
+        "base_to_cube": 0.6401831586269435,
+        "tcp_to_cube": 0.7028566079192494,
+        "first_tool_touch_ms": 1139,
+        "first_sustained_contact_confirmed_ms": 1188,
+        "first_sustained_contact_censored": false,
+        "n_subsequent_sustained_contacts": 0,
+        "contact_fraction": 0.6838888888888889,
+        "longest_loss_after_confirmation_ms": 0,
+        "foreign_steps_full": 0,
+        "ground_steps_full": 4486,
+        "tail_cube_speed_mm_s": 0.3307953880152785,
+        "centroid_lateral_abs_p95_mm": 44.99891290829292
+      },
+      "post_0p5s": {
+        "from_ms": 1188,
+        "to_ms": 1688,
+        "base_dx_mm": 6.62249272407143,
+        "tcp_dx_mm": 6.045950158179949,
+        "cube_dx_mm": 5.705918556323013,
+        "cube_dy_mm": -0.26472446586745946,
+        "cube_dy_signed_to_offset_mm": 0.26472446586745946,
+        "cube_yaw_deg": 0.4952911141665046,
+        "cube_yaw_signed_to_offset_deg": -0.4952911141665046,
+        "base_to_cube": 0.8615968026032171,
+        "tcp_to_cube": 0.9437587818356582,
+        "contact_fraction": 1.0
+      },
+      "advance_class": "not_low_advance"
+    },
+    {
+      "id": "b291-near-center",
+      "block": 291,
+      "side_sign": 1,
+      "yaw_offset_deg": -0.85,
+      "gap_level": "near",
+      "offset_level": "center",
+      "initial": "3c483b7977ce8c3d02d1c406865d78116982fd91094a61b6c7d665d65553b3b0",
+      "unchanged_except_xy_sha256": "6eca5422a7d94e9df9540e9b8a6e88089ea0fc39cd537eaa484e8a4003c76c6c",
+      "model_sha256": "357a9fe6531bcb99404cd60712d91bf937c7974b6203b067a1b8041399de79a4",
+      "geometry": {
+        "actual_gap_mm": 3.000000000000049,
+        "actual_y_mm": 3.0,
+        "lateral_overlap_mm": 81.178114511756,
+        "vertical_overlap_mm": 50.000000000000064,
+        "actual_plate_lateral_width_mm": 90.00000000000011
+      },
+      "fixed_pulse": {
+        "sent_impulse_distance_mm": 99.06799999999998,
+        "base_dx_mm": 46.688584779190066,
+        "base_dy_mm": -0.10200285442897404,
+        "tcp_dx_mm": 42.31101430490156,
+        "tcp_dy_mm": -0.39597363464547886,
+        "cube_dx_mm": 38.63948618103768,
+        "cube_dy_mm": -0.2704897728806488,
+        "cube_dy_signed_to_offset_mm": -0.2704897728806488,
+        "cube_yaw_deg": 0.8027451879781955,
+        "cube_yaw_signed_to_offset_deg": 0.8027451879781955,
+        "cmd_to_base": 0.47127816024538777,
+        "base_to_tcp": 0.9062389555178878,
+        "base_to_cube": 0.8276002873888778,
+        "tcp_to_cube": 0.9132252397116714,
+        "first_tool_touch_ms": 464,
+        "first_sustained_contact_confirmed_ms": 513,
+        "first_sustained_contact_censored": false,
+        "n_subsequent_sustained_contacts": 0,
+        "contact_fraction": 0.8713888888888889,
+        "longest_loss_after_confirmation_ms": 0,
+        "foreign_steps_full": 0,
+        "ground_steps_full": 4486,
+        "tail_cube_speed_mm_s": 0.3376022187045286,
+        "centroid_lateral_abs_p95_mm": 20.471261697592354
+      },
+      "post_0p5s": {
+        "from_ms": 513,
+        "to_ms": 1013,
+        "base_dx_mm": 6.626555595851051,
+        "tcp_dx_mm": 5.873500427414456,
+        "cube_dx_mm": 5.424150256513769,
+        "cube_dy_mm": -0.1862093650628629,
+        "cube_dy_signed_to_offset_mm": -0.1862093650628629,
+        "cube_yaw_deg": 0.6654891967508314,
+        "cube_yaw_signed_to_offset_deg": 0.6654891967508314,
+        "base_to_cube": 0.8185474607516884,
+        "tcp_to_cube": 0.923495336987914,
+        "contact_fraction": 1.0
+      },
+      "advance_class": "not_low_advance"
+    },
+    {
+      "id": "b291-near-offset",
+      "block": 291,
+      "side_sign": 1,
+      "yaw_offset_deg": -0.85,
+      "gap_level": "near",
+      "offset_level": "offset",
+      "initial": "631a2f8fce4fcc1e2827b538e726298149a7f7f782b74eb28ce5590d42f71638",
+      "unchanged_except_xy_sha256": "6eca5422a7d94e9df9540e9b8a6e88089ea0fc39cd537eaa484e8a4003c76c6c",
+      "model_sha256": "357a9fe6531bcb99404cd60712d91bf937c7974b6203b067a1b8041399de79a4",
+      "geometry": {
+        "actual_gap_mm": 3.0000000000000444,
+        "actual_y_mm": 30.0,
+        "lateral_overlap_mm": 55.58905725587805,
+        "vertical_overlap_mm": 50.000000000000064,
+        "actual_plate_lateral_width_mm": 90.00000000000011
+      },
+      "fixed_pulse": {
+        "sent_impulse_distance_mm": 99.06799999999998,
+        "base_dx_mm": 46.830249863712964,
+        "base_dy_mm": -0.631172427095158,
+        "tcp_dx_mm": 42.480481127066355,
+        "tcp_dy_mm": 0.652104561202329,
+        "cube_dx_mm": 38.66915447635529,
+        "cube_dy_mm": 0.46459860974714573,
+        "cube_dy_signed_to_offset_mm": 0.46459860974714573,
+        "cube_yaw_deg": 1.125378040546228,
+        "cube_yaw_signed_to_offset_deg": 1.125378040546228,
+        "cmd_to_base": 0.4727081384878364,
+        "base_to_tcp": 0.9071162603380196,
+        "base_to_cube": 0.8257302617195428,
+        "tcp_to_cube": 0.910280520615792,
+        "first_tool_touch_ms": 464,
+        "first_sustained_contact_confirmed_ms": 513,
+        "first_sustained_contact_censored": false,
+        "n_subsequent_sustained_contacts": 0,
+        "contact_fraction": 0.8713888888888889,
+        "longest_loss_after_confirmation_ms": 0,
+        "foreign_steps_full": 0,
+        "ground_steps_full": 4486,
+        "tail_cube_speed_mm_s": 0.36286222251282446,
+        "centroid_lateral_abs_p95_mm": 26.583554058408637
+      },
+      "post_0p5s": {
+        "from_ms": 513,
+        "to_ms": 1013,
+        "base_dx_mm": 6.608633114881419,
+        "tcp_dx_mm": 5.856375936930249,
+        "cube_dx_mm": 5.315070700218598,
+        "cube_dy_mm": -0.14235209000697324,
+        "cube_dy_signed_to_offset_mm": -0.14235209000697324,
+        "cube_yaw_deg": 0.8605673102787375,
+        "cube_yaw_signed_to_offset_deg": 0.8605673102787375,
+        "base_to_cube": 0.8042617297440892,
+        "tcp_to_cube": 0.90756993018529,
+        "contact_fraction": 1.0
+      },
+      "advance_class": "not_low_advance"
+    },
+    {
+      "id": "b291-far-center",
+      "block": 291,
+      "side_sign": 1,
+      "yaw_offset_deg": -0.85,
+      "gap_level": "far",
+      "offset_level": "center",
+      "initial": "6d1078d77b77a3fe23678ef0f485e6f9141f496d9023e3c3e84dcb247d991f3d",
+      "unchanged_except_xy_sha256": "6eca5422a7d94e9df9540e9b8a6e88089ea0fc39cd537eaa484e8a4003c76c6c",
+      "model_sha256": "357a9fe6531bcb99404cd60712d91bf937c7974b6203b067a1b8041399de79a4",
+      "geometry": {
+        "actual_gap_mm": 12.000000000000083,
+        "actual_y_mm": 3.0,
+        "lateral_overlap_mm": 81.178114511756,
+        "vertical_overlap_mm": 50.000000000000064,
+        "actual_plate_lateral_width_mm": 90.00000000000011
+      },
+      "fixed_pulse": {
+        "sent_impulse_distance_mm": 99.06799999999998,
+        "base_dx_mm": 47.34538589345964,
+        "base_dy_mm": -0.10508175431410562,
+        "tcp_dx_mm": 43.10745760876097,
+        "tcp_dy_mm": -0.39756502141719585,
+        "cube_dx_mm": 30.429653714785616,
+        "cube_dy_mm": -0.2647736911330272,
+        "cube_dy_signed_to_offset_mm": -0.2647736911330272,
+        "cube_yaw_deg": 0.8025563696406949,
+        "cube_yaw_signed_to_offset_deg": 0.8025563696406949,
+        "cmd_to_base": 0.47790796113235,
+        "base_to_tcp": 0.9104890961447606,
+        "base_to_cube": 0.6427163521966184,
+        "tcp_to_cube": 0.7059023056048016,
+        "first_tool_touch_ms": 1114,
+        "first_sustained_contact_confirmed_ms": 1163,
+        "first_sustained_contact_censored": false,
+        "n_subsequent_sustained_contacts": 0,
+        "contact_fraction": 0.6908333333333333,
+        "longest_loss_after_confirmation_ms": 0,
+        "foreign_steps_full": 0,
+        "ground_steps_full": 4486,
+        "tail_cube_speed_mm_s": 0.29784318065062015,
+        "centroid_lateral_abs_p95_mm": 36.35646100075537
+      },
+      "post_0p5s": {
+        "from_ms": 1163,
+        "to_ms": 1663,
+        "base_dx_mm": 6.640178551979414,
+        "tcp_dx_mm": 6.056999124848176,
+        "cube_dx_mm": 5.591729360904139,
+        "cube_dy_mm": -0.1842107364664094,
+        "cube_dy_signed_to_offset_mm": -0.1842107364664094,
+        "cube_yaw_deg": 0.6272448053996436,
+        "cube_yaw_signed_to_offset_deg": 0.6272448053996436,
+        "base_to_cube": 0.8421052712863066,
+        "tcp_to_cube": 0.9231847727969255,
+        "contact_fraction": 1.0
+      },
+      "advance_class": "not_low_advance"
+    },
+    {
+      "id": "b291-far-offset",
+      "block": 291,
+      "side_sign": 1,
+      "yaw_offset_deg": -0.85,
+      "gap_level": "far",
+      "offset_level": "offset",
+      "initial": "2a25dbce0223302618364e828ed0db82cab348bbea8d9df4dcaddeefc673a196",
+      "unchanged_except_xy_sha256": "6eca5422a7d94e9df9540e9b8a6e88089ea0fc39cd537eaa484e8a4003c76c6c",
+      "model_sha256": "357a9fe6531bcb99404cd60712d91bf937c7974b6203b067a1b8041399de79a4",
+      "geometry": {
+        "actual_gap_mm": 12.000000000000076,
+        "actual_y_mm": 30.0,
+        "lateral_overlap_mm": 55.58905725587806,
+        "vertical_overlap_mm": 50.000000000000064,
+        "actual_plate_lateral_width_mm": 90.00000000000011
+      },
+      "fixed_pulse": {
+        "sent_impulse_distance_mm": 99.06799999999998,
+        "base_dx_mm": 47.47073850476121,
+        "base_dy_mm": -0.44999512338866127,
+        "tcp_dx_mm": 43.23781772298719,
+        "tcp_dy_mm": 0.3758188434120252,
+        "cube_dx_mm": 30.459299371434838,
+        "cube_dy_mm": 0.2619430713158053,
+        "cube_dy_signed_to_offset_mm": 0.2619430713158053,
+        "cube_yaw_deg": 1.0551419205295838,
+        "cube_yaw_signed_to_offset_deg": 1.0551419205295838,
+        "cmd_to_base": 0.4791732800173741,
+        "base_to_tcp": 0.9108309473350732,
+        "base_to_cube": 0.6416436805250004,
+        "tcp_to_cube": 0.7044596831084121,
+        "first_tool_touch_ms": 1113,
+        "first_sustained_contact_confirmed_ms": 1162,
+        "first_sustained_contact_censored": false,
+        "n_subsequent_sustained_contacts": 0,
+        "contact_fraction": 0.6911111111111111,
+        "longest_loss_after_confirmation_ms": 0,
+        "foreign_steps_full": 0,
+        "ground_steps_full": 4486,
+        "tail_cube_speed_mm_s": 0.32927571649976173,
+        "centroid_lateral_abs_p95_mm": 26.60454844403238
+      },
+      "post_0p5s": {
+        "from_ms": 1162,
+        "to_ms": 1662,
+        "base_dx_mm": 6.633740684357901,
+        "tcp_dx_mm": 6.052054434573336,
+        "cube_dx_mm": 5.488436054668284,
+        "cube_dy_mm": -0.14934236856278815,
+        "cube_dy_signed_to_offset_mm": -0.14934236856278815,
+        "cube_yaw_deg": 0.8273085922792309,
+        "cube_yaw_signed_to_offset_deg": 0.8273085922792309,
+        "base_to_cube": 0.8273516128855926,
+        "tcp_to_cube": 0.9068715613849587,
+        "contact_fraction": 1.0
+      },
+      "advance_class": "not_low_advance"
+    },
+    {
+      "id": "b292-near-center",
+      "block": 292,
+      "side_sign": -1,
+      "yaw_offset_deg": 1.35,
+      "gap_level": "near",
+      "offset_level": "center",
+      "initial": "39904380e2cd204734ac9a491cb115ffcaf6ad17521aa9019ca4fe0966352f49",
+      "unchanged_except_xy_sha256": "3f5a365906036602baddd2e27e94167ab1f4fc500244d849e0d6fd32601ca81d",
+      "model_sha256": "357a9fe6531bcb99404cd60712d91bf937c7974b6203b067a1b8041399de79a4",
+      "geometry": {
+        "actual_gap_mm": 3.00000000000003,
+        "actual_y_mm": -2.9999999999999996,
+        "lateral_overlap_mm": 81.8627130398916,
+        "vertical_overlap_mm": 50.000000000000064,
+        "actual_plate_lateral_width_mm": 90.00000000000011
+      },
+      "fixed_pulse": {
+        "sent_impulse_distance_mm": 99.06799999999998,
+        "base_dx_mm": 46.76529123013403,
+        "base_dy_mm": 0.12103630584627655,
+        "tcp_dx_mm": 42.4035736207058,
+        "tcp_dy_mm": 0.2900462493154333,
+        "cube_dx_mm": 38.40524904035237,
+        "cube_dy_mm": 0.3435417665102998,
+        "cube_dy_signed_to_offset_mm": -0.3435417665102998,
+        "cube_yaw_deg": -1.3204011860270815,
+        "cube_yaw_signed_to_offset_deg": 1.3204011860270815,
+        "cmd_to_base": 0.47205244105194455,
+        "base_to_tcp": 0.9067317342692461,
+        "base_to_cube": 0.8212340398215093,
+        "tcp_to_cube": 0.9057078392468074,
+        "first_tool_touch_ms": 464,
+        "first_sustained_contact_confirmed_ms": 513,
+        "first_sustained_contact_censored": false,
+        "n_subsequent_sustained_contacts": 0,
+        "contact_fraction": 0.8713888888888889,
+        "longest_loss_after_confirmation_ms": 0,
+        "foreign_steps_full": 0,
+        "ground_steps_full": 4486,
+        "tail_cube_speed_mm_s": 0.3303160440069898,
+        "centroid_lateral_abs_p95_mm": 36.24561449212313
+      },
+      "post_0p5s": {
+        "from_ms": 513,
+        "to_ms": 1013,
+        "base_dx_mm": 6.647175133907192,
+        "tcp_dx_mm": 5.922965663070784,
+        "cube_dx_mm": 5.116073642317474,
+        "cube_dy_mm": 0.3189529746227331,
+        "cube_dy_signed_to_offset_mm": -0.3189529746227331,
+        "cube_yaw_deg": -1.1454173898729272,
+        "cube_yaw_signed_to_offset_deg": 1.1454173898729272,
+        "base_to_cube": 0.7696613281964574,
+        "tcp_to_cube": 0.8637689180296593,
+        "contact_fraction": 1.0
+      },
+      "advance_class": "not_low_advance"
+    },
+    {
+      "id": "b292-near-offset",
+      "block": 292,
+      "side_sign": -1,
+      "yaw_offset_deg": 1.35,
+      "gap_level": "near",
+      "offset_level": "offset",
+      "initial": "148dbb7ec25fde379bc6da7ee95b8264f262331b14d254b38254e18b5056d3ea",
+      "unchanged_except_xy_sha256": "3f5a365906036602baddd2e27e94167ab1f4fc500244d849e0d6fd32601ca81d",
+      "model_sha256": "357a9fe6531bcb99404cd60712d91bf937c7974b6203b067a1b8041399de79a4",
+      "geometry": {
+        "actual_gap_mm": 3.0000000000000346,
+        "actual_y_mm": -29.999999999999993,
+        "lateral_overlap_mm": 55.931356519945865,
+        "vertical_overlap_mm": 50.000000000000064,
+        "actual_plate_lateral_width_mm": 90.00000000000011
+      },
+      "fixed_pulse": {
+        "sent_impulse_distance_mm": 99.06799999999998,
+        "base_dx_mm": 46.832454425015875,
+        "base_dy_mm": 0.7039743453924246,
+        "tcp_dx_mm": 42.47636473327668,
+        "tcp_dy_mm": -0.5144588350722157,
+        "cube_dx_mm": 38.32672541920698,
+        "cube_dy_mm": -0.3336759489564862,
+        "cube_dy_signed_to_offset_mm": 0.3336759489564862,
+        "cube_yaw_deg": -1.6198790062098825,
+        "cube_yaw_signed_to_offset_deg": 1.6198790062098825,
+        "cmd_to_base": 0.47273039149892887,
+        "base_to_tcp": 0.9069856631427723,
+        "base_to_cube": 0.8183796021319458,
+        "tcp_to_cube": 0.9023070985446453,
+        "first_tool_touch_ms": 464,
+        "first_sustained_contact_confirmed_ms": 513,
+        "first_sustained_contact_censored": false,
+        "n_subsequent_sustained_contacts": 0,
+        "contact_fraction": 0.8713888888888889,
+        "longest_loss_after_confirmation_ms": 0,
+        "foreign_steps_full": 0,
+        "ground_steps_full": 4486,
+        "tail_cube_speed_mm_s": 0.3653264179496378,
+        "centroid_lateral_abs_p95_mm": 26.58526449260492
+      },
+      "post_0p5s": {
+        "from_ms": 513,
+        "to_ms": 1013,
+        "base_dx_mm": 6.629459111881759,
+        "tcp_dx_mm": 5.9139230926058985,
+        "cube_dx_mm": 5.025256378665972,
+        "cube_dy_mm": 0.28082239393885544,
+        "cube_dy_signed_to_offset_mm": -0.28082239393885544,
+        "cube_yaw_deg": -1.3336531267396112,
+        "cube_yaw_signed_to_offset_deg": 1.3336531267396112,
+        "base_to_cube": 0.7580190621674358,
+        "tcp_to_cube": 0.8497331297644004,
+        "contact_fraction": 1.0
+      },
+      "advance_class": "not_low_advance"
+    },
+    {
+      "id": "b292-far-center",
+      "block": 292,
+      "side_sign": -1,
+      "yaw_offset_deg": 1.35,
+      "gap_level": "far",
+      "offset_level": "center",
+      "initial": "4920b5332533d6488e43f8034e289834b13dace07f750cd98a8d60744eec3144",
+      "unchanged_except_xy_sha256": "3f5a365906036602baddd2e27e94167ab1f4fc500244d849e0d6fd32601ca81d",
+      "model_sha256": "357a9fe6531bcb99404cd60712d91bf937c7974b6203b067a1b8041399de79a4",
+      "geometry": {
+        "actual_gap_mm": 12.000000000000062,
+        "actual_y_mm": -2.9999999999999996,
+        "lateral_overlap_mm": 81.86271303989159,
+        "vertical_overlap_mm": 50.000000000000064,
+        "actual_plate_lateral_width_mm": 90.00000000000011
+      },
+      "fixed_pulse": {
+        "sent_impulse_distance_mm": 99.06799999999998,
+        "base_dx_mm": 47.397808300121646,
+        "base_dy_mm": 0.11938692799283872,
+        "tcp_dx_mm": 43.17533214615531,
+        "tcp_dy_mm": 0.09064681301859122,
+        "cube_dx_mm": 30.159029427673715,
+        "cube_dy_mm": 0.21113596398270085,
+        "cube_dy_signed_to_offset_mm": -0.21113596398270085,
+        "cube_yaw_deg": -1.3531047969285057,
+        "cube_yaw_signed_to_offset_deg": 1.3531047969285057,
+        "cmd_to_base": 0.4784371169310136,
+        "base_to_tcp": 0.9109141054111674,
+        "base_to_cube": 0.6362958649207481,
+        "tcp_to_cube": 0.6985245492861675,
+        "first_tool_touch_ms": 1112,
+        "first_sustained_contact_confirmed_ms": 1161,
+        "first_sustained_contact_censored": false,
+        "n_subsequent_sustained_contacts": 0,
+        "contact_fraction": 0.6913888888888889,
+        "longest_loss_after_confirmation_ms": 0,
+        "foreign_steps_full": 0,
+        "ground_steps_full": 4486,
+        "tail_cube_speed_mm_s": 0.2921080342388098,
+        "centroid_lateral_abs_p95_mm": 36.40698906946719
+      },
+      "post_0p5s": {
+        "from_ms": 1161,
+        "to_ms": 1661,
+        "base_dx_mm": 6.65988557010318,
+        "tcp_dx_mm": 6.107220115174869,
+        "cube_dx_mm": 5.286884819010595,
+        "cube_dy_mm": 0.26153497495135625,
+        "cube_dy_signed_to_offset_mm": -0.26153497495135625,
+        "cube_yaw_deg": -1.1598345203573028,
+        "cube_yaw_signed_to_offset_deg": 1.1598345203573028,
+        "base_to_cube": 0.7938401888981235,
+        "tcp_to_cube": 0.8656777910909168,
+        "contact_fraction": 1.0
+      },
+      "advance_class": "not_low_advance"
+    },
+    {
+      "id": "b292-far-offset",
+      "block": 292,
+      "side_sign": -1,
+      "yaw_offset_deg": 1.35,
+      "gap_level": "far",
+      "offset_level": "offset",
+      "initial": "82a3b1b83112aa4542ea1a6ed73768158e336aa661df4327f690fc6cf1aa4af9",
+      "unchanged_except_xy_sha256": "3f5a365906036602baddd2e27e94167ab1f4fc500244d849e0d6fd32601ca81d",
+      "model_sha256": "357a9fe6531bcb99404cd60712d91bf937c7974b6203b067a1b8041399de79a4",
+      "geometry": {
+        "actual_gap_mm": 12.000000000000068,
+        "actual_y_mm": -29.999999999999993,
+        "lateral_overlap_mm": 55.931356519945865,
+        "vertical_overlap_mm": 50.000000000000064,
+        "actual_plate_lateral_width_mm": 90.00000000000011
+      },
+      "fixed_pulse": {
+        "sent_impulse_distance_mm": 99.06799999999998,
+        "base_dx_mm": 47.517118424249226,
+        "base_dy_mm": 0.49426480401823825,
+        "tcp_dx_mm": 43.30510548449229,
+        "tcp_dy_mm": -0.39950816381437115,
+        "cube_dx_mm": 30.16822275000402,
+        "cube_dy_mm": -0.17015153010492767,
+        "cube_dy_signed_to_offset_mm": 0.17015153010492767,
+        "cube_yaw_deg": -1.5689099070905645,
+        "cube_yaw_signed_to_offset_deg": 1.5689099070905645,
+        "cmd_to_base": 0.47964144248646623,
+        "base_to_tcp": 0.9113579888799099,
+        "base_to_cube": 0.6348916716845436,
+        "tcp_to_cube": 0.6966435576702928,
+        "first_tool_touch_ms": 1112,
+        "first_sustained_contact_confirmed_ms": 1161,
+        "first_sustained_contact_censored": false,
+        "n_subsequent_sustained_contacts": 0,
+        "contact_fraction": 0.6913888888888889,
+        "longest_loss_after_confirmation_ms": 0,
+        "foreign_steps_full": 0,
+        "ground_steps_full": 4486,
+        "tail_cube_speed_mm_s": 0.3238746311310169,
+        "centroid_lateral_abs_p95_mm": 26.567539759550492
+      },
+      "post_0p5s": {
+        "from_ms": 1161,
+        "to_ms": 1661,
+        "base_dx_mm": 6.675837569436506,
+        "tcp_dx_mm": 6.1250268530500875,
+        "cube_dx_mm": 5.216638365793472,
+        "cube_dy_mm": 0.24314480197942245,
+        "cube_dy_signed_to_offset_mm": -0.24314480197942245,
+        "cube_yaw_deg": -1.33776259367336,
+        "cube_yaw_signed_to_offset_deg": 1.33776259367336,
+        "base_to_cube": 0.7814208047356367,
+        "tcp_to_cube": 0.8516923257562105,
+        "contact_fraction": 1.0
+      },
+      "advance_class": "not_low_advance"
+    },
+    {
+      "id": "b293-near-center",
+      "block": 293,
+      "side_sign": 1,
+      "yaw_offset_deg": 1.35,
+      "gap_level": "near",
+      "offset_level": "center",
+      "initial": "b6e575bb42935ce87a0482cbe4a122074eaa801d23316976a153b857cc2c55df",
+      "unchanged_except_xy_sha256": "3f5a365906036602baddd2e27e94167ab1f4fc500244d849e0d6fd32601ca81d",
+      "model_sha256": "357a9fe6531bcb99404cd60712d91bf937c7974b6203b067a1b8041399de79a4",
+      "geometry": {
+        "actual_gap_mm": 3.000000000000066,
+        "actual_y_mm": 3.0,
+        "lateral_overlap_mm": 81.86271303989159,
+        "vertical_overlap_mm": 50.000000000000064,
+        "actual_plate_lateral_width_mm": 90.00000000000011
+      },
+      "fixed_pulse": {
+        "sent_impulse_distance_mm": 99.06799999999998,
+        "base_dx_mm": 46.752433409866555,
+        "base_dy_mm": -0.03531847988656059,
+        "tcp_dx_mm": 42.380864087925545,
+        "tcp_dy_mm": 0.6769115867042358,
+        "cube_dx_mm": 38.3575470164817,
+        "cube_dy_mm": 0.45914897439574265,
+        "cube_dy_signed_to_offset_mm": 0.45914897439574265,
+        "cube_yaw_deg": -1.22810026917047,
+        "cube_yaw_signed_to_offset_deg": -1.22810026917047,
+        "cmd_to_base": 0.4719226532267388,
+        "base_to_tcp": 0.9064953628484621,
+        "base_to_cube": 0.8204395839722599,
+        "tcp_to_cube": 0.9050676016634097,
+        "first_tool_touch_ms": 464,
+        "first_sustained_contact_confirmed_ms": 513,
+        "first_sustained_contact_censored": false,
+        "n_subsequent_sustained_contacts": 0,
+        "contact_fraction": 0.8713888888888889,
+        "longest_loss_after_confirmation_ms": 0,
+        "foreign_steps_full": 0,
+        "ground_steps_full": 4486,
+        "tail_cube_speed_mm_s": 0.33640510546460534,
+        "centroid_lateral_abs_p95_mm": 42.23852785272974
+      },
+      "post_0p5s": {
+        "from_ms": 513,
+        "to_ms": 1013,
+        "base_dx_mm": 6.64613899292669,
+        "tcp_dx_mm": 5.9246255054574135,
+        "cube_dx_mm": 5.111404930614697,
+        "cube_dy_mm": 0.3217995038349728,
+        "cube_dy_signed_to_offset_mm": 0.3217995038349728,
+        "cube_yaw_deg": -1.1367025931930808,
+        "cube_yaw_signed_to_offset_deg": -1.1367025931930808,
+        "base_to_cube": 0.7690788495477795,
+        "tcp_to_cube": 0.8627389066036957,
+        "contact_fraction": 1.0
+      },
+      "advance_class": "not_low_advance"
+    },
+    {
+      "id": "b293-near-offset",
+      "block": 293,
+      "side_sign": 1,
+      "yaw_offset_deg": 1.35,
+      "gap_level": "near",
+      "offset_level": "offset",
+      "initial": "9e8917db3117a57790ef7922167ec01d91ecaf22894d958f124e01a1f4fb1bf7",
+      "unchanged_except_xy_sha256": "3f5a365906036602baddd2e27e94167ab1f4fc500244d849e0d6fd32601ca81d",
+      "model_sha256": "357a9fe6531bcb99404cd60712d91bf937c7974b6203b067a1b8041399de79a4",
+      "geometry": {
+        "actual_gap_mm": 3.0000000000000617,
+        "actual_y_mm": 30.0,
+        "lateral_overlap_mm": 55.93135651994586,
+        "vertical_overlap_mm": 50.000000000000064,
+        "actual_plate_lateral_width_mm": 90.00000000000011
+      },
+      "fixed_pulse": {
+        "sent_impulse_distance_mm": 99.06799999999998,
+        "base_dx_mm": 46.86310161924429,
+        "base_dy_mm": -0.4442790082442981,
+        "tcp_dx_mm": 42.505094007384116,
+        "tcp_dy_mm": 1.2994669436803503,
+        "cube_dx_mm": 38.301531081133874,
+        "cube_dy_mm": 1.06517210299425,
+        "cube_dy_signed_to_offset_mm": 1.06517210299425,
+        "cube_yaw_deg": -0.9907158874537355,
+        "cube_yaw_signed_to_offset_deg": -0.9907158874537355,
+        "cmd_to_base": 0.4730397466310443,
+        "base_to_tcp": 0.9070055659723862,
+        "base_to_cube": 0.8173067884479371,
+        "tcp_to_cube": 0.901104490546004,
+        "first_tool_touch_ms": 504,
+        "first_sustained_contact_confirmed_ms": 553,
+        "first_sustained_contact_censored": false,
+        "n_subsequent_sustained_contacts": 0,
+        "contact_fraction": 0.8602777777777778,
+        "longest_loss_after_confirmation_ms": 0,
+        "foreign_steps_full": 0,
+        "ground_steps_full": 4486,
+        "tail_cube_speed_mm_s": 0.3696358894078631,
+        "centroid_lateral_abs_p95_mm": 44.99845124889867
+      },
+      "post_0p5s": {
+        "from_ms": 553,
+        "to_ms": 1053,
+        "base_dx_mm": 6.612307926613581,
+        "tcp_dx_mm": 5.875491067236283,
+        "cube_dx_mm": 5.389717957165999,
+        "cube_dy_mm": 0.3881970082891115,
+        "cube_dy_signed_to_offset_mm": 0.3881970082891115,
+        "cube_yaw_deg": -0.9559820100635755,
+        "cube_yaw_signed_to_offset_deg": -0.9559820100635755,
+        "base_to_cube": 0.8151038967004494,
+        "tcp_to_cube": 0.9173221260127314,
+        "contact_fraction": 1.0
+      },
+      "advance_class": "not_low_advance"
+    },
+    {
+      "id": "b293-far-center",
+      "block": 293,
+      "side_sign": 1,
+      "yaw_offset_deg": 1.35,
+      "gap_level": "far",
+      "offset_level": "center",
+      "initial": "9a2c3a17e7c3251f86d3345745d18a9575092addba27895a08ecdd5a9b4cfe72",
+      "unchanged_except_xy_sha256": "3f5a365906036602baddd2e27e94167ab1f4fc500244d849e0d6fd32601ca81d",
+      "model_sha256": "357a9fe6531bcb99404cd60712d91bf937c7974b6203b067a1b8041399de79a4",
+      "geometry": {
+        "actual_gap_mm": 12.000000000000044,
+        "actual_y_mm": 3.0,
+        "lateral_overlap_mm": 81.8627130398916,
+        "vertical_overlap_mm": 50.000000000000064,
+        "actual_plate_lateral_width_mm": 90.00000000000011
+      },
+      "fixed_pulse": {
+        "sent_impulse_distance_mm": 99.06799999999998,
+        "base_dx_mm": 47.34945395620537,
+        "base_dy_mm": -0.08600879274095491,
+        "tcp_dx_mm": 43.131270942158665,
+        "tcp_dy_mm": 0.360438180811841,
+        "cube_dx_mm": 30.107464585993682,
+        "cube_dy_mm": 0.3307685827309821,
+        "cube_dy_signed_to_offset_mm": 0.3307685827309821,
+        "cube_yaw_deg": -1.273053683368436,
+        "cube_yaw_signed_to_offset_deg": -1.273053683368436,
+        "cmd_to_base": 0.4779490244701153,
+        "base_to_tcp": 0.9109137981200753,
+        "base_to_cube": 0.6358566376254473,
+        "tcp_to_cube": 0.6980426017672746,
+        "first_tool_touch_ms": 1112,
+        "first_sustained_contact_confirmed_ms": 1161,
+        "first_sustained_contact_censored": false,
+        "n_subsequent_sustained_contacts": 0,
+        "contact_fraction": 0.6913888888888889,
+        "longest_loss_after_confirmation_ms": 0,
+        "foreign_steps_full": 0,
+        "ground_steps_full": 4486,
+        "tail_cube_speed_mm_s": 0.2927062639447516,
+        "centroid_lateral_abs_p95_mm": 42.40504666119036
+      },
+      "post_0p5s": {
+        "from_ms": 1161,
+        "to_ms": 1661,
+        "base_dx_mm": 6.649673704147075,
+        "tcp_dx_mm": 6.09374829509909,
+        "cube_dx_mm": 5.27308946383198,
+        "cube_dy_mm": 0.271092222715426,
+        "cube_dy_signed_to_offset_mm": 0.271092222715426,
+        "cube_yaw_deg": -1.1491416474883664,
+        "cube_yaw_signed_to_offset_deg": -1.1491416474883664,
+        "base_to_cube": 0.7929846934509602,
+        "tcp_to_cube": 0.865327743857237,
+        "contact_fraction": 1.0
+      },
+      "advance_class": "not_low_advance"
+    },
+    {
+      "id": "b293-far-offset",
+      "block": 293,
+      "side_sign": 1,
+      "yaw_offset_deg": 1.35,
+      "gap_level": "far",
+      "offset_level": "offset",
+      "initial": "60d63b2f94238f29bb4b52ebbf783b208eda868ec7323f6a6906b81cbf8858e9",
+      "unchanged_except_xy_sha256": "3f5a365906036602baddd2e27e94167ab1f4fc500244d849e0d6fd32601ca81d",
+      "model_sha256": "357a9fe6531bcb99404cd60712d91bf937c7974b6203b067a1b8041399de79a4",
+      "geometry": {
+        "actual_gap_mm": 12.00000000000004,
+        "actual_y_mm": 30.0,
+        "lateral_overlap_mm": 55.93135651994586,
+        "vertical_overlap_mm": 50.000000000000064,
+        "actual_plate_lateral_width_mm": 90.00000000000011
+      },
+      "fixed_pulse": {
+        "sent_impulse_distance_mm": 99.06799999999998,
+        "base_dx_mm": 47.4864822532869,
+        "base_dy_mm": -0.4003651021169786,
+        "tcp_dx_mm": 43.25032494338541,
+        "tcp_dy_mm": 1.003879783234183,
+        "cube_dx_mm": 30.073436147681548,
+        "cube_dy_mm": 0.8888743109588582,
+        "cube_dy_signed_to_offset_mm": 0.8888743109588582,
+        "cube_yaw_deg": -1.0474054114885694,
+        "cube_yaw_signed_to_offset_deg": -1.0474054114885694,
+        "cmd_to_base": 0.4793321986240452,
+        "base_to_tcp": 0.9107923537627748,
+        "base_to_cube": 0.6333052001467204,
+        "tcp_to_cube": 0.6953343399627082,
+        "first_tool_touch_ms": 1152,
+        "first_sustained_contact_confirmed_ms": 1201,
+        "first_sustained_contact_censored": false,
+        "n_subsequent_sustained_contacts": 0,
+        "contact_fraction": 0.6802777777777778,
+        "longest_loss_after_confirmation_ms": 0,
+        "foreign_steps_full": 0,
+        "ground_steps_full": 4486,
+        "tail_cube_speed_mm_s": 0.3308633696547725,
+        "centroid_lateral_abs_p95_mm": 44.99835467329718
+      },
+      "post_0p5s": {
+        "from_ms": 1201,
+        "to_ms": 1701,
+        "base_dx_mm": 6.621297865902255,
+        "tcp_dx_mm": 6.044470146714104,
+        "cube_dx_mm": 5.544206155764186,
+        "cube_dy_mm": 0.38704215459925706,
+        "cube_dy_signed_to_offset_mm": 0.38704215459925706,
+        "cube_yaw_deg": -0.9761986942580644,
+        "cube_yaw_signed_to_offset_deg": -0.9761986942580644,
+        "base_to_cube": 0.8373292167258061,
+        "tcp_to_cube": 0.9172360887212138,
+        "contact_fraction": 1.0
+      },
+      "advance_class": "not_low_advance"
+    }
+  ]
+}

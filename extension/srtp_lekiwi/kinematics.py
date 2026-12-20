@@ -298,10 +298,12 @@ class Kinematics:
 
     def compensate(self, target_world, body_velocity, dt, *, keep_orientation=False, **solve_options):
         """Target the same world TCP after anticipated base motion; no action is sent."""
+        if solve_options.pop('reference', 'world') != 'world':
+            raise ValueError("Base compensation requires reference='world'")
         target_world = _pose(target_world)
         predicted = predict_planar_base(self.frames()['base'], body_velocity, dt)
         return self.solve(target_world[:3, 3], target_world[:3, :3] if keep_orientation else None,
-                          base_pose=predicted, **solve_options)
+                          reference='world', base_pose=predicted, **solve_options)
 
     def workspace(self, samples=1024, *, seed=0, reference='arm'):
         """Finite sampled geometric workspace, without obstacle or dynamics claims."""

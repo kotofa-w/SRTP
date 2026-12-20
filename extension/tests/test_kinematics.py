@@ -134,6 +134,23 @@ class KinematicsTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'Prediction interval'):
             predict_planar_base(base,velocity,1.)
 
+    def test_compensation_requires_world_target_on_translated_stationary_base(self):
+        sim = self.sim('plate')
+        k = Kinematics(sim)
+        sim.data.qpos[k.base_qpos:k.base_qpos + 2] += [.031, -.087]
+        mujoco.mj_forward(sim.model, sim.data)
+        target = sim.tcp_pose('world')
+        for options in ({}, {'reference': 'world'}):
+            result = k.compensate(target, np.zeros(3), .033, keep_orientation=True, **options)
+            self.assertTrue(result.converged, result)
+            actual = k.forward(result.q_rad, reference='world')
+            residual = np.linalg.norm(actual[:3, 3] - target[:3, 3])
+            self.assertLess(residual, 1e-9)
+            self.assertAlmostEqual(result.position_error_m, residual, places=10)
+        for reference in ('base', 'arm'):
+            with self.subTest(reference=reference), self.assertRaisesRegex(ValueError, 'world'):
+                k.compensate(target, np.zeros(3), .033, reference=reference)
+
     def test_workspace_samples_are_seeded_and_inside_bounds(self):
         k = Kinematics(self.sim('claw'))
         q1, xyz1 = k.workspace(32, seed=451)

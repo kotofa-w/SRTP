@@ -10,6 +10,7 @@ import mujoco
 import numpy as np
 
 from .data import save_trajectory
+from .plate_contact import PlateContact, POINT, SAMPLE
 from .push_metrics import evaluate_push, wrap_angle, yaw_of
 from .pushing import object_contacts, prepare_push_scene
 from .simulation import PUSH_CUBE_SIDE_M, Simulation
@@ -138,6 +139,7 @@ class PushObservation:
     object_quat: np.ndarray
     tcp_pose: np.ndarray
     tool_contact: bool
+    plate_force_xy_n: tuple | None = None
 
 
 class ScriptedPush:
@@ -148,6 +150,9 @@ class ScriptedPush:
         self.half_cube = half_cube
         self.previous = np.zeros(3)
         self.stop_requested = False
+
+    def feed_correction(self, observation, station):
+        return 0.0
 
     def __call__(self, observation):
         xy = observation.state[9:11]
@@ -179,7 +184,8 @@ class ScriptedPush:
         target_tcp = xy - (self.half_cube - .006) * forward + offset * side
         approach = float(np.linalg.norm(target_tcp - tcp))
         speed = (.012 + min(.024, remaining * .32)) if observation.tool_contact or approach < .024 else .042
-        feed = speed * _unit(yaw + float(np.clip(.55 * route_error, -.55, .55)))
+        feed = speed * _unit(yaw + float(np.clip(.55 * route_error + self.feed_correction(observation, station),
+                                          -.55, .55)))
         tip_velocity = 2.6 * (target_tcp - tcp) + feed
         tcp_heading = np.arctan2(observation.tcp_pose[1, 0], observation.tcp_pose[0, 0])
         omega = float(np.clip(2.6 * wrap_angle(target_heading - tcp_heading), -.48, .48))
@@ -195,12 +201,15 @@ class ScriptedPush:
         return np.r_[self.arm, demand]
 
 
-def _init_scene(sim, seed):
+def _init_scene(sim, seed, lateral_and_yaw=None):
     prepare_push_scene(sim)
     nominal = sim.data.xpos[sim.object, :2].copy()
     # Deterministic nominal plus paired small disturbances, with the same world goal for each seed.
     rng = np.random.default_rng(seed)
-    offset, yaw = (0., 0.) if seed == 0 else (float(rng.uniform(-.005, .005)), float(rng.uniform(-3., 3.)))
+    if lateral_and_yaw is None:
+        offset, yaw = (0., 0.) if seed == 0 else (float(rng.uniform(-.005, .005)), float(rng.uniform(-3., 3.)))
+    else:
+        offset, yaw = lateral_and_yaw
     adr = int(sim.model.jnt_qposadr[sim.model.body_jntadr[sim.object]])
     sim.data.qpos[adr+1] += offset
     sim.data.qpos[adr+3:adr+7] = [np.cos(np.radians(yaw)/2), 0., 0., np.sin(np.radians(yaw)/2)]
@@ -226,13 +235,14 @@ def _contact_sample(sim, end_body_ids):
             other.add(body)
     if not tool_points:
         return False, other, np.nan
-    pose = sim.tcp_pose()
+    pose = sim.tcp_pose(data=data)
     centroid = np.asarray(tool_points).mean(0)
     return True, other, float((centroid - pose[:3, 3]) @ pose[:3, 1])
 
 
 def _snapshot(sim, origin_time):
-    observation = sim.get_observation()
+    # v1 input and scoring retain the previous solve's geometry for exact replay.
+    observation = sim.get_observation(pose_data=sim.data)
     observation["timestamp"] -= origin_time
     return observation
 
@@ -260,15 +270,33 @@ def _hash(path):
         return hashlib.file_digest(f, "sha256").hexdigest()
 
 
-def run_case(task, output, *, tool="compliant", seed=0, observer=None, controller_factory=None):
+def run_case(task, output, *, tool="compliant", seed=0, observer=None, controller_factory=None,
+             controller_provenance=None, initial_lateral_and_yaw=None, plate_diagnostics=False,
+             expose_plate_force=False):
     """Run a physical episode; use a fresh directory and preserve actual failure evidence."""
     task = TASKS[task] if isinstance(task, str) else task
     if not isinstance(task, PushTask) or type(seed) is not int or seed < 0:
         raise ValueError("Expected a PushTask and non-negative integer seed")
+    if initial_lateral_and_yaw is not None:
+        geometry = np.asarray(initial_lateral_and_yaw, dtype=float)
+        if (geometry.shape != (2,) or not np.isfinite(geometry).all()
+                or np.any(np.abs(geometry) > [.005, 3.])):
+            raise ValueError("Study mirror pose must be [world-Y metres, yaw degrees] within original bounds")
+        initial_lateral_and_yaw = tuple(map(float, geometry))
+    if controller_provenance is not None:
+        if (controller_factory is None or set(controller_provenance) != {
+                "controller", "source_scope", "trajectory_source", "controller_parameters"}
+                or any(not isinstance(controller_provenance[key], str) or not controller_provenance[key]
+                       for key in ("controller", "source_scope", "trajectory_source"))):
+            raise ValueError("Explicit provenance requires a controller factory and named descriptors")
+        json.dumps(controller_provenance, allow_nan=False)
     output = Path(output)
+    if expose_plate_force and not (plate_diagnostics and controller_provenance):
+        raise ValueError("Force input requires plate diagnostics and explicit research provenance")
     output.mkdir(parents=True, exist_ok=False)
     sim = Simulation(output / "model", tool=tool)
-    nominal, perturbation = _init_scene(sim, seed)
+    probe = PlateContact(sim) if plate_diagnostics else None
+    nominal, perturbation = _init_scene(sim, seed, initial_lateral_and_yaw)
     ref = make_reference(task, nominal)
     policy = (controller_factory or ScriptedPush)(ref, sim.tool.pose)
     step_s = float(sim.model.opt.timestep)
@@ -277,6 +305,17 @@ def run_case(task, output, *, tool="compliant", seed=0, observer=None, controlle
     settle_frames = round(.9 * FPS)
     # Frame endpoints use the nearest physics step, yielding a real long-term 30 Hz.
     boundaries = np.rint(np.arange(max_frames + settle_frames + 1) / FPS / step_s).astype(int)
+    if probe is not None:
+        measurements = np.empty(boundaries[-1], dtype=SAMPLE)
+    aligned_states, aligned_quat, aligned_tcp = [], [], []
+
+    def record_current_pose():
+        current = sim.current_poses()
+        observation = sim.get_observation(pose_data=current)
+        aligned_states.append(observation["state"])
+        aligned_quat.append(observation["object_quat"])
+        aligned_tcp.append(sim.tcp_pose(data=current))
+
     end_bodies = {sim.model.body(name).id for name in sim.tool.contact_bodies}
     rows, qpos, qvel, tcp, contact, non_tool, centroid, latency = [], [], [], [], [], [], [], []
     non_tool_names = Counter()
@@ -294,11 +333,17 @@ def run_case(task, output, *, tool="compliant", seed=0, observer=None, controlle
         if active_steps is not None and step_count >= active_steps and (
                 frame >= (stop_frame if stop_frame is not None else max_frames) + settle_frames):
             break
-        pose = sim.tcp_pose()
+        pose = sim.tcp_pose(data=sim.data)
         started_ns = time.perf_counter_ns()
         if active_steps is None:
+            force_xy = None
+            if expose_plate_force and frame and on:
+                # Only the preceding completed control interval, including unloaded ticks.
+                window = measurements[boundaries[frame-1]:step_count]
+                if window[-1]["normal_load_n"] > 1e-5:
+                    force_xy = tuple(window["force_world_n"][:, :2].mean(axis=0))
             command = policy(PushObservation(sample["timestamp"], sample["state"].copy(),
-                                             sample["object_quat"].copy(), pose.copy(), on))
+                                             sample["object_quat"].copy(), pose.copy(), on, force_xy))
         else:
             command = settle_action
         latency.append((time.perf_counter_ns() - started_ns) * 1e-6)
@@ -307,8 +352,13 @@ def run_case(task, output, *, tool="compliant", seed=0, observer=None, controlle
         qpos.append(sim.data.qpos.copy())
         qvel.append(sim.data.qvel.copy())
         tcp.append(pose)
+        record_current_pose()
         for _ in range(int(n_steps)):
+            if probe is not None:
+                solve_qvel = sim.data.qvel.copy()
             sim.step(step_s)
+            if probe is not None:
+                measurements[step_count] = probe.sample(step_count, solve_qvel)
             on, foreign, shift = _contact_sample(sim, end_bodies)
             contact.append(on)
             non_tool.append(bool(foreign))
@@ -320,7 +370,8 @@ def run_case(task, output, *, tool="compliant", seed=0, observer=None, controlle
     rows.append((sample, sim.action.copy()))
     qpos.append(sim.data.qpos.copy())
     qvel.append(sim.data.qvel.copy())
-    tcp.append(sim.tcp_pose())
+    tcp.append(sim.tcp_pose(data=sim.data))
+    record_current_pose()
     if active_steps is None:
         active_steps = step_count
     times = np.array([sample["timestamp"] for sample, _ in rows])
@@ -347,14 +398,34 @@ def run_case(task, output, *, tool="compliant", seed=0, observer=None, controlle
         "max_active_frames": max_frames, "settle_frames": settle_frames,
         "cube_side_m": PUSH_CUBE_SIDE_M, "mujoco": mujoco.__version__, "numpy": np.__version__,
         "object_qpos_changes_after_initialization": 0, "external_forces_applied": False,
+        "telemetry_timing": {
+            "timestamps": "qpos, qvel, post_states, post_object_quat, post_tcp_world",
+            "solver_pose_times": "v1 states[6:12], object_quat, tcp_world (policy and original score)",
+            "contact": "solver step start i * physics_timestep_s",
+            "state_velocity": "wheel odometry, not measured chassis velocity",
+        },
+        "plate_diagnostics": bool(plate_diagnostics),
     }
+    if initial_lateral_and_yaw is not None:
+        meta["perturbation_source"] = "explicit mirror setup applied once before the first control frame"
+    trajectory_source = "scripted-continuous-push"
+    if controller_provenance is not None:
+        trajectory_source = controller_provenance["trajectory_source"]
+        meta.update({key: value for key, value in controller_provenance.items()
+                     if key != "trajectory_source"})
+    extra = {}
+    if probe is not None:
+        extra["plate_contact"] = measurements[:step_count]
+        extra["plate_points"] = np.asarray(probe.points, dtype=POINT)
     np.savez_compressed(output / "telemetry.npz", timestamps=times, states=states, actions=actions,
+                        solver_pose_times=np.maximum(0., times - step_s),
+                        post_states=aligned_states, post_object_quat=aligned_quat, post_tcp_world=aligned_tcp,
                         object_quat=quaternion, qpos=qpos, qvel=qvel, tcp_world=tcp,
                         tool_contact=np.asarray(contact, dtype=np.bool_),
                         non_tool_contact=np.asarray(non_tool, dtype=np.bool_),
                         contact_offset_m=centroid, control_compute_ms=latency,
-                        reference_xy=ref.xy, reference_yaw=ref.yaw)
-    save_trajectory(output / "trajectory.npz", rows, source="scripted-continuous-push", metadata=meta)
+                        reference_xy=ref.xy, reference_yaw=ref.yaw, **extra)
+    save_trajectory(output / "trajectory.npz", rows, source=trajectory_source, metadata=meta)
     report = {
         **meta, "frames": len(rows), "physics_steps": step_count, "active_steps": active_steps,
         "release_control_frame": stop_frame, "foreign_steps_by_body": dict(sorted(non_tool_names.items())),
@@ -388,7 +459,7 @@ def recheck_case(output):
     return measured
 
 
-def run_suite(output, *, tasks=None, seeds=(0, 1, 2), tool="compliant"):
+def run_suite(output, *, tasks=None, seeds=(0, 1, 2), tool="compliant", plate_diagnostics=False):
     cases = list(TASKS if tasks is None else tasks)
     seeds = list(seeds)
     if not cases or len(cases) != len(set(cases)) or not set(cases) <= TASKS.keys():
@@ -402,7 +473,8 @@ def run_suite(output, *, tasks=None, seeds=(0, 1, 2), tool="compliant"):
         for seed in seeds:
             dirname = f"{key.lower()}-seed-{seed}"
             try:
-                report = run_case(key, root / dirname, seed=seed, tool=tool)
+                report = run_case(key, root / dirname, seed=seed, tool=tool,
+                                  plate_diagnostics=plate_diagnostics)
             except (OSError, RuntimeError, ValueError) as exc:
                 failure = {"task": key, "seed": seed, "status": "execution_error", "detail": str(exc)}
                 _write_json(root / (dirname + "-error.json"), failure)

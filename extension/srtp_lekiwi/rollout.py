@@ -179,7 +179,8 @@ def rollout(policy, output, *, source, duration=7.8, target_distance=.05,
     output.mkdir(parents=True, exist_ok=False)
     sim = Simulation(output, tool=tool)
     contact_bodies = tool.contact_bodies
-    metadata = dict(metadata or {}, tool=tool.to_dict())
+    metadata = dict(metadata or {}, tool=tool.to_dict(),
+                    pose_timing="recorded at qpos time; controller retains previous solver pose after frame 0")
     initial_robot_contacts = prepare_push_scene(
         sim, object_y_offset_m=0. if initial_object_y_offset_m is None else initial_object_y_offset_m)
     initial = sim.get_observation()
@@ -207,9 +208,8 @@ def rollout(policy, output, *, source, duration=7.8, target_distance=.05,
         metadata['modified_control_observations'] = True
     started = time.perf_counter()
     for frame in range(round(duration * fps)):
-        observation = sim.get_observation()
-        observation['timestamp'] -= initial['timestamp']
-        state = observation['state']
+        # Preserve the frozen controller input; record poses aligned to the saved qpos.
+        state = sim.get_observation(pose_data=sim.data)['state']
         if control_observer is not None:
             state = np.asarray(control_observer(state.copy(), frame))
             if state.shape != (15,) or not np.isfinite(state).all():
@@ -234,10 +234,12 @@ def rollout(policy, output, *, source, duration=7.8, target_distance=.05,
             for slot, degrees in unload.joint_offsets_deg:
                 action[slot] += degrees * relief
         if (alignment_assist or estimated_alignment) and hold is None:
-            tip_y = estimate_tcp_y(state, tool) if estimated_alignment else sim.tcp_pose()[1, 3]
+            tip_y = estimate_tcp_y(state, tool) if estimated_alignment else sim.tcp_pose(data=sim.data)[1, 3]
             action = align_push(state, action, tip_y, remaining)
         applied = sim.send_action(action)
-        rows.append((observation, applied))
+        recorded = sim.get_observation()
+        recorded['timestamp'] -= initial['timestamp']
+        rows.append((recorded, applied))
         if poses is not None:
             poses.append(snapshot_pose(sim.data))
         for tick in range(1, steps_per_frame + 1):
@@ -298,7 +300,8 @@ def rollout(policy, output, *, source, duration=7.8, target_distance=.05,
             'initial_robot_contacts': initial_robot_contacts,
             'hand_contact_steps': hand_contact_steps,
             # First-to-last contact spans both endpoint steps and excludes approach and retreat.
-            'first_hand_contact_s': first_hand_step * timestep if hand_contact_steps else None,
+            # Contact step indices are one-based, the solve occurs at the start of each step.
+            'first_hand_contact_s': (first_hand_step - 1) * timestep if hand_contact_steps else None,
             'hand_contact_fraction_in_span': (
                 hand_contact_steps / (last_hand_step - first_hand_step + 1) if hand_contact_steps else None),
             'longest_hand_contact_gap_in_span_s': longest_hand_gap * timestep if hand_contact_steps else None,

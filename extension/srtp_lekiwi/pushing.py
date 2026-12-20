@@ -90,7 +90,7 @@ def push_demo(run_dir, *, seed=0, duration=7., speed=.04, fps=30, on_frame=None,
                     geom_counts[label] = geom_counts.get(label, 0) + 1
             if on_frame is not None:
                 on_frame(sim)
-    final = data.xpos[sim.object].copy()
+    final = sim.current_poses().xpos[sim.object].copy()
     displacement = float(np.linalg.norm(final[:2] - initial[:2]))
     nonhand_contacts = {name: count for name, count in counts.items()
                         if name not in contact_bodies and name != "world"}

@@ -20,3 +20,5 @@ MUJOCO_LOG.TXT
 /work/studio-zh-supervision/
 /runs/
 /work/local-evidence/
+/.codex-attachments/
+/evidence/D15-D16-replay-archive/

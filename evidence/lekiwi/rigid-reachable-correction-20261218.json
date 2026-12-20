@@ -1,0 +1,1945 @@
+{
+  "schema": "r9-reachable-correction-bc-20261218",
+  "private_base": "eb4dd6fc715d2ee96fecc90bd7cfece21b57b6b0",
+  "prereg_sha256": "7a6cb545d849a7729f389dfbbb3fce9238feae65a8a5dd3b56a4b46fda357bcc",
+  "source_sha256": "bf394aac5843e515bce539fa0c8539947bf17af3afb910f807377a111ff9e2fd",
+  "pilot": {
+    "n": 8,
+    "qualified": true,
+    "by_cell": {
+      "near_slow": {
+        "cases": 2,
+        "passing": 2,
+        "touch_fraction": [
+          0.9933333333333333,
+          0.9933333333333333
+        ],
+        "progress_mm": [
+          35.035705513663196,
+          35.0368081276331
+        ],
+        "side_mm": [
+          2.935306822055797,
+          2.9357614514312944
+        ],
+        "base_front_mm_s": [
+          3.247870039746028,
+          3.274916627964523
+        ],
+        "cube_front_mm_s": [
+          3.3759802146807885,
+          3.48427697042643
+        ],
+        "sent_mm_s": [
+          12.0,
+          12.0
+        ]
+      },
+      "near_normal": {
+        "cases": 2,
+        "passing": 2,
+        "touch_fraction": [
+          1.0,
+          1.0
+        ],
+        "progress_mm": [
+          35.186361319876404,
+          35.19720229527501
+        ],
+        "side_mm": [
+          2.8735543060999866,
+          2.8874602823547173
+        ],
+        "base_front_mm_s": [
+          13.270545934669162,
+          13.283680783495251
+        ],
+        "cube_front_mm_s": [
+          12.988728266818356,
+          13.019558893927059
+        ],
+        "sent_mm_s": [
+          28.0,
+          28.0
+        ]
+      },
+      "offset_slow": {
+        "cases": 2,
+        "passing": 2,
+        "touch_fraction": [
+          0.99,
+          0.99
+        ],
+        "progress_mm": [
+          35.00108308539496,
+          35.06982082369958
+        ],
+        "side_mm": [
+          14.088500544931598,
+          14.177727928156049
+        ],
+        "base_front_mm_s": [
+          3.1648723231139213,
+          3.1799827779694247
+        ],
+        "cube_front_mm_s": [
+          3.4716869531366186,
+          3.4758911445490295
+        ],
+        "sent_mm_s": [
+          12.0,
+          12.0
+        ]
+      },
+      "offset_normal": {
+        "cases": 2,
+        "passing": 2,
+        "touch_fraction": [
+          1.0,
+          1.0
+        ],
+        "progress_mm": [
+          35.3360568021186,
+          35.35705649241716
+        ],
+        "side_mm": [
+          14.043229086609564,
+          14.38218293233566
+        ],
+        "base_front_mm_s": [
+          13.223219617632838,
+          13.30282569385951
+        ],
+        "cube_front_mm_s": [
+          13.017276215387536,
+          13.091111440889701
+        ],
+        "sent_mm_s": [
+          28.0,
+          28.0
+        ]
+      }
+    }
+  },
+  "teacher_original_task": {
+    "pilot_by_cell": {
+      "near_slow": {
+        "n": 2,
+        "passes": 2,
+        "reasons": {}
+      },
+      "near_normal": {
+        "n": 2,
+        "passes": 2,
+        "reasons": {}
+      },
+      "offset_slow": {
+        "n": 2,
+        "passes": 0,
+        "reasons": {
+          "endpoint": 2,
+          "orientation": 2
+        }
+      },
+      "offset_normal": {
+        "n": 2,
+        "passes": 0,
+        "reasons": {
+          "endpoint": 2,
+          "orientation": 2,
+          "path": 2
+        }
+      }
+    },
+    "train_by_role": {
+      "correction": {
+        "n": 8,
+        "passes": 4,
+        "reasons": {
+          "endpoint": 4,
+          "orientation": 4,
+          "path": 2
+        }
+      },
+      "ordinary": {
+        "n": 8,
+        "passes": 8,
+        "reasons": {}
+      }
+    },
+    "heldout_by_cell": {
+      "near_slow": {
+        "n": 4,
+        "passes": 4,
+        "reasons": {}
+      },
+      "near_normal": {
+        "n": 4,
+        "passes": 4,
+        "reasons": {}
+      },
+      "offset_slow": {
+        "n": 4,
+        "passes": 0,
+        "reasons": {
+          "endpoint": 4,
+          "orientation": 4
+        }
+      },
+      "offset_normal": {
+        "n": 4,
+        "passes": 0,
+        "reasons": {
+          "endpoint": 4,
+          "orientation": 4,
+          "path": 4
+        }
+      }
+    },
+    "scope": "physical qualification is not a teacher pass; teachers use extra information"
+  },
+  "training_examples": {
+    "n": 16,
+    "qualified": true,
+    "role_n": {
+      "correction": 8,
+      "ordinary": 8
+    },
+    "physical_groups": 2,
+    "failures": {}
+  },
+  "heldout_teacher": {
+    "n": 16,
+    "qualified": true,
+    "physical_groups": 4,
+    "by_cell": {
+      "near_slow": {
+        "cases": 4,
+        "passing": 4,
+        "touch_fraction": [
+          0.9833333333333333,
+          0.9966666666666667
+        ],
+        "progress_mm": [
+          35.05658210362872,
+          35.10607887735517
+        ],
+        "side_mm": [
+          2.9136010970583963,
+          3.1330703249534135
+        ],
+        "base_front_mm_s": [
+          3.2417989127231603,
+          3.277094551525377
+        ],
+        "cube_front_mm_s": [
+          3.293423589812629,
+          3.491791962129805
+        ],
+        "sent_mm_s": [
+          12.0,
+          12.0
+        ]
+      },
+      "near_normal": {
+        "cases": 4,
+        "passing": 4,
+        "touch_fraction": [
+          1.0,
+          1.0
+        ],
+        "progress_mm": [
+          35.05994575786309,
+          35.29248072230329
+        ],
+        "side_mm": [
+          2.8837413021844878,
+          3.264392017579095
+        ],
+        "base_front_mm_s": [
+          13.216357458169396,
+          13.319086180291379
+        ],
+        "cube_front_mm_s": [
+          12.979178379679496,
+          13.137660302203352
+        ],
+        "sent_mm_s": [
+          28.0,
+          28.0
+        ]
+      },
+      "offset_slow": {
+        "cases": 4,
+        "passing": 4,
+        "touch_fraction": [
+          0.97,
+          0.9933333333333333
+        ],
+        "progress_mm": [
+          35.01850809378904,
+          35.069529413715216
+        ],
+        "side_mm": [
+          14.048179909466281,
+          14.25098866224268
+        ],
+        "base_front_mm_s": [
+          3.2214452522201342,
+          3.2779568558250034
+        ],
+        "cube_front_mm_s": [
+          3.2704104436091455,
+          3.464844678447935
+        ],
+        "sent_mm_s": [
+          12.0,
+          12.0
+        ]
+      },
+      "offset_normal": {
+        "cases": 4,
+        "passing": 4,
+        "touch_fraction": [
+          1.0,
+          1.0
+        ],
+        "progress_mm": [
+          35.017378355542746,
+          35.09159760563663
+        ],
+        "side_mm": [
+          14.080705588548806,
+          14.62657296100667
+        ],
+        "base_front_mm_s": [
+          13.182520177014407,
+          13.323817708638465
+        ],
+        "cube_front_mm_s": [
+          12.866494968118177,
+          13.229380288006034
+        ],
+        "sent_mm_s": [
+          28.0,
+          28.0
+        ]
+      }
+    },
+    "failures": {}
+  },
+  "offline": {
+    "weights_sha256": "17185ef48a7b7d748d9bd0023e956e06a85159f6fb21892ca54ee24e2d1db6ff",
+    "heldout_sha256": "f9e4585a195dd84fd625de1c5ca4484fa37e5b2fe3575f21e6cc0b8d09861c33",
+    "train_sha256": "d10357e0abd78ceb5fa87732e7cc721aa79193728246634f028cc627e6d024d4",
+    "new_windows_per_arm": 64,
+    "updates": 160,
+    "derived_shared_rng_seed": 2053944645,
+    "offline_gate": true,
+    "normalized_rmse": {
+      "near_slow": {
+        "frozen": 0.2959777285260094,
+        "ordinary": 0.19029093273196832,
+        "correction": 0.20931077044481428
+      },
+      "near_normal": {
+        "frozen": 0.35497257822838646,
+        "ordinary": 0.274602678123064,
+        "correction": 0.2959706244140523
+      },
+      "offset_slow": {
+        "frozen": 1.0226177922152753,
+        "ordinary": 0.7096070557853984,
+        "correction": 0.30000698033176293
+      },
+      "offset_normal": {
+        "frozen": 1.0309113194274275,
+        "ordinary": 0.7124393095769626,
+        "correction": 0.3192454909142667
+      }
+    },
+    "counts_by_cell": {
+      "near_slow": 4,
+      "near_normal": 4,
+      "offset_slow": 4,
+      "offset_normal": 4
+    },
+    "raw_and_bounded_physical_axis_rmse_by_cell": {
+      "near_slow": {
+        "frozen": {
+          "raw_axis_rmse": [
+            3.969263267438388,
+            1.8216805007787593,
+            0.44177486482508344
+          ],
+          "bounded_axis_rmse": [
+            3.8262099997754064,
+            1.7882979102226713,
+            0.43195951060179255
+          ]
+        },
+        "ordinary": {
+          "raw_axis_rmse": [
+            2.0447508627522906,
+            0.9845610535696109,
+            0.30248443284809867
+          ],
+          "bounded_axis_rmse": [
+            2.0587901388482943,
+            0.9634692945242643,
+            0.3239865617659088
+          ]
+        },
+        "correction": {
+          "raw_axis_rmse": [
+            2.761500518074344,
+            1.3586023674333696,
+            0.3074254404438303
+          ],
+          "bounded_axis_rmse": [
+            2.7664429788762814,
+            1.354841901787403,
+            0.3179988383779456
+          ]
+        }
+      },
+      "near_normal": {
+        "frozen": {
+          "raw_axis_rmse": [
+            4.209784408464972,
+            1.6918225049477766,
+            0.5686086001488148
+          ],
+          "bounded_axis_rmse": [
+            4.032278935696224,
+            1.6824771950206738,
+            0.5671363017339901
+          ]
+        },
+        "ordinary": {
+          "raw_axis_rmse": [
+            2.1593931480350754,
+            0.8791083511793506,
+            0.4684977787091928
+          ],
+          "bounded_axis_rmse": [
+            2.1593932766257717,
+            0.8791083701270085,
+            0.46849777059169356
+          ]
+        },
+        "correction": {
+          "raw_axis_rmse": [
+            2.2908235342819605,
+            1.534080329414436,
+            0.4776885499957669
+          ],
+          "bounded_axis_rmse": [
+            2.2908235257241696,
+            1.5340803227806363,
+            0.4776885452811244
+          ]
+        }
+      },
+      "offset_slow": {
+        "frozen": {
+          "raw_axis_rmse": [
+            19.776077017609072,
+            9.479424370152437,
+            1.0510074808027512
+          ],
+          "bounded_axis_rmse": [
+            6.066336540355161,
+            4.351539362597912,
+            0.4330330287660981
+          ]
+        },
+        "ordinary": {
+          "raw_axis_rmse": [
+            9.96511042795163,
+            7.274097549320044,
+            0.6933846864874683
+          ],
+          "bounded_axis_rmse": [
+            5.539972323351639,
+            4.583943050238688,
+            0.5401897616575911
+          ]
+        },
+        "correction": {
+          "raw_axis_rmse": [
+            5.546615643983731,
+            2.2526463275277275,
+            0.3855239075236477
+          ],
+          "bounded_axis_rmse": [
+            4.956255673208259,
+            2.1397178408137685,
+            0.4645227036270525
+          ]
+        }
+      },
+      "offset_normal": {
+        "frozen": {
+          "raw_axis_rmse": [
+            19.967193587638025,
+            9.462789806771237,
+            1.074185820971979
+          ],
+          "bounded_axis_rmse": [
+            6.395759208616069,
+            4.521852517560457,
+            0.5688438375427186
+          ]
+        },
+        "ordinary": {
+          "raw_axis_rmse": [
+            10.085682591071741,
+            7.1834712453612735,
+            0.7172784555259162
+          ],
+          "bounded_axis_rmse": [
+            5.602095715443292,
+            4.606723438131822,
+            0.6132822527376182
+          ]
+        },
+        "correction": {
+          "raw_axis_rmse": [
+            5.40112863453796,
+            2.0223277631702894,
+            0.45520362132341574
+          ],
+          "bounded_axis_rmse": [
+            4.449760795869677,
+            2.051813411210873,
+            0.5719314233977699
+          ]
+        }
+      }
+    }
+  },
+  "closed": {
+    "counts": {
+      "frozen": 4,
+      "ordinary": 0,
+      "correction": 0
+    },
+    "paired_gains": [],
+    "paired_losses": [
+      "b330-teacher-0-correction",
+      "b330-teacher-1-correction",
+      "b332-teacher-0-correction",
+      "b332-teacher-1-correction"
+    ],
+    "new_non_tool_contacts": [],
+    "closed_next_test_signal": false,
+    "modes_by_cell": {
+      "frozen/near_slow": {
+        "n": 4,
+        "passes": 2,
+        "reasons": {
+          "endpoint": 2,
+          "coverage": 2
+        }
+      },
+      "ordinary/near_slow": {
+        "n": 4,
+        "passes": 0,
+        "reasons": {
+          "coverage": 4,
+          "endpoint": 2
+        }
+      },
+      "correction/near_slow": {
+        "n": 4,
+        "passes": 0,
+        "reasons": {
+          "endpoint": 4,
+          "coverage": 4,
+          "contact": 1
+        }
+      },
+      "frozen/near_normal": {
+        "n": 4,
+        "passes": 2,
+        "reasons": {
+          "coverage": 2
+        }
+      },
+      "ordinary/near_normal": {
+        "n": 4,
+        "passes": 0,
+        "reasons": {
+          "coverage": 4,
+          "endpoint": 2
+        }
+      },
+      "correction/near_normal": {
+        "n": 4,
+        "passes": 0,
+        "reasons": {
+          "endpoint": 4,
+          "coverage": 4
+        }
+      },
+      "frozen/offset_slow": {
+        "n": 4,
+        "passes": 0,
+        "reasons": {
+          "endpoint": 4,
+          "coverage": 4,
+          "contact": 2
+        }
+      },
+      "ordinary/offset_slow": {
+        "n": 4,
+        "passes": 0,
+        "reasons": {
+          "endpoint": 4,
+          "coverage": 4,
+          "contact": 2
+        }
+      },
+      "correction/offset_slow": {
+        "n": 4,
+        "passes": 0,
+        "reasons": {
+          "endpoint": 4,
+          "coverage": 4,
+          "contact": 2
+        }
+      },
+      "frozen/offset_normal": {
+        "n": 4,
+        "passes": 0,
+        "reasons": {
+          "endpoint": 4,
+          "coverage": 4
+        }
+      },
+      "ordinary/offset_normal": {
+        "n": 4,
+        "passes": 0,
+        "reasons": {
+          "endpoint": 4,
+          "coverage": 4,
+          "contact": 2
+        }
+      },
+      "correction/offset_normal": {
+        "n": 4,
+        "passes": 0,
+        "reasons": {
+          "endpoint": 4,
+          "coverage": 4,
+          "contact": 4
+        }
+      }
+    },
+    "paired_vs_ordinary": {
+      "gains": [],
+      "losses": []
+    },
+    "cases_by_mode": {
+      "frozen": [
+        {
+          "seed": 330,
+          "cell": [
+            "near",
+            "slow"
+          ],
+          "passed": true,
+          "failure_reasons": [],
+          "endpoint_error_mm": 14.913872854077495,
+          "path_rms_mm": 1.856479403471159,
+          "yaw_error_deg": 1.6911154142463354,
+          "terminal_mm_s": 0.11478075143038631,
+          "progress_fraction": 0.900836907599162,
+          "contact_fraction": 0.997183948506487,
+          "non_tool_contact_physics_steps": 0,
+          "peak_beyond_goal_mm": -14.874463860125697,
+          "final_beyond_goal_mm": -14.874463860125697,
+          "first_second_from_common_handoff_descriptive": {
+            "active_interval_s": 1.0000000000000004,
+            "projected_sent_distance_mm": 46.43789086054462,
+            "object_distance_mm": 23.77769794474291,
+            "touch_fraction": 0.997
+          }
+        },
+        {
+          "seed": 330,
+          "cell": [
+            "near",
+            "normal"
+          ],
+          "passed": true,
+          "failure_reasons": [],
+          "endpoint_error_mm": 12.092303800073081,
+          "path_rms_mm": 1.5592433496391254,
+          "yaw_error_deg": 1.2814118702097363,
+          "terminal_mm_s": 0.08260854278199943,
+          "progress_fraction": 0.919594530987282,
+          "contact_fraction": 0.9962787890978578,
+          "non_tool_contact_physics_steps": 0,
+          "peak_beyond_goal_mm": -12.060820351907697,
+          "final_beyond_goal_mm": -12.060820351907697,
+          "first_second_from_common_handoff_descriptive": {
+            "active_interval_s": 1.0,
+            "projected_sent_distance_mm": 50.25822389640442,
+            "object_distance_mm": 26.699576344704155,
+            "touch_fraction": 0.99
+          }
+        },
+        {
+          "seed": 330,
+          "cell": [
+            "offset",
+            "slow"
+          ],
+          "passed": false,
+          "failure_reasons": [
+            "endpoint",
+            "coverage"
+          ],
+          "endpoint_error_mm": 26.964792083406223,
+          "path_rms_mm": 1.9683184588945128,
+          "yaw_error_deg": 3.7520853337341022,
+          "terminal_mm_s": 0.05721359915740362,
+          "progress_fraction": 0.8204362140951925,
+          "contact_fraction": 0.9959730192288332,
+          "non_tool_contact_physics_steps": 0,
+          "peak_beyond_goal_mm": -26.93456788572113,
+          "final_beyond_goal_mm": -26.93456788572113,
+          "first_second_from_common_handoff_descriptive": {
+            "active_interval_s": 1.0,
+            "projected_sent_distance_mm": 60.48235122638452,
+            "object_distance_mm": 32.66728695595228,
+            "touch_fraction": 0.989
+          }
+        },
+        {
+          "seed": 330,
+          "cell": [
+            "offset",
+            "normal"
+          ],
+          "passed": false,
+          "failure_reasons": [
+            "endpoint",
+            "coverage"
+          ],
+          "endpoint_error_mm": 25.368488690351374,
+          "path_rms_mm": 1.7958824572570597,
+          "yaw_error_deg": 3.6354189160149954,
+          "terminal_mm_s": 0.03550438271491789,
+          "progress_fraction": 0.8310808286831075,
+          "contact_fraction": 0.9956709956709957,
+          "non_tool_contact_physics_steps": 0,
+          "peak_beyond_goal_mm": -25.337875697533875,
+          "final_beyond_goal_mm": -25.337875697533875,
+          "first_second_from_common_handoff_descriptive": {
+            "active_interval_s": 1.0,
+            "projected_sent_distance_mm": 64.67540738356001,
+            "object_distance_mm": 36.0023012277413,
+            "touch_fraction": 0.987
+          }
+        },
+        {
+          "seed": 331,
+          "cell": [
+            "near",
+            "slow"
+          ],
+          "passed": false,
+          "failure_reasons": [
+            "endpoint",
+            "coverage"
+          ],
+          "endpoint_error_mm": 38.2537307211704,
+          "path_rms_mm": 1.8418557624777243,
+          "yaw_error_deg": 2.637043117727286,
+          "terminal_mm_s": 0.07686539588131559,
+          "progress_fraction": 0.7451259514800522,
+          "contact_fraction": 0.9958769106999196,
+          "non_tool_contact_physics_steps": 0,
+          "peak_beyond_goal_mm": -38.23110727799217,
+          "final_beyond_goal_mm": -38.23110727799217,
+          "first_second_from_common_handoff_descriptive": {
+            "active_interval_s": 1.0000000000000004,
+            "projected_sent_distance_mm": 43.370480197804795,
+            "object_distance_mm": 22.38602363692648,
+            "touch_fraction": 0.984
+          }
+        },
+        {
+          "seed": 331,
+          "cell": [
+            "near",
+            "normal"
+          ],
+          "passed": false,
+          "failure_reasons": [
+            "coverage"
+          ],
+          "endpoint_error_mm": 19.397663773298618,
+          "path_rms_mm": 1.8388761720678837,
+          "yaw_error_deg": 2.3267806130031508,
+          "terminal_mm_s": 0.05979629616648932,
+          "progress_fraction": 0.8710491803778452,
+          "contact_fraction": 0.9960780370072405,
+          "non_tool_contact_physics_steps": 0,
+          "peak_beyond_goal_mm": -19.342622943323228,
+          "final_beyond_goal_mm": -19.342622943323228,
+          "first_second_from_common_handoff_descriptive": {
+            "active_interval_s": 1.0,
+            "projected_sent_distance_mm": 51.49614972152401,
+            "object_distance_mm": 27.589814363274797,
+            "touch_fraction": 0.99
+          }
+        },
+        {
+          "seed": 331,
+          "cell": [
+            "offset",
+            "slow"
+          ],
+          "passed": false,
+          "failure_reasons": [
+            "endpoint",
+            "coverage",
+            "contact"
+          ],
+          "endpoint_error_mm": 114.41322996481799,
+          "path_rms_mm": 1.980905849030348,
+          "yaw_error_deg": 0.0734343181895433,
+          "terminal_mm_s": 0.0,
+          "progress_fraction": 0.23750386179992436,
+          "contact_fraction": 0.24700553598389532,
+          "non_tool_contact_physics_steps": 0,
+          "peak_beyond_goal_mm": -114.37442073001137,
+          "final_beyond_goal_mm": -114.39758563725566,
+          "first_second_from_common_handoff_descriptive": {
+            "active_interval_s": 1.0,
+            "projected_sent_distance_mm": -9.624117946427791,
+            "object_distance_mm": 0.5732904517090702,
+            "touch_fraction": 0.233
+          }
+        },
+        {
+          "seed": 331,
+          "cell": [
+            "offset",
+            "normal"
+          ],
+          "passed": false,
+          "failure_reasons": [
+            "endpoint",
+            "coverage"
+          ],
+          "endpoint_error_mm": 72.58459785315459,
+          "path_rms_mm": 1.3182831936297783,
+          "yaw_error_deg": 3.3322735030506503,
+          "terminal_mm_s": 0.0,
+          "progress_fraction": 0.516122298141736,
+          "contact_fraction": 0.6955208857574232,
+          "non_tool_contact_physics_steps": 0,
+          "peak_beyond_goal_mm": -72.5816552787396,
+          "final_beyond_goal_mm": -72.58172620264536,
+          "first_second_from_common_handoff_descriptive": {
+            "active_interval_s": 1.0,
+            "projected_sent_distance_mm": 25.29400289415869,
+            "object_distance_mm": 13.091887790750974,
+            "touch_fraction": 0.986
+          }
+        },
+        {
+          "seed": 332,
+          "cell": [
+            "near",
+            "slow"
+          ],
+          "passed": true,
+          "failure_reasons": [],
+          "endpoint_error_mm": 13.105643499474098,
+          "path_rms_mm": 1.7267412597368579,
+          "yaw_error_deg": 1.4900643662849344,
+          "terminal_mm_s": 0.12585351371076994,
+          "progress_fraction": 0.9128727544187704,
+          "contact_fraction": 0.9946701528559936,
+          "non_tool_contact_physics_steps": 0,
+          "peak_beyond_goal_mm": -13.06908683718444,
+          "final_beyond_goal_mm": -13.06908683718444,
+          "first_second_from_common_handoff_descriptive": {
+            "active_interval_s": 1.0,
+            "projected_sent_distance_mm": 45.05541591017272,
+            "object_distance_mm": 22.871561505936768,
+            "touch_fraction": 0.996
+          }
+        },
+        {
+          "seed": 332,
+          "cell": [
+            "near",
+            "normal"
+          ],
+          "passed": true,
+          "failure_reasons": [],
+          "endpoint_error_mm": 11.880767268451324,
+          "path_rms_mm": 1.52577548839784,
+          "yaw_error_deg": 1.1909981618791896,
+          "terminal_mm_s": 0.08312807644793484,
+          "progress_fraction": 0.9209837598642517,
+          "contact_fraction": 0.994770716009654,
+          "non_tool_contact_physics_steps": 0,
+          "peak_beyond_goal_mm": -11.852436020362234,
+          "final_beyond_goal_mm": -11.852436020362234,
+          "first_second_from_common_handoff_descriptive": {
+            "active_interval_s": 1.0,
+            "projected_sent_distance_mm": 49.30909943804634,
+            "object_distance_mm": 26.07296884786716,
+            "touch_fraction": 0.991
+          }
+        },
+        {
+          "seed": 332,
+          "cell": [
+            "offset",
+            "slow"
+          ],
+          "passed": false,
+          "failure_reasons": [
+            "endpoint",
+            "coverage"
+          ],
+          "endpoint_error_mm": 26.737916887340248,
+          "path_rms_mm": 1.992092225394601,
+          "yaw_error_deg": 3.8074260056555036,
+          "terminal_mm_s": 0.05498199240083151,
+          "progress_fraction": 0.8219457724413628,
+          "contact_fraction": 0.9936638841395957,
+          "non_tool_contact_physics_steps": 0,
+          "peak_beyond_goal_mm": -26.708134133795582,
+          "final_beyond_goal_mm": -26.708134133795582,
+          "first_second_from_common_handoff_descriptive": {
+            "active_interval_s": 1.0,
+            "projected_sent_distance_mm": 61.27874160535308,
+            "object_distance_mm": 33.037925314660896,
+            "touch_fraction": 0.988
+          }
+        },
+        {
+          "seed": 332,
+          "cell": [
+            "offset",
+            "normal"
+          ],
+          "passed": false,
+          "failure_reasons": [
+            "endpoint",
+            "coverage"
+          ],
+          "endpoint_error_mm": 25.61408855708271,
+          "path_rms_mm": 1.8203393394202272,
+          "yaw_error_deg": 3.478974221026271,
+          "terminal_mm_s": 0.040501607560769745,
+          "progress_fraction": 0.8294376575366875,
+          "contact_fraction": 0.9941667504777231,
+          "non_tool_contact_physics_steps": 0,
+          "peak_beyond_goal_mm": -25.584351369496883,
+          "final_beyond_goal_mm": -25.584351369496883,
+          "first_second_from_common_handoff_descriptive": {
+            "active_interval_s": 1.0,
+            "projected_sent_distance_mm": 64.66881830296913,
+            "object_distance_mm": 35.91152560940969,
+            "touch_fraction": 0.981
+          }
+        },
+        {
+          "seed": 333,
+          "cell": [
+            "near",
+            "slow"
+          ],
+          "passed": false,
+          "failure_reasons": [
+            "endpoint",
+            "coverage"
+          ],
+          "endpoint_error_mm": 52.06222548442151,
+          "path_rms_mm": 1.9102154481362268,
+          "yaw_error_deg": 2.6680930424043754,
+          "terminal_mm_s": 0.07277618372627143,
+          "progress_fraction": 0.6530007746424403,
+          "contact_fraction": 0.9936670687575392,
+          "non_tool_contact_physics_steps": 0,
+          "peak_beyond_goal_mm": -52.04988380363395,
+          "final_beyond_goal_mm": -52.04988380363395,
+          "first_second_from_common_handoff_descriptive": {
+            "active_interval_s": 1.0,
+            "projected_sent_distance_mm": 40.06734670197734,
+            "object_distance_mm": 20.609022614570307,
+            "touch_fraction": 0.974
+          }
+        },
+        {
+          "seed": 333,
+          "cell": [
+            "near",
+            "normal"
+          ],
+          "passed": false,
+          "failure_reasons": [
+            "coverage"
+          ],
+          "endpoint_error_mm": 19.30917831702197,
+          "path_rms_mm": 1.998376705182734,
+          "yaw_error_deg": 2.391499962433561,
+          "terminal_mm_s": 0.05587555380945251,
+          "progress_fraction": 0.8716484698003434,
+          "contact_fraction": 0.9953759549658223,
+          "non_tool_contact_physics_steps": 0,
+          "peak_beyond_goal_mm": -19.252729529948496,
+          "final_beyond_goal_mm": -19.252729529948496,
+          "first_second_from_common_handoff_descriptive": {
+            "active_interval_s": 1.0,
+            "projected_sent_distance_mm": 56.13648807675129,
+            "object_distance_mm": 30.48169778079931,
+            "touch_fraction": 0.989
+          }
+        },
+        {
+          "seed": 333,
+          "cell": [
+            "offset",
+            "slow"
+          ],
+          "passed": false,
+          "failure_reasons": [
+            "endpoint",
+            "coverage",
+            "contact"
+          ],
+          "endpoint_error_mm": 114.80507366391497,
+          "path_rms_mm": 3.581587857213277,
+          "yaw_error_deg": 0.12260376874676601,
+          "terminal_mm_s": 0.0,
+          "progress_fraction": 0.23522314085161178,
+          "contact_fraction": 0.22929872220545328,
+          "non_tool_contact_physics_steps": 0,
+          "peak_beyond_goal_mm": -114.71652887225825,
+          "final_beyond_goal_mm": -114.74317563544645,
+          "first_second_from_common_handoff_descriptive": {
+            "active_interval_s": 1.0,
+            "projected_sent_distance_mm": -44.36103615680103,
+            "object_distance_mm": 0.23831627076454254,
+            "touch_fraction": 0.09
+          }
+        },
+        {
+          "seed": 333,
+          "cell": [
+            "offset",
+            "normal"
+          ],
+          "passed": false,
+          "failure_reasons": [
+            "endpoint",
+            "coverage"
+          ],
+          "endpoint_error_mm": 78.1132809969617,
+          "path_rms_mm": 1.7257198464017223,
+          "yaw_error_deg": 4.47050592480384,
+          "terminal_mm_s": 0.0,
+          "progress_fraction": 0.4792509892583092,
+          "contact_fraction": 0.7801589697152631,
+          "non_tool_contact_physics_steps": 0,
+          "peak_beyond_goal_mm": -78.11235161125363,
+          "final_beyond_goal_mm": -78.11241501865818,
+          "first_second_from_common_handoff_descriptive": {
+            "active_interval_s": 1.0,
+            "projected_sent_distance_mm": 31.105294802934292,
+            "object_distance_mm": 17.183866926467886,
+            "touch_fraction": 0.962
+          }
+        }
+      ],
+      "ordinary": [
+        {
+          "seed": 330,
+          "cell": [
+            "near",
+            "slow"
+          ],
+          "passed": false,
+          "failure_reasons": [
+            "coverage"
+          ],
+          "endpoint_error_mm": 17.46998895264829,
+          "path_rms_mm": 2.3075028146787613,
+          "yaw_error_deg": 2.654560938648052,
+          "terminal_mm_s": 0.13233813857665022,
+          "progress_fraction": 0.8840678514975178,
+          "contact_fraction": 0.9980891079151162,
+          "non_tool_contact_physics_steps": 0,
+          "peak_beyond_goal_mm": -17.389822275372335,
+          "final_beyond_goal_mm": -17.389822275372335,
+          "first_second_from_common_handoff_descriptive": {
+            "active_interval_s": 1.0000000000000004,
+            "projected_sent_distance_mm": 43.54407557048544,
+            "object_distance_mm": 22.03094567074892,
+            "touch_fraction": 0.995
+          }
+        },
+        {
+          "seed": 330,
+          "cell": [
+            "near",
+            "normal"
+          ],
+          "passed": false,
+          "failure_reasons": [
+            "coverage"
+          ],
+          "endpoint_error_mm": 15.861690058991979,
+          "path_rms_mm": 2.1462968896151207,
+          "yaw_error_deg": 2.490579613184618,
+          "terminal_mm_s": 0.09568869247005089,
+          "progress_fraction": 0.8948115548156049,
+          "contact_fraction": 0.9983908277179926,
+          "non_tool_contact_physics_steps": 0,
+          "peak_beyond_goal_mm": -15.778266777659255,
+          "final_beyond_goal_mm": -15.778266777659255,
+          "first_second_from_common_handoff_descriptive": {
+            "active_interval_s": 1.0,
+            "projected_sent_distance_mm": 46.913556991866365,
+            "object_distance_mm": 24.608560219797155,
+            "touch_fraction": 0.993
+          }
+        },
+        {
+          "seed": 330,
+          "cell": [
+            "offset",
+            "slow"
+          ],
+          "passed": false,
+          "failure_reasons": [
+            "endpoint",
+            "coverage"
+          ],
+          "endpoint_error_mm": 28.092958541707308,
+          "path_rms_mm": 2.776242919100228,
+          "yaw_error_deg": 4.980395721258255,
+          "terminal_mm_s": 0.0,
+          "progress_fraction": 0.8133575448216326,
+          "contact_fraction": 0.8695258230141951,
+          "non_tool_contact_physics_steps": 0,
+          "peak_beyond_goal_mm": -27.996368276755113,
+          "final_beyond_goal_mm": -27.996752642711286,
+          "first_second_from_common_handoff_descriptive": {
+            "active_interval_s": 1.0,
+            "projected_sent_distance_mm": 56.9857641410332,
+            "object_distance_mm": 30.656470480060165,
+            "touch_fraction": 0.986
+          }
+        },
+        {
+          "seed": 330,
+          "cell": [
+            "offset",
+            "normal"
+          ],
+          "passed": false,
+          "failure_reasons": [
+            "endpoint",
+            "coverage"
+          ],
+          "endpoint_error_mm": 28.32290624608961,
+          "path_rms_mm": 2.687284204067329,
+          "yaw_error_deg": 4.935856082092886,
+          "terminal_mm_s": 0.0,
+          "progress_fraction": 0.81176449070074,
+          "contact_fraction": 0.7613007147890869,
+          "non_tool_contact_physics_steps": 0,
+          "peak_beyond_goal_mm": -28.235326394889015,
+          "final_beyond_goal_mm": -28.235579917220143,
+          "first_second_from_common_handoff_descriptive": {
+            "active_interval_s": 1.0,
+            "projected_sent_distance_mm": 61.183719055695185,
+            "object_distance_mm": 33.84700981740173,
+            "touch_fraction": 0.981
+          }
+        },
+        {
+          "seed": 331,
+          "cell": [
+            "near",
+            "slow"
+          ],
+          "passed": false,
+          "failure_reasons": [
+            "endpoint",
+            "coverage"
+          ],
+          "endpoint_error_mm": 32.778162654016825,
+          "path_rms_mm": 1.2840227770481702,
+          "yaw_error_deg": 0.596210160708983,
+          "terminal_mm_s": 0.1361959065801884,
+          "progress_fraction": 0.7814789161305526,
+          "contact_fraction": 0.9982904263877715,
+          "non_tool_contact_physics_steps": 0,
+          "peak_beyond_goal_mm": -32.7781625804171,
+          "final_beyond_goal_mm": -32.7781625804171,
+          "first_second_from_common_handoff_descriptive": {
+            "active_interval_s": 1.0000000000000004,
+            "projected_sent_distance_mm": 27.192504594779514,
+            "object_distance_mm": 12.507656406506172,
+            "touch_fraction": 0.998
+          }
+        },
+        {
+          "seed": 331,
+          "cell": [
+            "near",
+            "normal"
+          ],
+          "passed": false,
+          "failure_reasons": [
+            "endpoint",
+            "coverage"
+          ],
+          "endpoint_error_mm": 23.036506116840673,
+          "path_rms_mm": 1.23936599283637,
+          "yaw_error_deg": 0.7594688849350775,
+          "terminal_mm_s": 0.09157239802125458,
+          "progress_fraction": 0.8464358861466991,
+          "contact_fraction": 0.9970836685438456,
+          "non_tool_contact_physics_steps": 0,
+          "peak_beyond_goal_mm": -23.034617077995144,
+          "final_beyond_goal_mm": -23.034617077995144,
+          "first_second_from_common_handoff_descriptive": {
+            "active_interval_s": 1.0,
+            "projected_sent_distance_mm": 37.7627015655233,
+            "object_distance_mm": 19.06979288186899,
+            "touch_fraction": 0.997
+          }
+        },
+        {
+          "seed": 331,
+          "cell": [
+            "offset",
+            "slow"
+          ],
+          "passed": false,
+          "failure_reasons": [
+            "endpoint",
+            "coverage",
+            "contact"
+          ],
+          "endpoint_error_mm": 114.24286915457321,
+          "path_rms_mm": 1.9223730579600897,
+          "yaw_error_deg": 0.03716229588989627,
+          "terminal_mm_s": 0.0,
+          "progress_fraction": 0.23858798611250098,
+          "contact_fraction": 0.24811273276295923,
+          "non_tool_contact_physics_steps": 0,
+          "peak_beyond_goal_mm": -114.21180208312487,
+          "final_beyond_goal_mm": -114.2285923311639,
+          "first_second_from_common_handoff_descriptive": {
+            "active_interval_s": 1.0,
+            "projected_sent_distance_mm": -20.624545348958158,
+            "object_distance_mm": 0.7422809789621141,
+            "touch_fraction": 0.244
+          }
+        },
+        {
+          "seed": 331,
+          "cell": [
+            "offset",
+            "normal"
+          ],
+          "passed": false,
+          "failure_reasons": [
+            "endpoint",
+            "coverage",
+            "contact"
+          ],
+          "endpoint_error_mm": 111.57948727146545,
+          "path_rms_mm": 1.359277387527576,
+          "yaw_error_deg": 0.9901393026297741,
+          "terminal_mm_s": 1.219969022071041e-15,
+          "progress_fraction": 0.2562586263251128,
+          "contact_fraction": 0.19003522898842476,
+          "non_tool_contact_physics_steps": 0,
+          "peak_beyond_goal_mm": -111.5612060512331,
+          "final_beyond_goal_mm": -111.57551009286138,
+          "first_second_from_common_handoff_descriptive": {
+            "active_interval_s": 1.0,
+            "projected_sent_distance_mm": 1.837476096750973,
+            "object_distance_mm": 3.390738550058998,
+            "touch_fraction": 0.726
+          }
+        },
+        {
+          "seed": 332,
+          "cell": [
+            "near",
+            "slow"
+          ],
+          "passed": false,
+          "failure_reasons": [
+            "coverage"
+          ],
+          "endpoint_error_mm": 16.641752805363087,
+          "path_rms_mm": 2.032888618117008,
+          "yaw_error_deg": 1.999219832609085,
+          "terminal_mm_s": 0.15594448019447146,
+          "progress_fraction": 0.8894553008741245,
+          "contact_fraction": 0.994770716009654,
+          "non_tool_contact_physics_steps": 0,
+          "peak_beyond_goal_mm": -16.58170486888133,
+          "final_beyond_goal_mm": -16.58170486888133,
+          "first_second_from_common_handoff_descriptive": {
+            "active_interval_s": 1.0,
+            "projected_sent_distance_mm": 44.53769972016901,
+            "object_distance_mm": 22.586401730847385,
+            "touch_fraction": 0.997
+          }
+        },
+        {
+          "seed": 332,
+          "cell": [
+            "near",
+            "normal"
+          ],
+          "passed": false,
+          "failure_reasons": [
+            "coverage"
+          ],
+          "endpoint_error_mm": 15.724177865416415,
+          "path_rms_mm": 1.9811641662009971,
+          "yaw_error_deg": 2.05749682248099,
+          "terminal_mm_s": 0.10609015478188068,
+          "progress_fraction": 0.8956208092889852,
+          "contact_fraction": 0.9880329847144006,
+          "non_tool_contact_physics_steps": 0,
+          "peak_beyond_goal_mm": -15.656878606652214,
+          "final_beyond_goal_mm": -15.656878606652214,
+          "first_second_from_common_handoff_descriptive": {
+            "active_interval_s": 1.0,
+            "projected_sent_distance_mm": 47.72160827157567,
+            "object_distance_mm": 25.09470774567619,
+            "touch_fraction": 0.994
+          }
+        },
+        {
+          "seed": 332,
+          "cell": [
+            "offset",
+            "slow"
+          ],
+          "passed": false,
+          "failure_reasons": [
+            "endpoint",
+            "coverage"
+          ],
+          "endpoint_error_mm": 27.26292925814987,
+          "path_rms_mm": 2.7621126559557845,
+          "yaw_error_deg": 4.92742287149771,
+          "terminal_mm_s": 0.0,
+          "progress_fraction": 0.81888295625084,
+          "contact_fraction": 0.8485366589560495,
+          "non_tool_contact_physics_steps": 0,
+          "peak_beyond_goal_mm": -27.167556562374017,
+          "final_beyond_goal_mm": -27.167939229844507,
+          "first_second_from_common_handoff_descriptive": {
+            "active_interval_s": 1.0,
+            "projected_sent_distance_mm": 58.37235746274837,
+            "object_distance_mm": 31.50603051268365,
+            "touch_fraction": 0.991
+          }
+        },
+        {
+          "seed": 332,
+          "cell": [
+            "offset",
+            "normal"
+          ],
+          "passed": false,
+          "failure_reasons": [
+            "endpoint",
+            "coverage"
+          ],
+          "endpoint_error_mm": 26.881844907471585,
+          "path_rms_mm": 2.7749372970374893,
+          "yaw_error_deg": 4.965729721576601,
+          "terminal_mm_s": 0.0,
+          "progress_fraction": 0.8214531524605982,
+          "contact_fraction": 0.7204063160012069,
+          "non_tool_contact_physics_steps": 0,
+          "peak_beyond_goal_mm": -26.78202713091027,
+          "final_beyond_goal_mm": -26.782665275932537,
+          "first_second_from_common_handoff_descriptive": {
+            "active_interval_s": 1.0,
+            "projected_sent_distance_mm": 61.96830017853922,
+            "object_distance_mm": 34.36068008704957,
+            "touch_fraction": 0.986
+          }
+        },
+        {
+          "seed": 333,
+          "cell": [
+            "near",
+            "slow"
+          ],
+          "passed": false,
+          "failure_reasons": [
+            "endpoint",
+            "coverage"
+          ],
+          "endpoint_error_mm": 36.91254701943265,
+          "path_rms_mm": 1.5676801860599368,
+          "yaw_error_deg": 0.8315499939049776,
+          "terminal_mm_s": 0.13243388171765577,
+          "progress_fraction": 0.7539176685527089,
+          "contact_fraction": 0.9965822275834338,
+          "non_tool_contact_physics_steps": 0,
+          "peak_beyond_goal_mm": -36.912349717093676,
+          "final_beyond_goal_mm": -36.912349717093676,
+          "first_second_from_common_handoff_descriptive": {
+            "active_interval_s": 1.0,
+            "projected_sent_distance_mm": 25.503397485339384,
+            "object_distance_mm": 11.776129338260418,
+            "touch_fraction": 0.995
+          }
+        },
+        {
+          "seed": 333,
+          "cell": [
+            "near",
+            "normal"
+          ],
+          "passed": false,
+          "failure_reasons": [
+            "endpoint",
+            "coverage"
+          ],
+          "endpoint_error_mm": 25.247631701422062,
+          "path_rms_mm": 1.5035581359526842,
+          "yaw_error_deg": 1.0387732090354125,
+          "terminal_mm_s": 0.09094555951896413,
+          "progress_fraction": 0.8317116882835214,
+          "contact_fraction": 0.9966827503015682,
+          "non_tool_contact_physics_steps": 0,
+          "peak_beyond_goal_mm": -25.243246757471805,
+          "final_beyond_goal_mm": -25.243246757471805,
+          "first_second_from_common_handoff_descriptive": {
+            "active_interval_s": 1.0,
+            "projected_sent_distance_mm": 36.12330482344082,
+            "object_distance_mm": 18.18659600171729,
+            "touch_fraction": 0.999
+          }
+        },
+        {
+          "seed": 333,
+          "cell": [
+            "offset",
+            "slow"
+          ],
+          "passed": false,
+          "failure_reasons": [
+            "endpoint",
+            "coverage",
+            "contact"
+          ],
+          "endpoint_error_mm": 114.58895390914203,
+          "path_rms_mm": 3.4748844314654033,
+          "yaw_error_deg": 0.14498791566162503,
+          "terminal_mm_s": 0.0,
+          "progress_fraction": 0.23666299169058524,
+          "contact_fraction": 0.233423885702787,
+          "non_tool_contact_physics_steps": 0,
+          "peak_beyond_goal_mm": -114.50055124641223,
+          "final_beyond_goal_mm": -114.5318368732784,
+          "first_second_from_common_handoff_descriptive": {
+            "active_interval_s": 1.0,
+            "projected_sent_distance_mm": -52.548522034456525,
+            "object_distance_mm": 0.449655032932597,
+            "touch_fraction": 0.131
+          }
+        },
+        {
+          "seed": 333,
+          "cell": [
+            "offset",
+            "normal"
+          ],
+          "passed": false,
+          "failure_reasons": [
+            "endpoint",
+            "coverage",
+            "contact"
+          ],
+          "endpoint_error_mm": 112.86089852926877,
+          "path_rms_mm": 2.8102307990308355,
+          "yaw_error_deg": 0.5010117851055077,
+          "terminal_mm_s": 0.0,
+          "progress_fraction": 0.24796188473351924,
+          "contact_fraction": 0.1486064996478519,
+          "non_tool_contact_physics_steps": 0,
+          "peak_beyond_goal_mm": -112.80571728997214,
+          "final_beyond_goal_mm": -112.82705739183918,
+          "first_second_from_common_handoff_descriptive": {
+            "active_interval_s": 1.0,
+            "projected_sent_distance_mm": -29.08166537454947,
+            "object_distance_mm": 2.081345002528323,
+            "touch_fraction": 0.316
+          }
+        }
+      ],
+      "correction": [
+        {
+          "seed": 330,
+          "cell": [
+            "near",
+            "slow"
+          ],
+          "passed": false,
+          "failure_reasons": [
+            "endpoint",
+            "coverage"
+          ],
+          "endpoint_error_mm": 53.78319275067905,
+          "path_rms_mm": 2.637538265706586,
+          "yaw_error_deg": 3.8061816185612756,
+          "terminal_mm_s": 0.1365001404085581,
+          "progress_fraction": 0.6416849150384628,
+          "contact_fraction": 0.9543397364980388,
+          "non_tool_contact_physics_steps": 0,
+          "peak_beyond_goal_mm": -53.74726274423058,
+          "final_beyond_goal_mm": -53.74726274423058,
+          "first_second_from_common_handoff_descriptive": {
+            "active_interval_s": 1.0000000000000004,
+            "projected_sent_distance_mm": 37.3645385265922,
+            "object_distance_mm": 19.9946680815316,
+            "touch_fraction": 0.998
+          }
+        },
+        {
+          "seed": 330,
+          "cell": [
+            "near",
+            "normal"
+          ],
+          "passed": false,
+          "failure_reasons": [
+            "endpoint",
+            "coverage"
+          ],
+          "endpoint_error_mm": 59.05767334856745,
+          "path_rms_mm": 2.768809356495167,
+          "yaw_error_deg": 4.675622149638523,
+          "terminal_mm_s": 0.06273332984305802,
+          "progress_fraction": 0.6065952393077544,
+          "contact_fraction": 0.913305843306849,
+          "non_tool_contact_physics_steps": 0,
+          "peak_beyond_goal_mm": -59.01071410383685,
+          "final_beyond_goal_mm": -59.01071410383685,
+          "first_second_from_common_handoff_descriptive": {
+            "active_interval_s": 1.0,
+            "projected_sent_distance_mm": 42.5824840439269,
+            "object_distance_mm": 23.579152098276893,
+            "touch_fraction": 0.995
+          }
+        },
+        {
+          "seed": 330,
+          "cell": [
+            "offset",
+            "slow"
+          ],
+          "passed": false,
+          "failure_reasons": [
+            "endpoint",
+            "coverage"
+          ],
+          "endpoint_error_mm": 68.41419868053079,
+          "path_rms_mm": 5.7226233007391,
+          "yaw_error_deg": 7.528927910043826,
+          "terminal_mm_s": 0.0,
+          "progress_fraction": 0.5463295356697302,
+          "contact_fraction": 0.5009564079331521,
+          "non_tool_contact_physics_steps": 0,
+          "peak_beyond_goal_mm": -68.05056964954048,
+          "final_beyond_goal_mm": -68.06122587393304,
+          "first_second_from_common_handoff_descriptive": {
+            "active_interval_s": 1.0,
+            "projected_sent_distance_mm": 54.416101265287224,
+            "object_distance_mm": 30.77904120016177,
+            "touch_fraction": 0.99
+          }
+        },
+        {
+          "seed": 330,
+          "cell": [
+            "offset",
+            "normal"
+          ],
+          "passed": false,
+          "failure_reasons": [
+            "endpoint",
+            "coverage",
+            "contact"
+          ],
+          "endpoint_error_mm": 68.08714286537706,
+          "path_rms_mm": 5.925559692402316,
+          "yaw_error_deg": 7.481234893213215,
+          "terminal_mm_s": 0.0,
+          "progress_fraction": 0.548433046757124,
+          "contact_fraction": 0.3938387194201148,
+          "non_tool_contact_physics_steps": 0,
+          "peak_beyond_goal_mm": -67.73504298643141,
+          "final_beyond_goal_mm": -67.74774834838604,
+          "first_second_from_common_handoff_descriptive": {
+            "active_interval_s": 1.0,
+            "projected_sent_distance_mm": 56.943068497818274,
+            "object_distance_mm": 32.989513972565135,
+            "touch_fraction": 0.987
+          }
+        },
+        {
+          "seed": 331,
+          "cell": [
+            "near",
+            "slow"
+          ],
+          "passed": false,
+          "failure_reasons": [
+            "endpoint",
+            "coverage"
+          ],
+          "endpoint_error_mm": 62.287738292609006,
+          "path_rms_mm": 1.3208602213535143,
+          "yaw_error_deg": 0.9842228384514381,
+          "terminal_mm_s": 0.11900135890092202,
+          "progress_fraction": 0.5847487425780361,
+          "contact_fraction": 0.9930611423974256,
+          "non_tool_contact_physics_steps": 0,
+          "peak_beyond_goal_mm": -62.28768861329459,
+          "final_beyond_goal_mm": -62.28768861329459,
+          "first_second_from_common_handoff_descriptive": {
+            "active_interval_s": 1.0000000000000004,
+            "projected_sent_distance_mm": 7.442380245723247,
+            "object_distance_mm": 3.239685537600195,
+            "touch_fraction": 0.945
+          }
+        },
+        {
+          "seed": 331,
+          "cell": [
+            "near",
+            "normal"
+          ],
+          "passed": false,
+          "failure_reasons": [
+            "endpoint",
+            "coverage"
+          ],
+          "endpoint_error_mm": 21.78829693502903,
+          "path_rms_mm": 1.5487815308560566,
+          "yaw_error_deg": 1.4928816667613696,
+          "terminal_mm_s": 0.08235897200497953,
+          "progress_fraction": 0.8548634482657812,
+          "contact_fraction": 0.9973853580048271,
+          "non_tool_contact_physics_steps": 0,
+          "peak_beyond_goal_mm": -21.770482760132825,
+          "final_beyond_goal_mm": -21.770482760132825,
+          "first_second_from_common_handoff_descriptive": {
+            "active_interval_s": 1.0,
+            "projected_sent_distance_mm": 32.814489999523026,
+            "object_distance_mm": 16.424536144110547,
+            "touch_fraction": 0.999
+          }
+        },
+        {
+          "seed": 331,
+          "cell": [
+            "offset",
+            "slow"
+          ],
+          "passed": false,
+          "failure_reasons": [
+            "endpoint",
+            "coverage",
+            "contact"
+          ],
+          "endpoint_error_mm": 114.7290711075406,
+          "path_rms_mm": 2.0740688504878015,
+          "yaw_error_deg": 0.102589269286963,
+          "terminal_mm_s": 0.0,
+          "progress_fraction": 0.2354681975028505,
+          "contact_fraction": 0.23251132360342225,
+          "non_tool_contact_physics_steps": 0,
+          "peak_beyond_goal_mm": -114.67977037457244,
+          "final_beyond_goal_mm": -114.71088371576977,
+          "first_second_from_common_handoff_descriptive": {
+            "active_interval_s": 1.0,
+            "projected_sent_distance_mm": -59.727639432414975,
+            "object_distance_mm": 0.2599895943562416,
+            "touch_fraction": 0.089
+          }
+        },
+        {
+          "seed": 331,
+          "cell": [
+            "offset",
+            "normal"
+          ],
+          "passed": false,
+          "failure_reasons": [
+            "endpoint",
+            "coverage",
+            "contact"
+          ],
+          "endpoint_error_mm": 113.50987879811362,
+          "path_rms_mm": 1.8273435754810894,
+          "yaw_error_deg": 0.5217849685884179,
+          "terminal_mm_s": 0.0,
+          "progress_fraction": 0.24345496151214985,
+          "contact_fraction": 0.14343231001509812,
+          "non_tool_contact_physics_steps": 0,
+          "peak_beyond_goal_mm": -113.48175577317754,
+          "final_beyond_goal_mm": -113.49701578690564,
+          "first_second_from_common_handoff_descriptive": {
+            "active_interval_s": 1.0,
+            "projected_sent_distance_mm": -38.47038238670881,
+            "object_distance_mm": 1.4690596230163493,
+            "touch_fraction": 0.263
+          }
+        },
+        {
+          "seed": 332,
+          "cell": [
+            "near",
+            "slow"
+          ],
+          "passed": false,
+          "failure_reasons": [
+            "endpoint",
+            "coverage"
+          ],
+          "endpoint_error_mm": 51.234141749256565,
+          "path_rms_mm": 2.481356440313204,
+          "yaw_error_deg": 3.292477829994838,
+          "terminal_mm_s": 0.17007419086817505,
+          "progress_fraction": 0.6586383538154224,
+          "contact_fraction": 0.9789823008849557,
+          "non_tool_contact_physics_steps": 0,
+          "peak_beyond_goal_mm": -51.20424692768666,
+          "final_beyond_goal_mm": -51.20424692768666,
+          "first_second_from_common_handoff_descriptive": {
+            "active_interval_s": 1.0,
+            "projected_sent_distance_mm": 40.16157657126776,
+            "object_distance_mm": 21.289225444248586,
+            "touch_fraction": 0.997
+          }
+        },
+        {
+          "seed": 332,
+          "cell": [
+            "near",
+            "normal"
+          ],
+          "passed": false,
+          "failure_reasons": [
+            "endpoint",
+            "coverage"
+          ],
+          "endpoint_error_mm": 43.41158326297823,
+          "path_rms_mm": 2.357860465698468,
+          "yaw_error_deg": 2.246021073436986,
+          "terminal_mm_s": 0.19514513057909005,
+          "progress_fraction": 0.7107581711445483,
+          "contact_fraction": 0.9901448109412712,
+          "non_tool_contact_physics_steps": 0,
+          "peak_beyond_goal_mm": -43.38627432831777,
+          "final_beyond_goal_mm": -43.38627432831777,
+          "first_second_from_common_handoff_descriptive": {
+            "active_interval_s": 1.0,
+            "projected_sent_distance_mm": 43.67392891144323,
+            "object_distance_mm": 23.81157129045856,
+            "touch_fraction": 0.996
+          }
+        },
+        {
+          "seed": 332,
+          "cell": [
+            "offset",
+            "slow"
+          ],
+          "passed": false,
+          "failure_reasons": [
+            "endpoint",
+            "coverage"
+          ],
+          "endpoint_error_mm": 65.53720372471716,
+          "path_rms_mm": 5.523522917383339,
+          "yaw_error_deg": 7.455560557831194,
+          "terminal_mm_s": 0.0,
+          "progress_fraction": 0.5653761607044975,
+          "contact_fraction": 0.5135271044956251,
+          "non_tool_contact_physics_steps": 0,
+          "peak_beyond_goal_mm": -65.19357589432539,
+          "final_beyond_goal_mm": -65.20109902791138,
+          "first_second_from_common_handoff_descriptive": {
+            "active_interval_s": 1.0,
+            "projected_sent_distance_mm": 55.89706507282244,
+            "object_distance_mm": 31.60659808855057,
+            "touch_fraction": 0.989
+          }
+        },
+        {
+          "seed": 332,
+          "cell": [
+            "offset",
+            "normal"
+          ],
+          "passed": false,
+          "failure_reasons": [
+            "endpoint",
+            "coverage",
+            "contact"
+          ],
+          "endpoint_error_mm": 66.16498238056361,
+          "path_rms_mm": 5.755444141415235,
+          "yaw_error_deg": 7.449235583346187,
+          "terminal_mm_s": 0.0,
+          "progress_fraction": 0.5611489701990864,
+          "contact_fraction": 0.40048275168460223,
+          "non_tool_contact_physics_steps": 0,
+          "peak_beyond_goal_mm": -65.82765447013705,
+          "final_beyond_goal_mm": -65.84074590967914,
+          "first_second_from_common_handoff_descriptive": {
+            "active_interval_s": 1.0,
+            "projected_sent_distance_mm": 58.420625526677995,
+            "object_distance_mm": 33.735041132510915,
+            "touch_fraction": 0.984
+          }
+        },
+        {
+          "seed": 333,
+          "cell": [
+            "near",
+            "slow"
+          ],
+          "passed": false,
+          "failure_reasons": [
+            "endpoint",
+            "coverage",
+            "contact"
+          ],
+          "endpoint_error_mm": 113.73220086127647,
+          "path_rms_mm": 2.193377412256538,
+          "yaw_error_deg": 0.522795561153487,
+          "terminal_mm_s": 0.0,
+          "progress_fraction": 0.24201932144632876,
+          "contact_fraction": 0.2625653397667873,
+          "non_tool_contact_physics_steps": 0,
+          "peak_beyond_goal_mm": -113.6971017830507,
+          "final_beyond_goal_mm": -113.71466829747257,
+          "first_second_from_common_handoff_descriptive": {
+            "active_interval_s": 1.0,
+            "projected_sent_distance_mm": -4.031233767839255,
+            "object_distance_mm": 1.2133875187994079,
+            "touch_fraction": 0.46
+          }
+        },
+        {
+          "seed": 333,
+          "cell": [
+            "near",
+            "normal"
+          ],
+          "passed": false,
+          "failure_reasons": [
+            "endpoint",
+            "coverage"
+          ],
+          "endpoint_error_mm": 29.48299852792303,
+          "path_rms_mm": 1.4628998968244515,
+          "yaw_error_deg": 0.09724534070044911,
+          "terminal_mm_s": 0.08587585221936356,
+          "progress_fraction": 0.8034652435546595,
+          "contact_fraction": 0.9960796139927623,
+          "non_tool_contact_physics_steps": 0,
+          "peak_beyond_goal_mm": -29.480213466801075,
+          "final_beyond_goal_mm": -29.480213466801075,
+          "first_second_from_common_handoff_descriptive": {
+            "active_interval_s": 1.0,
+            "projected_sent_distance_mm": 28.580799704613018,
+            "object_distance_mm": 14.260870597146962,
+            "touch_fraction": 1.0
+          }
+        },
+        {
+          "seed": 333,
+          "cell": [
+            "offset",
+            "slow"
+          ],
+          "passed": false,
+          "failure_reasons": [
+            "endpoint",
+            "coverage",
+            "contact"
+          ],
+          "endpoint_error_mm": 114.84834124675828,
+          "path_rms_mm": 3.586214111372005,
+          "yaw_error_deg": 0.13339838693506773,
+          "terminal_mm_s": 0.0,
+          "progress_fraction": 0.23506710066706937,
+          "contact_fraction": 0.22869503974242883,
+          "non_tool_contact_physics_steps": 0,
+          "peak_beyond_goal_mm": -114.73993489993961,
+          "final_beyond_goal_mm": -114.78625435194523,
+          "first_second_from_common_handoff_descriptive": {
+            "active_interval_s": 1.0,
+            "projected_sent_distance_mm": -61.44632535020989,
+            "object_distance_mm": 0.19523755426575917,
+            "touch_fraction": 0.084
+          }
+        },
+        {
+          "seed": 333,
+          "cell": [
+            "offset",
+            "normal"
+          ],
+          "passed": false,
+          "failure_reasons": [
+            "endpoint",
+            "coverage",
+            "contact"
+          ],
+          "endpoint_error_mm": 113.52570788010647,
+          "path_rms_mm": 3.1373895919186476,
+          "yaw_error_deg": 0.4147910378346502,
+          "terminal_mm_s": 0.0,
+          "progress_fraction": 0.24348007710331812,
+          "contact_fraction": 0.13985310393399739,
+          "non_tool_contact_physics_steps": 0,
+          "peak_beyond_goal_mm": -113.4779884345023,
+          "final_beyond_goal_mm": -113.48056423233888,
+          "first_second_from_common_handoff_descriptive": {
+            "active_interval_s": 1.0,
+            "projected_sent_distance_mm": -52.47261899997929,
+            "object_distance_mm": 1.4278381620245142,
+            "touch_fraction": 0.229
+          }
+        }
+      ]
+    }
+  },
+  "production_changed": false
+}

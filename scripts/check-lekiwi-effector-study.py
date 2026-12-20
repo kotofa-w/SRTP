@@ -136,8 +136,10 @@ def measured_mass(sim):
 
 
 def one(sim,sc,ref,*,keep_trace=False):
-    start=init(sim,sc,ref)
     model,d=sim.model,sim.data
+    if model.opt.integrator==m.mjtIntegrator.mjINT_RK4:
+        raise ValueError('Contact sampling requires a single-stage MuJoCo integrator')
+    start=init(sim,sc,ref)
     dt=float(model.opt.timestep)
     tool=m.mj_name2id(model,m.mjtObj.mjOBJ_JOINT,'Tool_Compression')
     qadr=int(model.jnt_qposadr[tool]) if tool>=0 else None
@@ -158,11 +160,19 @@ def one(sim,sc,ref,*,keep_trace=False):
     for num,speed in phases:
         sent=sim.send_action([*ref['pose'],speed,0.,0.]);assert sent[5]==0. and sent[6]==speed
         for _ in range(num):
+            # mj_step advances qpos/qvel but leaves contacts and Jacobian inputs at step start.
+            # Keep the original one-based sampling cadence for both the slip and trace.
+            sample_this_step=(steps+1)%sample_rate==0
+            trace_this_step=keep_trace and (steps==0 or (steps+1)%trace_rate==0)
+            if sample_this_step:
+                solve_qvel=d.qvel.copy()
+            if trace_this_step:
+                solve_travel=float(d.qpos[qadr])-qbase if qadr is not None else 0.
             m.mj_step(model,d);steps+=1
             object_xyz=d.xpos[sim.object];actual_xy=object_xyz[:2]-start[:2]
             lat_peak=max(lat_peak,abs(float(actual_xy[1])))
             tilt_peak=max(tilt_peak,degrees(acos(min(1.,max(-1.,float(d.xmat[sim.object,8]))))))
-            normal=0.;cross_contact=False; sample_this_step=steps%sample_rate==0
+            normal=0.;cross_contact=False
             slip_force=0.
             for i,c in enumerate(d.contact):
                 if sim.object_geom not in (c.geom1,c.geom2):continue
@@ -183,7 +193,7 @@ def one(sim,sc,ref,*,keep_trace=False):
                 if sample_this_step and load>1e-5:
                     m.mj_jac(model,d,jac_obj,None,c.pos,sim.object)
                     m.mj_jac(model,d,jac_other,None,c.pos,body)
-                    rel=(jac_obj-jac_other)@d.qvel
+                    rel=(jac_obj-jac_other)@solve_qvel
                     norm=c.frame[:3]
                     tang=rel-norm*np.dot(rel,norm)
                     slip_force+=load*float(np.linalg.norm(tang))
@@ -201,8 +211,8 @@ def one(sim,sc,ref,*,keep_trace=False):
                 slide_peak=max(slide_peak,q)
                 over_limit=max(over_limit,q-limit)
                 if q>=.95*limit:peak_level_steps+=1
-            if keep_trace and (steps%trace_rate==0 or steps==1):
-                trace.append([steps*dt,*actual_xy,normal,float(d.qpos[qadr])-qbase if qadr is not None else 0.])
+            if trace_this_step:
+                trace.append([(steps-1)*dt,*actual_xy,normal,solve_travel])
     m.mj_forward(model,d)
     assert_physics(model,d,{'external_qfrc_zero':np.zeros_like(d.qfrc_applied),'external_xfrc_zero':np.zeros_like(d.xfrc_applied)})
     delta=d.xpos[sim.object]-start;rxm=d.xmat[sim.object].reshape(3,3)
@@ -357,6 +367,9 @@ def main():
            'mujoco_version':m.__version__,'numpy_version':np.__version__,'fixed_start_tcp_world':ref['tcp'].tolist(),'cube_reference_center_m':ref['cube_anchor'].tolist(),
            'cube_width_mm':2e3*float(ref['cube_size'][0]),'cube_mass_kg':ref['mass'],'cube_friction':ref['cube_friction'].tolist(),
            'command_arm_pose_deg':ref['pose'],'approach_command_distance_mm':TRAVEL*1e3,'prehold_seconds':HOLD,'coast_seconds':STOP,
+           'sample_timing':{'contact_and_trace':'All trace fields and first contact use step start (step number - 1) * dt.',
+                            'slip':'Every 5 ms on the original selected steps, using step-start qvel, Jacobians and load.',
+                            'spring_summary':'Travel peaks and time near the limit use post-step qpos.'},
            'thresholds':{'forward_goal_mm':X_GOAL*1e3,'maximum_final_cross_track_mm':Y_LIMIT*1e3,'signal_force_n':LOAD},
            'friction_law':'Configured MuJoCo contact coefficients; actual tool contact friction recorded per episode. No measured materials.',
            'models':models,'scenarios_before_runs':[asdict(s) for s in main_grid],

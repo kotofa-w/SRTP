@@ -4,6 +4,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
+import mujoco
 import numpy as np
 
 from srtp_lekiwi.data import save_trajectory, trajectory_tool
@@ -44,16 +45,20 @@ class ToolsTests(unittest.TestCase):
             world = sim.tcp_pose()
             np.testing.assert_allclose(world[:3, :3].T @ world[:3, :3], np.eye(3), atol=1e-12)
             self.assertAlmostEqual(np.linalg.det(world[:3, :3]), 1)
-            target = sim.data.geom_xpos[sim.tool_geom].copy()
+            # Independent post-integration FK. The live solver cache is one step older.
+            current = mujoco.MjData(sim.model)
+            current.qpos[:] = sim.data.qpos
+            mujoco.mj_forward(sim.model, current)
+            target = current.geom_xpos[sim.tool_geom].copy()
             if name == 'plate':
-                normal = sim.data.geom_xmat[sim.tool_geom].reshape(3, 3)[:, 0]
+                normal = current.geom_xmat[sim.tool_geom].reshape(3, 3)[:, 0]
                 np.testing.assert_allclose(normal, world[:3, 0], atol=1e-12)
                 target += normal * sim.model.geom_size[sim.tool_geom, 0]
             np.testing.assert_allclose(target, world[:3, 3], atol=1e-12)
             for frame, body in [('base', sim.base), ('arm', sim.model.body('Base').id)]:
                 transform = np.eye(4)
-                transform[:3, :3] = sim.data.xmat[body].reshape(3, 3)
-                transform[:3, 3] = sim.data.xpos[body]
+                transform[:3, :3] = current.xmat[body].reshape(3, 3)
+                transform[:3, 3] = current.xpos[body]
                 np.testing.assert_allclose(transform @ sim.tcp_pose(frame), world, atol=1e-12)
             with self.assertRaises(ValueError):
                 sim.tcp_pose('unknown')

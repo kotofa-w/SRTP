@@ -42,7 +42,10 @@ def run(output, *, cmd_port=15555, obs_port=15556, seconds=0, tool=None):
                 sim.send_action(stopped)
                 watchdog_active = True
                 watchdog_stops += 1
-            sim.step(1 / 30)
+            # Round cumulative endpoints so 30 frames advance 1000, not 990, milliseconds.
+            dt = sim.model.opt.timestep
+            ticks = round((steps + 1) / 30 / dt) - round(steps / 30 / dt)
+            sim.step(ticks * dt)
             state = sim.get_observation()['state']
             values = np.r_[state[:6], state[12:15]]
             observation.send_json(dict(zip(ACTION_NAMES, map(float, values))), flags=zmq.NOBLOCK) if observation.getsockopt(zmq.EVENTS) & zmq.POLLOUT else None
@@ -58,7 +61,7 @@ def run(output, *, cmd_port=15555, obs_port=15556, seconds=0, tool=None):
         observation.close()
         context.term()
     result = {'adapter': 'SRTP Simulation state-only bridge', 'tool': sim.tool.to_dict(),
-              'physics_timestep': sim.model.opt.timestep,
+              'physics_timestep': sim.model.opt.timestep, 'simulated_seconds': float(sim.data.time),
               'steps': steps, 'watchdog_stops': watchdog_stops, 'final_action': sim.action.tolist(),
               'final_state': sim.get_observation()['state'].tolist(), 'sockets_closed': True}
     (Path(output) / 'bridge-host.json').write_text(json.dumps(result, indent=2))

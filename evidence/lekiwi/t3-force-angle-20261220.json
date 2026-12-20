@@ -1,0 +1,409 @@
+{
+  "design": {
+    "mujoco": "3.3.6",
+    "task": "T3",
+    "tool": "plate",
+    "poses_m_deg": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "left": [
+        0.004,
+        0.0
+      ],
+      "right": [
+        -0.004,
+        0.0
+      ],
+      "ccw": [
+        0.0,
+        2.0
+      ],
+      "cw": [
+        0.0,
+        -2.0
+      ]
+    },
+    "feedback": {
+      "gain": 0.3,
+      "max_rad": 0.12,
+      "min_force_n": 0.05
+    },
+    "primary": "paired path RMS, lower is better",
+    "guard": "retain active stops and original passes; report all regressions",
+    "scope": "exploratory, not formal G0/G1/G2"
+  },
+  "pairs": [
+    {
+      "case": "ccw",
+      "perturbation": {
+        "object_xy_offset_m": [
+          0.0,
+          0.0
+        ],
+        "object_yaw_offset_deg": 2.0,
+        "initial_robot_contacts": []
+      },
+      "off": {
+        "passed": true,
+        "failures": [],
+        "stop": "controller_request",
+        "active_s": 7.5,
+        "path_rms_mm": 2.7315847979979813,
+        "path_max_mm": 5.410372613149894,
+        "progress": 0.953149526073347,
+        "endpoint_mm": 7.094003201989071,
+        "yaw_error_deg": 2.0105587099802427,
+        "terminal_mm_s": 0.31380326591377156,
+        "contact_fraction": 0.9899731423455684,
+        "longest_loss_ms": 3.0,
+        "foreign_steps": 0,
+        "loaded_steps": 5529,
+        "load_center_abs_p95_mm": 39.93114742164527,
+        "moment_z_abs_p95_Nmm": 15.133583928685914,
+        "slip_p95_mm_s": 10.97276571265826,
+        "object_jerk_rms_m_s3": 0.6118424194266637,
+        "signed_lateral_mm_at_station_mm": {
+          "35": 2.039477906809769,
+          "77": 5.3054666650201785,
+          "119": -0.25914748127111076,
+          "135": -2.2037209394042634
+        }
+      },
+      "on": {
+        "passed": true,
+        "failures": [],
+        "stop": "controller_request",
+        "active_s": 7.5,
+        "path_rms_mm": 2.9726496323294658,
+        "path_max_mm": 5.942134021843668,
+        "progress": 0.9547560892853401,
+        "endpoint_mm": 6.818948111644249,
+        "yaw_error_deg": 1.92100992372563,
+        "terminal_mm_s": 0.31983250467120705,
+        "contact_fraction": 0.9887197851387646,
+        "longest_loss_ms": 5.0,
+        "foreign_steps": 0,
+        "loaded_steps": 5522,
+        "load_center_abs_p95_mm": 39.93621323048033,
+        "moment_z_abs_p95_Nmm": 15.384427810668173,
+        "slip_p95_mm_s": 11.165617400749657,
+        "object_jerk_rms_m_s3": 0.6297440600161576,
+        "signed_lateral_mm_at_station_mm": {
+          "35": 2.449837845663586,
+          "77": 5.779698123432361,
+          "119": -0.11351889187659266,
+          "135": -2.0404091145390955
+        },
+        "corrected_frames": 165,
+        "first_changed_action_s": 1.9329999999998426,
+        "peak_requested_deg": 6.875493541569878
+      },
+      "delta_on_minus_off": {
+        "path_rms_mm": 0.2410648343314845,
+        "endpoint_mm": -0.27505509034482145,
+        "yaw_error_deg": -0.08954878625461271,
+        "longest_loss_ms": 2.0,
+        "load_center_abs_p95_mm": 0.005065808835055918,
+        "slip_p95_mm_s": 0.1928516880913964
+      }
+    },
+    {
+      "case": "center",
+      "perturbation": {
+        "object_xy_offset_m": [
+          0.0,
+          0.0
+        ],
+        "object_yaw_offset_deg": 0.0,
+        "initial_robot_contacts": []
+      },
+      "off": {
+        "passed": true,
+        "failures": [],
+        "stop": "controller_request",
+        "active_s": 7.5,
+        "path_rms_mm": 3.087618131664,
+        "path_max_mm": 6.112492362159247,
+        "progress": 0.9537764745306977,
+        "endpoint_mm": 6.896828876049201,
+        "yaw_error_deg": 1.4800878212356852,
+        "terminal_mm_s": 0.326402036194,
+        "contact_fraction": 0.9897204688908927,
+        "longest_loss_ms": 3.0,
+        "foreign_steps": 0,
+        "loaded_steps": 5488,
+        "load_center_abs_p95_mm": 37.40058727381132,
+        "moment_z_abs_p95_Nmm": 13.432608929702468,
+        "slip_p95_mm_s": 11.159379208023696,
+        "object_jerk_rms_m_s3": 0.6678084624778714,
+        "signed_lateral_mm_at_station_mm": {
+          "35": 2.728955325498676,
+          "77": 6.075717719861393,
+          "119": 0.37148178164260975,
+          "135": -1.7837775280735975
+        }
+      },
+      "on": {
+        "passed": true,
+        "failures": [],
+        "stop": "controller_request",
+        "active_s": 7.5,
+        "path_rms_mm": 3.0746826194792836,
+        "path_max_mm": 6.084228438128473,
+        "progress": 0.9534852160497466,
+        "endpoint_mm": 7.011996981506599,
+        "yaw_error_deg": 1.931965053011396,
+        "terminal_mm_s": 0.31085602996528716,
+        "contact_fraction": 0.98809738503156,
+        "longest_loss_ms": 4.0,
+        "foreign_steps": 0,
+        "loaded_steps": 5479,
+        "load_center_abs_p95_mm": 36.88783184236725,
+        "moment_z_abs_p95_Nmm": 13.888136829812796,
+        "slip_p95_mm_s": 10.912275511332473,
+        "object_jerk_rms_m_s3": 0.6635982460227636,
+        "signed_lateral_mm_at_station_mm": {
+          "35": 2.7171909517315367,
+          "77": 5.980076173123151,
+          "119": -0.11355428039026967,
+          "135": -2.114907622164899
+        },
+        "corrected_frames": 162,
+        "first_changed_action_s": 1.9669999999998389,
+        "peak_requested_deg": 4.543434660798359
+      },
+      "delta_on_minus_off": {
+        "path_rms_mm": -0.012935512184716558,
+        "endpoint_mm": 0.1151681054573972,
+        "yaw_error_deg": 0.45187723177571093,
+        "longest_loss_ms": 1.0,
+        "load_center_abs_p95_mm": -0.5127554314440701,
+        "slip_p95_mm_s": -0.247103696691223
+      }
+    },
+    {
+      "case": "cw",
+      "perturbation": {
+        "object_xy_offset_m": [
+          0.0,
+          0.0
+        ],
+        "object_yaw_offset_deg": -2.0,
+        "initial_robot_contacts": []
+      },
+      "off": {
+        "passed": true,
+        "failures": [],
+        "stop": "controller_request",
+        "active_s": 7.4670000000000005,
+        "path_rms_mm": 3.4116174314703405,
+        "path_max_mm": 6.713543616476953,
+        "progress": 0.952070986673789,
+        "endpoint_mm": 7.00876028062164,
+        "yaw_error_deg": 0.7222184100889059,
+        "terminal_mm_s": 0.3161033383671882,
+        "contact_fraction": 0.9902772776377385,
+        "longest_loss_ms": 4.0,
+        "foreign_steps": 0,
+        "loaded_steps": 5500,
+        "load_center_abs_p95_mm": 39.98786476708885,
+        "moment_z_abs_p95_Nmm": 15.39426976419844,
+        "slip_p95_mm_s": 11.530480159179865,
+        "object_jerk_rms_m_s3": 0.6120893866436279,
+        "signed_lateral_mm_at_station_mm": {
+          "35": 3.1780621303704555,
+          "77": 6.613938357353829,
+          "119": 1.109938466804311,
+          "135": -1.2366783386815803
+        }
+      },
+      "on": {
+        "passed": true,
+        "failures": [],
+        "stop": "controller_request",
+        "active_s": 7.5,
+        "path_rms_mm": 3.4775674354294575,
+        "path_max_mm": 6.831811376910537,
+        "progress": 0.9557660486951889,
+        "endpoint_mm": 6.593269184918594,
+        "yaw_error_deg": 1.520365937711048,
+        "terminal_mm_s": 0.3142845459215163,
+        "contact_fraction": 0.9883658492930016,
+        "longest_loss_ms": 4.0,
+        "foreign_steps": 0,
+        "loaded_steps": 5522,
+        "load_center_abs_p95_mm": 39.93747740105913,
+        "moment_z_abs_p95_Nmm": 14.705591713562278,
+        "slip_p95_mm_s": 11.715073239529445,
+        "object_jerk_rms_m_s3": 0.6068984150242533,
+        "signed_lateral_mm_at_station_mm": {
+          "35": 3.374195713976313,
+          "77": 6.745367784333457,
+          "119": 0.47216014532479533,
+          "135": -1.752409643363885
+        },
+        "corrected_frames": 163,
+        "first_changed_action_s": 1.9329999999998426,
+        "peak_requested_deg": 6.875493541569878
+      },
+      "delta_on_minus_off": {
+        "path_rms_mm": 0.06595000395911699,
+        "endpoint_mm": -0.41549109570304665,
+        "yaw_error_deg": 0.7981475276221422,
+        "longest_loss_ms": 0.0,
+        "load_center_abs_p95_mm": -0.05038736602972449,
+        "slip_p95_mm_s": 0.18459308034958077
+      }
+    },
+    {
+      "case": "left",
+      "perturbation": {
+        "object_xy_offset_m": [
+          0.0,
+          0.004
+        ],
+        "object_yaw_offset_deg": 0.0,
+        "initial_robot_contacts": []
+      },
+      "off": {
+        "passed": true,
+        "failures": [],
+        "stop": "controller_request",
+        "active_s": 7.533,
+        "path_rms_mm": 5.25176816458755,
+        "path_max_mm": 8.488755828695835,
+        "progress": 0.9522949600995616,
+        "endpoint_mm": 6.923324143348408,
+        "yaw_error_deg": 0.13205871744347605,
+        "terminal_mm_s": 0.3484337937712693,
+        "contact_fraction": 0.9895073804019207,
+        "longest_loss_ms": 3.0,
+        "foreign_steps": 0,
+        "loaded_steps": 5564,
+        "load_center_abs_p95_mm": 39.983207441302845,
+        "moment_z_abs_p95_Nmm": 15.655317586109978,
+        "slip_p95_mm_s": 12.139189075810885,
+        "object_jerk_rms_m_s3": 0.6011289315717425,
+        "signed_lateral_mm_at_station_mm": {
+          "35": 6.214210344057798,
+          "77": 8.469487086127186,
+          "119": 1.9683544206693737,
+          "135": -0.8530638574189311
+        }
+      },
+      "on": {
+        "passed": true,
+        "failures": [],
+        "stop": "controller_request",
+        "active_s": 7.5,
+        "path_rms_mm": 5.683178009302244,
+        "path_max_mm": 9.456611826519895,
+        "progress": 0.9527002057534365,
+        "endpoint_mm": 6.830847034852388,
+        "yaw_error_deg": 0.2902954767633754,
+        "terminal_mm_s": 0.3259085594680595,
+        "contact_fraction": 0.9899821109123434,
+        "longest_loss_ms": 4.0,
+        "foreign_steps": 0,
+        "loaded_steps": 5534,
+        "load_center_abs_p95_mm": 39.98917565671989,
+        "moment_z_abs_p95_Nmm": 15.56877844627323,
+        "slip_p95_mm_s": 12.02192760306739,
+        "object_jerk_rms_m_s3": 0.6020371073203142,
+        "signed_lateral_mm_at_station_mm": {
+          "35": 6.660620830835945,
+          "77": 9.445861126673547,
+          "119": 2.5133668953144914,
+          "135": -0.5695356630647525
+        },
+        "corrected_frames": 162,
+        "first_changed_action_s": 1.9329999999998426,
+        "peak_requested_deg": 6.875493541569878
+      },
+      "delta_on_minus_off": {
+        "path_rms_mm": 0.4314098447146941,
+        "endpoint_mm": -0.09247710849601987,
+        "yaw_error_deg": 0.15823675931989936,
+        "longest_loss_ms": 1.0,
+        "load_center_abs_p95_mm": 0.005968215417041733,
+        "slip_p95_mm_s": -0.11726147274349508
+      }
+    },
+    {
+      "case": "right",
+      "perturbation": {
+        "object_xy_offset_m": [
+          0.0,
+          -0.004
+        ],
+        "object_yaw_offset_deg": 0.0,
+        "initial_robot_contacts": []
+      },
+      "off": {
+        "passed": true,
+        "failures": [],
+        "stop": "controller_request",
+        "active_s": 7.4670000000000005,
+        "path_rms_mm": 3.0760352254446595,
+        "path_max_mm": 4.562242216925188,
+        "progress": 0.9533911943980938,
+        "endpoint_mm": 7.445261666463382,
+        "yaw_error_deg": 3.4761272056201222,
+        "terminal_mm_s": 0.30531947411856397,
+        "contact_fraction": 0.9888429008457801,
+        "longest_loss_ms": 4.0,
+        "foreign_steps": 0,
+        "loaded_steps": 5495,
+        "load_center_abs_p95_mm": 39.931231034789405,
+        "moment_z_abs_p95_Nmm": 15.853964469206165,
+        "slip_p95_mm_s": 11.311488870403567,
+        "object_jerk_rms_m_s3": 0.6484307524867448,
+        "signed_lateral_mm_at_station_mm": {
+          "35": -1.1872264541888098,
+          "77": 2.8499732725690237,
+          "119": -1.9903623834244086,
+          "135": -3.298423890913219
+        }
+      },
+      "on": {
+        "passed": true,
+        "failures": [],
+        "stop": "controller_request",
+        "active_s": 7.4670000000000005,
+        "path_rms_mm": 3.1195167578738725,
+        "path_max_mm": 4.402784580310664,
+        "progress": 0.9547654135640901,
+        "endpoint_mm": 7.225282918575192,
+        "yaw_error_deg": 3.4871689441941354,
+        "terminal_mm_s": 0.2992734877282365,
+        "contact_fraction": 0.9886629476336153,
+        "longest_loss_ms": 3.0,
+        "foreign_steps": 0,
+        "loaded_steps": 5494,
+        "load_center_abs_p95_mm": 39.107019451369396,
+        "moment_z_abs_p95_Nmm": 15.276192103059048,
+        "slip_p95_mm_s": 11.316092183766798,
+        "object_jerk_rms_m_s3": 0.6091082662765379,
+        "signed_lateral_mm_at_station_mm": {
+          "35": -0.8285848817582436,
+          "77": 3.3310940533345503,
+          "119": -1.914935346746034,
+          "135": -3.2569199023511155
+        },
+        "corrected_frames": 165,
+        "first_changed_action_s": 1.9329999999998426,
+        "peak_requested_deg": 6.793444987623883
+      },
+      "delta_on_minus_off": {
+        "path_rms_mm": 0.04348153242921304,
+        "endpoint_mm": -0.21997874788818983,
+        "yaw_error_deg": 0.011041738574013138,
+        "longest_loss_ms": -1.0,
+        "load_center_abs_p95_mm": -0.8242115834200092,
+        "slip_p95_mm_s": 0.00460331336323172
+      }
+    }
+  ]
+}

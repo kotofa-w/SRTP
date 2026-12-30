@@ -1,8 +1,8 @@
 # SRTP 项目接手
 
-**最新接手。** 先读 [规划反馈](docs/RESEARCH_ROADMAP.md#research-sync-20261221)。下一步：在原 T3 评分、接触保护和主动停车条件不变的前提下，只验证一个已见开发起点的去脉冲候选。零步对照不算通过；不动封存样本、T5 教师资格或默认策略。
+**最新接手。** 先读 [当前状态](02_STATUS.md) 与 [T3 最新研究结案](03_HISTORY.md#t3-allocation-cold-replay-20261230)。本轮整程分配候选未采用，按停止规则不再复跑；公开版运行入口未变，独立研究产物未作为公开部署依赖。继续研究先检查可见控制输入、分配与实际运动的时钟及可行域，再登记不同机制的对照；不得复用已结束试验的运行许可、降低保护或改变原评分。P4 真人记录与 P5 独立视觉验证仍待资格证据。
 
-更新日期：2026-12-20（Asia/Hong_Kong）
+更新日期：2026-12-30（Asia/Hong_Kong）
 
 **T3 力角探索。** 在 WSL 项目根目录设 `export PYTHONPATH=extension`，解释器用 `~/projects/lekiwi/.venv/bin/python`。原始回合在 `~/projects/srtp-lekiwi/runs/t3-force-angle-20261220-a`。只读复算用 `python scripts/summarize-force-push.py <已有目录>`。需要独立复跑时用 `python -m srtp_lekiwi.force_push <不存在的新目录>`，并行五对，保留 design.json、各回合 report.json、telemetry.npz 与开启组 feedback.json。
 

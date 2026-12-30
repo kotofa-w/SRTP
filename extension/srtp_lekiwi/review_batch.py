@@ -1,6 +1,7 @@
 """Export explicitly selected, reviewed single-episode records in their given order."""
 import argparse
 import hashlib
+import io
 import json
 from pathlib import Path
 import re
@@ -71,6 +72,7 @@ def load_selection(selection):
         raise ValueError('Selection session_id must be a nonempty string or null')
     combined = {key: [] for key in ARRAY_KEYS}
     provenance, ids, paths, offset = [], set(), set(), 0
+    digests = set()
     tool = None
     for episode, record in enumerate(records):
         context = f'Selection record {episode}'
@@ -91,8 +93,11 @@ def load_selection(selection):
             if expected is not None and (not isinstance(expected, str)
                                          or not re.fullmatch(r'[0-9a-fA-F]{64}', expected)):
                 raise ValueError('sha256 must be a 64-character hexadecimal digest')
-            with trajectory.open('rb') as stream:
-                digest = hashlib.file_digest(stream, 'sha256').hexdigest()
+            with io.BytesIO(trajectory.read_bytes()) as stream:
+                digest = hashlib.sha256(stream.getbuffer()).hexdigest()
+                if digest in digests:
+                    raise ValueError('duplicate trajectory content')
+                digests.add(digest)
                 if expected is not None and digest != expected.lower():
                     raise ValueError(f'trajectory SHA256 changed: expected {expected}, found {digest}')
                 stream.seek(0)
@@ -143,6 +148,128 @@ def load_selection(selection):
     }
 
 
+def supervision_mask(arrays, records, info):
+    """Exclude runner-generated stops by provenance, never by action magnitude."""
+    n = len(arrays['states'])
+    eligible = np.ones(n, dtype=bool)
+    if records is None:
+        records = [dict(frame_start=0, frame_stop=n, original_metadata=info)]
+    for record in records:
+        meta = record['original_metadata'].get('metadata', {})
+        end = record['frame_stop']
+        if meta.get('protocol') == 'continuous-push-t1-t6-v1':
+            # push_tasks stores settling commands and then a final observation.
+            count = meta.get('settle_frames')
+            if type(count) is not int or count < 1:
+                raise ValueError('Missing continuous-push settling interval')
+            excluded = count + 1
+        elif 'termination' in meta and 'input' in meta and 'final_base_velocity' in meta:
+            # LiveSession.stop_recording stops motion before taking its final sample.
+            excluded = 1
+        else:
+            continue
+        if end - excluded <= record['frame_start']:
+            raise ValueError('No supervised actions before forced stop')
+        eligible[end-excluded:end] = False
+    return eligible
+
+
+def grouped_validation(arrays, records, rng):
+    """Keep connected initial observations, saved starts and mirrored offsets together."""
+    unique, starts = np.unique(arrays["episode_index"], return_index=True)
+    groups = np.arange(len(unique))
+    owners = {}
+    for i, start in enumerate(starts):
+        initial = tuple(arrays["states"][start])
+        if "object_quat" in arrays:
+            initial += tuple(arrays["object_quat"][start])
+        keys = [("initial", initial)]
+        if records is not None:
+            meta = records[i]["original_metadata"].get("metadata", {})
+            for field in ("recording_start_id", "source_operation_id", "physical_initial_family_id",
+                          "physical_group_id", "original_episode_id", "parent_export_id"):
+                value = meta.get(field)
+                if value is not None and value != "":
+                    if type(value) not in (str, int):
+                        raise ValueError(f'Invalid grouping field: {field}')
+                    keys.append((field, value))
+            if "offset_mm" in meta:
+                keys.append(("offset", abs(meta["offset_mm"])))
+        for key in keys:
+            other = owners.setdefault(key, i)
+            if groups[i] != groups[other]:
+                groups[groups == groups[i]] = groups[other]
+    families = rng.permutation(np.unique(groups))
+    count = max(1, len(families) // 5) if len(families) > 1 else 0
+    return unique, unique[np.isin(groups, families[:count])], groups
+
+
+def reviewed_records(path, info, archive, tool):
+    """Bind the actual training snapshot to the ordered, original records."""
+    path = Path(path)
+    meta = info.get('metadata', {})
+    batch_path = path.with_name('batch.json')
+    demo = 'records' not in meta and 'batch' not in meta and not batch_path.exists() and path.name != 'selected.npz'
+    if demo:
+        if len(np.unique(archive['episode_index'])) == 1:
+            return None
+        # collect_scripted keeps the three originals beside demonstrations.npz.
+        if not (info.get('source') == 'scripted' and info.get('speeds_m_s') and info.get('npz')):
+            raise ValueError('Multi-episode training requires reviewed source records')
+        root = Path(info['npz']).resolve().parent
+        records = [dict(id=str(i), label=f'demo-{i}', source='scripted',
+                        trajectory=str(root / f'episode-{i}' / 'trajectory.npz'))
+                   for i in range(len(info['speeds_m_s']))]
+    else:
+        batch = read_json(batch_path)
+        records = batch.get('records')
+        if batch.get('status') != 'completed' or not records or meta.get('records', records) != records:
+            raise ValueError('Incomplete or inconsistent reviewed batch')
+        if any(not r.get('sha256') for r in records):
+            raise ValueError('Missing original trajectory digest')
+    expected, rebuilt = load_selection({'records': records})
+    if demo:
+        records = rebuilt['records']
+    if tool != rebuilt['tool']:
+        raise ValueError('Reviewed tool mismatch')
+    for old, new in zip(records, rebuilt['records'], strict=True):
+        for key in ('episode_index', 'frame_start', 'frame_stop', 'frames', 'original_metadata'):
+            if old.get(key) != new[key]:
+                raise ValueError(f'Reviewed record mismatch: {key}')
+    for key, values in expected.items():
+        if key not in archive:
+            raise ValueError(f'Missing reviewed array: {key}')
+        actual = archive[key]
+        if key in ('states', 'actions') and path.name.endswith('-roundtrip.npz'):
+            values = values.astype(np.float32)
+        if not np.array_equal(actual, values):
+            raise ValueError(f'Aggregate disagrees with original trajectories: {key}')
+    return records
+
+
+def iter_episode_rows(dataset, episode_index, episodes=None):
+    """Index the full local dataset by absolute frame, even for sparse selections."""
+    ids = np.asarray(episode_index)
+    if ids.ndim != 1 or len(dataset) != len(ids) or not len(ids):
+        raise ValueError('Expected the complete nonempty LeRobot dataset')
+    starts = np.flatnonzero(np.r_[True, ids[1:] != ids[:-1]])
+    if not np.array_equal(ids[starts], np.arange(len(starts))):
+        raise ValueError('Expected consecutively numbered complete episodes')
+    stops = np.r_[starts[1:], len(ids)]
+    selected = list(range(len(starts))) if episodes is None else list(episodes)
+    if not selected or len(set(selected)) != len(selected):
+        raise ValueError('Empty or duplicate episode selection')
+    for ep in selected:
+        if type(ep) is not int or not 0 <= ep < len(starts):
+            raise ValueError('Invalid episode selection')
+        for index in range(starts[ep], stops[ep]):
+            row = dataset[index]
+            if any(np.asarray(row[k]).item() != v for k, v in
+                   [('index', index), ('episode_index', ep), ('frame_index', index - starts[ep])]):
+                raise ValueError(f'LeRobot frame identity mismatch at {index}')
+            yield index, row
+
+
 def verify_extra_features(root, arrays):
     """The reused exporter checks state/action; check remaining actual dataset features."""
     from lerobot.datasets.lerobot_dataset import LeRobotDataset
@@ -150,8 +277,7 @@ def verify_extra_features(root, arrays):
     dataset = LeRobotDataset(repo_id='local/srtp-lekiwi', root=root, download_videos=False)
     if len(dataset) != len(arrays['states']):
         raise ValueError('LeRobot readback frame count differs from selected NPZ')
-    for index in range(len(dataset)):
-        row = dataset[index]
+    for index, row in iter_episode_rows(dataset, arrays['episode_index']):
         try:
             np.testing.assert_allclose(np.asarray(row['observation.object_quat']),
                                        arrays['object_quat'][index].astype(np.float32), rtol=1e-6, atol=1e-6)

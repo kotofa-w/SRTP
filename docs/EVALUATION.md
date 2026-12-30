@@ -107,12 +107,14 @@ wsl.exe -d Ubuntu-24.04 --exec <linux-home>/projects/lekiwi/.venv/bin/python .//
   --seed 0 --y-offset-mm -10 0 10
 ```
 
-先核对 `dataset_sha256` 与数据来源，再核对训练和验证的回合编号及帧数。既有训练用回合 0、1 的 468 帧，回合 2 的 234 帧仅用于验证。分回合留出并不保证初态不同。
+先核对 `dataset_sha256` 和原档，再核对回合编号与帧数。历史训练使用回合 0、1 的 468 帧，回合 2 的 234 帧仅用于验证。当前检查与训练共用初态关联分组 `initial_groups`。同起点的三种速度只有一个组，不报告验证成绩。选集需保留原轨迹、元数据与清单，单独检查无旁证数组不能证明训练资格。
+
+`excluded_stop_frames` 计入已识别的录制停机末帧、连续推物运行器的停稳命令与末观测。不能从动作数值为零推断主动停车。
 
 - `episode_starts` 列出每回合首个采样状态；`train_object_y.initial_range_mm` 和 `distinct_initial_values` 只看训练回合首帧的世界坐标 Y，按 float32 精确值去重，不代表独立场景数。
-- `frame_std_mm` 则用所有训练帧（不含验证帧）计算总体标准差。照 `learning.train` 的规则，归一化分母至少 0.001 mm。`normalized_delta` 是给定横移量除以该分母，表示输入变化量，不是初态相对均值的偏差，更不是成功概率。NumPy 对 float32 输入用 float64 累加，和 PyTorch 检查点可能有微小差异。
+- `frame_std_mm` 为有效训练帧的世界 Y 总体标准差。此诊断的分母下限为 0.001 mm。`normalized_delta` 为横移量与该分母之比。实际 BC 在底盘相对坐标下拟合尺度，见 `learning.py`。
 
-可用同一 Python 运行 `-B scripts/check-lekiwi-evaluation.py`。合成例中训练初始 Y 相同，逐帧标准差仍为 0.05 mm，横移 10 mm 使归一化输入改变约 200。此例只检查统计口径，不是实测结果。
+可用同一 Python 运行 `-B scripts/check-lekiwi-evaluation.py`。合成例中训练初始 Y 相同，逐帧标准差仍为 0.05 mm，横移 10 mm 对应世界坐标诊断值 200。该值仅用于核对统计口径。
 
 ## 固定初态 BC 闭环
 

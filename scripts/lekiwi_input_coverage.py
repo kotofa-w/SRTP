@@ -2,19 +2,30 @@
 import argparse
 import hashlib
 import json
+import sys
 from pathlib import Path
 
 import numpy as np
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'extension'))
+from srtp_lekiwi.data import trajectory_tool
+from srtp_lekiwi.review_batch import grouped_validation, read_json, reviewed_records, supervision_mask
+
 
 def coverage(dataset, *, seed=0, y_offsets_mm=(-10., 0., 10.)):
     """Separate recorded starts from frame-weighted scaling of object world Y."""
+    sidecar = Path(dataset).with_suffix('.json')
+    info = read_json(sidecar) if sidecar.exists() else {}
     with Path(dataset).open('rb') as stream:
         digest = hashlib.file_digest(stream, 'sha256').hexdigest()
         stream.seek(0)
         with np.load(stream, allow_pickle=False) as archive:
             states, actions = archive['states'], archive['actions']
             ids, times = archive['episode_index'], archive['timestamps']
+            arrays = dict(states=states, actions=actions, episode_index=ids, timestamps=times)
+            if 'object_quat' in archive:
+                arrays['object_quat'] = archive['object_quat']
+            tool = trajectory_tool(info, archive)
     n = ids.size
     if (not n or states.shape != (n, 15) or actions.shape != (n, 9)
             or ids.shape != (n,) or times.shape != (n,)):
@@ -33,16 +44,22 @@ def coverage(dataset, *, seed=0, y_offsets_mm=(-10., 0., 10.)):
             or np.any(same & (times[1:] <= times[:-1]))):
         raise ValueError('Expected contiguous nonnegative integer episodes with increasing timestamps')
 
-    # Mirror learning.train: split whole episodes, then fit normalization only on training frames.
-    shuffled = np.random.default_rng(seed).permutation(episodes)
-    held_out = shuffled[:max(1, len(shuffled) // 5)] if len(shuffled) >= 2 else shuffled[:0]
-    validation = np.isin(ids, held_out)
-    train_y = states[~validation, 10].astype(np.float64)
+    # Standalone arrays can be inspected, but do not certify source identity.
+    records = None
+    if sidecar.exists() or sidecar.with_name('batch.json').exists():
+        records = reviewed_records(dataset, info, arrays, tool)
+    _, held_out, groups = grouped_validation(arrays, records, np.random.default_rng(seed))
+    eligible = supervision_mask(arrays, records, info)
+    validation = eligible & np.isin(ids, held_out)
+    train_y = states[eligible & ~validation, 10].astype(np.float64)
     std_mm = float(train_y.std()) * 1000
     scale_mm = max(std_mm, .001)  # clamp_min(1e-6) in metres
     initial_y = states[starts[~validation[starts]], 10].astype(np.float64) * 1000
     return {
         'dataset_sha256': digest, 'seed': seed,
+        'reviewed_sources_verified': records is not None,
+        'excluded_stop_frames': int((~eligible).sum()),
+        'initial_groups': dict(zip(map(str, episodes), groups.tolist())),
         'train_episodes': np.setdiff1d(episodes, held_out).tolist(),
         'validation_episodes': held_out.tolist(),
         'train_frames': len(train_y), 'validation_frames': int(validation.sum()),
@@ -62,7 +79,7 @@ def coverage(dataset, *, seed=0, y_offsets_mm=(-10., 0., 10.)):
             'normalization_scale_mm': scale_mm, 'scale_floor_used': std_mm < .001,
             'offsets': [{'delta_mm': dy, 'normalized_delta': dy / scale_mm} for dy in y_offsets_mm],
         },
-        'scope': 'NumPy estimate using the BC training recipe, not checkpoint verification or rollout results.',
+        'scope': 'World-Y coverage by BC split. This is not the base-relative feature normalization.',
     }
 
 

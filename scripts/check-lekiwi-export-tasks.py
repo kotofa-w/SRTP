@@ -32,13 +32,16 @@ class WriterSpy:
     def __init__(self, *, root, **kwargs):
         self.frames = self.rows[root]
         self.episode = 0
+        self.start = 0
 
     def add_frame(self, row):
         self.frames.append({**{k: v.view(Array) if isinstance(v, np.ndarray) else v
-                               for k, v in row.items()}, 'episode_index': self.episode})
+                               for k, v in row.items()}, 'episode_index': self.episode,
+                            'index': len(self.frames), 'frame_index': len(self.frames) - self.start})
 
     def save_episode(self):
         self.episode += 1
+        self.start = len(self.frames)
 
     def finalize(self):
         pass
@@ -55,9 +58,9 @@ def check(root):
     from srtp_lekiwi.data import _episode_tasks, export_lerobot, save_trajectory
     from srtp_lekiwi.review_batch import export_batch
 
-    def capture(name, frames, metadata, source='keyboard'):
+    def capture(name, frames, metadata, source='keyboard', initial=0):
         path = root / (name + '.npz')
-        rows = [(dict(timestamp=i / 30, state=np.full(15, i), object_quat=[1, 0, 0, 0]),
+        rows = [(dict(timestamp=i / 30, state=np.full(15, initial + i), object_quat=[1, 0, 0, 0]),
                  np.zeros(9)) for i in range(frames)]
         save_trajectory(path, rows, source=source, metadata=metadata)
         return dict(id=name, label=name, trajectory=str(path), source=source)
@@ -68,7 +71,7 @@ def check(root):
 
     push = capture('push', 2, {'scene': 'push', 'cube_side_m': .08})
     grasp = capture('grasp', 3, {'scene': 'grasp', 'cube_side_m': .03}, 'gamepad')
-    old = capture('old', 2, {})
+    old = capture('old', 2, {}, initial=1)
     scripted = capture('scripted', 2, {}, 'scripted')
     sidecar = Path(scripted['trajectory']).with_suffix('.json')
     info = json.loads(sidecar.read_text(encoding='utf-8'))

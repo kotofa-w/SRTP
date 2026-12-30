@@ -78,15 +78,16 @@ def check_input_coverage(root):
     states[234:, 10] = np.tile([0., .0001], 234)
     np.savez(path, states=states, actions=np.zeros((702, 9)),
              episode_index=np.repeat([2, 0, 1], 234), timestamps=np.tile(np.arange(234), 3))
-    report = coverage(path)
+    report = coverage(path, seed=3)
     assert report['train_episodes'] == [0, 1] and report['validation_episodes'] == [2]
     assert report['train_frames'] == 468 and report['validation_frames'] == 234
     y = report['train_object_y']
     assert y['initial_range_mm'] == [0., 0.] and y['distinct_initial_values'] == 1
     assert not y['scale_floor_used'] and np.isclose(y['frame_std_mm'], .05)
     np.testing.assert_allclose([row['normalized_delta'] for row in y['offsets']], [-200., 0., 200.])
-    changed = coverage(path, seed=1)
-    assert changed['validation_episodes'] == [0] and changed['train_object_y']['distinct_initial_values'] == 2
+    changed = coverage(path, seed=0)
+    assert changed['validation_episodes'] == [0, 1] and changed['train_episodes'] == [2]
+    assert not changed['reviewed_sources_verified']
     np.savez(path, states=states[:2], actions=np.zeros((2, 9)), episode_index=[7, 7], timestamps=[0., 1.])
     single = coverage(path, y_offsets_mm=[1.])
     y = single['train_object_y']

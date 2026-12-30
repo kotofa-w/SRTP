@@ -9,6 +9,7 @@ import torch
 from torch import nn
 
 from .data import trajectory_tool
+from .review_batch import grouped_validation, reviewed_records, supervision_mask
 
 JOINTS = ["shoulder_pan", "shoulder_lift", "elbow_flex", "wrist_flex", "wrist_roll", "gripper"]
 STATE_NAMES = [f"arm_{j}_deg" for j in JOINTS] + [
@@ -72,6 +73,9 @@ def train(dataset, output_dir, *, device="cuda", steps=200, batch_size=128, widt
     with np.load(dataset, allow_pickle=False) as archive:
         tool = trajectory_tool(info, archive)
         arrays = {key: archive[key] for key in ("states", "actions", "timestamps", "episode_index")}
+        if "object_quat" in archive:
+            arrays["object_quat"] = archive["object_quat"]
+    records = reviewed_records(dataset, info, arrays, tool)
     states, actions = arrays["states"], arrays["actions"]
     n = len(states)
     if states.shape != (n, 15) or actions.shape != (n, 9) or n == 0:
@@ -82,6 +86,9 @@ def train(dataset, output_dir, *, device="cuda", steps=200, batch_size=128, widt
     episodes, timestamps = arrays["episode_index"], arrays["timestamps"]
     if episodes.shape != (n,) or timestamps.shape != (n,) or not np.equal(episodes, np.floor(episodes)).all():
         raise ValueError("Expected timestamps[N] and integer episode_index[N]")
+    if "object_quat" in arrays and arrays["object_quat"].shape != (n, 4):
+        raise ValueError("Expected object_quat[N,4]")
+    eligible = supervision_mask(arrays, records, info)
     destination = Path(output_dir)
     destination.mkdir(parents=True, exist_ok=True)
     weights_path, metrics_path = destination / "bc_model.pt", destination / "training_metrics.json"
@@ -89,10 +96,9 @@ def train(dataset, output_dir, *, device="cuda", steps=200, batch_size=128, widt
         raise FileExistsError("Output model or metrics already exists; choose a fresh output directory")
     rng = np.random.default_rng(seed)
     torch.manual_seed(seed)
-    unique = rng.permutation(np.unique(episodes))
-    held_out = unique[:max(1, len(unique) // 5)] if len(unique) >= 2 else unique[:0]
-    validation_mask = np.isin(episodes, held_out)
-    train_indices = np.flatnonzero(~validation_mask)
+    unique, held_out, groups = grouped_validation(arrays, records, rng)
+    validation_mask = eligible & np.isin(episodes, held_out)
+    train_indices = np.flatnonzero(eligible & ~validation_mask)
     x = torch.as_tensor(states, dtype=torch.float32)
     y = torch.as_tensor(actions, dtype=torch.float32)
     if not torch.isfinite(x).all() or not torch.isfinite(y).all():
@@ -156,6 +162,9 @@ def train(dataset, output_dir, *, device="cuda", steps=200, batch_size=128, widt
               "features": FEATURES, "tool": tool, "steps": steps, "batch_size": batch_size, "width": width, "seed": seed,
               "train_frames": len(train_indices), "validation_frames": int(validation_mask.sum()),
               "train_episodes": np.setdiff1d(unique, held_out).tolist(), "validation_episodes": held_out.tolist(),
+              "reviewed_sources_verified": records is not None,
+              "excluded_stop_frames": int((~eligible).sum()),
+              "initial_groups": dict(zip(map(str, unique), groups.tolist())),
               "initial_train_normalized_mse": initial_loss, "train_normalized_mse": train_loss,
               "validation_normalized_mse": val_loss, "reload_max_abs_error": (before - after).abs().max().item(),
               "reload_verified": True, "elapsed_seconds": time.perf_counter() - started}

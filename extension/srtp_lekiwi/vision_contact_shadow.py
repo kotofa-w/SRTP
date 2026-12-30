@@ -105,39 +105,57 @@ class Consumer:
     def __init__(self):
         self.latch = Recovery(Configuration(2,2))
         self.last_sample = -1
-        self.active_capture_ns = None
+        self.last_frame = self.last_capture_ns = self.last_clock_ns = -1
+        self.reset()
+
+    def reset(self):
+        # Losing confidence must not make an old source eligible again.
+        self.latch.reset()
+        self.active_capture_ns = self.source_received_ns = self.source_available_ns = None
         self.state = None
 
+    def expire(self, now_ns):
+        if type(now_ns) is not int or now_ns < self.last_clock_ns:
+            self.reset()
+            raise ValueError('Invalid or decreasing consumer clock')
+        self.last_clock_ns = now_ns
+        if self.active_capture_ns is not None and now_ns-self.active_capture_ns>MAX_AGE_NS:
+            self.reset()
+            return True
+        return False
+
     def accept(self, result, now_ns):
-        expired = self.active_capture_ns is not None and now_ns-self.active_capture_ns>MAX_AGE_NS
-        if expired:
-            self.latch.reset()
-            self.active_capture_ns = self.state = None
+        expired = self.expire(now_ns)
         if result is None:
             return ('expired_without_result' if expired else 'waiting'), None, False, None
         job = result.job
-        ordered=(job.capture_ns<=job.submit_ns<=result.worker_start_ns<=result.rendered_ns
-                 <=result.detection_done_ns<=result.available_ns<=now_ns)
-        if not ordered or job.sample<=self.last_sample:
+        times=(job.capture_ns,job.submit_ns,result.worker_start_ns,result.rendered_ns,
+               result.detection_done_ns,result.available_ns,now_ns)
+        if (any(type(v) is not int or v<0 for v in (job.sample,job.frame,*times))
+                or any(a>b for a,b in zip(times,times[1:])) or job.sample<=self.last_sample):
+            self.reset()
             raise ValueError('Future, out-of-order or duplicate result')
         jumped = job.sample!=self.last_sample+1
         self.last_sample = job.sample
+        # A new envelope alone does not establish a new simulation snapshot.
+        if job.frame<=self.last_frame or job.capture_ns<=self.last_capture_ns:
+            self.reset()
+            raise ValueError('Repeated or decreasing source frame or capture clock')
+        self.last_frame,self.last_capture_ns = job.frame,job.capture_ns
         if jumped:
-            self.latch.reset()
-            self.active_capture_ns = self.state = None
+            self.reset()
         age = now_ns-job.capture_ns
         if age>MAX_AGE_NS or result.gap_mm is None:
-            self.latch.reset()
-            self.active_capture_ns = self.state = None
+            self.reset()
             return ('stale_result' if age>MAX_AGE_NS else 'pose_unavailable'),None,jumped,None
+        if (not isinstance(result.gap_mm,(int,float)) or isinstance(result.gap_mm,bool)
+                or not np.isfinite(result.gap_mm) or result.gap_mm<0):
+            self.reset()
+            raise ValueError('Invalid planar gap')
         self.active_capture_ns = job.capture_ns
+        self.source_available_ns,self.source_received_ns = result.available_ns,now_ns
         self.state, event, reason = self.latch.step(bool(result.gap_mm<=GAP_MM))
         return reason,event,jumped,age
-
-
-def no_future_check(available, received):
-    if available > received:
-        raise ValueError('cannot publish a result before it is available')
 
 
 def freeze_array(value):
@@ -215,6 +233,7 @@ class Shadow:
             self.wall_origin_ns=perf_counter_ns()
             self.calibration_wall_ms=(self.wall_origin_ns-started)/1e6
         if self.worker_error is not None:
+            self.consumer.reset()
             raise RuntimeError('Shadow worker failed') from self.worker_error
         # No accelerated simulated clock masquerading as real-time scheduling.
         target=self.wall_origin_ns+round(frame*1e9/CLOCK_HZ)
@@ -222,16 +241,28 @@ class Shadow:
         if remaining>0:
             sleep(remaining/1e9)
         result, now=self.mail.poll()
-        if result is not None:
-            no_future_check(result.available_ns, now)
         reason,event,jumped,accepted_age=self.consumer.accept(result,now)
+        # The observer reads its estimate after validation. A held estimate keeps
+        # the original receipt, even on ticks where poll returned no result.
+        used=perf_counter_ns()
+        if self.consumer.expire(used):
+            reason,event='expired_before_use',None
+        known=self.consumer.state is not None
         self.ticks.append({'frame':frame,'sim_s':float(sample['timestamp']),
                            'due_ns':target,'received_ns':now,
+                           'result_received_ns':None if result is None else now,
                            'result_sample':None if result is None else result.job.sample,
                            'result_capture_ns':None if result is None else result.job.capture_ns,
                            'result_available_ns':None if result is None else result.available_ns,
                            'result_age_ns':None if result is None else now-result.job.capture_ns,
                            'accepted_age_ns':accepted_age,'reason':reason,'discontinuity':jumped,
+                           'used_sample':self.consumer.last_sample if known else None,
+                           'used_frame':self.consumer.last_frame if known else None,
+                           'used_capture_ns':self.consumer.active_capture_ns if known else None,
+                           'used_available_ns':self.consumer.source_available_ns if known else None,
+                           'used_received_ns':self.consumer.source_received_ns if known else None,
+                           'used_ns':used if known else None,
+                           'used_age_ns':used-self.consumer.active_capture_ns if known else None,
                            'online_state':self.consumer.state,'online_event':event})
         if frame%self.stride:
             return
@@ -250,6 +281,7 @@ class Shadow:
         self.mail.submit(job)
 
     def close(self):
+        self.consumer.reset()
         self.mail.stop()
         if self.worker is not None:
             self.worker.join(timeout=30)
@@ -287,7 +319,8 @@ class Shadow:
             if payload is not None:
                 counter['rendered']+=1
                 counter['detected']+=int(payload['detected'])
-            all_jobs.append({**job,'payload':payload,'status':status})
+            all_jobs.append({**job,'payload':payload,'status':status,
+                             'received_ns':None if tick is None else tick['received_ns']})
         t0=self.wall_origin_ns
         def relative(x):
             if isinstance(x,dict):

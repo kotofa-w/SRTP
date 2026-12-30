@@ -125,6 +125,23 @@ class ToolsTests(unittest.TestCase):
             train(path, self.root / 'bc', device='cpu', steps=1)
         self.assertFalse((self.root / 'bc').exists())
 
+    def test_renamed_original_and_contaminated_aggregate_are_rejected(self):
+        record = self.record('origin', 'claw')
+        original = Path(record['trajectory'])
+        alias = self.root / 'alias.npz'
+        for ext in ('.npz', '.json'):
+            alias.with_suffix(ext).write_bytes(original.with_suffix(ext).read_bytes())
+        with self.assertRaisesRegex(ValueError, 'duplicate trajectory content'):
+            load_selection({'records': [record, dict(record, id='other', trajectory=str(alias))]})
+        arrays, batch = load_selection({'records': [record]})
+        (self.root / 'batch.json').write_text(json.dumps(dict(batch, status='completed')), encoding='utf-8')
+        arrays['actions'][0, 0] = 1
+        path = self.root / 'selected.npz'
+        np.savez(path, **arrays)
+        with self.assertRaisesRegex(ValueError, 'Aggregate disagrees.*actions'):
+            train(path, self.root / 'bc', device='cpu', steps=1)
+        self.assertFalse((self.root / 'bc').exists())
+
     def test_legacy_five_arrays_without_sidecar_remain_claw(self):
         original = Path(self.record('a', 'claw')['trajectory'])
         legacy = self.root / 'legacy.npz'

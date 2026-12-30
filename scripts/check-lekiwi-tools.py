@@ -38,10 +38,12 @@ def check_one(directory, name, device):
             and demo['episodes'] == evaluated['episode_count'] == dataset['episodes'] == 3):
         raise RuntimeError(f'{name}: record/replay/LeRobot agreement failed')
     fit = train(dataset['roundtrip_npz'], directory / 'bc', device=device, seed=0, steps=200)
-    if not (fit['train_episodes'] and fit['validation_episodes']
-            and set(fit['train_episodes']).isdisjoint(fit['validation_episodes'])
-            and fit['reload_verified']):
-        raise RuntimeError(f'{name}: expected a held-out episode and a reloadable model')
+    # These three speeds share one fixed start. They cannot supply independent validation.
+    if not (fit['train_episodes'] == [0, 1, 2] and not fit['validation_episodes']
+            and fit['status'] == 'training-only' and fit['validation_normalized_mse'] is None
+            and len(set(fit['initial_groups'].values())) == 1
+            and fit['reviewed_sources_verified'] and fit['reload_verified']):
+        raise RuntimeError(f'{name}: fixed-start demo must stay together and reload correctly')
     checkpoint = Path(fit['model'])
     digest = hashlib.sha256(checkpoint.read_bytes()).hexdigest()
     wrong = next(candidate for candidate in tool_names() if candidate != name)
